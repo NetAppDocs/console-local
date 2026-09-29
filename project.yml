@@ -182,6 +182,8 @@ sidebar:
         url: /task-iam-users-fleets-assign.html
       - title: Manage member security
         url: /task-manage-member-security.html
+      - title: Activate the local admin account
+        url: /task-activate-local-admin-account.html
   - title: Reference
     entries:
     - title: NetApp Console local deployment API
