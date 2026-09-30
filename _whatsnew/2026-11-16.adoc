@@ -1,0 +1,3 @@
+=== Activate the local admin account
+
+You can now activate a local admin account to maintain emergency access to NetApp Console local deployment when Active Directory is unavailable. This break-glass account gives administrators a secure way to regain access, manage users, and update roles while directory services are down or undergoing maintenance. https://docs.netapp.com/us-en/console-local/task-activate-break-glass-account.html[Learn how to activate the local admin account^]. 
