@@ -41,9 +41,10 @@ Before you integrate with Active Directory, confirm that you have:
 
 .Steps
 . Select *Administration > Identity and access*.
-. Select *Directory services* to open the Connect Active Directory page.
+. Select *Directory services* to open the Federations page.
 . Select *Connect Active Directory*.
-. Enter the details for the domain controllers that you want to connect to:
+. Enter the name for your Active Directory integration
+. Under *Domain controllers*, enter the connection details for your primary Active Directory server:
 +
 * A descriptive name for the Active Directory.
 * The *Primary domain controller*: The hostname or IP address of your primary domain controller for Active Directory. 
@@ -57,18 +58,24 @@ Optionally, you can add a second domain controller as a fallback if your primary
 * For the *Port*, choose 389 for LDAP or 636 for LDAPS.
 * The *Connection timeout* in milliseconds. The default is 1000 ms.
 . Select *Use SSL/TLS* to use LDAPS. Confirm that your LDAP server supports LDAPS and that the Console can access the required certificates.
-. Test the connection. If it fails, check the LDAP host, port, network connectivity, and SSL/TLS certificates. The test takes a few seconds to complete.
-. After the test succeeds, enter the user and password used to authenticate to the directory:
+. Optionally, select *Add domain controller* to enter the connection details for a secondary Active Directory server that will be used for failover or load balancing.
+. Test the connection. If it fails, check the LDAP host, port, network connectivity, and SSL/TLS certificates.
+. After the test succeeds, enter the Active Directory authentication details.
+
+.. Enter the *Directory account*: Enter the directory account and the Bind credential (password) for that account. Console uses these details to bind to LDAP and validate the connection.
+.. Select *Authenticate*.
+
+. Specify where Console should look in Active Directory for users and/or groups. The default User search base has a default value that you can change. You can also add additional search bases as needed.
+
+
+.. Select *Add user search base to add a user search base.
+.. Select *Add groups search base* to add a groups search base.
+
 +
-* *Directory account*: Enter the Active Directory account that connects to the directory. Enter the *Bind password* for that account.
+This is typically the distinguished name (DN) of the organizational unit (OU) or container where your user accounts are located. For example, `OU=Users,DC=example,DC=com`. You can enter both a User search base and a Groups search base.
 
-. Enter the User search base (Organizational Units) that you want to include in the directory search. For example, `OU=Users,DC=example,DC=com`. You can enter multiple OUs if needed.
-* Enter a the OU you would like to grant access. For example, `OU=Employees,OU=Users,DC=example,DC=com`.
 
-+
-
-You can also add more user search bases (OUs). Select *Add user search base* to add another OU.
-. Select *Add* to save the integration.
+. Select *Connect* to save the integration.
 
 .After you finish
 After you save the integration, manually add directory users to your organization and assign roles. link:task-iam-manage-members-permissions.html[Learn how to add directory users and assign roles].

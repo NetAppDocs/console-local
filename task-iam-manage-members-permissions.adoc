@@ -37,11 +37,11 @@ Note the following about granting access in NetApp Console local deployment:
 [#add-members]
 == Add members to your organization
 
-NetApp Console supports three types of members: user accounts, directory users, and service accounts.
+NetApp Console supports three types of members: user accounts, directory users and groups, and service accounts.
 
 NOTE: You must first configure an email server to use with Console local deployment before you can add users. link:task-console-configure-notifications-delivery.html[Learn how to configure an email server.]
 
-Directory users authenticate through your integrated directory service, but you must still add each directory user individually and assign roles in Console local deployment. Create service accounts directly in the Console.
+Directory users and groups authenticate through your integrated directory service, but you must still add each directory user or group individually and assign roles in Console local deployment. Add local users and service accounts directly in the Console.
 
 All members must have at least one role explicitly assigned to them in order to access Console local deployment.
 
@@ -62,7 +62,7 @@ You must have the Organization admin or Folder or fleet admin role to add a user
 
 . Select *Add a member*.
 
-. For *Member Type*, keep *User* selected.
+. For *Member Type*, keep *Local User* selected.
 . For *User's email*, enter the user's email address that is associated with the login that they created.
 . Use the *Select an organization, folder, or fleet* section to choose where the member needs access.
 
@@ -128,6 +128,35 @@ The Console shows the client secret only once. Copy it securely; you can recreat
 
 . Select *Close*.
 
+== Add a directory group to your organization
+
+Add a group from your integrated directory service and grant its members their first roles. For example, add a new storage engineers group from Active Directory and assign the Storage admin role on the `Production-US-East` fleet so its members can work in that fleet.
+
+You must first configure your directory service before you can add directory users. link:task-iam-active-directory-integrate.html[Learn how to integrate with your directory service].
+
+
+
+.Steps
+. Select *Administration > Identity and access*.
+. Select *Members*.
+. Select *Add a member*.
+. For *Member Type*, select *Directory group*.               
+. Enter the name of the directory group that you want to add. This name must match the name associated with the group's login in your directory.
+. Use the *Select an organization, folder, or fleet* section to choose where the directory group needs access.
++
+Note the following:
++
+** You can only select from the folders and fleets for which you have permissions.
+** Selecting an organization or folder grants the member permissions to all its contents.
+** You can only assign the *Organization admin* role at the organization level.
+
+. Select a *Category* then select a *Role* that gives the directory group the starting permissions its members need for the organization, folder, or fleet you selected.
+
++
+link:reference-iam-predefined-roles.html[Learn about access roles].
+
+. To give the group additional access to other folders, fleets, or roles, select *Add role*, choose the folder or fleet, role category, and select a role.
+
 == Add a directory user to your organization
 
 Add a user from your integrated directory service and grant their first roles. For example, add a new storage engineer from Active Directory and assign the Storage admin role on the `Production-US-East` fleet so they can work in that fleet.
@@ -156,6 +185,36 @@ Note the following:
 link:reference-iam-predefined-roles.html[Learn about access roles].
 
 . To give the user additional access to other folders, fleets, or roles, select *Add role*, choose the folder or fleet, role category, and select a role.
+
+== Add a directory group to your organization
+
+Add a group from your integrated directory service and grant its members their first roles. For example, add a new storage engineers group from Active Directory and assign the Storage admin role on the `Production-US-East` fleet so its members can work in that fleet.
+
+You must first configure your directory service before you can add directory users. link:task-iam-active-directory-integrate.html[Learn how to integrate with your directory service].
+
+
+
+.Steps
+. Select *Administration > Identity and access*.
+. Select *Members*.
+. Select *Add a member*.
+. For *Member Type*, select *Directory group*.               
+. Enter the name of the directory group that you want to add. This name must match the name associated with the group's login in your directory.
+. Use the *Select an organization, folder, or fleet* section to choose where the directory group needs access.
++
+Note the following:
++
+** You can only select from the folders and fleets for which you have permissions.
+** Selecting an organization or folder grants the member permissions to all its contents.
+** You can only assign the *Organization admin* role at the organization level.
+
+. Select a *Category* then select a *Role* that gives the directory group the starting permissions its members need for the organization, folder, or fleet you selected.
+
++
+link:reference-iam-predefined-roles.html[Learn about access roles].
+
+. To give the group additional access to other folders, fleets, or roles, select *Add role*, choose the folder or fleet, role category, and select a role.
+
 
 
 
