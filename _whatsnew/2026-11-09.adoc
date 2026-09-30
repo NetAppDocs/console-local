@@ -1,7 +1,0 @@
-=== NetApp Console local deployment administration  
-NetApp Console local deployment administration includes the following new features:
-
-==== Improvements for Enterprise Active Directory integrations
-You can now add multiple domain controllers to support Active Directory failover and improve high availability for directory authentication. Additionally, you can specify multiple user search bases (OUs) to better scope directory searches.
-
-link:https://docs.netapp.com/console-local-internal/task-iam-active-directory-integrate.html[Learn how to integrate with Active Directory^]
