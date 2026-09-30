@@ -42,20 +42,33 @@ Before you integrate with Active Directory, confirm that you have:
 .Steps
 . Select *Administration > Identity and access*.
 . Select *Directory services* to open the Federations page.
-. Select *Add integration*.
-. Enter the connection details for your Active Directory server:
+. Select *Connect Active Directory*.
+. Enter the name for your Active Directory integration
+. Under *Domain controllers*, enter the connection details for your primary Active Directory server:
 +
 * A descriptive name for the integration.
 * The *LDAP host*: hostname or IP address of your LDAP server. For multiple servers, enter the primary.
 * The port: 389 for LDAP or 636 for LDAPS.
 * The *Connection timeout* in milliseconds. The default is 1000 ms.
 . Select *Use SSL/TLS* to use LDAPS. Confirm that your LDAP server supports LDAPS and that the Console can access the required certificates.
+. Optionally, select *Add domain controller* to enter the connection details for a secondary Active Directory server that will be used for failover or load balancing.
 . Test the connection. If it fails, check the LDAP host, port, network connectivity, and SSL/TLS certificates.
-. After the test succeeds, enter the directory and user details:
+. After the test succeeds, enter the Active Directory authentication details.
+
+.. Enter the *Directory account*: Enter the directory account and the Bind credential (password) for that account. Console uses these details to bind to LDAP and validate the connection.
+.. Select *Authenticate*.
+
+. Specify where Console should look in Active Directory for users and/or groups. The default User search base has a default value that you can change. You can also add additional search bases as needed.
+
+
+.. Select *Add user search base to add a user search base.
+.. Select *Add groups search base* to add a groups search base.
+
 +
-* *Base DN binding*: Enter the Bind DN for the LDAP/AD account this app will use to connect to the directory, and enter the Bind credential (password) for that account. Console uses these details to bind to LDAP and validate the connection.
-* *User DN*: a user account with permission to query the directory. For example, `CN=ldap-reader,OU=Service Accounts,DC=example,DC=com`.
-. Select *Add* to save the integration.
+This is typically the distinguished name (DN) of the organizational unit (OU) or container where your user accounts are located. For example, `OU=Users,DC=example,DC=com`. You can enter both a User search base and a Groups search base.
+
+
+. Select *Connect* to save the integration.
 
 .After you finish
 After you save the integration, add directory users to your organization and assign roles. You must configure and enable at least one Active Directory integration before you can add directory users. link:task-iam-manage-members-permissions.html[Learn how to add directory users and assign roles].
