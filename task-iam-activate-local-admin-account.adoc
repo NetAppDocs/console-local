@@ -1,6 +1,6 @@
 ---
 sidebar: sidebar
-permalink: task-activate-break-glass-account.html
+permalink: task-iam-activate-local-admin-account.html
 keywords: break-glass account, emergency access, directory outage, NetApp Console local deployment, local admin account
 summary: "Activate the local admin account to maintain access to NetApp Console local deployment during Active Directory outages."
 ---
