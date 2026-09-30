@@ -1,7 +1,6 @@
 === Search Active Directory groups and assign roles
 
-You can now search for Active Directory groups when you add members to NetApp Console local deployment and assign them access roles at the organization, folder, or fleet level. This makes it easier to onboard directory-backed teams by granting the right role to the correct group in one step and adding additional roles when broader access is needed. https://docs.netapp.com/us-en/console-local/task-iam-manage-members-permissions.html[Learn how to add directory groups and assign roles^] and https://docs.netapp.com/us-en/console-local/task-iam-active-directory-integrate.html[learn how to integrate with Active Directory groups^].=== Activate the local admin account
-
+You can now search for Active Directory groups when you add members to NetApp Console local deployment and assign them access roles at the organization, folder, or fleet level. This makes it easier to onboard directory-backed teams by granting the right role to the correct group in one step and adding additional roles when broader access is needed. https://docs.netapp.com/us-en/console-local/task-iam-manage-members-permissions.html[Learn how to add directory groups and assign roles^] and https://docs.netapp.com/us-en/console-local/task-iam-active-directory-integrate.html[learn how to integrate with Active Directory groups^].
 === Improvements for Enterprise Active Directory integrations
 You can now add multiple domain controllers to support Active Directory failover and improve high availability for directory authentication. Additionally, you can specify multiple user search bases (OUs) to better scope directory searches.
 
