@@ -82,6 +82,8 @@ sidebar:
         url: /task-llm-troubleshoot-integration.html
       - title: Configure notification delivery
         url: /task-console-configure-notifications-delivery.html
+      - title: Configure a proxy server for NetApp Console local deployment
+        url: /task-configuring-proxy.html
   - title: Use NetApp Console
     entries:
     - title: Log in to NetApp Console
