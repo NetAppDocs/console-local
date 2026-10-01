@@ -58,3 +58,14 @@ Renew the certificate before it expires to avoid a warning when users access Net
 +
 Details about the certificate display, including the expiration date.
 . Follow the steps in <<generate-csr,Generate a CSR and install a CA-signed certificate>> or <<install-existing-certificate,Install an existing CA-signed certificate>>.
+
+== View the details for the CA-signed certificate
+
+You can view the details of the CA-signed certificate to verify the expiration date and other relevant information.
+
+.Steps
+. Select *Administration > Console*.
+. On the *Configuration* page, select *View* from the *Certificate* tile.
++
+Details about the certificate display, including the expiration date.
+. Follow the steps in <<generate-csr,Generate a CSR and install a CA-signed certificate>> or <<install-existing-certificate,Install an existing CA-signed certificate>>.

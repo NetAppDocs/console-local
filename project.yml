@@ -83,7 +83,7 @@ sidebar:
       - title: Configure notification delivery
         url: /task-console-configure-notifications-delivery.html
       - title: Install a CA-signed HTTPS certificate
-        url: /task-installing-https-cert.html
+        url: /task-install-ca-cert.html
   - title: Use NetApp Console
     entries:
     - title: Log in to NetApp Console
