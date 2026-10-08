@@ -1,0 +1,71 @@
+---
+sidebar: sidebar
+permalink: task-installing-https-cert.html
+keywords: CA-signed HTTPS certificate, certificate authority, certificate signing request, NetApp Console local deployment
+summary: Install or renew a CA-signed HTTPS certificate for NetApp Console local deployment.
+---
+
+= Install a CA-signed HTTPS certificate for NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Install a CA-signed HTTPS certificate to meet your organization's security requirements for access to NetApp Console local deployment.
+
+By default, the Console uses a self-signed certificate for HTTPS access to NetApp Console local deployment. You can replace it with a certificate signed by a certificate authority (CA).
+
+You can generate a certificate signing request (CSR) in the Console or install an existing CA-signed certificate.
+
+[[generate-csr]]
+== Generate a CSR and install a CA-signed certificate
+
+When you generate a certificate signing request (CSR) in the Console, it stores the key pair on the Console agent and retrieves the private key when you install the certificate.
+
+.Steps
+. Select *Administration > Console*.
+. On the *Configuration* page, select *Edit* from the *Certificate* tile.
+. On the *Configure security certificate* page, enter the host name or DNS of the Console agent host (its Common Name), and then select *Generate CSR*.
++
+The Console displays a certificate signing request.
+. Use the CSR to submit a certificate request to a CA.
++
+Ensure that the certificate you install is in the Privacy Enhanced Mail (PEM) Base-64 encoded X.509 format.
+. Upload the certificate file and then select *Install*.
+
+[[install-existing-certificate]]
+== Install an existing CA-signed certificate
+
+If you generated the CSR outside the Console, provide the certificate and the externally stored private key when you install it.
+
+.Steps
+. Select *Administration > Console*.
+. On the *Configuration* page, select *Edit* from the *Certificate* tile.
+. On the *Configure security certificate* page, select *Install CA-signed certificate*.
++
+Ensure that the certificate you install is in the Privacy Enhanced Mail (PEM) Base-64 encoded X.509 format.
+. Load both the certificate file and the private key, and then select *Install*.
+
+== Renew the CA-signed certificate
+
+Renew the certificate before it expires to avoid a warning when users access NetApp Console local deployment.
+
+.Steps
+. Select *Administration > Console*.
+. On the *Configuration* page, select *Edit* from the *Certificate* tile.
++
+Details about the certificate display, including the expiration date.
+. Follow the steps in <<generate-csr,Generate a CSR and install a CA-signed certificate>> or <<install-existing-certificate,Install an existing CA-signed certificate>>.
+
+== View the details for the CA-signed certificate
+
+You can view the details of the CA-signed certificate to verify the expiration date and other relevant information.
+
+.Steps
+. Select *Administration > Console*.
+. On the *Configuration* page, select *View* from the *Certificate* tile.
++
+Details about the certificate display, including the expiration date.
+. Follow the steps in <<generate-csr,Generate a CSR and install a CA-signed certificate>> or <<install-existing-certificate,Install an existing CA-signed certificate>>.
