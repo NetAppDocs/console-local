@@ -110,6 +110,10 @@ sidebar:
         url: /reference-storage-class-policies.html
       - title: Create storage classes
         url: /task-storage-class-manage.html
+    - title: Learn about labels
+      url: /concept-labels.html
+    - title: Manage labels
+      url: /task-labels-manage.html
     - title: Provision storage
       url: /task-provisioning-manual.html
     - title: Provision storage with AI assistance

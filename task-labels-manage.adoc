@@ -1,0 +1,133 @@
+---
+sidebar: sidebar
+permalink: task-labels-manage.html
+keywords: labels, label catalog, labeling rules, inheritance, assign labels, netapp console local
+summary: "Create and manage the label catalog, labeling rules, and label assignments in NetApp Console local deployment."
+---
+= Manage labels in NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Manage labels in NetApp Console local deployment to attach business context, such as site, environment, and application, to clusters, SVMs, volumes, and LUNs. You can define the keys and values available in your organization, automate how labels are applied using labeling rules, and assign labels to individual objects.
+
+== Before you begin
+
+* Ensure you have the Organization admin role (or a role that grants label management permissions in your environment).
+* Discover at least one ONTAP cluster, StorageGRID system, or E-Series system so there are objects to label.
+
+// TODO: Confirm exact navigation path and screen names with engineering/UX before publishing (placeholder: Storage > Labels).
+
+== Manage the label catalog
+
+The label catalog defines which keys and values are available to use across your organization. A key can be enum, with a closed list of allowed values, or freeform, with a value typed at assignment time.
+
+=== Add a label key
+
+.Steps
+
+. Select *Storage > Labels*.
+
+. Select *Catalog*.
+
+. Select *Add key*.
+
+. Enter the following:
++
+* *Key*: Enter a unique name for the label key, for example `Environment`.
+* *Type*: Select *Enum* or *Freeform*.
+* *Allowed values*: If you selected *Enum*, enter one or more allowed values. At least one value is required.
+* *Multi-value*: (Optional) Allow this key to hold more than one value on the same object.
+
+. Select *Add*.
+
+=== Edit, disable, or delete a label key
+
+You can edit a key's allowed values, disable a key so it can no longer be applied to new objects, or delete a key that is no longer used.
+
+.Steps
+
+. Select *Storage > Labels*.
+
+. Select *Catalog*.
+
+. For the key you want to update, select *…*, and then select *Edit*, *Disable*, or *Delete*.
++
+NOTE: You can't rename or delete a key or value while it's used in a labeling rule. Disable the key instead, or remove it from the rule first.
+
+. Confirm your changes.
+
+== Manage labeling rules
+
+Labeling rules automatically apply labels to matching resources based on criteria such as storage family, object type, or cluster management IP. A rule can run one time or on an ongoing basis.
+
+=== Create a labeling rule
+
+.Steps
+
+. Select *Storage > Labels*.
+
+. Select *Rules*.
+
+. Select *Add rule*.
+
+. Enter the following:
++
+* *Rule name*: Enter a unique name for the rule.
+* *Match criteria*: Select the storage family, object type, and matching fields (for example, cluster management IP) that determine which objects the rule applies to.
+* *Exceptions*: (Optional) Exclude specific objects from the rule.
+* *Labels to apply*: Select the label keys and values this rule applies to matching objects.
+* *Schedule*: Select *One-time* to apply the rule once, or *Ongoing* to continue applying it as new objects match.
+
+. Select *Preview* to confirm which objects the rule matches before you save it.
+
+. Select *Add*.
++
+NOTE: A rule adds labels to matching objects. It doesn't replace or remove labels that are already there.
+
+=== Edit, rerun, or delete a labeling rule
+
+.Steps
+
+. Select *Storage > Labels*.
+
+. Select *Rules*.
+
+. For the rule you want to update, select *…*, and then select *Edit*, *Run again*, or *Delete*.
++
+NOTE: Running a one-time rule again reapplies it to objects that currently match its criteria.
+
+. Confirm your changes.
+
+== Configure label inheritance
+
+Labels can cascade from a cluster to its SVMs, volumes, and LUNs. You can choose whether a label inherits to child objects, and a label set directly on a child object always overrides an inherited value.
+
+.Steps
+
+. Select *Storage > Labels*.
+
+. Select *Catalog*.
+
+. For the label key you want to configure, select *…*, and then select *Edit*.
+
+. Under *Inheritance*, select whether the key's labels inherit to child objects, or apply only at the level where they're set.
+
+. Select *Save*.
+
+== Assign a label to an object
+
+You can assign labels directly to a cluster, SVM, volume, or LUN, independently of any labeling rule.
+
+.Steps
+
+. Navigate to the object you want to label (for example, a volume in *Inventory*).
+
+. Select the *Labels* field or icon for that object.
+
+. Select *Add label*, choose a key and value from the catalog, and select *Save*.
+
+You can also assign labels to a volume, LUN, or system when you create it, by adding labels in the creation workflow.
