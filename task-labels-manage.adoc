@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: task-labels-manage.html
-keywords: labels, label catalog, labeling rules, inheritance, assign labels, netapp console local
-summary: "Create and manage the label catalog, labeling rules, and label assignments in NetApp Console local deployment."
+keywords: labels, label catalog, labeling rules, netapp console local
+summary: "Create and manage the label catalog and labeling rules in NetApp Console local deployment."
 ---
 = Manage labels in NetApp Console local deployment
 :hardbreaks:
@@ -12,24 +12,24 @@ summary: "Create and manage the label catalog, labeling rules, and label assignm
 :imagesdir: ./media/
 
 [.lead]
-Manage labels in NetApp Console local deployment to attach business context, such as site, environment, and application, to clusters, SVMs, volumes, and LUNs. You can define the keys and values available in your organization, automate how labels are applied using labeling rules, and assign labels to individual objects.
+Manage labels in NetApp Console local deployment to attach business context, such as site, environment, and application, to systems, SVMs, volumes, and LUNs. You can define the keys and allowed values available in your organization, and automate how labels are applied using labeling rules.
 
 == Before you begin
 
 * Ensure you have the Organization admin role (or a role that grants label management permissions in your environment).
-* Discover at least one ONTAP cluster, StorageGRID system, or E-Series system so there are objects to label.
+* Discover at least one ONTAP system so there are resources to label.
 
-// TODO: Confirm exact navigation path and screen names with engineering/UX before publishing (placeholder: Storage > Labels).
+// TODO: Confirm exact screen names and remaining system rule condition field with engineering/UX before publishing.
 
 == Manage the label catalog
 
-The label catalog defines which keys and values are available to use across your organization. A key can be enum, with a closed list of allowed values, or freeform, with a value typed at assignment time.
+The label catalog defines which keys are available to use across your organization. Each key has its own set of allowed values.
 
 === Add a label key
 
 .Steps
 
-. Select *Storage > Labels*.
+. Select *Administration > Labels*.
 
 . Select *Catalog*.
 
@@ -38,37 +38,38 @@ The label catalog defines which keys and values are available to use across your
 . Enter the following:
 +
 * *Key*: Enter a unique name for the label key, for example `Environment`.
-* *Type*: Select *Enum* or *Freeform*.
-* *Allowed values*: If you selected *Enum*, enter one or more allowed values. At least one value is required.
-* *Multi-value*: (Optional) Allow this key to hold more than one value on the same object.
+* *Allowed values*: Enter one or more allowed values for this key, for example `Dev`, `Test`, and `Production`.
 
 . Select *Add*.
 
-=== Edit, disable, or delete a label key
-
-You can edit a key's allowed values, disable a key so it can no longer be applied to new objects, or delete a key that is no longer used.
+=== Edit or delete a label key
 
 .Steps
 
-. Select *Storage > Labels*.
+. Select *Administration > Labels*.
 
 . Select *Catalog*.
 
-. For the key you want to update, select *…*, and then select *Edit*, *Disable*, or *Delete*.
-+
-NOTE: You can't rename or delete a key or value while it's used in a labeling rule. Disable the key instead, or remove it from the rule first.
+. For the key you want to update, select *…*, and then select *Edit* or *Delete*.
 
 . Confirm your changes.
 
 == Manage labeling rules
 
-Labeling rules automatically apply labels to matching resources based on criteria such as storage family, object type, or cluster management IP. A rule can run one time or on an ongoing basis.
+A labeling rule automatically applies a label to resources of a given type (system, SVM, volume, or LUN) that match conditions you define. Each resource type has its own set of matchable conditions, for example:
+
+* *Systems*: system type, system name, IP address, and other system properties.
+* *SVMs*: allowed protocols, parent system, and other SVM properties.
+* *Volumes*: total capacity, parent system, aggregate, and other volume properties.
+* *LUNs*: LUN-specific properties.
+
+You can add multiple conditions to a rule to narrow its scope, and exclude specific resources with exceptions even if they match.
 
 === Create a labeling rule
 
 .Steps
 
-. Select *Storage > Labels*.
+. Select *Administration > Labels*.
 
 . Select *Rules*.
 
@@ -77,57 +78,42 @@ Labeling rules automatically apply labels to matching resources based on criteri
 . Enter the following:
 +
 * *Rule name*: Enter a unique name for the rule.
-* *Match criteria*: Select the storage family, object type, and matching fields (for example, cluster management IP) that determine which objects the rule applies to.
-* *Exceptions*: (Optional) Exclude specific objects from the rule.
-* *Labels to apply*: Select the label keys and values this rule applies to matching objects.
-* *Schedule*: Select *One-time* to apply the rule once, or *Ongoing* to continue applying it as new objects match.
+* *Resource type*: Select the type of resource this rule targets (system, SVM, volume, or LUN).
+* *Frequency*: Select *Run automatically* to apply the label to all matching resources now and to any resources that match in the future, or *Run once* to apply the label only to resources that match at that moment.
+* *Conditions*: Add one or more conditions, specific to the resource type, that a resource must match for the rule to apply.
+* *Exceptions*: (Optional) Exclude specific resources from the rule, even if they match the conditions.
+* *Label to apply*: Select the label key and value this rule applies to matching resources, for example `Site=RTP`.
 
-. Select *Preview* to confirm which objects the rule matches before you save it.
+. Select *Test rule* to preview which resources the rule will affect, along with the new label and any labels already attached to those resources.
 
 . Select *Add*.
-+
-NOTE: A rule adds labels to matching objects. It doesn't replace or remove labels that are already there.
 
-=== Edit, rerun, or delete a labeling rule
+=== Manage an existing labeling rule
 
 .Steps
 
-. Select *Storage > Labels*.
+. Select *Administration > Labels*.
 
 . Select *Rules*.
 
-. For the rule you want to update, select *…*, and then select *Edit*, *Run again*, or *Delete*.
+. For the rule you want to update, select *…*, and then select one of the following:
 +
-NOTE: Running a one-time rule again reapplies it to objects that currently match its criteria.
+* *Edit* or *Delete*.
+* *Enable* or *Disable*: Disabling a *Run automatically* rule stops it from applying new labels, but labels it already assigned remain unchanged.
+* *Run again*: Available for *Run once* rules. Reapplies the rule to resources that currently match its conditions.
 
 . Confirm your changes.
 
-== Configure label inheritance
+== Apply labels during discovery or provisioning
 
-Labels can cascade from a cluster to its SVMs, volumes, and LUNs. You can choose whether a label inherits to child objects, and a label set directly on a child object always overrides an inherited value.
-
-.Steps
-
-. Select *Storage > Labels*.
-
-. Select *Catalog*.
-
-. For the label key you want to configure, select *…*, and then select *Edit*.
-
-. Under *Inheritance*, select whether the key's labels inherit to child objects, or apply only at the level where they're set.
-
-. Select *Save*.
-
-== Assign a label to an object
-
-You can assign labels directly to a cluster, SVM, volume, or LUN, independently of any labeling rule.
+System discovery and provisioning each include an optional labels step, so you can apply a label to a system, volume, or LUN as part of that workflow instead of waiting for a labeling rule to run. For example, a newly discovered system can receive a label such as `Environment=Dev`, which then appears on that system in *Inventory* immediately.
 
 .Steps
 
-. Navigate to the object you want to label (for example, a volume in *Inventory*).
+. Start the system discovery or provisioning workflow (for example, select *Add systems*, or provision a volume or LUN).
 
-. Select the *Labels* field or icon for that object.
+. When you reach the labels step, select one or more label keys and values to apply.
 
-. Select *Add label*, choose a key and value from the catalog, and select *Save*.
+. Complete the rest of the workflow as usual.
 
-You can also assign labels to a volume, LUN, or system when you create it, by adding labels in the creation workflow.
+// TODO: Confirm whether labels can also be added or removed directly from an existing resource (for example, from Inventory) outside of discovery, provisioning, or a labeling rule.

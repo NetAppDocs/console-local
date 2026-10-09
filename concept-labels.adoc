@@ -14,13 +14,13 @@ summary: "Learn how labels in NetApp Console local deployment let you attach bus
 [.lead]
 // Jira: Labels in NCL - Catalog, rules, and API for storage business context
 
-A label is a key-value pair, for example `Site=Bangalore`, `Environment=Production`, or `Application=ERP`, that you attach to a cluster, SVM, volume, or LUN (or, at the system level only, StorageGRID and E-Series systems) to record the business context behind that storage. Labels give NetApp Console local deployment and the people who use it a shared vocabulary for answering questions that infrastructure details alone can't, such as which app a volume supports, which site it belongs to, or who owns it.
+A label is a key-value pair, for example `Site=Bangalore`, `Environment=Production`, or `Application=ERP`, that you attach to a system, SVM, volume, or LUN to record the business context behind that storage. Labels are managed centrally under Administration and shared across your organization, giving NetApp Console local deployment and the people who use it a shared vocabulary for answering questions that infrastructure details alone can't, such as which app a volume supports, which site it belongs to, or who owns it.
 
 == What labels solve
 
 Without labels, information about which application, site, environment, or owner a storage object belongs to typically lives outside Console, in naming conventions, spreadsheets, or institutional knowledge. Labels make that context part of the storage object itself, which means it's available wherever you work in Console:
 
-* *Storage objects carry their own context.* When you create a volume, LUN, or system, you can attach labels like `Application=ERP` or `Site=Bangalore` directly to it.
+* *Storage objects carry their own context.* When you discover a system or create a volume or LUN, you can apply labels like `Application=ERP` or `Environment=Dev` to it as part of that workflow.
 * *Dashboards can be scoped to a business context instead of just infrastructure.* Custom dashboards can filter and group by label, so you can see capacity for `Application=ERP` grouped by `Site`, for example.
 * *Alerts and notifications can be scoped by business context.* Alerts carry the effective labels of the object they're raised against, and notification rules can use label conditions to route alerts, for example sending a critical alert for `Environment=Production` and `Site=RTP` to the RTP on-call team.
 
@@ -28,20 +28,21 @@ Without labels, information about which application, site, environment, or owner
 
 Labels in NetApp Console local deployment are built from a few related concepts:
 
-* *Label catalog*: The vocabulary of label keys and values available in your deployment. A key can be enum (a closed list of allowed values) or freeform (a value typed at assignment time). A key can also hold multiple values.
-* *Labeling rules*: Automated rules that apply labels to matching resources based on criteria such as storage family, object type, or cluster management IP. A rule can run once or on an ongoing basis, and matches add labels rather than replacing or overriding existing ones.
-* *Inheritance*: Labels can cascade from cluster to SVM to volume to LUN. Inheritance is opt-in or opt-out per label, you can choose to apply a label at the cluster level only, and a label set directly on a child object always overrides an inherited value.
-* *Labels API*: A stable API for creating, reading, updating, and querying labels, and for bulk operations. Other NetApp Console features and integrations, such as the Unified Manager migration tool, use this API to read and write labels.
+* *Label catalog*: The vocabulary of label keys available in your deployment. Each key has a defined set of allowed values. You can edit or delete a key at any time.
+* *Labeling rules*: Automated rules that apply a label to resources of a given type (system, SVM, volume, or LUN) based on conditions specific to that resource type, for example system name or IP address for systems, or allowed protocols and parent system for SVMs. A rule can run once or on an ongoing basis, and you can preview which resources a rule will affect before you save it.
+* *Labels API*: An API for creating, reading, updating, and querying labels, used by other NetApp Console features and integrations to read and write labels.
 
-You define and manage the label catalog, labeling rules, and inheritance behavior in Label Administration. Storage administrators typically own this configuration, while other roles mainly consume the labels that result from it.
+You define and manage the label catalog and labeling rules under Administration. Storage administrators typically own this configuration, while other roles mainly consume the labels that result from it.
+
+NOTE: Label inheritance, where a label applied at the system level automatically cascades to its SVMs, volumes, and LUNs, is planned but not yet available.
 
 == Where labels appear in NetApp Console
 
 Once labels are defined and applied, several areas of Console use them:
 
-* *Inventory*: View, add, and remove labels on a resource, and filter inventory tables by label.
+* *Inventory*: View labels on a resource; labels applied during discovery or provisioning appear here immediately.
+* *System discovery and provisioning*: Both include an optional step to apply labels to a newly discovered system or a newly created volume or LUN.
 * *Custom dashboards*: Filter and group dashboard cards by label.
-* *Provisioning*: Optionally apply labels when you add a volume, LUN, or system.
 * *Alerting and notifications*: Scope built-in alert rules and notification rules using label conditions.
 * *NetApp Console assistant*: Ask questions using label vocabulary. The assistant can use labels to answer questions, but it doesn't create or apply labels on your behalf.
 
