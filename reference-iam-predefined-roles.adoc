@@ -58,6 +58,8 @@ The following is a list of roles in the application category. Each role grants s
 | link:reference-iam-storage-roles.html[Storage admin] | Administer storage health and governance functions, discover storage resources, as well as modify and delete existing systems.
 | link:reference-iam-storage-roles.html[Storage viewer] | View storage health and governance functions, as well as view previously discovered storage resources. Cannot discover, modify, or delete existing storage systems.
 | link:reference-iam-storage-roles.html[System health specialist] | Administer storage and health and governance functions, all permissions of the Storage admin except cannot modify or delete existing systems.
+| link:reference-iam-labels-roles.html[Label admin] | Create and manage the label catalog and labeling rules. Can also apply labels during system discovery, during provisioning, or from inventory.
+| link:reference-iam-labels-roles.html[Label user] | Apply existing labels during system discovery, during provisioning, or from inventory. Cannot create or manage labels or labeling rules.
 |===
 
 

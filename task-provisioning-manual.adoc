@@ -44,6 +44,8 @@ Super admin, Organization admin, Folder or fleet admin, or Storage admin. link:r
 .. Export by NFS (export policies control which NFS hosts can access the volume)
 .. Share by SMB/CIFS
 
+. (Optional) Apply one or more labels to the volume to record business context, such as application or environment. For more information, see link:task-labels-manage.html[Manage labels].
+
 . Select *Add*.
 
 == Provision a LUN
@@ -73,5 +75,7 @@ Super admin, Organization admin, Folder or fleet admin, or Storage admin. link:r
 . Under *Host (SAN) details*, choose how hosts access the volume:
 .. Choose the host operation system (for example, Windows or Linux) to set recommended defaults for LUN alignment and block size.
 .. Choose the host mapping group to control which initiators can access the LUNs.
+
+. (Optional) Apply one or more labels to the LUNs to record business context, such as application or environment. A label applied to a LUN is also applied to its parent volume. For more information, see link:task-labels-manage.html[Manage labels].
 
 . Select *Add*.

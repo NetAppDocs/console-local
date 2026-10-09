@@ -1,0 +1,38 @@
+---
+sidebar: sidebar
+permalink: reference-iam-labels-roles.html
+keywords: label roles, Label admin, Label user, label catalog, labeling rules, identity and access management, access roles, rbac, netapp console local
+summary: You can assign the following roles to users to provide them access to label management features in NetApp Console local deployment. You can assign users an administrative role to manage the label catalog and labeling rules, or a user role to apply existing labels.
+---
+
+= Label access roles for NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+// TODO: Revisit whether Label admin/Label user warrant their own page, or whether they should be folded into an existing roles reference page, once the Labels feature set and its documentation footprint are more settled.
+
+[.lead]
+You can assign the following roles to users to provide them access to label management features in NetApp Console local deployment.
+
+* *Label admin*: Owns the label catalog and labeling rules. Can create and manage labels and labeling rules, and can also apply labels wherever labels are supported, including during system discovery, during provisioning, and manually from inventory.
+* *Label user*: Built for day-to-day operation. Can apply existing labels to storage resources, but can't create labels or labeling rules.
+
+The following table shows the actions each label role performs.
+
+[cols=3*,options="header",cols="40,20a,20a",width="100%"]
+|===
+| Feature and action
+| Label admin
+| Label user
+
+3+| *Label catalog*
+| Create, edit, or delete a label | Yes | No
+3+| *Labeling rules*
+| Create, edit, delete, enable, or disable a labeling rule | Yes | No
+3+| *Apply labels*
+| Apply an existing label during system discovery, during provisioning, or from inventory | Yes | Yes
+
+|===

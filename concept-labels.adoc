@@ -32,7 +32,7 @@ Labels in NetApp Console local deployment are built from a few related concepts:
 * *Labeling rules*: Automated rules that apply a label to resources of a given type (system, SVM, volume, or LUN) based on conditions specific to that resource type, for example system name or IP address for systems, or allowed protocols and parent system for SVMs. A rule can run once or on an ongoing basis, and you can preview which resources a rule will affect before you save it.
 * *Labels API*: An API for creating, reading, updating, and querying labels, used by other NetApp Console features and integrations to read and write labels.
 
-You define and manage the label catalog and labeling rules under Administration. Storage administrators typically own this configuration, while other roles mainly consume the labels that result from it.
+You define and manage the label catalog and labeling rules under Administration. The Label admin role owns this configuration and can also apply labels anywhere labels are supported. The Label user role can apply existing labels to storage resources but can't create or manage labels or labeling rules. link:reference-iam-labels-roles.html[Learn about label access roles].
 
 NOTE: Label inheritance, where a label applied at the system level automatically cascades to its SVMs, volumes, and LUNs, is planned but not yet available.
 

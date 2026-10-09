@@ -31,6 +31,8 @@ Before you begin, ensure that you have the required permissions to add storage s
 
 . Enter the required storage system details, including connection information and credentials.
 
+. (Optional) Apply one or more labels to the system to record business context, such as site or environment. For more information, see link:task-labels-manage.html[Manage labels].
+
 . Review the information you entered and select *Add*.
 +
 The storage system is added to the selected fleet. Console local deployment begins discovering and monitoring the system. Depending on the environment and network connectivity, it might take several minutes for the system to appear as fully managed.

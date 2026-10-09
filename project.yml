@@ -72,6 +72,8 @@ sidebar:
           url: /reference-iam-storage-roles.html
         - title: Backup and Recovery roles
           url: /reference-iam-backup-rec-roles.html
+        - title: Label roles
+          url: /reference-iam-labels-roles.html
     - title: Configure Console integrations and services
       entries:
       - title: Integrate NetApp Console with Active Directory
