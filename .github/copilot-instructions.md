@@ -1,4 +1,4 @@
-# Repository overview
+# Copilot instructions for NetApp Console local deployment documentation
 
 NetApp Console local deployment is the self-hosted deployment model of the NetApp Console control plane. This repository documents how to deploy, configure, administer, and troubleshoot NetApp Console local deployment, including IAM, storage management, monitoring, alerts, and related data services.
 
