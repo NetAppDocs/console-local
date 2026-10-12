@@ -1,8 +1,12 @@
 # Copilot instructions for NetApp Console local deployment documentation
 
+## Repository overview
+Product: NetApp Console local deployment
+
+
 NetApp Console local deployment is the self-hosted deployment model of the NetApp Console control plane. This repository documents how to deploy, configure, administer, and troubleshoot NetApp Console local deployment, including IAM, storage management, monitoring, alerts, and related data services.
 
-# Product-specific context
+## Product-specific context
 
 - Product name usage:
   - Use "NetApp Console" for the SaaS product and "NetApp Console local deployment" for the self-hosted option.
@@ -19,7 +23,7 @@ NetApp Console local deployment is the self-hosted deployment model of the NetAp
   - API automation and service accounts: NetApp Console local deployment supports repeatable automation through scoped service accounts and role-based API access.
   - AI assistant guardrails: LLM-assisted operations are limited by RBAC, storage policies, user scope, and confirmation requirements before sensitive actions are executed.
 
-# Typical user workflows
+## Typical user workflows
 
 - Deployment workflow: plan the local deployment -> install and configure the environment -> add systems -> configure users, roles, and access -> validate connectivity and monitoring.
 - Console administration workflow: manage organizations, folders, and fleets -> assign users and permissions 
