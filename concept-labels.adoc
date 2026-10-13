@@ -18,7 +18,7 @@ A label is a key-value pair, for example `Site=Bangalore`, `Environment=Producti
 
 == What labels solve
 
-Without labels, information about which application, site, environment, or owner a storage object belongs to typically lives outside Console, in naming conventions, spreadsheets, or institutional knowledge. Labels make that context part of the storage object itself, which means it's available wherever you work in Console:
+Without labels, information about which application, site, environment, or owner a storage object belongs to typically lives outside Console local deployment, in naming conventions, spreadsheets, or institutional knowledge. Labels make that context part of the storage object itself, which means it's available wherever you work in Console local deployment:
 
 * *Storage objects carry their own context.* When you discover a system or create a volume or LUN, you can apply labels like `Application=ERP` or `Environment=Dev` to it as part of that workflow.
 * *Dashboards can be scoped to a business context instead of just infrastructure.* Custom dashboards can filter and group by label, so you can see capacity for `Application=ERP` grouped by `Site`, for example.
@@ -26,24 +26,22 @@ Without labels, information about which application, site, environment, or owner
 
 == How labels work
 
-Labels in NetApp Console local deployment are built from a few related concepts:
+Labels in Console local deployment are built from a few related concepts:
 
 * *Label catalog*: The vocabulary of label keys available in your deployment. Each key has a defined set of allowed values. You can edit or delete a key at any time.
 * *Labeling rules*: Automated rules that apply a label to resources of a given type (system, SVM, volume, or LUN) based on conditions specific to that resource type, for example system name or IP address for systems, or allowed protocols and parent system for SVMs. A rule can run once or on an ongoing basis, and you can preview which resources a rule will affect before you save it.
-* *Labels API*: An API for creating, reading, updating, and querying labels, used by other NetApp Console features and integrations to read and write labels.
+* *Labels API*: An API for creating, reading, updating, and querying labels, used by other Console local deployment features and integrations to read and write labels.
 
 You define and manage the label catalog and labeling rules under Administration. The Label admin role owns this configuration and can also apply labels anywhere labels are supported. The Label user role can apply existing labels to storage resources but can't create or manage labels or labeling rules. link:reference-iam-labels-roles.html[Learn about label access roles].
 
-NOTE: Label inheritance, where a label applied at the system level automatically cascades to its SVMs, volumes, and LUNs, is planned but not yet available.
+== Where labels appear in Console local deployment
 
-== Where labels appear in NetApp Console
+Once labels are defined and applied, several areas of Console local deployment use them:
 
-Once labels are defined and applied, several areas of Console use them:
-
-* *Inventory*: View labels on a resource; labels applied during discovery or provisioning appear here immediately.
-* *System discovery and provisioning*: Both include an optional step to apply labels to a newly discovered system or a newly created volume or LUN.
+* *Inventory*: View labels on a resource, including labels applied during discovery or provisioning, which appear here immediately.
+* *System discovery and provisioning*: Apply labels to a newly discovered system or a newly created volume or LUN as an optional step.
 * *Custom dashboards*: Filter and group dashboard cards by label.
 * *Alerting and notifications*: Scope built-in alert rules and notification rules using label conditions.
 * *NetApp Console assistant*: Ask questions using label vocabulary. The assistant can use labels to answer questions, but it doesn't create or apply labels on your behalf.
 
-Labels are written into NetApp Console through the UI or the Labels API. NetApp Console doesn't write labels back to ONTAP, Unified Manager, or other source systems.
+Labels are written into Console local deployment through the UI or the Labels API. Console local deployment doesn't write labels back to ONTAP, Unified Manager, or other source systems.

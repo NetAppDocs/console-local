@@ -16,7 +16,7 @@ Manage labels in NetApp Console local deployment to attach business context, suc
 
 == Before you begin
 
-* Ensure you have the Label admin role to create or manage the label catalog and labeling rules, or the Label user role to apply existing labels. link:reference-iam-labels-roles.html[Learn about label access roles].
+* In addition to your existing access role, ensure you're assigned the Label admin role to create or manage the label catalog and labeling rules, or the Label user role to apply existing labels. link:reference-iam-labels-roles.html[Learn about label access roles].
 * Discover at least one ONTAP system so there are resources to label.
 
 // TODO: Confirm exact screen names and remaining system rule condition field with engineering/UX before publishing.
