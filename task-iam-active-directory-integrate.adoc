@@ -25,7 +25,7 @@ When you integrate with your Active Directory, you can indicate a backup domain 
 
 [NOTE]
 ====
-* Active Directory integration does not create federated groups, does not synchronize directory-group assignments, and does not automatically grant access. Administrators still add directory users to the organization and assign roles in Console local deployment.
+*You can assign roles to existing federated groups within your Active Directory as long as they are included in the directory search bases you configure in Console local deployment.
 * Console local deployment supports only one Active Directory integration at a time. After you set up an integration, the Console disables the *Add integration* button.
 * Directory users do not configure or use multi-factor authentication (MFA). Console local deployment supports MFA only for local users. link:task-manage-member-security.html[Learn how to manage member security settings].
 ====
@@ -43,7 +43,7 @@ Before you integrate with Active Directory, confirm that you have:
 . Select *Administration > Identity and access*.
 . Select *Directory services* to open the Connect Active Directory page.
 . Select *Connect Active Directory*.
-. Enter the details for the domain controllers that you want to connect to:
+. Enter the details for the domain controller that you want to connect to:
 +
 * A descriptive name for the Active Directory.
 * The *Primary domain controller*: The hostname or IP address of your primary domain controller for Active Directory. 
@@ -62,13 +62,23 @@ Optionally, you can add a second domain controller as a fallback if your primary
 +
 * *Directory account*: Enter the Active Directory account that connects to the directory. Enter the *Bind password* for that account.
 
-. Enter the User search base (Organizational Units) that you want to include in the directory search. For example, `OU=Users,DC=example,DC=com`. You can enter multiple OUs if needed.
+. Enter the User search bases (Organizational Units) that you want to include in the directory search. For example, `OU=Users,DC=example,DC=com`. You can enter multiple OUs if needed.
 * Enter a the OU you would like to grant access. For example, `OU=Employees,OU=Users,DC=example,DC=com`.
 
 +
 
-You can also add more user search bases (OUs). Select *Add user search base* to add another OU.
-. Select *Add* to save the integration.
+ Select *Add user search base* to add another OU.
+. Optionally, you can add group search bases (OUs) to include specific groups in the directory search. Select *Add group search base* and enter the distinguished name of the OU containing the groups you want to include.
+
++
+
+Select *Add group search base* to add another OU for group search.
+
+. Use the *Look up* section to search for users or groups within the configured search bases to ensure your search bases are configured for your needs. Choose either Group of User and enter the name you expect to find. Console displays matching entries.
+
+. Review the search results to confirm that the users and groups you expect to find are correctly listed. If not, adjust your search bases accordingly.
+
+. Save the configuration to apply the changes.
 
 .After you finish
 After you save the integration, manually add directory users to your organization and assign roles. link:task-iam-manage-members-permissions.html[Learn how to add directory users and assign roles].
