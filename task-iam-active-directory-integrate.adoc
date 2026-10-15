@@ -17,7 +17,7 @@ Maintain directory-backed sign-in for NetApp Console local deployment users whil
 .Required access roles
 Super admin or Organization admin. link:reference-iam-predefined-roles.html[Learn about access roles].
 
-Active Directory integration helps you meet compliance requirements by applying your existing controls, audit trails, and policies to Console local deployment access. 
+Active Directory integration helps meet compliance requirements. Apply your existing controls, audit trails, and policies to Console local deployment access.
 
 When you integrate with your Active Directory, you can indicate a backup domain controller if your policies require high availability for directory authentication. Add as many user search bases (OUs) as needed to scope directory searches.
 
@@ -50,7 +50,8 @@ Before you integrate with Active Directory, confirm that you have:
 
 +
 
-Optionally, you can add a second domain controller as a fallback if your primary domain controller becomes unavailable. Select *Add domain controller* and enter the hostname or IP address of the secondary domain controller.
+Optionally, you can add a second domain controller as a backup if your primary domain controller stops responding. 
+Select *Add domain controller* and enter the hostname or IP address of the secondary domain controller.
 
 . Secure the connection by choosing a port and configuring SSL/TLS if needed.
 
@@ -74,7 +75,7 @@ Optionally, you can add a second domain controller as a fallback if your primary
 
 Select *Add group search base* to add another OU for group search.
 
-. Use the *Look up* section to search for users or groups within the configured search bases to ensure your search bases are configured for your needs. Choose either Group of User and enter the name you expect to find. Console displays matching entries.
+. Use the *Look up* section to verify that your search bases find the users and groups you need. Enter the name of a user or group you expect to find, and Console displays matching entries.
 
 . Review the search results to confirm that the users and groups you expect to find are correctly listed. If not, adjust your search bases accordingly.
 
@@ -85,7 +86,7 @@ After you save the integration, manually add directory users to your organizatio
 
 == Disable or enable an Active Directory integration
 
-Disable an integration to temporarily suspend directory-backed authentication without deleting the configuration. When you disable a directory service, directory users cannot sign in through the directory.
+Disable an integration to temporarily pause directory-backed sign-in without deleting the configuration. When you disable a directory service, directory users cannot sign in through the directory.
 
 .Steps
 . Select *Administration > Identity and access*.
