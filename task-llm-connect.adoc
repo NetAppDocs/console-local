@@ -45,19 +45,18 @@ link:reference-llm-supported-models.html[Learn about supported LLM providers and
 Enable assistant capabilities through a validated provider configuration while retaining administrative control over endpoint credentials.
 
 .Steps
-. Log in to the NetApp Console local deployment.
 . Select *Administration > AI Tools*.
-. Select the menu, and then select *Edit*.
-. In *Provider type*, select a provider type.
+. On the :AI tool settings page*, select *Edit*.
+. Select an LLM provider from the list.
 +
 link:concept-llm-integration.html[Learn about LLM integration in NetApp Console local deployment].
-. If prompted for a provider endpoint, enter the endpoint URL for the provider path you selected.
-. In the *User name* field, enter your user name or SSO ID if your provider path requires it.
+. Enter the endpoint URL for the provider path you selected. If you select an OpenAI-compatible proxy, enter the proxy URL.
+. Optionally, mark the check box to have Console verify the SSL certificate when connecting.
+. Enter your user name or SSO ID if your provider path requires it.
 . In the *API key* field, paste the API key from your selected provider path.
 . Select a model from the list.
 . Review the configuration, and then select *Save*.
-+
-Review the provider type, endpoint URL, API key, and selected model before saving the configuration.
+
 
 == Verify that LLM integration works
 
