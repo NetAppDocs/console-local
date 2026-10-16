@@ -184,6 +184,6 @@ Your role must allow you to view the Audit page. If you have access, open *Admin
 
 NetApp Console local deployment gives you access to NetApp Backup and Recovery so you can back up and restore data from the same interface, keeping governance consistent and reducing the number of tools your teams operate. link:concept-data-services.html[Learn about data services].
 
-.How does NetApp Console local deployment support auditing and log retention?
+.How does NetApp Console local deployment support auditing and audit log export?
 
-Every administrative action generates an audit record that you can review and filter from the Audit page. You can export audit logs to your own syslog server through a webhook so they reach your centralized monitoring or SIEM tools for longer retention and analysis, and because the Console runs in your environment, log data never leaves your infrastructure. link:task-audit-console-activity.html[Audit NetApp Console local deployment activity].
+Every administrative action generates an audit record that you can review and filter from the Audit page. You can download audit logs as a CSV file or export them through webhooks to external applications configured to send notifications or start automated workflows. link:task-audit-console-activity.html[Audit NetApp Console local deployment activity].

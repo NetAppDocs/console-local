@@ -17,7 +17,7 @@ Maintain directory-backed sign-in for NetApp Console local deployment users whil
 .Required access roles
 Super admin or Organization admin. link:reference-iam-predefined-roles.html[Learn about access roles].
 
-Active Directory integration helps you meet compliance requirements by applying your existing controls, audit trails, and policies to Console local deployment access. 
+Active Directory integration helps meet compliance requirements. Apply your existing controls, audit trails, and policies to Console local deployment access.
 
 When you integrate with your Active Directory, you can indicate a backup domain controller if your policies require high availability for directory authentication. Add as many user search bases (OUs) as needed to scope directory searches.
 
@@ -25,7 +25,7 @@ When you integrate with your Active Directory, you can indicate a backup domain 
 
 [NOTE]
 ====
-* Active Directory integration does not create federated groups, does not synchronize directory-group assignments, and does not automatically grant access. Administrators still add directory users to the organization and assign roles in Console local deployment.
+*You can assign roles to existing federated groups within your Active Directory as long as they are included in the directory search bases you configure in Console local deployment.
 * Console local deployment supports only one Active Directory integration at a time. After you set up an integration, the Console disables the *Add integration* button.
 * Directory users do not configure or use multi-factor authentication (MFA). Console local deployment supports MFA only for local users. link:task-manage-member-security.html[Learn how to manage member security settings].
 ====
@@ -43,15 +43,15 @@ Before you integrate with Active Directory, confirm that you have:
 . Select *Administration > Identity and access*.
 . Select *Directory services* to open the Federations page.
 . Select *Connect Active Directory*.
-. Enter the name for your Active Directory integration
-. Under *Domain controllers*, enter the connection details for your primary Active Directory server:
+. Enter the details for the domain controller that you want to connect to:
 +
 * A descriptive name for the Active Directory.
 * The *Primary domain controller*: The hostname or IP address of your primary domain controller for Active Directory. 
 
 +
 
-Optionally, you can add a second domain controller as a fallback if your primary domain controller becomes unavailable. Select *Add domain controller* and enter the hostname or IP address of the secondary domain controller.
+Optionally, you can add a second domain controller as a backup if your primary domain controller stops responding. 
+Select *Add domain controller* and enter the hostname or IP address of the secondary domain controller.
 
 . Secure the connection by choosing a port and configuring SSL/TLS if needed.
 
@@ -82,7 +82,7 @@ After you save the integration, manually add directory users to your organizatio
 
 == Disable or enable an Active Directory integration
 
-Disable an integration to temporarily suspend directory-backed authentication without deleting the configuration. When you disable a directory service, directory users cannot sign in through the directory.
+Disable an integration to temporarily pause directory-backed sign-in without deleting the configuration. When you disable a directory service, directory users cannot sign in through the directory.
 
 .Steps
 . Select *Administration > Identity and access*.

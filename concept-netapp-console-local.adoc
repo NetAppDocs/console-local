@@ -49,7 +49,7 @@ NetApp Console local deployment scales administration by organizing resources in
 
 == Track and export administrative activity for compliance
 
-Every administrative action generates an audit record. Security and compliance teams can use these records to investigate incidents, show control effectiveness, and satisfy audit requirements. Export audit logs to your syslog server through a webhook for centralized monitoring, longer retention, and analysis. Because NetApp Console local deployment runs in your own environment, log data never leaves your infrastructure.
+Every administrative action generates an audit record. Security and compliance teams can use these records to investigate incidents, show control effectiveness, and satisfy audit requirements. Export audit logs through webhooks to applications configured to notify your team or start review workflows when recorded activity requires attention.
 
 * link:task-audit-console-activity.html[Audit NetApp Console local deployment activity].
 

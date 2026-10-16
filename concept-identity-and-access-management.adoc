@@ -88,7 +88,7 @@ link:task-manage-member-security.html[Learn how to manage member security].
 
 IAM in NetApp Console local deployment includes the ability to review and export access-related activity.
 
-From the Audit page, you can review actions related to managing your organization, such as adding members, creating fleets, and associating resources. You can also filter audit records by the Tenancy service to focus on IAM-related changes, or export audit logs to an external system.
+From the Audit page, you can review actions related to managing your organization, such as adding members, creating fleets, and associating resources. You can also filter audit records by the Tenancy service to focus on IAM-related changes. Export audit logs through webhooks to applications configured to notify reviewers or initiate access-review workflows.
 
 Auditability is an important IAM principle because it lets you verify who changed access, when the change happened, and whether the change was successful.
 
