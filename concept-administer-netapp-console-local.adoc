@@ -18,7 +18,10 @@ After you deploy NetApp Console local deployment, use the administration and mon
 
 Review user and API activity, track the status of Console operations, download audit logs, and export logs to external tools when you need longer retention or additional analysis.
 
+If your role allows you to view the Audit page, review Console assistant actions to identify who initiated storage changes and which changes succeeded or failed.
+
 * link:task-audit-console-activity.html[Audit NetApp Console local deployment activity]
+* link:task-audit-console-assistant-actions.html[Audit Console assistant actions]
 * link:task-console-configure-notifications-delivery.html[Set up notifications delivery channels in NetApp Console local deployment]
 
 == Licenses

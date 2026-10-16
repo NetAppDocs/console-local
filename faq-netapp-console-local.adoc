@@ -176,6 +176,10 @@ For supported operations that do not complete immediately, the assistant creates
 
 == Data protection and auditing
 
+.How can I review changes made by the Console assistant?
+
+Your role must allow you to view the Audit page. If you have access, open *Administration > Audit* and select *Console assistant actions* to review storage-changing requests and who initiated them. Expand a request to see which resource changes succeeded or failed. link:task-audit-console-assistant-actions.html[Audit Console assistant actions].
+
 .What data protection capabilities are available from NetApp Console local deployment?
 
 NetApp Console local deployment gives you access to NetApp Backup and Recovery so you can back up and restore data from the same interface, keeping governance consistent and reducing the number of tools your teams operate. link:concept-data-services.html[Learn about data services].

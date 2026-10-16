@@ -100,4 +100,5 @@ Ask the assistant for the status of a supported write operation that runs asynch
 
 * link:concept-llm-integration.html[Learn about LLM integration in NetApp Console local deployment]
 * link:task-console-asst-use.html[Use the NetApp Console assistant]
+* link:task-audit-console-assistant-actions.html[Audit Console assistant actions] (requires permission to view the Audit page)
 * link:reference-llm-supported-models.html[Supported LLM providers and models]
