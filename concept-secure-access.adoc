@@ -44,4 +44,6 @@ Use role-based access control to define what each member can see and manage. Ass
 
 Track all user activity (including API and service account users) in NetApp Console local deployment for compliance and security investigations.
 
+Use webhooks to deliver audit records to external applications configured to notify your team or start follow-up workflows.
+
 link:task-audit-console-activity.html[View audit logs for NetApp Console local deployment].
