@@ -1,0 +1,80 @@
+---
+sidebar: sidebar
+permalink: task-audit-console-assistant-actions.html
+keywords: console assistant, AI actions, audit, audit logs, resource changes, partial failure
+summary: Review Console assistant actions in NetApp Console (local deployment) to identify who requested a change and investigate resource-level results.
+---
+= Audit Console assistant actions in NetApp Console (local deployment)
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Investigate storage changes requested through the Console assistant in NetApp Console (local deployment) to identify who requested them and which actions need attention.
+
+include::_include/ai-preview.adoc[]
+
+.Required access
+Your assigned role must allow you to view the Audit page. Permission to use the Console assistant does not by itself grant audit access. Review link:reference-iam-platform-roles.html[platform role permissions] and link:reference-iam-analyst-roles.html[analyst role permissions].
+
+The *Console assistant actions* view on the *Audit* page shows requested actions and their results. Each row groups the resource changes associated with one user request or autonomous trigger. Expand a row to review the assistant's access settings and the outcome of each resource change.
+
+Use this view to audit assistant actions that create, modify, or delete storage resources. Read-only questions and analysis are not included in this audit view.
+
+For activity outside the Console assistant, link:task-audit-console-activity.html[review Console audit activity].
+
+== Review Console assistant actions
+
+.Steps
+. Select *Administration > Audit*.
+. Select *Console assistant actions*.
+. Review the requests in the table:
++
+[cols="1,3",options="header"]
+|===
+|Column |Description
+
+|Time
+|When the requested action was recorded.
+
+|Requested action
+|A summary of the work requested through the assistant, not the raw prompt or assistant response.
+
+|User
+|The user who initiated the request, or *Autonomous* for an autonomous trigger.
+
+|Status
+|The overall result of the request, such as *Success*, *Partial*, or *Failed*. For a partial result, the counts show how many resource changes succeeded out of the total.
+
+|Resource changes
+|The number of resource changes associated with the request.
+|===
+. To narrow the displayed requests, use the *Filter by* control above the table.
+. Expand a request to review its details.
++
+The *Overview* section shows the requested action, the assistant's mode, and the *Analyze storage permissions* and *Manage storage permissions* settings for the request.
+. Review the *Resource changes* table to identify the resources, the action associated with each resource, and its status. Check the *Details* column for information about failed actions.
+
+== Investigate a partially completed request
+
+Identify failed resource changes within a partially completed assistant request so you can distinguish completed work from actions that need investigation.
+
+A request can contain multiple resource changes with different results. An overall *Partial* status does not mean that every resource change failed.
+
+.Steps
+. In *Console assistant actions*, find a request with a *Partial* status.
+. Expand the request and review the *Resource changes* table.
+. Identify which actions show *Success* and which show *Failed*.
+. Review the *Details* value for each failed action to identify the reported error.
++
+For example, a request to create a 100 GB volume with weekly snapshots shows *Partial (2/3)* when volume and snapshot policy creation succeed, but applying the policy to the volume fails. The failed action shows `quota_exceeded` in the *Details* column. These results identify policy application as the incomplete part of the request.
+
+== Download Console assistant audit records as a CSV file
+
+.Steps
+. From *Administration > Audit*, select *Console assistant actions*.
+. Select the download icon in the upper right corner of the requests table.
++
+The Console downloads the audit records as a CSV file.

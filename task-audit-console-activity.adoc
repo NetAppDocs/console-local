@@ -23,6 +23,7 @@ Super admin, Organization admin, Folder and fleet admin, Operations support anal
 
 You can view audit activity in the Console local deployment and download a CSV of the audit logs.
 
+If your role allows you to view the Audit page, use its *Console assistant actions* view to review assistant-driven storage changes. link:task-audit-console-assistant-actions.html[Audit Console assistant actions].
 
 
 

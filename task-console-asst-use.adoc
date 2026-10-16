@@ -18,7 +18,7 @@ include::_include/ai-preview.adoc[]
 
 The assistant's actions are limited by your assigned role-based access. link:reference-iam-predefined-roles.html[Learn about access roles].
 
-== See what you can do with the Console assistant
+== Console assistant supported actions
 
 Identify storage conditions and supported actions through one conversational interface so you can decide when guidance or intervention is needed. Ask a question or describe a task, and it returns an answer, analysis, or proposed action. The assistant provides these capabilities:
 
@@ -54,6 +54,8 @@ For example: `Create a 10GiB volume for home directories named home, and share i
 * For an action, the assistant shows the suggested action, asks for missing details such as permission level, and then asks for confirmation before it proceeds.
 . Confirm the action. For asynchronous operations, such as volume creation, the assistant creates a job to complete the request.
 . To check on a request, ask the assistant. For example, enter `Let me know when the job completes`, and the assistant returns the current status.
+
+If your role allows you to view the Audit page, link:task-audit-console-assistant-actions.html[audit Console assistant actions] to identify who initiated storage changes and review resource-level results.
 
 == Use a prompt from the prompt library
 
