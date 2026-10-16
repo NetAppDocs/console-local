@@ -82,6 +82,8 @@ sidebar:
         url: /task-llm-troubleshoot-integration.html
       - title: Configure notification delivery
         url: /task-console-configure-notifications-delivery.html
+      - title: Install a CA-signed HTTPS certificate
+        url: /task-install-ca-cert.html
   - title: Use NetApp Console
     entries:
     - title: Log in to NetApp Console
@@ -182,6 +184,8 @@ sidebar:
         url: /task-iam-users-fleets-assign.html
       - title: Manage member security
         url: /task-manage-member-security.html
+      - title: Activate the local admin account
+        url: /task-iam-activate-local-admin-account.html
   - title: Reference
     entries:
     - title: NetApp Console local deployment API
