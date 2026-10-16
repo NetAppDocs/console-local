@@ -1,6 +1,6 @@
 ---
 sidebar: sidebar
-permalink: task-installing-https-cert.html
+permalink: task-install-ca-cert.html
 keywords: CA-signed HTTPS certificate, certificate authority, certificate signing request, NetApp Console local deployment
 summary: Install or renew a CA-signed HTTPS certificate for NetApp Console local deployment.
 ---
