@@ -19,9 +19,9 @@ include::_include/ai-preview.adoc[]
 .Required access
 Your assigned role must allow you to view the Audit page. Permission to use the Console assistant does not by itself grant audit access. Review link:reference-iam-platform-roles.html[platform role permissions] and link:reference-iam-analyst-roles.html[analyst role permissions].
 
-The *Console assistant actions* view on the *Audit* page shows requested actions and their results. Each row groups the resource changes associated with one user request or autonomous trigger. Expand a row to review the assistant's access settings and the outcome of each resource change.
+The *Console assistant actions* view on the *Audit* page shows requested actions and their results. Each row groups the resource changes associated with one request initiated through the Console assistant. Expand a row to review the Console assistant's access settings and the outcome of each resource change.
 
-Use this view to audit assistant actions that create, modify, or delete storage resources. Read-only questions and analysis are not included in this audit view.
+Use this view to audit Console assistant actions that create, modify, or delete storage resources. Read-only questions and analysis are not included in this audit view.
 
 For activity outside the Console assistant, link:task-audit-console-activity.html[review Console audit activity].
 
@@ -40,10 +40,10 @@ For activity outside the Console assistant, link:task-audit-console-activity.htm
 |When the requested action was recorded.
 
 |Requested action
-|A summary of the work requested through the assistant, not the raw prompt or assistant response.
+|A summary of the work requested through the Console assistant, not the raw prompt or Console assistant response.
 
 |User
-|The user who initiated the request, or *Autonomous* for an autonomous trigger.
+|The user who initiated the request through the Console assistant.
 
 |Status
 |The overall result of the request, such as *Success*, *Partial*, or *Failed*. For a partial result, the counts show how many resource changes succeeded out of the total.
@@ -54,12 +54,12 @@ For activity outside the Console assistant, link:task-audit-console-activity.htm
 . To narrow the displayed requests, use the *Filter by* control above the table.
 . Expand a request to review its details.
 +
-The *Overview* section shows the requested action, the assistant's mode, and the *Analyze storage permissions* and *Manage storage permissions* settings for the request.
+The *Overview* section shows the requested action, the Console assistant's mode, and the *Analyze storage permissions* and *Manage storage permissions* settings for the request.
 . Review the *Resource changes* table to identify the resources, the action associated with each resource, and its status. Check the *Details* column for information about failed actions.
 
 == Investigate a partially completed request
 
-Identify failed resource changes within a partially completed assistant request so you can distinguish completed work from actions that need investigation.
+Identify failed resource changes within a partially completed Console assistant request so you can distinguish completed work from actions that need investigation.
 
 A request can contain multiple resource changes with different results. An overall *Partial* status does not mean that every resource change failed.
 

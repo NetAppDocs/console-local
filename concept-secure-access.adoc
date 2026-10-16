@@ -46,4 +46,4 @@ Track all user activity (including API and service account users) in NetApp Cons
 
 link:task-audit-console-activity.html[View audit logs for NetApp Console local deployment].
 
-If your role allows you to view the Audit page, trace assistant-driven storage changes to their initiators and review resource-level outcomes. link:task-audit-console-assistant-actions.html[Audit Console assistant actions].
+If your role allows you to view the Audit page, trace storage changes initiated through the Console assistant to their initiators and review resource-level outcomes. link:task-audit-console-assistant-actions.html[Audit Console assistant actions].
