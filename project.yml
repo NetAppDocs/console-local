@@ -56,6 +56,8 @@ sidebar:
         url: /task-iam-manage-folders-fleets.html
       - title: Add storage systems to NetApp Console
         url: /task-add-systems.html
+      - title: Migrate your Active IQ Unified Manager information to NetApp Console local deployment
+        url: /task-aiqum-migrate-console.html
       - title: Associate resources to folders and fleets
         url: /task-iam-manage-resources.html
       - title: Add members and assign initial roles
