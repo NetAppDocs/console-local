@@ -2,9 +2,9 @@
 sidebar: sidebar
 permalink: task-audit-console-assistant-actions.html
 keywords: console assistant, AI actions, audit, audit logs, resource changes, partial failure
-summary: Review Console assistant actions in NetApp Console (local deployment) to identify who requested a change and investigate resource-level results.
+summary: Review Console assistant actions in NetApp Console local deployment to identify who requested a change and investigate resource-level results.
 ---
-= Audit Console assistant actions in NetApp Console (local deployment)
+= Audit Console assistant actions in NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -12,7 +12,7 @@ summary: Review Console assistant actions in NetApp Console (local deployment) t
 :imagesdir: ./media/
 
 [.lead]
-Investigate storage changes requested through the Console assistant in NetApp Console (local deployment) to identify who requested them and which actions need attention.
+Investigate storage changes requested through the Console assistant in NetApp Console local deployment to identify who requested them and which actions need attention.
 
 include::_include/ai-preview.adoc[]
 
