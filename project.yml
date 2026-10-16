@@ -24,6 +24,8 @@ sidebar:
     entries:
     - title: Learn about NetApp Console
       url: /concept-netapp-console-local.html
+    - title: Learn about migrating from Active IQ Unified Manager
+      url: /concept-aiqum-migration.html
     - title: Learn about identity and access management
       url: /concept-identity-and-access-management.html
     - title: Learn about fleet management

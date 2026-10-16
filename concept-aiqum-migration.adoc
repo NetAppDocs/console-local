@@ -1,0 +1,31 @@
+---
+sidebar: sidebar
+permalink: concept-aiqum-migration.html
+keywords: Active IQ Unified Manager, AIQUM, migration, NCL, migration readiness, cluster re-onboarding, feature parity
+summary: "Plan your migration from Active IQ Unified Manager to NetApp Console local deployment by reviewing readiness, capability coverage, and migration considerations."
+---
+= Plan your migration from Active IQ Unified Manager to NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Plan your move from Active IQ Unified Manager (AIQUM) to NetApp Console local deployment by checking which capabilities you can carry forward and where you need alternatives.
+
+== Onboard your clusters
+
+Onboard AIQUM-managed clusters to NetApp Console local deployment without manually re-entering their existing configuration.
+
+== Assess migration coverage
+
+Review the readiness scan and feature parity results to identify which AIQUM capabilities NetApp Console local deployment supports, partially supports, or does not cover. Use the results to plan how you will manage any gaps.
+
+Review migration previews before you proceed. Do not assume the migration transfers every AIQUM setting or history item.
+
+== Prepare for the transition
+
+Choose which clusters to manage in NetApp Console local deployment and review dry-run results before you migrate. Dry runs and migrations can take minutes to hours. Track progress and pending actions in migration history so you can respond to issues.
+
+link:task-aiqum-migrate-console.html[Migrate your Active IQ Unified Manager information to NetApp Console local deployment].
