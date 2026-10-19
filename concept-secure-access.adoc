@@ -18,7 +18,7 @@ NetApp Console local deployment provides multiple layers of security to protect 
 
 NetApp Console local deployment uses a self-signed certificate for HTTPS access by default. If your organization requires a CA-signed certificate, you can install one or renew an existing certificate.
 
-link:task-install-https-cert.html[Install or renew a CA-signed HTTPS certificate].
+link:task-ca-cert.html[Install or renew a CA-signed HTTPS certificate].
 
 == Active Directory integration
 
