@@ -24,6 +24,8 @@ sidebar:
     entries:
     - title: Learn about NetApp Console
       url: /concept-netapp-console-local.html
+    - title: Learn about migrating from Active IQ Unified Manager
+      url: /concept-aiqum-migration.html
     - title: Learn about identity and access management
       url: /concept-identity-and-access-management.html
     - title: Learn about fleet management
@@ -56,6 +58,8 @@ sidebar:
         url: /task-iam-manage-folders-fleets.html
       - title: Add storage systems to NetApp Console
         url: /task-add-systems.html
+      - title: Migrate your Active IQ Unified Manager information to NetApp Console local deployment
+        url: /task-aiqum-migrate-console.html
       - title: Associate resources to folders and fleets
         url: /task-iam-manage-resources.html
       - title: Add members and assign initial roles

@@ -1,3 +1,4 @@
+---
 sidebar: sidebar
 permalink: task-aiqum-migrate-console.html
 keywords: Active IQ Unified Manager, AIQUM, migration, NetApp Console local deployment, cluster migration, readiness, alerts, labels
