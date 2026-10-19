@@ -76,6 +76,6 @@ Super admin, Organization admin, Folder or fleet admin, or Storage admin. link:r
 .. Choose the host operation system (for example, Windows or Linux) to set recommended defaults for LUN alignment and block size.
 .. Choose the host mapping group to control which initiators can access the LUNs.
 
-. (Optional) Apply one or more labels to the LUNs to record business context, such as application or environment. A label applied to a LUN is also applied to its parent volume. For more information, see link:task-labels-manage.html[Manage labels].
+. (Optional) Apply one or more labels to the LUNs to record business context, such as application or environment. A label applied to a LUN stays on that LUN only; if this workflow also creates the LUN's parent volume, the new volume doesn't receive the LUN's labels. For more information, see link:task-labels-manage.html[Manage labels].
 
 . Select *Add*.
