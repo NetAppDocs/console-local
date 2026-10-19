@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: task-add-systems.html
-keywords: add storage systems, ONTAP, cluster, discover storage, fleet, storage discovery, centralized monitoring, storage management, netapp console local
-summary: "Add storage systems to NetApp Console local deployment."
+keywords: add storage systems, ONTAP, StorageGRID, E-Series, cluster, discover storage, fleet, storage discovery, centralized monitoring, storage management, netapp console local
+summary: "Add ONTAP, StorageGRID, and E-Series storage systems to NetApp Console local deployment."
 ---
 = Add storage systems to NetApp Console local deployment
 :hardbreaks:
@@ -12,8 +12,6 @@ summary: "Add storage systems to NetApp Console local deployment."
 :imagesdir: ./media/
 
 [.lead]
-// Source: NetApp Console Local — Adding Storage Systems (Confluence page 560148946)
-
 Add storage systems to NetApp Console local deployment to enable monitoring, inventory management, and administration of your storage infrastructure. After a storage system is added, Console local deployment discovers the system and begins collecting information that can be used for monitoring and management tasks.
 
 Before you begin, ensure that you have the required permissions to add storage systems and that the storage system is reachable from Console local deployment.
@@ -23,16 +21,22 @@ Before you begin, ensure that you have the required permissions to add storage s
 
 .Steps
 
-. Select *Storage > Management*.
+. Select *Storage > Fleets*.
 
-. From the Scope drop-down list, select the fleet to which you want to add a storage system.
+. Select the fleet to which you want to add a storage system, and then select *Add system*.
 
-. Select *Add system*.
+. Select *Add new system*.
 
-. Enter the required storage system details, including connection information and credentials.
+. From the menu, select the type of storage system you want to add: *On-premises ONTAP*, *StorageGRID*, or *E-Series*.
+
+. Enter the required connection details for the system type you selected:
++
+* *On-premises ONTAP*: Cluster management IP address, user name, and password.
+* *StorageGRID*: Admin node FQDN or IP address, user name, and password.
+* *E-Series*: Controller management IP address, user name, and password.
 
 . Review the information you entered and select *Add*.
 +
 The storage system is added to the selected fleet. Console local deployment begins discovering and monitoring the system. Depending on the environment and network connectivity, it might take several minutes for the system to appear as fully managed.
 
-NOTE: You can also add a storage system from the *Administration > Identity and access* page by selecting *Add system* and providing the required system information.
+* link:task-remove-systems.html[Learn how to remove storage systems]
