@@ -31,19 +31,12 @@ The content audience understands networking concepts, cloud deployments, and ide
   - ❌ Incorrect: `= Learn about the NetApp Console (local deployment) identity and access management`
 
 - **In body text**: 
-  - First reference: "NetApp Console (local deployment)" (capitalize "Console")
-    - Example: "NetApp Console (local deployment) provides a web-based console and APIs for managing your storage resources..."
+  - First reference: "NetApp Console local deployment" (capitalize "Console")
+    - Example: "NetApp Console local deployment provides a web-based console and APIs for managing your storage resources..."
   - Subsequent references in the same file: Console (local deployment) (capitalize "Console")
-  - Example: "Use NetApp Console (local deployment)'s Identity and Access Management (IAM) to organize your NetApp resources... Console (local deployment) provides access roles..." ("The" is capitalized here because it begins a new sentence)
+  - Example: "Use NetApp Console local deployment's Identity and Access Management (IAM) to organize your NetApp resources... Console (local deployment) provides access roles..." ("The" is capitalized here because it begins a new sentence)
 
-#### Console Agent Terminology
-- **First reference**: Always use "Console agent" (capitalize the word "Console")
-  - ✅ Correct: "Console agents are initially tied to the project where they are created..."
-  - ✅ Correct: "Select *Console Agent*."
-  - ❌ Incorrect: "A console agent is created by the organization admin..."
-  - ❌ Incorrect: "A Console Agent is created by the organization admin..."
-- **Subsequent references**: Can use either "Console agent" or "agent" (lowercase when generic)
-- Example: "Console agents are initially tied to the project where they are created, but admins can add them to other projects or associate an agent with a folder..."
+
 
 
 ## 4. Documentation Conventions
