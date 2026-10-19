@@ -3,6 +3,7 @@ sidebar: sidebar
 permalink: task-aiqum-migrate-console.html
 keywords: Active IQ Unified Manager, AIQUM, migration, NetApp Console local deployment, cluster migration, readiness, alerts, labels
 summary: "Move clusters managed by Active IQ Unified Manager to NetApp Console local deployment while retaining supported context and reducing manual alert and label recreation."
+---
 
 
 = Migrate your Active IQ Unified Manager information to NetApp Console local deployment
@@ -14,6 +15,8 @@ summary: "Move clusters managed by Active IQ Unified Manager to NetApp Console l
 
 [.lead]
 Move cluster management from Active IQ Unified Manager (AIQUM) to NetApp Console local deployment and bring forward supported alert and label context instead of recreating it manually.
+
+Before you migrate, review readiness, feature coverage, and migration considerations. link:concept-aiqum-migration.html[Plan your migration from Active IQ Unified Manager].
 
 .Required roles
 

@@ -26,6 +26,8 @@ NetApp Console local deployment runs in your own infrastructure, so your team co
 * link:task-console-local-vm-config.html[Maintain your vCenter or ESXi host for NetApp Console local deployment].
 * link:reference-ports-on-prem.html[Learn about ports for the on-premises Console agent in NetApp Console local deployment].
 
+* link:concept-aiqum-migration.html[Plan your migration from Active IQ Unified Manager]. If you manage clusters with Active IQ Unified Manager, plan how to move cluster management to NetApp Console local deployment and review which settings you can carry forward. 
+
 == Automate storage operations with APIs and service accounts
 
 NetApp Console local deployment supports API-based integrations so your organization can automate repeatable storage operations. Service accounts let applications authenticate and operate with assigned roles. The same role-based access control and audit controls that apply to interactive users govern those actions. This supports enterprise automation while keeping access scoped and accountable.
