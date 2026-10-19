@@ -87,7 +87,7 @@ sidebar:
       - title: Configure notification delivery
         url: /task-console-configure-notifications-delivery.html
       - title: Configure a proxy server for NetApp Console local deployment
-        url: /task-configuring-proxy.html
+        url: /task-proxy-configure.html
       - title: Install a CA-signed HTTPS certificate
         url: /task-install-ca-cert.html
   - title: Use NetApp Console

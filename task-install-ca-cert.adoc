@@ -22,12 +22,12 @@ You can generate a certificate signing request (CSR) in the Console or install a
 [[generate-csr]]
 == Generate a CSR and install a CA-signed certificate
 
-When you generate a certificate signing request (CSR) in the Console, it stores the key pair on the Console agent and retrieves the private key when you install the certificate.
+When you generate a certificate signing request (CSR) in the Console, it stores the key pair on the Console local deployment and retrieves the private key when you install the certificate.
 
 .Steps
 . Select *Administration > Console*.
 . On the *Configuration* page, select *Edit* from the *Certificate* tile.
-. On the *Configure security certificate* page, enter the host name or DNS of the Console agent host (its Common Name), and then select *Generate CSR*.
+. On the *Configure security certificate* page, enter the host name or DNS of the Console local deployment host (its Common Name), and then select *Generate CSR*.
 +
 The Console displays a certificate signing request.
 . Use the CSR to submit a certificate request to a CA.
