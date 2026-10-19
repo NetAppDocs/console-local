@@ -88,8 +88,7 @@ If you didn't select a storage class, all systems in the fleet are listed with n
 .. Select a storage VM.
 
 . Under *Host (SAN) details*, choose how hosts access the LUNs:
-.. Choose the host operating system (for example, Windows or Linux).
-.. If a *LUN format* field appears, select the format for that operating system. This field is shown only for operating systems with multiple format options; for other operating systems, the format is set automatically.
+.. Choose the host operating system (for example, Windows or Linux). If a *LUN format* field appears for that operating system, select a format. This field is shown only for operating systems with multiple format options; for other operating systems, the format is set automatically.
 .. Under *Host mapping*, choose how to map initiators to the LUNs:
 ... *Existing initiator group*: Select an existing initiator group from the table.
 ... *New group using existing initiator group*: Select one or more existing initiator groups, then enter a name for the new initiator group.
