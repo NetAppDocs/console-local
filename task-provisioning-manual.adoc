@@ -19,6 +19,8 @@ Super admin, Organization admin, Folder or fleet admin, or Storage admin. link:r
 
 == Provision a volume
 
+Provision a volume to manage and protect files and use features like snapshots, tiering, and performance tuning. You can associate the volume with a storage class to apply performance, protection, and capacity policies.
+
 .Steps
 
 . Select *Storage > Fleets*.
@@ -35,9 +37,12 @@ Super admin, Organization admin, Folder or fleet admin, or Storage admin. link:r
 .. (Optional) Select a storage class to apply storage class policies. If you don't select one, the volume is provisioned without storage class policies.
 
 . Under *System details*:
-.. If you selected a storage class, choose *Select from top recommended options* (up to three best-fit systems ranked by how well they match the storage class policies) or *Select from all suitable systems* (all systems that meet the minimum capacity requirements). If you didn't select a storage class, all systems in the fleet are listed with no ranking.
+.. If you selected a storage class, choose one of the following:
 +
-NOTE: Select the info icon next to a recommended system to see why it was recommended.
+* *Select from top recommended options* to see up to three best-fit systems ranked by how well they match the storage class policies. Select the info icon next to a system to see why it was recommended.
+* *Select from all suitable systems* to see all systems that meet the minimum capacity requirements.
++
+If you didn't select a storage class, all systems in the fleet are listed with no ranking.
 .. Select a system.
 .. Select a storage VM.
 +
@@ -53,6 +58,8 @@ NOTE: The storage VM you select determines which protocols are available under *
 Volume creation runs as a background job. A notification confirms when the job starts, and the volumes table refreshes automatically when the volume is created. If creation fails or times out, a notification tells you so.
 
 == Provision a LUN
+
+LUNs provide dedicated block storage on a volume, giving hosts fast, reliable space for databases and virtual machines. You can associate LUNs with a storage class to apply performance, protection, and capacity policies.
 
 .Steps
 
@@ -71,9 +78,12 @@ Volume creation runs as a background job. A notification confirms when the job s
 .. (Optional) Select a storage class to apply storage class policies. If you don't select one, the LUNs are provisioned without storage class policies.
 
 . Under *System details*:
-.. If you selected a storage class, choose *Select from top recommended options* (up to three best-fit systems ranked by how well they match the storage class policies) or *Select from all suitable systems* (all systems that meet the minimum capacity requirements). If you didn't select a storage class, all systems in the fleet are listed with no ranking.
+.. If you selected a storage class, choose one of the following:
 +
-NOTE: Select the info icon next to a recommended system to see why it was recommended.
+* *Select from top recommended options* to see up to three best-fit systems ranked by how well they match the storage class policies. Select the info icon next to a system to see why it was recommended.
+* *Select from all suitable systems* to see all systems that meet the minimum capacity requirements.
++
+If you didn't select a storage class, all systems in the fleet are listed with no ranking.
 .. Select a system.
 .. Select a storage VM.
 
@@ -81,9 +91,9 @@ NOTE: Select the info icon next to a recommended system to see why it was recomm
 .. Choose the host operating system (for example, Windows or Linux).
 .. If a *LUN format* field appears, select the format for that operating system. This field is shown only for operating systems with multiple format options; for other operating systems, the format is set automatically.
 .. Under *Host mapping*, choose how to map initiators to the LUNs:
-... *Existing initiator group*: select an existing initiator group from the table.
-... *New group using existing initiator group*: select one or more existing initiator groups, then enter a name for the new initiator group.
-... *Create a new initiator group*: enter a name for the new initiator group, then select initiators from the discovered list or enter them manually.
+... *Existing initiator group*: Select an existing initiator group from the table.
+... *New group using existing initiator group*: Select one or more existing initiator groups, then enter a name for the new initiator group.
+... *Create a new initiator group*: Enter a name for the new initiator group, then select initiators from the discovered list or enter them manually.
 
 . Select *Add*.
 
