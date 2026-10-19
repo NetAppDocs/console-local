@@ -12,8 +12,6 @@ summary: "Reference for remediation actions available in NetApp Console local de
 :imagesdir: ./media/
 
 [.lead]
-// Source: NetApp Console Local — Customizable Dashboard (Confluence page 560148946)
-
 Use this reference to understand the remediation actions available from *Fix It* in NetApp Console local deployment. For each action, the table describes what the action does and the related alert. Review the action details in the confirmation dialog before you run it. This reference describes actions in the Alerts workflow; it does not identify which actions the Console assistant can suggest.
 
 == Remediation actions
@@ -97,4 +95,16 @@ Use this reference to understand the remediation actions available from *Fix It*
 | Available space on the node root volume is low and may affect normal system operation.
 | System health
 | Frees space on the node root volume by deleting the largest snapshot or the largest core dump file. Deletions are permanent.
+
+| *Restore autosize mode*
+| Volume autosize mode drift
+| The volume's autosize mode no longer matches the setting required by its predefined storage class.
+| Capacity
+| Restores the volume's autosize mode to *grow*, aligning it with its storage class policy. Applies only to volumes carrying a predefined storage class marker.
+
+| *Restore snapshot policy*
+| Volume snapshot policy drift
+| The volume's snapshot policy no longer matches the binding required by its predefined storage class.
+| Data protection
+| Restores the volume's previous snapshot policy binding based on alert evidence, aligning it with its storage class policy. Applies only to volumes carrying a predefined storage class marker.
 |===
