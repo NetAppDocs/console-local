@@ -17,7 +17,7 @@ Manage Azure credentials in NetApp Console local deployment and use them to acce
 
 == Prepare Azure credentials
 
-Before you add credentials, create a Microsoft Entra service principal for NetApp Console local deployment.
+Before you add credentials, create a Microsoft Entra service principal for Console local deployment.
 
 .Before you begin
 
@@ -25,11 +25,11 @@ Before you add credentials, create a Microsoft Entra service principal for NetAp
 * Record the application (client) ID, directory (tenant) ID, and client secret.
 * Configure the required Azure permissions.
 
-Review link:reference-permissions-azure.html[Azure permissions for NetApp Console local deployment].
+Review link:reference-permissions-azure.html[Azure permissions for Console local deployment].
 
 == Add Azure credentials to NetApp Console local deployment
 
-Store Azure credentials in NetApp Console local deployment for use by Backup and Recovery.
+Store Azure credentials in Console local deployment for use by Backup and Recovery.
 
 include::_include/azure-provide-permissions-service-principal.adoc[]
 
@@ -42,6 +42,8 @@ include::_include/azure-provide-permissions-service-principal.adoc[]
 == Update stored Azure credentials
 
 Rename credentials or replace them after you rotate a service principal client secret.
+
+Manually rotate credentials when your business processes require it; Console local deployment requires you to replace the complete credential set.
 
 .Steps
 

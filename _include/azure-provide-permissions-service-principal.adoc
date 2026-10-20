@@ -18,4 +18,4 @@
 
 .Result
 
-NetApp Console stores the credentials. It does not display the client secret after you add the credentials.
+Console local deployment stores the credentials. It does not display the client secret after you add the credentials.

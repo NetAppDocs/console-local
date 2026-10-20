@@ -17,18 +17,18 @@ Manage AWS credentials in NetApp Console local deployment and use them to access
 
 == Prepare AWS credentials
 
-Before you add credentials, create an AWS IAM user for NetApp Console local deployment.
+Before you add credentials, create an AWS IAM user for Console local deployment.
 
 .Before you begin
 
-* Create an AWS IAM user and generate an access key and secret key.
-* Configure permissions for the NetApp Console local deployment VM to create and manage S3 buckets.
+* Create an AWS IAM user and generate an access key ID and secret access key.
+* Configure permissions for the Console local deployment VM to create and manage S3 buckets.
 
-Review link:reference-permissions-aws.html[AWS permissions for NetApp Console local deployment].
+Review link:reference-permissions-aws.html[AWS permissions for Console local deployment].
 
 == Add AWS credentials to NetApp Console local deployment
 
-Store AWS credentials in NetApp Console local deployment for use by Backup and Recovery.
+Store AWS credentials in Console local deployment for use by Backup and Recovery.
 
 include::_include/provide-permissions-access-key.adoc[]
 
@@ -40,7 +40,9 @@ include::_include/provide-permissions-access-key.adoc[]
 
 == Update stored AWS credentials
 
-Rename credentials or replace them after you rotate an access key or secret access key.
+Rename credentials or replace them after you rotate an access key ID or secret access key.
+
+Manually rotate credentials when your business processes require it; Console local deployment requires you to replace the complete credential set.
 
 .Steps
 
@@ -48,7 +50,7 @@ Rename credentials or replace them after you rotate an access key or secret acce
 
 . For the AWS credentials, select the action menu and then select *Edit Credentials*.
 
-. Enter the credential name, access key, and secret access key.
+. Enter the credential name, access key ID, and secret access key.
 
 . Select *Apply*.
 

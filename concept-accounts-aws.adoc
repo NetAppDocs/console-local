@@ -13,17 +13,17 @@ summary: Learn how NetApp Console local deployment stores AWS credentials and us
 :imagesdir: ./media/
 
 [.lead]
-Understand how NetApp Console local deployment stores AWS credentials and uses them to access Amazon S3 backup targets.
+Determine which AWS credentials and permissions NetApp Console local deployment requires before you configure Amazon S3 backup targets.
 
 Protect ONTAP data in approved S3 buckets so that recoverable copies remain available outside your primary environment.
 
-Separate access for business units by storing multiple AWS credential sets with independently managed permissions and rotation schedules.
+Maintain separate credential sets for business units so administrators can align each set with that unit's AWS accounts and permissions.
 
 == Supported AWS credentials
 
-Add an AWS access key and secret access key to NetApp Console local deployment. You can add multiple credential sets for different AWS accounts or access scopes.
+Add an AWS access key ID and secret access key to Console local deployment. You can add multiple credential sets for different AWS accounts or access scopes.
 
-NetApp Console stores the credentials locally and does not display the secret access key after you save it. To rotate a key, enter the complete credential set again.
+Console local deployment stores the credentials locally and does not display the secret access key after you save it. Manually rotate credentials when your business processes require it; Console local deployment requires you to replace the complete credential set.
 
 == How NetApp Backup and Recovery uses AWS credentials
 
@@ -34,6 +34,6 @@ Configure permissions for both components:
 * The Console local deployment VM needs permissions to discover, create, and manage S3 backup resources.
 * The ONTAP cluster needs permissions to read and write backup data in the S3 buckets.
 
-Review link:reference-permissions-aws.html[AWS permissions for NetApp Console local deployment] before you add credentials.
+Review link:reference-permissions-aws.html[AWS permissions for Console local deployment] before you add credentials.
 
 link:task-adding-aws-accounts.html[Manage AWS credentials].
