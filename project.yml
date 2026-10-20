@@ -152,8 +152,12 @@ sidebar:
       entries:
       - title: Learn about alerts
         url: /concept-console-alerts.html
+      - title: Learn about the Alert & Event Rules catalog
+        url: /concept-alert-event-rules.html
       - title: View alerts
         url: /task-alerts-monitor.html
+      - title: View events
+        url: /task-console-events-monitor.html
       - title: Configure notification rules for alerts
         url: /task-alert-rules-manage.html
       - title: Remediate storage class drift

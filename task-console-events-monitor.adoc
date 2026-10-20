@@ -1,0 +1,39 @@
+---
+sidebar: sidebar
+permalink: task-console-events-monitor.html
+keywords: events, events feed, event types, operational events, netapp console local
+summary: "View the live events feed in NetApp Console local deployment to see discrete operational occurrences across your estate."
+---
+= View events in NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+// Jira: BLUEXPDOC-1445
+Use the Events tab in NetApp Console local deployment to see a live feed of discrete operational occurrences across your estate, separate from the stateful alerts shown on the Alerts tab.
+
+.Required access role
+All roles. Events are shown only for resources you are authorized to view. link:reference-iam-predefined-roles.html[Learn about access roles].
+
+An event records that something happened at a point in time, such as a volume being automatically resized or an Autonomous Engine action on a volume. Unlike an alert, an event has no open or resolved state—there's nothing to acknowledge or close on the Events tab. When an alert is resolved, it does not appear as an Event; it's recorded in the alert's own history.
+
+NOTE: The Events tab retains records for a rolling 3-day window. This window isn't configurable. Events older than 3 days are automatically removed.
+
+== View the events feed
+
+.Steps
+. Select *Health > Alerts > Overview*.
+. Select the *Events* tab.
+. Review the feed. Each row shows the event name, service, source (the affected resource, linked to its details), category, and severity (Informational, Warning, or Critical).
+. Optionally, use the column filters on *Service*, *Category*, or *Severity* to narrow the list, or use the search icon to find a specific event.
+. Select the source link on a row to view the affected resource's details.
+
+== Related information
+
+* link:concept-console-alerts.html[Learn about alerts and events]
+* link:concept-alert-event-rules.html[Learn about the Alert & Event Rules catalog]
+* link:task-alerts-monitor.html[Monitor and investigate alerts]
+* link:task-alert-rules-manage.html[Create and manage notification rules]
