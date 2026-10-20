@@ -5,7 +5,7 @@ keywords: aws, amazon s3, credentials, access key, secret key, permissions, back
 summary: Learn how NetApp Console local deployment stores AWS credentials and uses them with NetApp Backup and Recovery.
 ---
 
-= Learn about AWS credentials for NetApp Console local deployment
+= Learn about AWS credentials for NetApp Backup and Recovery in NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font

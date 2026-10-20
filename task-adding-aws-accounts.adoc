@@ -5,7 +5,7 @@ keywords: aws, amazon s3, credentials, access key, secret key, permissions, back
 summary: Add, update, or delete AWS credentials in NetApp Console local deployment and use them with Backup and Recovery.
 ---
 
-= Manage AWS credentials in NetApp Console local deployment
+= Manage AWS credentials for NetApp Backup and Recovery in NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -15,7 +15,7 @@ summary: Add, update, or delete AWS credentials in NetApp Console local deployme
 [.lead]
 Manage AWS credentials in NetApp Console local deployment and use them to access authorized Amazon S3 backup targets.
 
-== Prepare AWS credentials
+== AWS credential requirements for NetApp Backup and Recovery
 
 Before you add credentials, create an AWS IAM user for Console local deployment.
 

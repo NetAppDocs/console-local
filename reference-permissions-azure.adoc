@@ -64,7 +64,7 @@ You can create a custom role with these permissions. Replace the placeholders an
 }
 ----
 
-== Additional Azure permissions for Backup and Recovery advanced operations
+== Additional Azure permissions for advanced Backup and Recovery operations
 
 Grant these additional permissions for advanced Backup and Recovery operations and Search and Restore:
 

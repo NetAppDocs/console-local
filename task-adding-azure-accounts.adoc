@@ -5,7 +5,7 @@ keywords: azure, azure blob storage, credentials, service principal, client secr
 summary: Add, update, or delete Azure credentials in NetApp Console local deployment and use them with Backup and Recovery.
 ---
 
-= Manage Azure credentials in NetApp Console local deployment
+= Manage Azure credentials for NetApp Backup and Recovery in NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -15,7 +15,7 @@ summary: Add, update, or delete Azure credentials in NetApp Console local deploy
 [.lead]
 Manage Azure credentials in NetApp Console local deployment and use them to access authorized Azure Blob Storage backup targets.
 
-== Prepare Azure credentials
+== Azure credential requirements for NetApp Backup and Recovery
 
 Before you add credentials, create a Microsoft Entra service principal for Console local deployment.
 
