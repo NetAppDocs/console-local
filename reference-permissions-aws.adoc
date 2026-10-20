@@ -1,0 +1,105 @@
+---
+sidebar: sidebar
+permalink: reference-permissions-aws.html
+keywords: aws, permissions, iam, amazon s3, backup and recovery, search and restore, datalock
+summary: Review the AWS permissions that NetApp Console local deployment needs for NetApp Backup and Recovery.
+---
+
+= AWS permissions for NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Grant the AWS permissions that the Console local deployment VM needs to manage Backup and Recovery resources in Amazon S3.
+
+Assign the permissions to the IAM user whose access key and secret access key you add to NetApp Console local deployment. The Console local deployment VM uses these credentials to make AWS API requests.
+
+The ONTAP cluster needs separate permissions to read and write backup data in the S3 buckets. For the ONTAP policy and current destination requirements, refer to https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html#set-up-s3-permissions[Set up S3 permissions for NetApp Backup and Recovery^].
+
+== Required AWS permissions for Backup and Recovery
+
+Grant these permissions for standard Backup and Recovery operations:
+
+* s3:GetBucketLocation
+* s3:ListAllMyBuckets
+* s3:ListBucket
+* s3:CreateBucket
+* s3:GetLifecycleConfiguration
+* s3:PutLifecycleConfiguration
+* s3:PutBucketTagging
+* s3:ListBucketVersions
+* s3:GetBucketAcl
+* s3:PutBucketPublicAccessBlock
+* s3:GetObject
+* ec2:DescribeVpcEndpoints
+* kms:ListAliases
+* s3:PutEncryptionConfiguration
+
+== Additional AWS permissions for Search and Restore
+
+Grant these additional permissions when you use Search and Restore:
+
+* s3:CreateBucket
+* s3:DeleteObject
+* s3:DeleteObjectVersion
+* s3:GetBucketAcl
+* s3:ListBucket
+* s3:ListBucketVersions
+* s3:ListBucketMultipartUploads
+* s3:PutObject
+* s3:PutBucketAcl
+* s3:PutLifecycleConfiguration
+* s3:PutBucketPublicAccessBlock
+* s3:AbortMultipartUpload
+* s3:ListMultipartUploadParts
+
+== Additional AWS permissions for DataLock
+
+Grant these additional permissions when you use DataLock:
+
+* s3:GetObjectVersionTagging
+* s3:GetBucketObjectLockConfiguration
+* s3:GetObjectVersionAcl
+* s3:PutObjectTagging
+* s3:DeleteObject
+* s3:DeleteObjectTagging
+* s3:GetObjectRetention
+* s3:DeleteObjectVersionTagging
+* s3:PutObject
+* s3:GetObject
+* s3:PutBucketObjectLockConfiguration
+* s3:GetLifecycleConfiguration
+* s3:ListBucketByTags
+* s3:GetBucketTagging
+* s3:DeleteObjectVersion
+* s3:ListBucketVersions
+* s3:ListBucket
+* s3:PutBucketTagging
+* s3:GetObjectTagging
+* s3:PutBucketVersioning
+* s3:PutObjectVersionTagging
+* s3:GetBucketVersioning
+* s3:GetBucketAcl
+* s3:BypassGovernanceRetention
+* s3:PutObjectRetention
+* s3:GetBucketLocation
+* s3:GetObjectVersion
+
+== AWS permissions for Backup and Recovery legacy indexing
+
+Grant these permissions only if you enabled legacy indexing before indexing v2:
+
+* kms:List*
+* kms:Describe*
+* athena:StartQueryExecution
+* athena:GetQueryResults
+* athena:GetQueryExecution
+* athena:StopQueryExecution
+* glue:CreateDatabase
+* glue:CreateTable
+* glue:BatchDeletePartition
+
+After you configure the policy, link:task-adding-aws-accounts.html[add the AWS credentials to NetApp Console local deployment].

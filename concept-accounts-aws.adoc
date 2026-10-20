@@ -1,0 +1,39 @@
+---
+sidebar: sidebar
+permalink: concept-accounts-aws.html
+keywords: aws, amazon s3, credentials, access key, secret key, permissions, backup target, backup and recovery
+summary: Learn how NetApp Console local deployment stores AWS credentials and uses them with NetApp Backup and Recovery.
+---
+
+= Learn about AWS credentials for NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Understand how NetApp Console local deployment stores AWS credentials and uses them to access Amazon S3 backup targets.
+
+Protect ONTAP data in approved S3 buckets so that recoverable copies remain available outside your primary environment.
+
+Separate access for business units by storing multiple AWS credential sets with independently managed permissions and rotation schedules.
+
+== Supported AWS credentials
+
+Add an AWS access key and secret access key to NetApp Console local deployment. You can add multiple credential sets for different AWS accounts or access scopes.
+
+NetApp Console stores the credentials locally and does not display the secret access key after you save it. To rotate a key, enter the complete credential set again.
+
+== How NetApp Backup and Recovery uses AWS credentials
+
+Backup and Recovery uses AWS credentials to discover and verify access to Amazon S3 buckets that you use as offsite backup targets.
+
+Configure permissions for both components:
+
+* The Console local deployment VM needs permissions to discover, create, and manage S3 backup resources.
+* The ONTAP cluster needs permissions to read and write backup data in the S3 buckets.
+
+Review link:reference-permissions-aws.html[AWS permissions for NetApp Console local deployment] before you add credentials.
+
+link:task-adding-aws-accounts.html[Manage AWS credentials].

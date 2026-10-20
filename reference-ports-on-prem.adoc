@@ -2,10 +2,10 @@
 sidebar: sidebar
 permalink: reference-ports-on-prem.html
 keywords: networking, network requirements, ports, on-premises, TCP, UDP, firewall, connectivity requirements, Console local, Console local connectivity, netapp console local, inbound ports, OVA
-summary: The NetApp Console local deployment OVA manages its own internal firewall. If your environment enforces an external firewall policy on the VM, ensure the following inbound ports are reachable from your management hosts.
+summary: Review management, outbound, and internal network ports for NetApp Console local deployment.
 ---
 
-= Inbound ports for NetApp Console local deployment
+= Network ports for NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -13,24 +13,38 @@ summary: The NetApp Console local deployment OVA manages its own internal firewa
 :imagesdir: ./media/
 
 [.lead]
-The NetApp Console local deployment OVA manages its own internal firewall. If your environment enforces an external firewall policy on the VM, ensure the following inbound ports are reachable from your management hosts.
+Configure network access for NetApp Console local deployment so administrators and internal services can reach required interfaces without exposing unnecessary ports.
 
-[cols="10,10,80",width=100%,options="header"]
+== External firewall requirements for NetApp Console local deployment
+
+The NetApp Console local deployment OVA manages its own internal firewall. If your environment applies network controls outside the appliance, allow only the traffic flows that apply to your deployment.
+
+// SME REVIEW REQUIRED:
+// * Confirm the external HTTPS port for the NetApp Console local deployment web interface in the target release: TCP 443 or TCP 9083.
+// * Confirm whether Traefik terminates platform-wide HTTPS traffic on TCP 443 and forwards it to TCP 8443, or whether that flow applies only to Disaster Recovery.
+// * Confirm whether TCP 9083 remains externally accessible, is deprecated, or is blocked.
+// * Identify which listed ports must cross an external firewall and which ports carry traffic only among components inside the appliance.
+// * Confirm that NTP requires outbound UDP 123 from the Console local deployment VM and does not require inbound access from management hosts.
+// * Record the release version and authoritative specification used to verify the final port requirements.
+
+[cols="10,10,15,25,40",width=100%,options="header"]
 |===
 
 | Port
 | Protocol
+| Traffic
+| Source
 | Purpose
 
-| 22 | TCP | SSH for remote maintenance and diagnostic shell access
-| 123 | UDP | NTP for time synchronization
-| 2379 | TCP | etcd client API for RKE2 control-plane etcd client traffic
-| 2380 | TCP | etcd peer port for etcd member-to-member replication
-| 6443 | TCP | Kubernetes API server for kubectl and RKE2 API access
-| 8472 | UDP | Canal/Flannel VXLAN overlay for pod-to-pod traffic between RKE2 nodes
-| 9091 | TCP | Calico Felix metrics endpoint for CNI health and metrics
-| 9100 | TCP | Prometheus node_exporter for host metrics scraping
-| 9345 | TCP | RKE2 supervisor and server registration endpoint
-| 10250 | TCP | Kubelet API for metrics-server and kube-apiserver to kubelet
+| 22 | TCP | Inbound | Management hosts | SSH for remote maintenance and diagnostic shell access
+| 123 | UDP | Outbound | Console local deployment VM | NTP server access for time synchronization
+| 2379 | TCP | Internal | RKE2 control-plane components | etcd client API traffic
+| 2380 | TCP | Internal | etcd members | etcd member-to-member replication
+| 6443 | TCP | Inbound and internal | Management hosts and RKE2 components | Kubernetes API access
+| 8472 | UDP | Internal | RKE2 nodes | Canal or Flannel VXLAN traffic between nodes
+| 9091 | TCP | Internal | Monitoring components | Calico Felix health and metrics
+| 9100 | TCP | Internal | Prometheus | Host metrics from node_exporter
+| 9345 | TCP | Internal | RKE2 nodes | RKE2 supervisor and server registration
+| 10250 | TCP | Internal | Kubernetes control-plane components | Kubelet API access for metrics and control-plane operations
 
 |===

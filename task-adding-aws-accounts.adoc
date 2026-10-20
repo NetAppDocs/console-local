@@ -1,0 +1,106 @@
+---
+sidebar: sidebar
+permalink: task-adding-aws-accounts.html
+keywords: aws, amazon s3, credentials, access key, secret key, permissions, backup target, backup and recovery
+summary: Add, update, or delete AWS credentials in NetApp Console local deployment and use them with Backup and Recovery.
+---
+
+= Manage AWS credentials in NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Manage AWS credentials in NetApp Console local deployment and use them to access authorized Amazon S3 backup targets.
+
+== Prepare AWS credentials
+
+Before you add credentials, create an AWS IAM user for NetApp Console local deployment.
+
+.Before you begin
+
+* Create an AWS IAM user and generate an access key and secret key.
+* Configure permissions for the NetApp Console local deployment VM to create and manage S3 buckets.
+
+Review link:reference-permissions-aws.html[AWS permissions for NetApp Console local deployment].
+
+== Add AWS credentials to NetApp Console local deployment
+
+Store AWS credentials in NetApp Console local deployment for use by Backup and Recovery.
+
+include::_include/provide-permissions-access-key.adoc[]
+
+== View stored AWS credentials
+
+. Select *Administration > Credentials > Organization credentials*.
+
+. Find the credential name in the list.
+
+== Update stored AWS credentials
+
+Rename credentials or replace them after you rotate an access key or secret access key.
+
+.Steps
+
+. Select *Administration > Credentials > Organization credentials*.
+
+. For the AWS credentials, select the action menu and then select *Edit Credentials*.
+
+. Enter the credential name, access key, and secret access key.
+
+. Select *Apply*.
+
+== Delete stored AWS credentials
+
+Before you delete credentials, change any backup target that uses them to another credential set.
+
+.Steps
+
+. Select *Administration > Credentials > Organization credentials*.
+
+. For the AWS credentials, select the action menu and then select *Delete Credentials*.
+
+. Confirm the deletion.
+
+== Use AWS credentials with an Amazon S3 backup target
+
+Use stored credentials when you discover the Amazon S3 buckets that you want to use as backup targets.
+
+.Before you begin
+
+* Discover at least one workload in NetApp Backup and Recovery.
+* Configure the ONTAP cluster to read and write backup data in the S3 buckets.
+
+.Steps
+
+. From the NetApp Backup and Recovery menu, select *Backup targets*.
+
+. Select *Discover backup target*.
+
+. Select *AWS*, and then select *Next*.
+
+. Choose the stored AWS credentials, and then select *Next*.
+
+. Select *Discover*.
+
+.Result
+
+Backup and Recovery discovers the Amazon S3 buckets that the credentials are authorized to access and makes them available as backup targets.
+
+== Change credentials for an Amazon S3 backup target
+
+Select another stored credential set for an existing backup target.
+
+.Steps
+
+. From the NetApp Backup and Recovery menu, select *Backup targets*.
+
+. For the AWS backup target, select the action menu and then select *Change credentials*.
+
+. Select the stored AWS credentials.
+
+. Select *Done*.
+
+For more information about discovering and managing targets, refer to https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html[Discover offsite backup targets in NetApp Backup and Recovery^].

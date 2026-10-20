@@ -1,0 +1,38 @@
+---
+sidebar: sidebar
+permalink: concept-accounts-azure.html
+keywords: azure, azure blob storage, credentials, service principal, client secret, application id, tenant id, backup target, backup and recovery
+summary: Learn how NetApp Console local deployment stores Azure credentials and uses them with NetApp Backup and Recovery.
+---
+
+= Learn about Azure credentials for NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Understand how NetApp Console local deployment stores Azure credentials and uses them to access Azure Blob Storage backup targets.
+
+Protect ONTAP data in approved storage accounts so that recoverable copies remain available outside your primary environment.
+
+Separate access for business units by storing multiple Azure credential sets with independently managed permissions and rotation schedules.
+
+== Supported Azure credentials
+
+Add credentials for a Microsoft Entra service principal to NetApp Console local deployment:
+
+* An application (client) ID
+* A directory (tenant) ID
+* A client secret
+
+You can add multiple credential sets for different Azure environments or access scopes. NetApp Console stores the credentials locally and does not display the client secret after you save it. To rotate a secret, enter the complete credential set again.
+
+== How NetApp Backup and Recovery uses Azure credentials
+
+Backup and Recovery uses Azure credentials to discover and verify access to storage accounts that you use as offsite backup targets.
+
+The Console local deployment VM needs permissions to discover and manage Azure Blob Storage backup resources. Review link:reference-permissions-azure.html[Azure permissions for NetApp Console local deployment] before you add credentials.
+
+link:task-adding-azure-accounts.html[Manage Azure credentials].
