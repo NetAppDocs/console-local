@@ -17,7 +17,7 @@ Determine which Azure credentials and permissions NetApp Console local deploymen
 
 Protect ONTAP data in approved storage accounts so that recoverable copies remain available outside your primary environment.
 
-Maintain separate Azure credential sets for environments or access scopes so administrators can manage each set without affecting unrelated credentials.
+Maintain separate credential sets for business units so administrators can align each set with that unit's Azure environments and permissions.
 
 == Supported Azure credentials
 
@@ -27,7 +27,7 @@ Add credentials for a Microsoft Entra service principal to Console local deploym
 * A directory (tenant) ID
 * A client secret
 
-You can add multiple credential sets for different Azure environments or access scopes. Console local deployment stores the credentials locally and does not display the client secret after you save it. To rotate a secret, enter the complete credential set again.
+You can add multiple credential sets for different Azure environments or access scopes. Console local deployment stores the credentials locally and does not display the client secret after you save it. Manually rotate credentials when your business processes require it; Console local deployment requires you to replace the complete credential set.
 
 == How NetApp Backup and Recovery uses Azure credentials
 

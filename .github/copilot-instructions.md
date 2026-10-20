@@ -28,7 +28,7 @@ The content audience understands networking concepts, cloud deployments, and ide
 - **Product variants**: Use "NetApp Console" for the SaaS product and "NetApp Console local deployment" for the self-hosted option. Do not use these names interchangeably.
 - **In headings**: Use "NetApp Console" without the article "the"
   - ✅ Correct: `= Learn about NetApp Console local deployment identity and access management`
-  - ❌ Incorrect: `= Learn about the NetApp Console (local deployment) identity and access management`
+  - ❌ Incorrect: `= Learn about the NetApp Console local deployment identity and access management`
 
 - **In body text**: 
   - First reference: "NetApp Console local deployment" (capitalize "Console")

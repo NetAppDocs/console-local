@@ -17,13 +17,13 @@ Determine which AWS credentials and permissions NetApp Console local deployment 
 
 Protect ONTAP data in approved S3 buckets so that recoverable copies remain available outside your primary environment.
 
-Maintain separate AWS credential sets for accounts or access scopes so administrators can manage each set without affecting unrelated credentials.
+Maintain separate credential sets for business units so administrators can align each set with that unit's AWS accounts and permissions.
 
 == Supported AWS credentials
 
 Add an AWS access key ID and secret access key to Console local deployment. You can add multiple credential sets for different AWS accounts or access scopes.
 
-Console local deployment stores the credentials locally and does not display the secret access key after you save it. To rotate a key, enter the complete credential set again.
+Console local deployment stores the credentials locally and does not display the secret access key after you save it. Manually rotate credentials when your business processes require it; Console local deployment requires you to replace the complete credential set.
 
 == How NetApp Backup and Recovery uses AWS credentials
 

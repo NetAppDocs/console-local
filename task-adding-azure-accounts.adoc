@@ -43,6 +43,8 @@ include::_include/azure-provide-permissions-service-principal.adoc[]
 
 Rename credentials or replace them after you rotate a service principal client secret.
 
+Manually rotate credentials when your business processes require it; Console local deployment requires you to replace the complete credential set.
+
 .Steps
 
 . Select *Administration > Credentials > Organization credentials*.

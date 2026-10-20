@@ -42,6 +42,8 @@ include::_include/provide-permissions-access-key.adoc[]
 
 Rename credentials or replace them after you rotate an access key ID or secret access key.
 
+Manually rotate credentials when your business processes require it; Console local deployment requires you to replace the complete credential set.
+
 .Steps
 
 . Select *Administration > Credentials > Organization credentials*.
