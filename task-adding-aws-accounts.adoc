@@ -17,22 +17,37 @@ Manage AWS credentials in NetApp Console local deployment and use them to access
 
 == AWS credential requirements for NetApp Backup and Recovery
 
-Before you add credentials, create an AWS IAM user for Console local deployment.
+Before you add credentials, create an AWS IAM user and grant it the permissions that the Console local deployment VM needs for Backup and Recovery.
 
-.Before you begin
+=== Create an AWS IAM user and access key
 
-* Create an AWS IAM user and generate an access key ID and secret access key.
-* Configure permissions for the Console local deployment VM to create and manage S3 buckets.
+Create an IAM user and access key with the required permissions so Console local deployment can manage authorized Backup and Recovery resources in AWS.
 
-Review link:reference-permissions-aws.html[AWS permissions for Console local deployment].
+. Create an IAM user. Refer to https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html[Create an IAM user in your AWS account^].
+
+. Create a customer-managed IAM policy that contains the link:reference-permissions-aws.html[AWS permissions for NetApp Backup and Recovery].
++
+Refer to https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html[Create IAM policies^].
+
+. Attach the customer-managed policy to the IAM user. Refer to https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html[Add IAM identity permissions^].
+
+. Create an access key for the IAM user. Refer to https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys-admin-managed.html[Manage IAM user access keys^].
+
+. Store the access key ID and secret access key in a secure location. AWS displays the secret access key only when you create the key.
+
+New AWS credentials can take a few minutes to become available.
+
+These credentials authorize the Console local deployment VM to manage Backup and Recovery resources. The ONTAP cluster requires separate permissions to read and write backup data in S3 buckets.
 
 == Add AWS credentials to NetApp Console local deployment
 
-Store AWS credentials in Console local deployment for use by Backup and Recovery.
+Store AWS credentials in Console local deployment so Backup and Recovery can discover and manage authorized Amazon S3 backup targets.
 
 include::_include/provide-permissions-access-key.adoc[]
 
 == View stored AWS credentials
+
+Review stored AWS credentials to confirm that the required credential set is available before you configure or maintain a backup target.
 
 . Select *Administration > Credentials > Cloud credentials*.
 
@@ -40,7 +55,7 @@ include::_include/provide-permissions-access-key.adoc[]
 
 == Update stored AWS credentials
 
-Rename credentials or replace them after you rotate an access key ID or secret access key.
+Update stored AWS credentials to rename the credential set or maintain access after you rotate an access key.
 
 Manually rotate credentials when your business processes require it; Console local deployment requires you to replace the complete credential set.
 
@@ -56,6 +71,8 @@ Manually rotate credentials when your business processes require it; Console loc
 
 == Delete stored AWS credentials
 
+Remove unused credential sets from Console local deployment so Backup and Recovery no longer offers them for backup-target access.
+
 Before you delete credentials, change any backup target that uses them to another credential set.
 
 .Steps
@@ -68,7 +85,7 @@ Before you delete credentials, change any backup target that uses them to anothe
 
 == Use AWS credentials with an Amazon S3 backup target
 
-Use stored credentials when you discover the Amazon S3 buckets that you want to use as backup targets.
+Connect Backup and Recovery to authorized Amazon S3 buckets so you can use them as offsite backup targets.
 
 .Before you begin
 
@@ -93,7 +110,7 @@ Backup and Recovery discovers the Amazon S3 buckets that the credentials are aut
 
 == Change credentials for an Amazon S3 backup target
 
-Select another stored credential set for an existing backup target.
+Maintain access to an existing Amazon S3 backup target by assigning another authorized credential set.
 
 .Steps
 
