@@ -1,0 +1,65 @@
+---
+sidebar: sidebar
+permalink: reference-fleet-upgrade-status.html
+keywords: ontap upgrade status, upgrade progress, upgrade history, precheck, postcheck, netapp console local
+summary: "Reference for the status values shown for ONTAP upgrades in progress and in upgrade history in NetApp Console local deployment."
+---
+= ONTAP upgrade status values in NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Use this reference to understand the status values shown for ONTAP upgrades on the Upgrade in progress and Upgrade history tabs.
+
+== Upgrade in progress status values
+
+[cols="25,75",options="header"]
+|===
+| Status
+| Description
+
+| Downloading image
+| The ONTAP upgrade image is being downloaded or staged to the system.
+
+| Installing ONTAP
+| The ONTAP upgrade is being applied to the system.
+
+| Prechecks paused
+| The upgrade is paused during pre-upgrade checks. Review the issue before resuming.
+
+| Postchecks paused
+| The upgrade is paused during post-upgrade checks. Review the issue before resuming.
+|===
+
+== Upgrade history status values
+
+[cols="25,75",options="header"]
+|===
+| Status
+| Description
+
+| Completed
+| The upgrade finished successfully.
+
+| Image upload failed
+| The upgrade image could not be uploaded or staged to the system.
+
+| Precheck failed
+| A pre-upgrade check failed before the upgrade could proceed.
+
+| ONTAP upgrade failed
+| The ONTAP upgrade itself failed to complete.
+
+| Postcheck failed
+| A post-upgrade check failed after the ONTAP upgrade completed.
+|===
+
+NOTE: This list reflects status values observed in a pre-release build and may not be complete. Additional status values, such as a queued or not-yet-started state, may also appear.
+
+.Related information
+
+* link:concept-ontap-fleet-upgrades.html[Learn about ONTAP fleet upgrades]
+* link:task-fleet-upgrades-monitor.html[Monitor ONTAP fleet upgrade readiness and status]

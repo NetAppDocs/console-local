@@ -158,6 +158,14 @@ sidebar:
         url: /task-storage-class-drift-remediate.html
       - title: Alert remediation actions
         url: /reference-alert-remediation.html
+    - title: Upgrade ONTAP systems
+      entries:
+      - title: Learn about ONTAP fleet upgrades
+        url: /concept-ontap-fleet-upgrades.html
+      - title: Monitor ONTAP fleet upgrade readiness and status
+        url: /task-fleet-upgrades-monitor.html
+      - title: ONTAP upgrade status values reference
+        url: /reference-fleet-upgrade-status.html
     - title: Investigate performance issues
       entries:
       - title: Learn about the Workload Analyzer
