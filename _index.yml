@@ -23,12 +23,12 @@ indexpage:
         - title: Learn about deploying Console local deployment
           url: /concept-deploy-netapp-console-local.html
         - title: Install Console local deployment in your vCenter environment
-          url: /task-install-agent-on-prem-ova.html
+          url: /task-install-console-local-ova.html
         - title: Add storage systems to NetApp Console local deployment
           url: /task-add-systems.html
         - title: Migrate AIQUM-managed storage systems
           url: /task-aiqum-migrate-console.html
-        - title: Quick start for setting up NetApp Console
+        - title: Quick start for NetApp Console local deployment setup
           url: /task-quick-start-console-setup.html
         - title: Connect your LLM and enable the Console assistant
           url: /task-llm-connect.html
