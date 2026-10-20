@@ -1,0 +1,101 @@
+---
+sidebar: sidebar
+permalink: reference-permissions-azure.html
+keywords: azure, permissions, custom role, service principal, blob storage, backup and recovery, search and restore
+summary: Review the Azure permissions that NetApp Console local deployment needs for NetApp Backup and Recovery.
+---
+
+= Azure permissions for NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Grant the Azure permissions that the NetApp Console local deployment VM needs to manage Backup and Recovery resources in Blob Storage.
+
+Assign the permissions to the Microsoft Entra service principal whose credentials you add to Console local deployment. The Console local deployment VM uses these credentials to make Azure API requests.
+
+== Required Azure permissions for Backup and Recovery
+
+Grant these permissions for standard Backup and Recovery operations:
+
+* Microsoft.Storage/storageAccounts/listkeys/action
+* Microsoft.Storage/storageAccounts/read
+* Microsoft.Storage/storageAccounts/write
+* Microsoft.Storage/storageAccounts/blobServices/containers/read
+* Microsoft.Storage/storageAccounts/listAccountSas/action
+* Microsoft.Resources/subscriptions/locations/read
+* Microsoft.Resources/subscriptions/resourceGroups/read
+* Microsoft.Resources/subscriptions/resourcegroups/resources/read
+* Microsoft.Resources/subscriptions/resourceGroups/write
+* Microsoft.Storage/storageAccounts/managementPolicies/read
+* Microsoft.Storage/storageAccounts/managementPolicies/write
+* Microsoft.Authorization/locks/write
+* Microsoft.Authorization/locks/read
+
+You can create a custom role with these permissions. Replace the placeholders and assign the role at the narrowest scope that includes the backup storage resources.
+
+[source,json]
+----
+{
+  "Name": "NetApp Backup and Recovery",
+  "Description": "Permissions required for NetApp Backup and Recovery.",
+  "Actions": [
+    "Microsoft.Storage/storageAccounts/listkeys/action",
+    "Microsoft.Storage/storageAccounts/read",
+    "Microsoft.Storage/storageAccounts/write",
+    "Microsoft.Storage/storageAccounts/blobServices/containers/read",
+    "Microsoft.Storage/storageAccounts/listAccountSas/action",
+    "Microsoft.Resources/subscriptions/locations/read",
+    "Microsoft.Resources/subscriptions/resourceGroups/read",
+    "Microsoft.Resources/subscriptions/resourcegroups/resources/read",
+    "Microsoft.Resources/subscriptions/resourceGroups/write",
+    "Microsoft.Storage/storageAccounts/managementPolicies/read",
+    "Microsoft.Storage/storageAccounts/managementPolicies/write",
+    "Microsoft.Authorization/locks/write",
+    "Microsoft.Authorization/locks/read"
+  ],
+  "NotActions": [],
+  "AssignableScopes": [
+    "/subscriptions/{subscriptionId}"
+  ]
+}
+----
+
+== Additional Azure permissions for Backup and Recovery advanced operations
+
+Grant these additional permissions for advanced Backup and Recovery operations and Search and Restore:
+
+* Microsoft.KeyVault/vaults/accessPolicies/write
+* Microsoft.KeyVault/vaults/read
+* Microsoft.ManagedIdentity/userAssignedIdentities/assign/action
+* Microsoft.Network/networkInterfaces/delete
+* Microsoft.Network/networkInterfaces/read
+* Microsoft.Network/networkSecurityGroups/delete
+* Microsoft.Network/privateDnsZones/read
+* Microsoft.Network/privateDnsZones/write
+* Microsoft.Network/privateEndpoints/read
+* Microsoft.Network/privateEndpoints/write
+* Microsoft.Network/virtualNetworks/join/action
+* Microsoft.Resources/deployments/delete
+
+== Azure permissions for legacy Backup and Recovery indexes
+
+Grant these permissions only if you enabled legacy indexing before indexing v2 in February 2025:
+
+* Microsoft.Synapse/workspaces/write
+* Microsoft.Synapse/workspaces/read
+* Microsoft.Synapse/workspaces/delete
+* Microsoft.Synapse/register/action
+* Microsoft.Synapse/checkNameAvailability/action
+* Microsoft.Synapse/workspaces/operationStatuses/read
+* Microsoft.Synapse/workspaces/firewallRules/read
+* Microsoft.Synapse/workspaces/replaceAllIpFirewallRules/action
+* Microsoft.Synapse/workspaces/operationResults/read
+* Microsoft.Synapse/workspaces/privateEndpointConnectionsApproval/action
+
+For current destination requirements, refer to https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html[Set up backup destinations for NetApp Backup and Recovery^].
+
+After you configure the role, link:task-adding-azure-accounts.html[add the Azure credentials to Console local deployment].

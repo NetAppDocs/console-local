@@ -18,7 +18,7 @@ NetApp Console local deployment provides multiple layers of security to protect 
 
 NetApp Console local deployment uses a self-signed certificate for HTTPS access by default. If your organization requires a CA-signed certificate, you can install one or renew an existing certificate.
 
-link:task-installing-https-cert.html[Install or renew a CA-signed HTTPS certificate].
+link:task-install-ca-cert.html[Install or renew a CA-signed HTTPS certificate].
 
 == Active Directory integration
 
@@ -50,4 +50,8 @@ Use role-based access control to define what each member can see and manage. Ass
 
 Track all user activity (including API and service account users) in NetApp Console local deployment for compliance and security investigations.
 
+Use webhooks to deliver audit records to external applications configured to notify your team or start follow-up workflows.
+
 link:task-audit-console-activity.html[View audit logs for NetApp Console local deployment].
+
+If your role allows you to view the Audit page, trace storage changes initiated through the Console assistant to their initiators and review resource-level outcomes. link:task-audit-console-assistant-actions.html[Audit Console assistant actions].

@@ -22,9 +22,11 @@ link:console-differences.html[Learn the differences between NetApp Console local
 
 NetApp Console local deployment runs in your own infrastructure, so your team controls deployment, connectivity, and daily operations. This gives enterprise administrators full control of operational boundaries while keeping management data inside the environment.
 
-* link:task-install-agent-on-prem-ova.html[Install NetApp Console local deployment using an OVA in vCenter].
+* link:task-install-console-local-ova.html[Install NetApp Console local deployment from an OVA in VMware vCenter].
 * link:task-console-local-vm-config.html[Maintain your vCenter or ESXi host for NetApp Console local deployment].
-* link:reference-ports-on-prem.html[Learn about ports for the on-premises Console agent in NetApp Console local deployment].
+* link:reference-ports-on-prem.html[Review network ports for NetApp Console local deployment].
+
+* link:concept-aiqum-migration.html[Plan your migration from Active IQ Unified Manager]. If you manage clusters with Active IQ Unified Manager, plan how to move cluster management to NetApp Console local deployment and review which settings you can carry forward. 
 
 == Automate storage operations with APIs and service accounts
 
@@ -49,7 +51,7 @@ NetApp Console local deployment scales administration by organizing resources in
 
 == Track and export administrative activity for compliance
 
-Every administrative action generates an audit record. Security and compliance teams can use these records to investigate incidents, show control effectiveness, and satisfy audit requirements. Export audit logs to your syslog server through a webhook for centralized monitoring, longer retention, and analysis. Because NetApp Console local deployment runs in your own environment, log data never leaves your infrastructure.
+Every administrative action generates an audit record. Security and compliance teams can use these records to investigate incidents, show control effectiveness, and satisfy audit requirements. Export audit logs through webhooks to applications configured to notify your team or start review workflows when recorded activity requires attention.
 
 * link:task-audit-console-activity.html[Audit NetApp Console local deployment activity].
 

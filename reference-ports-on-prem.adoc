@@ -2,10 +2,10 @@
 sidebar: sidebar
 permalink: reference-ports-on-prem.html
 keywords: networking, network requirements, ports, on-premises, TCP, UDP, firewall, connectivity requirements, Console local, Console local connectivity, netapp console local, inbound ports, OVA
-summary: The NetApp Console local deployment OVA manages its own internal firewall. If your environment enforces an external firewall policy on the VM, ensure the following inbound ports are reachable from your management hosts.
+summary: Review the inbound ports that NetApp Console local deployment allows or blocks and the outbound port required for NTP.
 ---
 
-= Inbound ports for NetApp Console local deployment
+= Network ports for NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -13,7 +13,41 @@ summary: The NetApp Console local deployment OVA manages its own internal firewa
 :imagesdir: ./media/
 
 [.lead]
-The NetApp Console local deployment OVA manages its own internal firewall. If your environment enforces an external firewall policy on the VM, ensure the following inbound ports are reachable from your management hosts.
+Review the ports that NetApp Console local deployment allows or blocks so you can configure network access before installation or upgrade.
+
+== Inbound access policy for NetApp Console local deployment
+
+Starting with release 5.1.0, Console local deployment permits inbound TCP traffic only on ports 443, 22, 6443, 10250, 9091, and 9100 after a fresh installation or upgrade. The Console local deployment VM firewall blocks all other inbound traffic. NetApp does not support exceptions to this allowlist.
+
+// Sources:
+// https://netapp.atlassian.net/wiki/spaces/UMF/pages/688325617/Ports+to+be+blocked+for+NetApp+Console+Local+-+November+2026+GA
+// https://netapp.atlassian.net/browse/BLUEXPDOC-1508
+//
+// SME REVIEW: Confirm the remaining customer-impact details:
+// 1. Does an upgrade warn customers about connections that the new policy will block?
+// 2. For customers currently using port 9083, is changing the URL to HTTPS on port 443 the only required migration step?
+
+=== Customer access ports
+
+A port allowed by the Console local deployment VM firewall is not automatically a customer firewall requirement. Allow TCP port 443 from networks that need access to the web interface. Allow TCP port 22 from authorized management hosts only when maintenance requires SSH access. If NetApp directs you to use the platform API, allow TCP port 6443 only from authorized management hosts.
+
+[cols="10,10,20,60",width=100%,options="header"]
+|===
+
+| Port
+| Protocol
+| Requirement
+| Purpose
+
+| 443 | TCP | Web interface | HTTPS access to the Console local deployment web interface
+| 22 | TCP | Maintenance | SSH access for authorized maintenance and diagnostics
+| 6443 | TCP | Optional management | Platform API access when directed by NetApp
+
+|===
+
+=== Ports reserved for NetApp Console local deployment operations
+
+You do not need to allow external access to ports 10250, 9091, or 9100. These ports support internal Console local deployment operations. Do not expose them through an external firewall unless NetApp directs you to.
 
 [cols="10,10,80",width=100%,options="header"]
 |===
@@ -22,15 +56,32 @@ The NetApp Console local deployment OVA manages its own internal firewall. If yo
 | Protocol
 | Purpose
 
-| 22 | TCP | SSH for remote maintenance and diagnostic shell access
-| 123 | UDP | NTP for time synchronization
-| 2379 | TCP | etcd client API for RKE2 control-plane etcd client traffic
-| 2380 | TCP | etcd peer port for etcd member-to-member replication
-| 6443 | TCP | Kubernetes API server for kubectl and RKE2 API access
-| 8472 | UDP | Canal/Flannel VXLAN overlay for pod-to-pod traffic between RKE2 nodes
-| 9091 | TCP | Calico Felix metrics endpoint for CNI health and metrics
-| 9100 | TCP | Prometheus node_exporter for host metrics scraping
-| 9345 | TCP | RKE2 supervisor and server registration endpoint
-| 10250 | TCP | Kubelet API for metrics-server and kube-apiserver to kubelet
+| 10250 | TCP | Platform node management
+| 9091 | TCP | Platform network health monitoring
+| 9100 | TCP | Platform host health monitoring
 
 |===
+
+== Required outbound port for NTP
+
+Allow the Console local deployment VM to reach your NTP servers over UDP port 123 for time synchronization.
+
+== Blocked inbound ports for NetApp Console local deployment
+
+Console local deployment blocks every inbound port that is not in the allowlist. An upgrade to release 5.1.0 applies this policy automatically.
+
+The blocked ports include the following unsecured ports:
+
+* 21 for FTP
+* 23 for Telnet
+* 80 for HTTP
+* 8000
+* 8080
+* 8088
+* 8888
+
+Console local deployment also blocks inbound access to TCP port 9083. Use HTTPS on TCP port 443 to access the web interface.
+
+Before you upgrade, identify integrations or management processes that use blocked ports and move them to approved secure ports.
+
+Review link:reference-local-known-limitations.html[known limitations for Console local deployment] before installation or upgrade.
