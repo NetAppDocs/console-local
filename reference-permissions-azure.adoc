@@ -13,9 +13,9 @@ summary: Review the Azure permissions that NetApp Console local deployment needs
 :imagesdir: ./media/
 
 [.lead]
-Grant the Azure permissions that the Console local deployment VM needs to manage Backup and Recovery resources in Blob Storage.
+Grant the Azure permissions that the NetApp Console local deployment VM needs to manage Backup and Recovery resources in Blob Storage.
 
-Assign the permissions to the Microsoft Entra service principal whose credentials you add to NetApp Console local deployment. The Console local deployment VM uses these credentials to make Azure API requests.
+Assign the permissions to the Microsoft Entra service principal whose credentials you add to Console local deployment. The Console local deployment VM uses these credentials to make Azure API requests.
 
 == Required Azure permissions for Backup and Recovery
 
@@ -81,7 +81,7 @@ Grant these additional permissions for advanced Backup and Recovery operations a
 * Microsoft.Network/virtualNetworks/join/action
 * Microsoft.Resources/deployments/delete
 
-== Azure permissions for Backup and Recovery legacy indexing
+== Azure permissions for legacy Backup and Recovery indexes
 
 Grant these permissions only if you enabled legacy indexing before indexing v2 in February 2025:
 
@@ -98,4 +98,4 @@ Grant these permissions only if you enabled legacy indexing before indexing v2 i
 
 For current destination requirements, refer to https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html[Set up backup destinations for NetApp Backup and Recovery^].
 
-After you configure the role, link:task-adding-azure-accounts.html[add the Azure credentials to NetApp Console local deployment].
+After you configure the role, link:task-adding-azure-accounts.html[add the Azure credentials to Console local deployment].

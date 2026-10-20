@@ -8,10 +8,10 @@
 
 . Select *Amazon Web Services* and the Console local deployment as the credential location.
 
-. Enter a credential name, access key, and secret access key.
+. Enter a credential name, access key ID, and secret access key.
 
 . Review the information and select *Add*.
 
 .Result
 
-NetApp Console stores the credentials. It does not display the secret access key after you add the credentials.
+Console local deployment stores the credentials. It does not display the secret access key after you add the credentials.
