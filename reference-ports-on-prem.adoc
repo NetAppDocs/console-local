@@ -17,7 +17,7 @@ Review the ports that NetApp Console local deployment allows or blocks so you ca
 
 == Inbound access policy for NetApp Console local deployment
 
-Beginning with release 5.1.0, fresh installations and upgrades of Console local deployment allow inbound TCP traffic only on ports 443, 22, 6443, 10250, 9091, and 9100. The appliance firewall blocks all other inbound traffic. NetApp does not support exceptions to this allowlist.
+Starting with release 5.1.0, Console local deployment permits inbound TCP traffic only on ports 443, 22, 6443, 10250, 9091, and 9100 after a fresh installation or upgrade. The Console local deployment VM firewall blocks all other inbound traffic. NetApp does not support exceptions to this allowlist.
 
 // Sources:
 // https://netapp.atlassian.net/wiki/spaces/UMF/pages/688325617/Ports+to+be+blocked+for+NetApp+Console+Local+-+November+2026+GA
@@ -29,7 +29,7 @@ Beginning with release 5.1.0, fresh installations and upgrades of Console local 
 
 === Customer access ports
 
-A port allowed by the appliance firewall is not automatically a customer firewall requirement. Allow TCP port 443 from networks that need access to the web interface. Allow TCP port 22 from authorized management hosts only when maintenance requires SSH access. If NetApp directs you to use the platform API, allow TCP port 6443 only from authorized management hosts.
+A port allowed by the Console local deployment VM firewall is not automatically a customer firewall requirement. Allow TCP port 443 from networks that need access to the web interface. Allow TCP port 22 from authorized management hosts only when maintenance requires SSH access. If NetApp directs you to use the platform API, allow TCP port 6443 only from authorized management hosts.
 
 [cols="10,10,20,60",width=100%,options="header"]
 |===
@@ -45,9 +45,9 @@ A port allowed by the appliance firewall is not automatically a customer firewal
 
 |===
 
-=== Appliance-reserved inbound ports
+=== Ports reserved for NetApp Console local deployment operations
 
-The appliance firewall permits the following ports for platform operations. Do not expose these ports through an external firewall unless NetApp directs you to.
+You do not need to allow external access to ports 10250, 9091, or 9100. These ports support internal Console local deployment operations. Do not expose them through an external firewall unless NetApp directs you to.
 
 [cols="10,10,80",width=100%,options="header"]
 |===
