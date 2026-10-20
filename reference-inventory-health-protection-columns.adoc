@@ -1,0 +1,193 @@
+---
+sidebar: sidebar
+permalink: reference-inventory-health-protection-columns.html
+keywords: inventory, health view, protection view, columns, SnapMirror, SMB security, NFS shares, column picker, netapp console local
+summary: "Reference for the object tabs and columns available in the Health and Protection inventory views in NetApp Console local deployment."
+---
+= Health and Protection inventory columns in NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Use this reference to review which object tabs are available in the *Health* and *Protection* inventory views, and which columns appear by default or are available through the column picker.
+
+Each tab's *Name* column (or *Mount path* on NFS Shares) is locked and always displayed. Other columns can be turned on or off using the column picker. Default columns appear out of the box; available columns are off by default but can be enabled.
+
+== Tab availability by view
+
+[cols="30,20,20",options="header"]
+|===
+| Object tab | Health | Protection
+
+| Systems
+| Enabled
+| Enabled
+
+| SVMs
+| Enabled
+| Enabled
+
+| Volumes
+| Enabled
+| Enabled
+
+| LUNs
+| Enabled
+| Greyed out
+
+| Nodes
+| Enabled
+| Greyed out
+
+| Local tiers
+| Enabled
+| Greyed out
+
+| SMB shares
+| Enabled
+| Greyed out
+
+| NFS Shares
+| Enabled
+| Greyed out
+
+| Interfaces
+| Enabled
+| Greyed out
+
+| Ports
+| Enabled
+| Greyed out
+
+| Qtrees
+| Greyed out
+| Greyed out
+
+| NVMe Namespaces
+| Greyed out
+| Greyed out
+|===
+
+A greyed-out tab is not part of that view's experience.
+
+== Health view columns
+
+[cols="20,45,35",options="header"]
+|===
+| Tab | Default columns | Available columns
+
+| Systems
+| Cluster state, failed disk count, broken shelf count, ports down, HA pairs degraded, active critical alerts, last successful poll
+| Node count, version, IP address
+
+| SVMs
+| SVM state, subtype, operational and administrative state, active critical alerts, system
+|
+
+| Volumes
+| Volume state, junction mounted, FlexGroup health, active critical alerts, storage VM, system
+|
+
+| LUNs
+| LUN state, mapping state, initiator count, active critical alerts, volume, storage VM, system
+| LUN path, node
+
+| Nodes
+| Node state, HA state, failed disks (owned), ports down, sensor alarms, active critical alerts, system
+| Serial number, OS version, model/family
+
+| Local tiers
+| Aggregate state, RAID group state, failed disks contributing, owner node, active critical alerts
+|
+
+| SMB shares
+| Share state, mount path active, parent volume state, active critical alerts, volume, storage VM, system
+| Path
+
+| NFS Shares
+| Share state, mount reachability, export policy, parent volume, storage VM, system, active critical alerts
+|
+
+| Interfaces
+| LIF state, location, home location, placement state, role, storage VM, system
+|
+
+| Ports
+| Type, FC WWPN, port status, role, system, node
+|
+|===
+
+NOTE: Health does not include Plex Resync state on Local tiers or a cluster serial number column on Systems. Use the Serial number column on the Nodes tab for hardware support identification. Health does not include SMB Security or NFS Security columns; those columns are available only in the Security view.
+
+== Protection view columns
+
+[cols="20,45,35",options="header"]
+|===
+| Tab | Default columns | Available columns
+
+| Systems
+| Relationship count, protection coverage %, worst relationship health, MetroCluster protected
+|
+
+| SVMs
+| SVM-DR protected, protected volume count, protection coverage %, system
+|
+
+| Volumes
+| Protected, SnapMirror state, lag time, destination volume, RPO compliant, storage VM, system
+| SnapMirror type
+|===
+
+The Volumes tab shows one row per volume. When a volume has multiple SnapMirror relationships, protection columns reflect the worst-case status across those relationships. Review individual relationship detail in System Manager.
+
+A volume is protected when it has a SnapMirror relationship, an enabled Snapshot copy schedule, or both.
+
+== SMB Security columns
+
+SMB Security columns are available only on the *Security* view, *SMB shares* tab:
+
+[cols="45,55",options="header"]
+|===
+| Default columns | Available columns
+
+| ACL count, security style, export policy, path, volume, storage VM, system
+| Home directory, encryption, access-based enumeration, oplock status
+|===
+
+ACL count reflects the number of access control entries configured on the share, with one row per SMB share. Review the full access control entry list, including user and group permissions, in System Manager.
+
+== NFS Shares columns by view
+
+[cols="25,25,50",options="header"]
+|===
+| View | NFS Shares tab | Notes
+
+| Capacity
+| Enabled
+| Mount path, parent volume, storage VM, system, export policy, share state, available data capacity, total data capacity. Available: mount reachability, junction path.
+
+| Security
+| Enabled
+| NFS Security columns: export rule index, client match, read-only/read-write access, access protocols, security style, UNIX permissions, export policy. Available: parent volume, storage VM, system.
+
+| Health
+| Enabled
+| Operational and reachability information only. See Health view columns.
+
+| Performance
+| Greyed out
+|
+
+| Protection
+| Greyed out
+|
+
+| All dimensions
+| Enabled
+| Shows the union of Capacity, Health, and Security columns for NFS Shares.
+|===
+
+NFS Security columns, such as export rule index and UNIX permissions, appear only on the Security view. The Health view for NFS Shares remains operational and reachability information only.
