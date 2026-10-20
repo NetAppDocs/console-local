@@ -2,7 +2,7 @@
 
 . Select *Administration > Credentials*.
 
-. Select *Organization credentials*.
+. Select *Cloud credentials*.
 
 . Select *Add Credentials*.
 

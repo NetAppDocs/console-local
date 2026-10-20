@@ -5,7 +5,7 @@ keywords: azure, permissions, custom role, service principal, blob storage, back
 summary: Review the Azure permissions that NetApp Console local deployment needs for NetApp Backup and Recovery.
 ---
 
-= Azure permissions for NetApp Console local deployment
+= Azure permissions for NetApp Backup and Recovery in NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font

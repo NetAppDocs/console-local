@@ -34,7 +34,7 @@ include::_include/provide-permissions-access-key.adoc[]
 
 == View stored AWS credentials
 
-. Select *Administration > Credentials > Organization credentials*.
+. Select *Administration > Credentials > Cloud credentials*.
 
 . Find the credential name in the list.
 
@@ -46,7 +46,7 @@ Manually rotate credentials when your business processes require it; Console loc
 
 .Steps
 
-. Select *Administration > Credentials > Organization credentials*.
+. Select *Administration > Credentials > Cloud credentials*.
 
 . For the AWS credentials, select the action menu and then select *Edit Credentials*.
 
@@ -60,7 +60,7 @@ Before you delete credentials, change any backup target that uses them to anothe
 
 .Steps
 
-. Select *Administration > Credentials > Organization credentials*.
+. Select *Administration > Credentials > Cloud credentials*.
 
 . For the AWS credentials, select the action menu and then select *Delete Credentials*.
 

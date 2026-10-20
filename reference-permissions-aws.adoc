@@ -5,7 +5,7 @@ keywords: aws, permissions, iam, amazon s3, backup and recovery, search and rest
 summary: Review the AWS permissions that NetApp Console local deployment needs for NetApp Backup and Recovery.
 ---
 
-= AWS permissions for NetApp Console local deployment
+= AWS permissions for NetApp Backup and Recovery in NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
