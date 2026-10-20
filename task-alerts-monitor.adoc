@@ -125,6 +125,26 @@ When an alert includes a recommended action or Fix It option, use it to move fro
 
 If the action resolves the issue, the alert no longer appears as active for that scope. If the alert remains active, review the alert details again and continue the investigation.
 
+== Apply bulk remediation to grouped alerts
+
+When multiple active alerts share the same alert rule, NetApp Console local deployment groups them so you can review and remediate them together instead of one at a time.
+
+.Steps
+
+. Select *Health > Alerts > Overview*.
+. From the scope selector, choose one of the following:
++
+* *All* (default) to see alerts across all fleets you have access to
+* A specific fleet to see alerts only for that fleet
+. In the grouped alerts view, select a group to see the alert rule, the number of matching alerts, and the available remediation options for that rule.
+. Select *View All* to review the individual alert instances included in the group.
+. Select the remediation option you want to apply to the group.
++
+If the remediation requires input (for example, a target size for *Resize volume*), enter the value once. The same input is applied to every alert you select.
+. Select the alerts you want to remediate, and then apply the remediation.
++
+Console local deployment executes the remediation against each selected alert and returns a result for each one. Review the results to confirm which alerts were resolved successfully.
+
 == Analyze an alert
 You can analyze an ONTAP alert in Workload Analyzer to understand what triggered it.
 
