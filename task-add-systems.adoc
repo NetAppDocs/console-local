@@ -38,3 +38,23 @@ If Active IQ Unified Manager manages the clusters you want to add, review migrat
 The storage system is added to the selected fleet. Console local deployment begins discovering and monitoring the system. Depending on the environment and network connectivity, it might take several minutes for the system to appear as fully managed.
 
 NOTE: You can also add a storage system from the *Administration > Identity and access* page by selecting *Add system* and providing the required system information.
+
+== Add MetroCluster systems
+
+// BLUEXPDOC-1446 - Backlog, no PRD yet. Based on 2 demo observations (2026-10-20), not a
+// confirmed design. Confirm with PM before treating as final: see open questions in
+// concept-ontap-metrocluster-fleet-support.adoc and /memories/repo/mcc-fleet-support.md.
+
+.Steps
+
+. Select *Storage > Management*.
+
+. From the Scope drop-down list, select the fleet to which you want to add the MetroCluster systems.
+
+. Select *Add system*, and add the primary system using the same connection details and steps described above.
+
+. Select *Add system* again, and add the secondary system to the same fleet as the primary system.
++
+Console local deployment detects the MetroCluster relationship between the two systems and displays the connection.
+
+NOTE: Creating or reconfiguring MetroCluster relationships, and switchover or takeover operations, are not supported from Console local deployment. link:concept-ontap-metrocluster-fleet-support.html[Learn about ONTAP MetroCluster support].
