@@ -78,6 +78,8 @@ sidebar:
           url: /reference-iam-storage-roles.html
         - title: Backup and Recovery roles
           url: /reference-iam-backup-rec-roles.html
+        - title: Label roles
+          url: /reference-iam-labels-roles.html
     - title: Configure Console integrations and services
       entries:
       - title: Integrate NetApp Console with Active Directory
@@ -226,6 +228,12 @@ sidebar:
         url: /task-manage-member-security.html
       - title: Activate the local admin account
         url: /task-iam-activate-local-admin-account.html
+    - title: Manage labels
+      entries:
+      - title: Learn about labels
+        url: /concept-labels.html
+      - title: Manage labels
+        url: /task-labels-manage.html
   - title: Reference
     entries:
     - title: NetApp Console local deployment API
