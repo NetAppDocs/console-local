@@ -126,6 +126,8 @@ sidebar:
       url: /task-provisioning-manual.html
     - title: Provision storage with AI assistance
       url: /task-provisioning-agentic.html
+    - title: Remove storage systems
+      url: /task-remove-systems.html
   - title: Monitor storage health
     entries:
     - title: Learn about monitoring storage health in NetApp Console

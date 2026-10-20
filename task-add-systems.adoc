@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: task-add-systems.html
-keywords: add storage systems, ONTAP, cluster, discover storage, fleet, storage discovery, centralized monitoring, storage management, netapp console local
-summary: "Add storage systems to NetApp Console local deployment."
+keywords: add storage systems, ONTAP, StorageGRID, E-Series, cluster, discover storage, fleet, storage discovery, centralized monitoring, storage management, netapp console local
+summary: "Add ONTAP, StorageGRID, and E-Series storage systems to NetApp Console local deployment."
 ---
 = Add storage systems to NetApp Console local deployment
 :hardbreaks:
@@ -12,8 +12,6 @@ summary: "Add storage systems to NetApp Console local deployment."
 :imagesdir: ./media/
 
 [.lead]
-// Source: NetApp Console Local — Adding Storage Systems (Confluence page 560148946)
-
 Add storage systems to NetApp Console local deployment to enable monitoring, inventory management, and administration of your storage infrastructure. After a storage system is added, Console local deployment discovers the system and begins collecting information that can be used for monitoring and management tasks.
 
 Before you begin, ensure that you have the required permissions to add storage systems and that the storage system is reachable from Console local deployment.
@@ -22,16 +20,31 @@ If Active IQ Unified Manager manages the clusters you want to add, review migrat
 
 //tsharp edited the first steps of this to be more specific. We can't assume they know where to go to add a system. Needs a team discussion to ensure our orientation steps are consistent across the docs.
 
+[NOTE]
+====
+You can also start this task from the *Console Assistant* panel. On the dashboard, select *Get started*, expand *Add system* under *Recommended actions*, and select *Add*. Because this entry point isn't already scoped to a fleet, the form also includes a *Fleet* field where you select the destination fleet.
+====
 
 .Steps
 
-. Select *Storage > Management*.
+. Select *Storage > Fleets*.
 
-. From the Scope drop-down list, select the fleet to which you want to add a storage system.
+. Select the fleet to which you want to add a storage system, and then select *Add system*.
 
-. Select *Add system*.
+. Select *Add new system*.
 
-. Enter the required storage system details, including connection information and credentials.
+. From the menu, select the type of storage system you want to add: *On-premises ONTAP*, *StorageGRID*, or *E-Series*.
+
+. Enter the required connection details for the system type you selected:
++
+* *On-premises ONTAP*: Cluster management IP address, user name, and password.
+* *StorageGRID*: Admin node FQDN or IP address, user name, and password.
+* *E-Series*: Controller management IP address, user name, and password.
+
+. Use the *Approve certificate* dialog box to approve the system certificate:
++
+* If the certificate is embedded, select *Continue without certificate*.
+* Otherwise, select *Upload* to upload a certificate.
 
 . (Optional) Apply one or more labels to the system to record business context, such as site or environment. For more information, see link:task-labels-manage.html[Manage labels].
 
@@ -60,3 +73,7 @@ NOTE: You can also add a storage system from the *Administration > Identity and 
 Console local deployment detects the MetroCluster relationship between the two systems and displays the connection.
 
 NOTE: Creating or reconfiguring MetroCluster relationships, and switchover or takeover operations, are not supported from Console local deployment. link:concept-ontap-metrocluster-fleet-support.html[Learn about ONTAP MetroCluster support].
+
+== Related information
+
+* link:task-remove-systems.html[Learn how to remove storage systems]

@@ -1,0 +1,47 @@
+---
+sidebar: sidebar
+permalink: task-remove-systems.html
+keywords: remove storage systems, delete storage systems, permanently delete, fleet, storage management, ONTAP, StorageGRID, E-Series, netapp console local
+summary: "Remove a storage system from a fleet, or permanently delete it from NetApp Console local deployment."
+---
+= Remove storage systems from NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Remove a storage system from a fleet when it no longer needs to be managed within that fleet's scope, or permanently delete a system from the organization when you no longer want NetApp Console local deployment to manage it at all.
+
+Before you begin, ensure that you have the required permissions: removing a system from a fleet requires delete permission on that fleet, and permanently deleting a system from the organization requires the Organization admin role.
+
+== Remove a system from a fleet
+
+.Steps
+
+. Select *Storage > Fleets > Systems*.
+
+. Use the *Fleet* filter to select the fleet that contains the system you want to remove.
+
+. Select the system, and then select the action menu (*⋮*) > *Remove from fleet*.
+
+. Confirm the removal.
++
+The system is removed from the selected fleet. If the system belongs to other fleets, it remains visible in those fleets, and the underlying storage system itself isn't affected. You can add the system back to the fleet later.
+
+== Permanently delete a system from the organization
+
+NOTE: This option is available only when the system belongs to a single fleet and you have the Organization admin role.
+
+.Steps
+
+. Follow the steps above to open the *Remove from fleet* dialog for the system.
+
+. Select *Confirm permanent delete from org*.
+
+. Select *Delete from organization*.
++
+The system is permanently removed from the fleet, the organization, and NetApp Console local deployment. This action can't be undone. To manage the system again, you must add it as a new system.
+
+* link:task-add-systems.html[Learn how to add storage systems]
