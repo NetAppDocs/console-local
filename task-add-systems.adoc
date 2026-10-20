@@ -18,6 +18,10 @@ Before you begin, ensure that you have the required permissions to add storage s
 
 //tsharp edited the first steps of this to be more specific. We can't assume they know where to go to add a system. Needs a team discussion to ensure our orientation steps are consistent across the docs.
 
+[NOTE]
+====
+You can also start this task from the *Console Assistant* panel. On the dashboard, select *Get started*, expand *Add system* under *Recommended actions*, and select *Add*. Because this entry point isn't already scoped to a fleet, the form also includes a *Fleet* field where you select the destination fleet.
+====
 
 .Steps
 
@@ -34,6 +38,11 @@ Before you begin, ensure that you have the required permissions to add storage s
 * *On-premises ONTAP*: Cluster management IP address, user name, and password.
 * *StorageGRID*: Admin node FQDN or IP address, user name, and password.
 * *E-Series*: Controller management IP address, user name, and password.
+
+. Use the *Approve certificate* dialog box to approve the system certificate:
++
+* If the certificate is embedded, select *Continue without certificate*.
+* Otherwise, select *Upload* to upload a certificate.
 
 . Review the information you entered and select *Add*.
 +

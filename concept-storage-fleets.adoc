@@ -43,7 +43,7 @@ TIP: Use folders to add another level of organization. For example, create a fol
 
 == How fleets connect to storage classes
 
-When you associate a storage class with a fleet, the Console local deployment applies the policies in that class to all storage provisioning within the fleet. Workloads provisioned inside the fleet automatically inherit the performance, capacity, and tiering rules defined in the storage class—without requiring administrators to select or verify policy settings at provisioning time. This makes fleets the primary way to enforce consistent storage behavior across clusters that serve a common purpose.
+When you associate a storage class with a fleet, the Console local deployment applies the policies in that class to all storage provisioning within the fleet. Workloads provisioned inside the fleet automatically inherit the performance, capacity, and tiering rules defined in the storage class—without requiring administrators to select or verify policy settings at provisioning time. This makes fleets the primary way to enforce consistent storage behavior across storage systems that serve a common purpose.
 
 == How folders and fleets support access control and visibility
 
