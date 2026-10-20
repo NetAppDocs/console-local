@@ -232,6 +232,8 @@ sidebar:
       url: /reference-cluster-compliance-categories.html
     - title: Storage VM security compliance categories
       url: /reference-svm-compliance-categories.html
+    - title: Health and Protection inventory columns
+      url: /reference-inventory-health-protection-columns.html
   - title: Knowledge and support
     entries:
     - title: Get help
