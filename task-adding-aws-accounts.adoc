@@ -25,11 +25,11 @@ Create an IAM user and access key with the required permissions so Console local
 
 . Create an IAM user. Refer to https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html[Create an IAM user in your AWS account^].
 
-. Create a customer-managed IAM policy that contains the link:reference-permissions-aws.html[AWS permissions for NetApp Backup and Recovery].
+. Create the customer-managed link:reference-permissions-aws.html[AWS IAM policies for NetApp Console local deployment] for your AWS region.
 +
 Refer to https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html[Create IAM policies^].
 
-. Attach the customer-managed policy to the IAM user. Refer to https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html[Add IAM identity permissions^].
+. Attach each customer-managed policy to the IAM user. Refer to https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html[Add IAM identity permissions^].
 
 . Create an access key for the IAM user. Refer to https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys-admin-managed.html[Manage IAM user access keys^].
 

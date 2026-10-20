@@ -194,7 +194,7 @@ sidebar:
         entries:
         - title: Learn about AWS credentials
           url: /concept-accounts-aws.html
-        - title: AWS permissions for Backup and Recovery
+        - title: AWS IAM policies and permissions
           url: /reference-permissions-aws.html
         - title: Manage AWS credentials
           url: /task-adding-aws-accounts.html
@@ -202,7 +202,7 @@ sidebar:
         entries:
         - title: Learn about Azure credentials
           url: /concept-accounts-azure.html
-        - title: Azure permissions for Backup and Recovery
+        - title: Azure custom role and permissions
           url: /reference-permissions-azure.html
         - title: Manage Azure credentials
           url: /task-adding-azure-accounts.html

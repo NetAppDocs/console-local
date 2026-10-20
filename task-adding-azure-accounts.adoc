@@ -27,7 +27,7 @@ Create and authorize a Microsoft Entra service principal so Console local deploy
 
 . Record the application (client) ID and directory (tenant) ID.
 
-. Create a custom Azure role that contains the link:reference-permissions-azure.html[Azure permissions for NetApp Backup and Recovery].
+. Create the link:reference-permissions-azure.html[Azure custom role for NetApp Console local deployment].
 +
 Refer to https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles-portal[Create or update Azure custom roles^].
 
