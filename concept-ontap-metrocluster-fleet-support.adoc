@@ -1,0 +1,61 @@
+---
+sidebar: sidebar
+permalink: concept-ontap-metrocluster-fleet-support.html
+keywords: metrocluster, mcc, protection relationships, snapmirror, disaster recovery, ontap, netapp console local
+summary: "Learn how NetApp Console local deployment discovers ONTAP MetroCluster (MCC) systems and shows protection relationship health alongside the rest of your fleet."
+---
+= Learn about ONTAP MetroCluster support in NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+NetApp Console local deployment discovers ONTAP MetroCluster (MCC) systems and shows their protection relationship health alongside the rest of your fleet, so you don't need a separate tool to track MCC status.
+
+// BLUEXPDOC-1446 - Backlog, no PRD yet. Full GA scope (minimal, per Jira): (1) discover/onboard
+// primary+secondary MCC nodes, (2) MCC relationship health on the Systems page, (3) differentiate
+// protection relationship types in UI/tables. OUT of scope: creating/reconfiguring MCC
+// relationships, switchover/takeover workflows. Confirm scope and UX before expanding this page.
+// See /memories/repo/mcc-fleet-support.md for full context.
+//
+// OPEN QUESTIONS FOR PM REVIEW:
+// 1. Add flow: is the secondary-system/peer-site prompt blocking at add time, or can it be
+//    deferred? What does "peer site" mean as distinct from "secondary system"?
+// 2. Is placing the primary and secondary systems in the same fleet a required, designed step?
+//    Observed twice in demos: placing both in the same fleet causes Console to auto-detect and
+//    display the MetroCluster connection, with no separate manual step. Is this confirmed,
+//    designed behavior, or coincidental to how demo data happens to be set up?
+// 3. Does the MetroCluster relationship connection display in Table view as well as Canvas view?
+// 4. Are the relationship-type labels below (MetroCluster, SnapMirror asynchronous replication,
+//    SnapMirror Active Sync) the actual terms used in the Console UI?
+// 5. Confirm "Systems page" referenced in the Jira ticket - is this the Fleets/Inventory view, or
+//    a page not yet built?
+
+Use MetroCluster support in Console local deployment to:
+
+* Discover and add both the primary and secondary systems in a MetroCluster configuration.
+* View MetroCluster relationship health alongside other protection relationships in your fleet.
+* Distinguish MetroCluster relationships from other ONTAP protection relationship types, such as SnapMirror asynchronous replication and SnapMirror Active Sync.
+
+NOTE: Creating or reconfiguring MetroCluster relationships, and switchover or takeover operations, are not supported from Console local deployment.
+
+== Detect MetroCluster relationships
+
+// UNCONFIRMED (observed in 2 demos, 2026-10-20): flag to PM - is this the designed/official
+// behavior, or an artifact of demo data setup? See open question 2 above.
+
+When you add the primary and secondary systems of a MetroCluster configuration to the same fleet, Console local deployment automatically detects the relationship between them and displays the connection. You don't need to manually create or declare the relationship.
+
+== Protection relationship types
+
+ONTAP supports several types of protection relationships between systems. Console local deployment differentiates between them so you can identify which type of protection applies to a given relationship:
+
+* *MetroCluster*: A synchronous, bidirectional protection relationship between two ONTAP clusters, typically used for continuous availability.
+* *SnapMirror asynchronous replication*: A scheduled, one-way replication relationship between a source and destination volume.
+* *SnapMirror Active Sync*: A synchronous replication relationship that supports automatic failover for business-critical workloads.
+
+.Related information
+
+* link:task-add-systems.html[Add storage systems to NetApp Console local deployment]
