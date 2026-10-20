@@ -24,6 +24,8 @@ sidebar:
     entries:
     - title: Learn about NetApp Console
       url: /concept-netapp-console-local.html
+    - title: Learn about migrating from Active IQ Unified Manager
+      url: /concept-aiqum-migration.html
     - title: Learn about identity and access management
       url: /concept-identity-and-access-management.html
     - title: Learn about fleet management
@@ -36,12 +38,14 @@ sidebar:
       url: /concept-data-services.html
   - title: Install and set up
     entries:
-    - title: Quick start for setting up NetApp Console
+    - title: Quick start for NetApp Console local deployment setup
       url: /task-quick-start-console-setup.html
     - title: Install NetApp Console local deployment
       entries:
       - title: Install NetApp Console
-        url: /task-install-agent-on-prem-ova.html
+        url: /task-install-console-local-ova.html
+      - title: Network ports for NetApp Console local deployment
+        url: /reference-ports-on-prem.html
     - title: Plan your Console organization
       entries:
       - title: Get started with identity and access
@@ -56,6 +60,8 @@ sidebar:
         url: /task-iam-manage-folders-fleets.html
       - title: Add storage systems to NetApp Console
         url: /task-add-systems.html
+      - title: Migrate AIQUM-managed storage systems
+        url: /task-aiqum-migrate-console.html
       - title: Associate resources to folders and fleets
         url: /task-iam-manage-resources.html
       - title: Add members and assign initial roles
@@ -82,6 +88,8 @@ sidebar:
         url: /task-llm-troubleshoot-integration.html
       - title: Configure notification delivery
         url: /task-console-configure-notifications-delivery.html
+      - title: Configure a proxy server for NetApp Console local deployment
+        url: /task-proxy-configure.html
       - title: Install a CA-signed HTTPS certificate
         url: /task-install-ca-cert.html
   - title: Use NetApp Console
@@ -180,6 +188,24 @@ sidebar:
       entries:
       - title: Maintain the NetApp Console VM
         url: /task-console-local-vm-config.html
+    - title: Manage cloud provider credentials
+      entries:
+      - title: AWS
+        entries:
+        - title: Learn about AWS credentials
+          url: /concept-accounts-aws.html
+        - title: Manage AWS credentials
+          url: /task-adding-aws-accounts.html
+        - title: AWS permissions
+          url: /reference-permissions-aws.html
+      - title: Azure
+        entries:
+        - title: Learn about Azure credentials
+          url: /concept-accounts-azure.html
+        - title: Manage Azure credentials
+          url: /task-adding-azure-accounts.html
+        - title: Azure permissions
+          url: /reference-permissions-azure.html
     - title: Manage users and access
       entries:
       - title: Manage member access (member-centric)

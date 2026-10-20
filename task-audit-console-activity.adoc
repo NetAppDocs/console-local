@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar
 permalink: task-audit-console-activity.html
-keywords: administer, monitor, audit logs, audit activity, CSV, export audit logs, webhook, webhook destination, deactivate destination, auditing agents
+keywords: administer, monitor, audit logs, audit activity, CSV, export audit logs, webhook, webhook destination, deactivate destination
 summary: "Review user activity in NetApp Console local deployment, download audit logs, and manage webhook destinations for exporting audit logs to external applications."
 ---
 

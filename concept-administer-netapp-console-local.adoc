@@ -31,7 +31,7 @@ link:task-manage-licenses.html[Manage licenses in NetApp Console local deploymen
 
 == Maintain and troubleshoot the Console local deployment VM
 
-Maintain the VM that hosts Console local deployment, review network and system settings, access diagnostic tools, and troubleshoot issues when the service or agent does not behave as expected.
+Maintain the VM that hosts Console local deployment, review network and system settings, access diagnostic tools, and troubleshoot issues when the Console local deployment does not behave as expected.
 
 link:task-console-local-vm-config.html[Maintain your vCenter or ESXi host for Console local deployment].
 

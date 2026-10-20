@@ -1,0 +1,87 @@
+---
+sidebar: sidebar
+permalink: task-proxy-configure.html
+keywords: proxy, proxy server, proxy, internet, HTTP, http, https, console local, local deployment, transparent proxy, explicit proxy, proxy certificate
+summary: Configure an explicit or transparent proxy server for NetApp Console local deployment to route outbound internet traffic through a proxy.
+---
+
+= Configure NetApp Console local deployment to use a proxy server
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Configure an explicit or transparent proxy server for NetApp Console local deployment when network policies require outbound internet traffic to pass through a proxy. 
+
+
+== Supported proxyconfigurations
+
+Confirm your proxy type, protocol, and hosting location are supported to plan outbound connectivity for Console local deployment.
+
+* Transparent proxy servers
+* Explicit proxy servers
+* HTTP and HTTPS. 
+* The proxy server can reside in the cloud or in your network.
+
+
+
+== Enable an explicit proxy for NetApp Console local deployment
+
+Route Console local deployment outbound internet traffic through your organization's proxy to meet network policies that require proxied access.
+
+
+.Steps
+
+. Select *Administration > Console*.
+
+. On the *System configurations* page, select *Edit* from the *Proxy* tile.
+
+
+. Select a proxy type. You can choose from explicit or transparent. The type you choose determines the subsequent configuration steps.
+
+. If you selected explicit proxy as the proxy type:
+
+.. Select *Enable Proxy*.
+.. Specify the HTTP proxy server and port.
+.. Upload a certificate file in PEM format, if required by the proxy server.
+.. Specify a user name and password if the server requires basic authentication.
+
++
+Note the following:
++
+* The user can be a local user or domain user.
+* For a domain user, you must enter the ASCII code for the \ as follows: domain-name%92user-name
++
+For example: netapp%92proxy
+* The Console doesn't support passwords that include the @ character.
+
+. If you selected transparent proxy as the proxy type:
+
+.. Upload a certificate file in PEM format for the transparent proxy server.
+
+. Select *Save*.
+
+
+
+
+
+=== Update the proxy server used for Console local deployment
+
+Maintain Console local deployment internet access and AutoSupport delivery when proxy settings change by updating the configuration to match your network.
+
+If the proxy configuration for your network changes, your Console local deployment might lose access to the internet and fail to send AutoSupport messages. For example, if someone changes the password for the proxy server or updates the certificate.
+
+.Steps
+
+. Select *Administration > Console*.
+
+. On the *System configurations* page, select *Edit* from the *Proxy* tile.
+. Update the proxy type, server address, port, or authentication details as needed.
+. Select *Save* to apply the changes.
+
+
+
+
+

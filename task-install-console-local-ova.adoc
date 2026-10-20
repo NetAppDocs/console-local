@@ -1,0 +1,104 @@
+---
+sidebar: sidebar
+permalink: task-install-console-local-ova.html
+keywords: install, on-premises installation, vCenter, ESXi, VMware, OVA, NetApp Console local deployment
+summary: Install NetApp Console local deployment in VMware vCenter by deploying the OVA from a local system or content library.
+---
+
+= Install NetApp Console local deployment from an OVA in VMware vCenter
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Deploy NetApp Console local deployment in VMware vCenter to keep storage-management operations within your organization's infrastructure.
+
+Download the OVA or copy its URL from the NetApp Support Site.
+
+== Prepare to install NetApp Console local deployment
+
+Before installation, confirm that the VM host meets the requirements and that NetApp Console local deployment can access required networks. To use NetApp data services such as NetApp Backup and Recovery, create cloud provider credentials for NetApp Console local deployment.
+
+=== Review VMware host requirements for NetApp Console local deployment
+
+Confirm that the host meets the requirements before you deploy NetApp Console local deployment.
+
+include::_include/os-reqs.adoc[tag=vmhost]
+
+=== Set up network access for NetApp Console local deployment
+
+Confirm that your network does not use the address ranges reserved for internal communication.
+
+include::_include/os-reqs.adoc[tag=ip-range-conflict]
+
+If your environment enforces an external firewall policy on the VM, review link:reference-ports-on-prem.html[network ports for NetApp Console local deployment].
+
+== Install NetApp Console local deployment in VMware vCenter
+
+Deploy the preconfigured OVA in your VMware vCenter environment.
+
+=== Download the NetApp Console local deployment OVA
+
+. Download the Console local deployment software from the https://mysupport.netapp.com/site/products/all/details/ncl/downloads-tab[NetApp Support Site^].
+
+=== Deploy NetApp Console local deployment in VMware vCenter
+
+Log in to VMware vCenter to deploy NetApp Console local deployment.
+
+.Steps
+
+. Upload the self-signed certificate to your trusted certificates if your environment requires it. You can replace this certificate after installation.
+
+. Deploy the OVA from a local system or content library.
++
+[cols="1,3",options="header"]
+|===
+| Source
+| Steps
+
+| Local system
+a| . Right-click and select *Deploy OVF template...*.
+. Enter the OVA URL or browse to its location, and then select *Next*.
+
+| Content library
+a| . Go to your content library and select the Console OVA.
+. Select *Actions > New VM from this template*.
+|===
+
+. Complete the Deploy OVF Template wizard.
+
+. Select a name and folder for the VM, and then select *Next*.
+. Select a compute resource, and then select *Next*.
+. Review the template details, and then select *Next*.
+. Accept the license agreement, and then select *Next*.
+. Choose an explicit proxy, transparent proxy, or no proxy.
+. Select a datastore that meets the host requirements, and then select *Next*.
+. Select an IPv4 network with outbound access to the required endpoints, and then select *Next*.
+
+. In the *Customize template* window, complete the following fields:
++
+* *Virtual Machine Configuration*
++
+** *Maintenance password*: Set the password for the `maint` user who can access the NetApp Console local deployment maintenance console.
+** *NTP servers*: Specify one or more NTP servers for time synchronization.
+** *Hostname*: Enter the VM hostname without the search domain. For example, enter `console10` for the FQDN `console10.searchdomain.company.com`.
+** *Primary DNS*: Specify the primary DNS server for name resolution.
+** *Secondary DNS*: Specify the secondary DNS server for name resolution.
+** *Search domains*: Specify the search domain used to resolve the hostname. For example, enter `searchdomain.company.com` for the FQDN `console10.searchdomain.company.com`.
+** *IPv4 address*: Enter the IP address mapped to the hostname.
+** *IPv4 subnet mask*: Enter the subnet mask for the IPv4 address.
+** *IPv4 gateway address*: Enter the gateway for the IPv4 address.
+
+. Select *Next*.
+
+. Review the *Ready to complete* page, and then select *Finish*.
++
+The vSphere task bar displays the deployment progress.
+
+. Power on the VM.
+
+== Secure NetApp Console local deployment with a CA-signed certificate
+
+To secure communication with your own TLS certificate, follow the instructions in the https://kb.netapp.com/Cloud/ncds/ncld/ncld_kbs/How_to_Install_a_Commercial_TLS_Certificate_in_NetApp_Console_local_deployment[NetApp Support Site Knowledge Base article^].

@@ -16,6 +16,8 @@ Add storage systems to NetApp Console local deployment to enable monitoring, inv
 
 Before you begin, ensure that you have the required permissions to add storage systems and that the storage system is reachable from Console local deployment.
 
+If Active IQ Unified Manager manages the clusters you want to add, review migration readiness and supported settings before adding them. link:concept-aiqum-migration.html[Learn about migrating from Active IQ Unified Manager] and link:task-aiqum-migrate-console.html[migrate AIQUM-managed clusters].
+
 //tsharp edited the first steps of this to be more specific. We can't assume they know where to go to add a system. Needs a team discussion to ensure our orientation steps are consistent across the docs.
 
 [NOTE]
