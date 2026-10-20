@@ -76,6 +76,7 @@ After you create a webhook, users with the Storage admin role can assign it to s
 
 NOTE: Console local deployment does not enforce access control on webhook endpoints. Any user or system that can reach the endpoint URL receives the alert data. Ensure that access to the receiving application is restricted to authorized users through that application's own access controls.
 
+Webhook credentials, such as authentication headers and tokens, are stored in Console local deployment's secrets vault. Only users with the Super admin or Organization admin role can view credential values; other roles see only the webhook name, endpoint, and delivery status. Rotating a webhook credential is a manual, admin-initiated action—Console local deployment doesn't rotate credentials automatically.
 
 .Before you begin
 
@@ -99,3 +100,5 @@ Use JSON for general-purpose webhooks and custom REST endpoints. Use OTEL for ob
 . After the test succeeds, select *Save* to create the webhook.
 +
 After you save the webhook, it is available for users to select where webhooks are supported, such as Alert delivery options. link:task-alert-rules-manage.html[Learn how to create alert rules and assign webhooks for alert delivery.]
+
+Each configured webhook shows its last successful delivery time, its last failure with an error summary, and its delivery success rate over the trailing 24 hours, so you can confirm a webhook is working without leaving the Configuration page.
