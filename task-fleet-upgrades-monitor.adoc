@@ -22,9 +22,10 @@ Use the upgrades dashboard for a daily-triage view of your fleet's upgrade postu
 
 .Steps
 
+. Select *Storage > Fleets*.
 . Select *Upgrades > Dashboard*.
 . From the *Fleet* scope selector, choose *All fleets* or a specific fleet.
-. Review the *Readiness*, *Vulnerabilities*, and *Upgrade status* cards for a summary of systems ready to upgrade, blocked systems, open CVEs, and upgrades in progress or paused.
+. Review the *Readiness*, *Vulnerabilities*, and *Upgrades in progress* cards for a summary of systems ready to upgrade, blocked systems, open CVEs, and upgrades in progress or paused.
 . Review the per-fleet summary cards for the ready-for-upgrade ratio, critical vulnerability count, and in-progress upgrade count for each fleet.
 . Review the *Vulnerabilities* section for a fleet-wide summary of open CVEs, affected fleets and systems, and severity breakdown.
 . Review the ONTAP version distribution and hardware distribution charts to see how versions and hardware models are distributed across your fleet.
@@ -36,6 +37,7 @@ Use the Readiness tab to see which systems are ready to upgrade and which are bl
 
 .Steps
 
+. Select *Storage > Fleets*.
 . Select *Upgrades > ONTAP Inventory*.
 . From the *Fleet* scope selector, choose *All fleets* or a specific fleet.
 . Select the *Readiness* tab.
@@ -51,6 +53,7 @@ Select a system name from the Readiness table to review its upgrade readiness, v
 
 .Steps
 
+. Select *Storage > Fleets*.
 . Select *Upgrades > ONTAP Inventory*.
 . Select the *Readiness* tab.
 . Select the name of the system you want to review.
@@ -64,6 +67,7 @@ Upgrade a single system directly from the Readiness tab.
 
 .Steps
 
+. Select *Storage > Fleets*.
 . Select *Upgrades > ONTAP Inventory*.
 . Select the *Readiness* tab.
 . For the system you want to upgrade, select the *Target version* you want to use. The recommended version is selected by default.
@@ -92,6 +96,7 @@ Use the Upgrade in progress tab to track the status of upgrades that are current
 
 .Steps
 
+. Select *Storage > Fleets*.
 . Select *Upgrades > ONTAP Inventory*.
 . Select the *Upgrade in progress* tab.
 . Under *Group by*, choose *Systems* to see progress per system, or *Upgrade name* to see progress grouped by upgrade plan.
@@ -104,6 +109,7 @@ Use the Upgrade history tab to review the outcome of completed and failed upgrad
 
 .Steps
 
+. Select *Storage > Fleets*.
 . Select *Upgrades > ONTAP Inventory*.
 . Select the *Upgrade history* tab.
 . Review the *Status* column for each system's upgrade outcome.
