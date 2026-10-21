@@ -1,0 +1,115 @@
+---
+sidebar: sidebar
+permalink: task-upgrade-console-local.html
+keywords: NetApp Console local deployment upgrade, ISO upgrade, vCenter, vSphere, VM maintenance console, quiesced snapshot
+summary: Upgrade NetApp Console local deployment by mounting an ISO to the VM and using the maintenance console.
+---
+
+= Upgrade NetApp Console local deployment with an ISO
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Apply a new NetApp Console local deployment release with an ISO and preserve a VM snapshot in case you need to recover.
+
+The upgrade ISO updates the VM operating system and Console local deployment software together.
+
+You can't access the Console local deployment web interface during the upgrade. The VM might restart automatically.
+
+== Plan for your NetApp Console local deployment upgrade
+
+Review the supported upgrade path, known limitations, and access requirements so you can avoid a preventable upgrade interruption.
+
+[WARNING]
+====
+An upgrade to release 5.1.0 or later automatically blocks inbound ports outside the approved allowlist, including TCP port 9083. Before you upgrade, identify integrations and management processes that use blocked ports. Move web access to HTTPS on TCP port 443 and move other dependencies to supported ports. NetApp does not support exceptions to the allowlist.
+
+Review link:reference-ports-on-prem.html[network ports for NetApp Console local deployment].
+====
+
+* Confirm that your current release is one of the two preceding minor versions (N-2).
+* Review link:reference-local-known-limitations.html[known limitations for Console local deployment].
+* Confirm that no NetApp Backup and Recovery operations are in progress.
+* Ensure that you have vCenter permissions to upload an ISO, create a VM snapshot, edit VM settings, and access the VM web console.
+* Obtain the `maint` user password.
++
+NOTE: You set the maintenance password when you deployed the OVA. link:task-install-console-local-ova.html[Learn about NetApp Console local deployment in VMware vCenter].
+
+== Download the NetApp Console local deployment upgrade ISO
+
+Download the correct ISO for your supported upgrade path so the maintenance console can verify and apply the new release.
+
+.Steps
+
+. Download the Console local deployment ISO from the https://mysupport.netapp.com/site/products/all/details/cloud-manager/downloads-tab[NetApp Support Site^].
+
+== Create a snapshot of the NetApp Console local deployment VM
+
+Create a quiesced VM snapshot so you have a known recovery point if the upgrade fails.
+
+.Steps
+
+. In the vSphere Client, select the Console local deployment VM.
+
+. Open the snapshot action and select *Take Snapshot*.
+
+. Enter a name and description that identify the snapshot as the pre-upgrade recovery point.
+
+. Enable guest file-system quiescing if VMware Tools and your environment support it.
+
+. Create the snapshot and confirm that it appears in the VM snapshot list.
+
+== Upgrade NetApp Console local deployment from the VM maintenance console
+
+Apply the verified ISO from the VM maintenance console so Console local deployment returns online with the new release.
+
+.Steps
+
+. Upload the upgrade ISO to a vCenter content library or datastore that the Console local deployment VM can access.
+
+. Confirm that the VM web console displays *NetApp Console Local is Ready*.
+
+. In the vSphere Client, select the Console local deployment VM.
+
+. Mount the ISO:
++
+.. Right-click the VM and select *Edit Settings*.
+.. Select the CD/DVD drive and choose the applicable content library or datastore ISO option.
+.. Browse to and select the upgrade ISO.
+.. Enable *Connected* and select *OK*.
+
+. Select *Launch Web Console*.
+
+. Log in with the `maint` user name and maintenance password.
+
+. Enter `1` to open the *System Configuration* menu.
+
+. Enter `3` to select *Upgrade*.
+
+. Confirm that you mounted the correct ISO, and follow the on-screen prompts to start the upgrade.
++
+The maintenance console verifies the ISO before it applies the upgrade. If verification fails, confirm that the virtual CD/DVD drive contains a valid upgrade ISO.
+
+. Wait for the maintenance console to report a successful upgrade.
+
+. Verify the upgrade:
++
+.. In the vSphere Client, confirm that the VM power state is *On*.
+.. Open the VM web console and confirm that it displays *NetApp Console Local is Ready*.
+.. Confirm that you can access the Console local deployment web interface.
+.. Confirm that your integrations and management processes work through approved ports.
+
+. Unmount the upgrade ISO:
++
+.. Right-click the VM and select *Edit Settings*.
+.. Select the CD/DVD drive and disconnect the ISO or select *Client Device*.
+.. Select *OK*.
+
+// SME REVIEW: Confirm where customers can verify the installed Console local deployment version after the upgrade.
+
+.Result
+
+NetApp Console local deployment upgrades to the new release. Keep the pre-upgrade snapshot until you confirm that Console local deployment operates correctly. Then remove the snapshot according to your organization's retention policy.

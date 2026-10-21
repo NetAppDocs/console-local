@@ -202,6 +202,8 @@ sidebar:
       url: /task-manage-licenses.html
     - title: Maintain NetApp Console
       entries:
+      - title: Upgrade NetApp Console local deployment
+        url: /task-upgrade-console-local.html
       - title: Maintain the NetApp Console VM
         url: /task-console-local-vm-config.html
     - title: Manage cloud provider credentials
