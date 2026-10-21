@@ -25,6 +25,34 @@ You can now move cluster management from Active IQ Unified Manager (AIQUM) to Ne
 
 You can now review storage-changing requests initiated through the Console assistant in the Audit page. Identify who initiated each request, review its overall status and resource-level results, and download the audit records as a CSV file. Your role must allow you to view the Audit page. https://docs.netapp.com/us-en/console-local/task-audit-console-assistant-actions.html[Learn about Console assistant audits^].
 
+=== View events alongside alerts
+
+You can now view a live feed of operational events—discrete, point-in-time occurrences such as automatic volume resizing or Autonomous Engine actions—from the Events tab on the Alerts Overview page. Events are retained for a rolling 3-day window and are shown separately from stateful alerts. https://docs.netapp.com/us-en/console-local/task-console-events-monitor.html[Learn about viewing events^] and https://docs.netapp.com/us-en/console-local/concept-console-alerts.html[Learn about alerts and events^].
+
+=== Route notifications for alerts, events, or both
+
+You can now create notification rules that match on alerts, events, or both, with conditions scoped to fleets, systems, or storage classes. This lets you route operational events—such as job completions—through the same notification channels you already use for alerts. https://docs.netapp.com/us-en/console-local/task-alert-rules-manage.html[Learn about configuring notification rules^].
+
+=== Monitor protection and health across your fleet inventory
+
+NetApp Console local deployment fleet inventory now includes Protection and Health views alongside the existing Capacity, Performance, and Security views. Review fleet-wide SnapMirror protection coverage and replication health, and monitor hardware and operational health across systems, SVMs, volumes, and more. https://docs.netapp.com/us-en/console-local/concept-monitor-fleets-inventory.html[Learn about monitoring fleets using inventory^].
+
+=== Tag and organize storage with labels
+
+You can now create a label catalog and organization-wide labeling rules, and apply labels manually to systems, SVMs, volumes, and LUNs during discovery or provisioning. Use the Label admin and Label user roles to control who can manage the catalog versus who can apply labels to storage. https://docs.netapp.com/us-en/console-local/concept-labels.html[Learn about labels^].
+
+=== Get system recommendations when provisioning storage
+
+When provisioning a volume or LUN with a storage class selected, you can now choose from top recommended systems ranked by how well they match the storage class policies, or view all suitable systems that meet capacity requirements. Volume and LUN creation now runs as a background job, with notifications when the job starts, completes, or fails. https://docs.netapp.com/us-en/console-local/task-provisioning-manual.html[Learn about provisioning storage^].
+
+=== Add StorageGRID and E-Series systems
+
+You can now add StorageGRID and E-Series systems to NetApp Console local deployment, in addition to on-premises ONTAP clusters, using the same guided add-system flow. https://docs.netapp.com/us-en/console-local/task-add-systems.html[Learn about adding systems^].
+
+=== Group and bulk-remediate alerts
+
+You can now review alerts grouped by alert rule from the Remediable alerts tab, and apply a single remediation action or dismissal across the entire group instead of handling each alert individually. https://docs.netapp.com/us-en/console-local/reference-alert-remediation.html[Learn about alert remediation actions^].
+
 === Configure AutoSupport message delivery
 
 You can now enable AutoSupport to automatically send storage system logs and alerts to NetApp Support from NetApp Console local deployment. Choose a day and time for messages, and update the schedule when needed. https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html[Learn about AutoSupport configuration^].
