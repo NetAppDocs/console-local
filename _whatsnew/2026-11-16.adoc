@@ -53,6 +53,14 @@ You can now add StorageGRID and E-Series systems to NetApp Console local deploym
 
 You can now review alerts grouped by alert rule from the Remediable alerts tab, and apply a single remediation action or dismissal across the entire group instead of handling each alert individually. https://docs.netapp.com/us-en/console-local/reference-alert-remediation.html[Learn about alert remediation actions^].
 
+=== Plan and monitor ONTAP system upgrades
+
+You can now view fleet-wide upgrade readiness, CVE exposure, and ONTAP version distribution from the Upgrades dashboard, and plan single-system upgrades with automated prechecks and postchecks. Track in-progress upgrades and review upgrade history across your fleet. https://docs.netapp.com/us-en/console-local/concept-ontap-fleet-upgrades.html[Learn about ONTAP fleet upgrades^] and https://docs.netapp.com/us-en/console-local/task-fleet-upgrades-monitor.html[Learn about monitoring upgrades^].
+
+=== Monitor MetroCluster fleet relationships
+
+NetApp Console local deployment now discovers and monitors ONTAP MetroCluster protection relationships alongside other protection relationship types, so you can track MetroCluster health from the same unified fleet view. https://docs.netapp.com/us-en/console-local/concept-ontap-metrocluster-fleet-support.html[Learn about MetroCluster fleet support^].
+
 === Configure AutoSupport message delivery
 
 You can now enable AutoSupport to automatically send storage system logs and alerts to NetApp Support from NetApp Console local deployment. Choose a day and time for messages, and update the schedule when needed. https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html[Learn about AutoSupport configuration^].
