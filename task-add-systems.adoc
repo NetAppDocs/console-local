@@ -62,9 +62,9 @@ NOTE: You can also add a storage system from the *Administration > Identity and 
 
 .Steps
 
-. Select *Storage > Management*.
+. Select *Storage > Fleets*.
 
-. From the Scope drop-down list, select the fleet to which you want to add the MetroCluster systems.
+. Select the fleet to which you want to add the MetroCluster system.
 
 . Select *Add system*, and add the primary system using the same connection details and steps described above.
 

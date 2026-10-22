@@ -15,7 +15,7 @@ summary: "Use inventory to monitor fleet health and investigate storage resource
 [.lead]
 In NetApp Console local deployment, use inventory to monitor fleet health and investigate storage resources across your environment. Inventory provides capacity, security, performance, protection, and health views that help you identify issues, understand resource utilization, and track managed storage systems.
 
-Inventory is primarily an informational and diagnostic workspace. From inventory, you can review systems, volumes, and other storage objects across your fleets and perform common actions such as provisioning storage resources. For advanced storage management operations, NetApp Console local deployment redirects you to System Manager.
+Inventory is primarily an informational and diagnostic workspace. From inventory, you can review systems, volumes, and other storage objects across your fleets and perform common actions such as provisioning storage resources. For advanced storage management operations, Console local deployment redirects you to System Manager.
 
 == Access Inventory
 
@@ -46,7 +46,7 @@ Review fleet-wide SnapMirror protection posture, including protection coverage, 
 Health::
 Review fleet-wide hardware fault and operational health information, such as failed disks, broken shelves, ports that are down, HA pairs in a non-healthy state, nodes that have stopped reporting, and aggregates that are reconstructing. Health is available for all object tabs except Qtrees and NVMe Namespaces.
 
-The information displayed varies depending on the selected view and object type. For the object tabs and columns available in each view, see link:reference-inventory-health-protection-columns.html[Health and Protection inventory columns].
+The information displayed varies depending on the selected view and object type.
 
 == Investigate storage resources
 

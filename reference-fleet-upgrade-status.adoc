@@ -57,8 +57,6 @@ Use this reference to understand the status values shown for ONTAP upgrades on t
 | A post-upgrade check failed after the ONTAP upgrade completed.
 |===
 
-NOTE: This list reflects status values observed in a pre-release build and may not be complete. Additional status values, such as a queued or not-yet-started state, may also appear.
-
 .Related information
 
 * link:concept-ontap-fleet-upgrades.html[Learn about ONTAP fleet upgrades]

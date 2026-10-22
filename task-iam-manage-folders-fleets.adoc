@@ -74,13 +74,12 @@ You can add resources and assign member access when you create a fleet or folder
 
 . In *Name and location*: Enter a name and choose a location for the folder or fleet.
 
-[#associate-resource-folder]
-. Optional: Expand the *Resources* section to associate resources with the fleet or folder.
+. [[associate-resource-folder]](Optional) Expand the *Resources* section to associate resources with the fleet or folder.
 .. Mark the check box next to the resource you want to associate and then select *Associate with the fleet*. If you haven't added systems to Console local deployment yet, you can do this step later.
 +
 NOTE: Members can't access resources in a folder until those resources are assigned to a fleet.
 
-. Optional: Expand the *Access* section to assign access to members. Select *Add a member* to assign access and a role. By default, the user who creates the fleet has access to it.
+. (Optional) Expand the *Access* section to assign access to members. Select *Add a member* to assign access and a role. By default, the user who creates the fleet has access to it.
 +
 link:reference-iam-predefined-roles.html[Learn about access roles].
 
