@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar
 permalink: concept-alert-event-rules.html
-keywords: alert rules, event types, rules catalog, built-in rules, storage class rules, netapp console local
+keywords: alert rules, event types, rules catalog, builtin rules, storage class rules, netapp console local
 summary: "Learn about the Alert & Event Rules catalog in NetApp Console local deployment, including built-in rules, Storage Class-derived rules, and event types."
 ---
 = Learn about the Alert & Event Rules catalog in NetApp Console local deployment

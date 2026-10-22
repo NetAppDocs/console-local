@@ -116,12 +116,12 @@ Create folders for departments when specialized teams manage distinct fleets and
 * *Structure*: Organization > Department folders > Fleets for each team's resources
 * *Benefits*: Clear resource boundaries, focused fleet access, and delegated administration for each department
 
-link:concept-iam-choose-roles.html[Choose documented roles for each team's responsibilities].
+link:concept-iam-choose-roles.html[Learn how to choose access roles].
 
 == Next steps
 
 * link:task-iam-manage-folders-fleets.html[Create folders and storage fleets]
 * link:task-iam-manage-resources.html[Associate resources with folders and fleets]
 * link:task-iam-users-fleets-assign.html[Manage fleet access assignments]
-* link:concept-iam-choose-roles.html[Choose access roles]
+* link:concept-iam-choose-roles.html[Learn how to choose access roles]
 * link:task-audit-console-activity.html[Monitor or audit Console local deployment actions]

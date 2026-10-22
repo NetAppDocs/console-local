@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar
 permalink: concept-iam-choose-roles.html
-keywords: choose access roles, role examples, platform role examples, application role examples, data service role examples, Organization admin, Storage admin, Backup and recovery roles, least privilege, IAM, RBAC, NetApp Console local
+keywords: access governance, least privilege, delegated administration, separation of duties, operational oversight, data protection accountability, access role selection, platform roles, application roles, data service roles, role assignment scope, NetApp Console local deployment
 summary: Choose documented platform, application, and data service roles for common administration, storage, monitoring, governance, and protection responsibilities.
 ---
 

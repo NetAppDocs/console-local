@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar
 permalink: task-iam-manage-roles.html
-keywords: fleets, access, resources, user roles, iam, identity and access management, folder, organization, permissions, roles, members, access roles, directory users, AD, Active Directory, directory services
+keywords: access governance, least privilege, access review, role maintenance, responsibility changes, member offboarding, member roles, additive permissions, role inheritance, role assignment scope, access role assignment, NetApp Console local deployment
 summary: Manage member access in your Console organization. Assign roles to set permissions. Remove members when they leave.
 ---
 

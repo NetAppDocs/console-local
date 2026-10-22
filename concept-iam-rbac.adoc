@@ -19,7 +19,7 @@ NetApp designs Console local deployment roles according to least privilege princ
 
 After you organize resources into folders and fleets, assign roles that match each member's responsibilities and resource scope.
 
-link:concept-iam-choose-roles.html[Choose roles for common responsibilities].
+link:concept-iam-choose-roles.html[Learn how to choose access roles].
 
 == Console organization member types
 NetApp Console local deployment supports the following types of members:
@@ -43,7 +43,7 @@ You can assign roles at the organization, folder, or fleet scope unless a role h
 
 To choose access for a member, match the role category to the member's responsibilities, then assign the role at the scope (organization, folder, or fleet) that matches how broadly the member should have that access. link:concept-folders-fleets-overview.html#organization-design-examples[Learn about how different organizations structure roles and scope in NetApp Console local deployment].
 
-link:concept-iam-choose-roles.html[Review role examples for common responsibilities].
+link:concept-iam-choose-roles.html[Learn how to choose access roles].
 link:reference-iam-predefined-roles.html[Learn about the predefined roles that you can assign to members in NetApp Console local deployment].
 
 [#role-inheritance]

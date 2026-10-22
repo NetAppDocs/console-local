@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar
 permalink: reference-iam-storage-roles.html
-keywords: storage roles, Storage admin, Storage viewer, System health specialist, ONTAP management, storage governance, identity and access management, access roles, rbac, netapp console local
+keywords: storage governance, system health oversight, controlled system changes, operational visibility, delegated storage management, least privilege, Storage admin, Storage viewer, System health specialist, storage system discovery, storage system permissions, system credentials
 summary: Assign storage roles to control who manages storage systems, addresses system health, or views storage information.
 ---
 
@@ -15,7 +15,7 @@ summary: Assign storage roles to control who manages storage systems, addresses 
 [.lead]
 Assign storage roles in NetApp Console local deployment to separate system administration, health management, and monitoring responsibilities.
 
-link:concept-iam-choose-roles.html#application-role-examples[Review examples for choosing application roles].
+link:concept-iam-choose-roles.html#application-role-examples[Learn how to choose application roles].
 
 Administrators can assign storage roles to users for the following storage resources and features:
 

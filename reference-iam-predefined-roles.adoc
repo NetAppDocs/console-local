@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar
 permalink: reference-iam-predefined-roles.html
-keywords: predefined roles, iam roles, Organization admin, Folder or fleet admin, Super admin, storage roles, analyst roles, backup and recovery roles, role categories, rbac, identity and access management, access roles, netapp console local
+keywords: access governance, least privilege, separation of duties, delegated administration, operational oversight, data protection accountability, predefined roles, platform roles, application roles, data service roles, role assignment scope, role permissions
 summary: Compare documented platform, application, and data service roles before you assign access in NetApp Console local deployment.
 ---
 
@@ -20,7 +20,7 @@ Compare predefined roles in NetApp Console local deployment before you assign ac
 == Platform roles
 Platform roles grant NetApp Console local deployment administration permissions, including role assignment and user management. The Console local deployment has several platform roles. 
 
-link:concept-iam-choose-roles.html#platform-role-examples[Review platform role examples].
+link:concept-iam-choose-roles.html#platform-role-examples[Learn how to choose platform roles].
 
 [cols="1,2",options="header"]
 |===
@@ -49,7 +49,7 @@ link:concept-iam-choose-roles.html#platform-role-examples[Review platform role e
 == Application roles
 The following is a list of roles in the application category. Each role grants specific permissions within its designated scope. Users without the required application or platform role cannot access the respective application.
 
-link:concept-iam-choose-roles.html#application-role-examples[Review application role examples].
+link:concept-iam-choose-roles.html#application-role-examples[Learn how to choose application roles].
 
 [cols="1,2",options="header"]
 |===
@@ -75,7 +75,7 @@ link:reference-console-assistant-operations.html[Learn about supported Console a
 == Data service roles
 The following is a list of roles in the data service category. Each role grants specific permissions within its designated scope. Users who do not have the required data service role or a platform role will be unable to access the data service.
 
-link:concept-iam-choose-roles.html#data-service-role-examples[Review data service role examples].
+link:concept-iam-choose-roles.html#data-service-role-examples[Learn how to choose data service roles].
 
 [cols="1,2",options="header"]
 |===
