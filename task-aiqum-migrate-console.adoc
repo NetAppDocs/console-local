@@ -6,7 +6,7 @@ summary: "Move clusters managed by Active IQ Unified Manager to NetApp Console l
 ---
 
 
-= Migrate your Active IQ Unified Manager information to NetApp Console local deployment
+= Migrate Active IQ Unified Manager clusters to NetApp Console
 :hardbreaks:
 :nofooter:
 :icons: font

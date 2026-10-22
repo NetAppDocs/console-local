@@ -4,7 +4,7 @@ permalink: task-audit-console-assistant-actions.html
 keywords: console assistant, AI actions, audit, audit logs, resource changes, partial failure
 summary: Review Console assistant actions in NetApp Console local deployment to identify who requested a change and investigate resource-level results.
 ---
-= Audit Console assistant actions in NetApp Console local deployment
+= Audit Console assistant actions
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -19,15 +19,13 @@ include::_include/ai-preview.adoc[]
 .Required roles
 Super admin, Organization admin, Folder and fleet admin, Operations support analyst, Super viewer, Organization viewer, or Folder and fleet viewer. Permission to use the Console assistant does not by itself grant access to the Audit page. link:reference-iam-predefined-roles.html[Learn about access roles].
 
-The *Console assistant actions* view on the *Audit* page shows requested actions and their results. Each row groups the resource changes associated with one request initiated through the Console assistant. Expand a row to review the Console assistant's access settings and the outcome of each resource change.
-
-Use this view to audit Console assistant actions that create, modify, or delete storage resources. Read-only questions and analysis are not included in this audit view.
+Use the *Console assistant actions* view to audit actions that create, modify, or delete storage resources. Each request groups its resource changes and results. Read-only questions and analyses are not included.
 
 Console local deployment does not store Console assistant chat prompts or responses as separate audit events. The audit view shows a summary of the requested action and confirmed operations that call audited service APIs. It does not expose internal AI processing details.
 
 For activity outside the Console assistant, link:task-audit-console-activity.html[review Console audit activity].
 
-== Review Console assistant actions
+== Review requested actions
 
 .Steps
 . Select *Administration > Audit*.
@@ -73,7 +71,7 @@ A request can contain multiple resource changes with different results. An overa
 +
 For example, a request to create a 100 GB volume with weekly snapshots shows *Partial (2/3)* when volume and snapshot policy creation succeed, but applying the policy to the volume fails. The failed action shows `quota_exceeded` in the *Details* column. These results identify policy application as the incomplete part of the request.
 
-== Download Console assistant audit records as a CSV file
+== Download audit records
 
 Download Console assistant audit records to preserve evidence for compliance reviews or incident investigations.
 

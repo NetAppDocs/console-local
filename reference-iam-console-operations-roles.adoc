@@ -2,10 +2,10 @@
 sidebar: sidebar
 permalink: reference-iam-console-operations-roles.html
 keywords: Console operations admin, Console operations viewer, Console configuration, migration configuration, proxy configuration, email configuration, access roles, IAM, RBAC, NetApp Console local
-summary: Assign Console operations roles to control who can view or configure operational settings in NetApp Console local deployment.
+summary: Use Console operations roles to separate configuration access from read-only access for operational settings in NetApp Console local deployment.
 ---
 
-= Console operations access roles in NetApp Console local deployment
+= Console operations roles
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -13,14 +13,14 @@ summary: Assign Console operations roles to control who can view or configure op
 :imagesdir: ./media/
 
 [.lead]
-Assign Console operations roles to control who can view or configure email, proxy, and migration settings in NetApp Console local deployment.
+Assign admin or viewer access so members can monitor email, proxy, and migration settings without unnecessary configuration permissions.
 
-The member who creates the organization is assigned the Console operations admin role by default.
+When you create an organization, NetApp Console assigns you the Console operations admin role by default.
 
 [cols="2,1,1",options="header"]
 |===
 
-| Task
+| Permission
 | Console operations admin
 | Console operations viewer
 
