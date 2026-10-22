@@ -2,10 +2,10 @@
 sidebar: sidebar
 permalink: reference-iam-analyst-roles.html
 keywords: operations support analyst, analyst roles, read-only access, monitoring access, alert access, audit access, identity and access management, access roles, rbac, netapp console local
-summary: You can assign the Operational support analyst role to users to provide them access to alerts and monitoring. Users with this role can also open support cases.
+summary: Assign the Operations support analyst role to members who monitor alerts, notifications, audit activity, and support cases.
 ---
 
-= Operational support analyst access role in NetApp Console local deployment
+= Operations support analyst role for NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -13,9 +13,11 @@ summary: You can assign the Operational support analyst role to users to provide
 :imagesdir: ./media/
 
 [.lead]
-In NetApp Console local deployment, you can assign the Operational support analyst role to users to provide them access to alerts and monitoring.
+Assign the Operations support analyst role in NetApp Console local deployment to members who monitor alerts, notifications, and audit activity.
 
-== Operational support analyst 
+link:concept-iam-choose-roles.html#application-role-examples[Review examples for choosing application roles].
+
+== Operations support analyst permissions
 [cols="1,2",options="header"]
 
 |===

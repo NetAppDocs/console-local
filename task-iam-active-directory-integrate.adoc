@@ -15,7 +15,7 @@ summary: "Integrate NetApp Console local deployment with Active Directory for di
 Maintain directory-backed sign-in for NetApp Console local deployment users while preserving your organization’s existing authentication controls and access governance.
 
 .Required access roles
-Super admin or Organization admin. link:reference-iam-predefined-roles.html[Learn about access roles].
+Super admin, Organization admin, or Federation admin. link:reference-iam-predefined-roles.html[Learn about access roles].
 
 Active Directory integration helps meet compliance requirements. Apply your existing controls, audit trails, and policies to Console local deployment access.
 

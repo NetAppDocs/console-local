@@ -2,10 +2,10 @@
 sidebar: sidebar
 permalink: reference-iam-platform-roles.html
 keywords: predefined roles, iam roles, Organization admin, Folder or fleet admin, Super admin, Federation admin, platform roles, role, iam, identity and access management, netapp console local
-summary: Assign platform roles to users to grant permissions to manage NetApp Console local deployment, assign roles, add users, and manage federations.
+summary: Assign platform roles to delegate Console administration, member access, and directory service management.
 ---
 
-= NetApp Console local deployment platform access roles
+= Platform roles for NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -13,16 +13,9 @@ summary: Assign platform roles to users to grant permissions to manage NetApp Co
 :imagesdir: ./media/
 
 [.lead]
-Assign platform roles to users to grant permissions to manage the NetApp Console local deployment, assign roles, add users, create fleets, and manage user authentication.
+Assign platform roles in NetApp Console local deployment to delegate resource organization, member access, and directory service management.
 
-.Example for organization roles for a large multi-national organization
-XYZ Corporation organizes data storage access by region—North America, Europe, and Asia-Pacific—providing regional control with centralized oversight.
-
-The *Organization admin* in XYZ Corporation's Console local deployment creates an initial organization and separate folders for each region. The *Folder or fleet admin* for each region organizes fleets (with associated resources) within the region's folder.
-
-Regional admins with the *Folder or fleet admin* role actively manage their folders by adding resources and users. These regional admins can also add, remove, or rename folders and fleets they manage. The *Organization admin* inherits permissions for any new resources, maintaining visibility of storage usage across the entire organization.
-
-Within the same organization, one user is assigned the *Federation admin* role to manage the federation of the organization with their corporate IdP. This user can add or remove federated organizations, but cannot manage users or resources within the organization. The *Organization admin* assigns a user the *Federation viewer* role to check federation status and view federated organizations.
+link:concept-iam-choose-roles.html#platform-role-examples[Review examples for choosing platform roles].
 
 The following tables indicate the actions that each Console local deployment platform role can perform.
 
@@ -30,7 +23,7 @@ The following tables indicate the actions that each Console local deployment pla
 
 
 [[organization-admin-roles]]
-== Organization administration roles 
+== Organization administration role permissions
 [cols="2,1,1",options="header"]
 |===
 
@@ -40,9 +33,11 @@ The following tables indicate the actions that each Console local deployment pla
 
 
 
-| Create, modify or delete systems from the Console local deployment (add or discover systems) |	Yes | Yes 
+| Discover or modify systems |	Yes | Yes
 
-| Create folders and fleets, including deleting | Yes | No
+| Remove a system from a fleet or permanently delete it | Yes | No
+
+| Create or delete folders and fleets | Yes | Yes
 
 | Rename existing folders and fleets | Yes | Yes 
 
@@ -59,7 +54,7 @@ The following tables indicate the actions that each Console local deployment pla
 |===
 
 [[federation-roles]]
-== Federation roles
+== Federation role permissions
 [cols="2,1,1",options="header"]
 |===
 
@@ -68,7 +63,7 @@ The following tables indicate the actions that each Console local deployment pla
 | Federation viewer
 
 
-| Create and update directory service integrations| Yes | No 
+| Create, update, enable, disable, or delete directory service integrations| Yes | No
 
 | View federations and their details  | Yes | Yes
 
@@ -77,35 +72,24 @@ The following tables indicate the actions that each Console local deployment pla
 
 
 [[super-admin-roles]]
-== Super admin and viewer roles 
+== Super role permissions
 
 The *Super admin* role provides full access to manage Console features, storage, and data services. This role suits those overseeing administration and governance. In contrast, the *Super viewer* role offers read-only access, ideal for auditors or stakeholders who need visibility without making changes.
 
 Organizations should use *Super admin* access sparingly to minimize security risks and align with the principle of least privilege. Most organizations should assign fine-grained roles with only the necessary permissions to reduce risk and improve auditability.
 
-
-.Example for super roles
-ABC Corporation has a small team of five that leverages the NetApp Console for data services and storage management. Instead of distributing multiple roles, they assign the *Super admin* role to two senior team members who handle all administrative tasks, including user management and resource configuration. The remaining three team members are assigned the *Super viewer* role, allowing them to monitor storage health and data service status without the ability to modify settings.
+The *Super admin* role includes every documented administrator permission, and the *Super viewer* role includes every documented viewer permission. Assign a separate role for permissions that belong to a nonadministrator or nonviewer role, such as *Label user*.
 
 
-
-[cols="2,1",options="header"]
+[cols="1,2",options="header"]
 |===
-| Role | Inherited roles
+| Role
+| Access
 
-a| Super admin
-a| * Organization admin  
-* Folder or fleet admin 
+| Super admin
+| Includes all administrator role permissions.
 
-* Backup and recovery super admin 
-* Storage admin 
-
-
-a| Super viewer
-a|
-* Organization viewer
-* Backup viewer
-* Storage viewer
-
+| Super viewer
+| Includes all viewer role permissions.
 
 |===

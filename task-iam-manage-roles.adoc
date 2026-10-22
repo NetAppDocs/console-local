@@ -13,7 +13,7 @@ summary: Manage member access in your Console organization. Assign roles to set 
 :imagesdir: ./media/
 
 [.lead]
-In NetApp Console local deployment, review or change a user's roles across multiple folders or fleets, such as checking everything a storage engineer can access, adding a new role in another region, or removing that user's access when responsibilities change.
+Manage roles in NetApp Console local deployment when a member's responsibilities or resource scope changes.
 
 
 .Required access roles
@@ -25,11 +25,11 @@ If you want to confirm who can access a specific fleet, review the members assig
 
 To add a new member, service account, or directory user and assign their first role, use the onboarding task instead. link:task-iam-manage-members-permissions.html[Add members and assign roles].
 
-== Understand how access is granted in NetApp Console
+== Understand role scope
 NetApp Console uses role-based access control (RBAC) to manage member permissions. You can assign predefined roles at the organization, folder, or fleet level, depending on the scope of access that a member needs.
 
 [#role-inheritance]
-=== Using role inheritance
+=== Role inheritance
 A role that you assign at the organization or folder level is inherited by the child scopes beneath it, so change an inherited assignment at the higher scope where you originally granted it.
 
 link:concept-iam-rbac.html#role-inheritance[Learn about role inheritance in NetApp Console local deployment].
@@ -47,18 +47,18 @@ include::_include/tasks-role.adoc[tag=view-role]
 
 == Assign or modify member access
 
-You can adjust a member's access whenever responsibilities change. For example, when a teammate takes on backup duties for a second region, add the Backup and Recovery admin role on that region's fleet without touching their existing storage roles.
+You can adjust a member's access whenever responsibilities change. For example, when a teammate takes on backup duties for a second region, add the Backup and recovery backup admin role on that region's fleet without changing their existing storage roles.
 
 link:task-iam-manage-members-permissions.html#add-members[Learn how to add members and assign roles].
 
 
 === Add an access role to an existing member
 
-Grant a member an additional role at the organization, folder, or fleet level when their responsibilities expand. For example, give a Storage admin the Backup and recovery admin role at the organization level so they can manage backup and recovery tasks across every fleet without losing their existing storage permissions.
+Grant a member an additional role at the organization, folder, or fleet level when their responsibilities expand. For example, give a Storage admin the Backup and recovery backup admin role at the organization level so they can manage protection tasks across every fleet without losing their existing storage permissions.
 
 You can assign a member an access role for your organization, folder, or fleet.
 
-Members can have multiple roles within the same fleet and in different fleets. For example, smaller organizations may assign all available access roles to the same user, while larger organizations may have users do more specialized tasks. Alternatively, you could also assign one user the Ransomware resilience admin role at the organization level. In that example, the user would be able to perform Ransomware resilience tasks on all fleets within your organization. 
+Members can have multiple roles within the same fleet and in different fleets. For example, smaller organizations may assign broad access to a few members, while larger organizations may distribute responsibilities among specialists.
 
 Your access role strategy should align with the way you have organized your NetApp resources. 
 

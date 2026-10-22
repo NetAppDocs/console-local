@@ -2,10 +2,10 @@
 sidebar: sidebar
 permalink: reference-iam-predefined-roles.html
 keywords: predefined roles, iam roles, Organization admin, Folder or fleet admin, Super admin, storage roles, analyst roles, backup and recovery roles, role categories, rbac, identity and access management, access roles, netapp console local
-summary: NetApp Console local deployment identity and access management includes predefined roles that you can assign to the members of your organization.
+summary: Compare documented platform, application, and data service roles before you assign access in NetApp Console local deployment.
 ---
 
-= NetApp Console local deployment access roles
+= Access roles for NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -13,12 +13,14 @@ summary: NetApp Console local deployment identity and access management includes
 :imagesdir: ./media/
 
 [.lead]
-Identity and access management (IAM) in NetApp Console local deployment provides predefined roles that you can assign to the members of your organization across different levels of your resource hierarchy. Before you assign these roles, you should understand the permissions that each role includes. Roles fall into the following categories: platform, application, and data service.
+Compare predefined roles in NetApp Console local deployment before you assign access at the organization, folder, or fleet scope.
 
 
 [[platform-roles]]
 == Platform roles
 Platform roles grant NetApp Console local deployment administration permissions, including role assignment and user management. The Console local deployment has several platform roles. 
+
+link:concept-iam-choose-roles.html#platform-role-examples[Review platform role examples].
 
 [cols="1,2",options="header"]
 |===
@@ -27,20 +29,16 @@ Platform roles grant NetApp Console local deployment administration permissions,
 | Responsibilities
 
 
-| link:reference-iam-platform-roles.html#organization-admin-roles[Organization admin] | Allows a user unrestricted access to all fleets and folders within an organization, add members to any fleet or folder, as well as perform any task and use any data service that does not have an explicit role associated with it. Users with the Org admin role can also configure LLM integrations, email server settings, and add webhooks.
+| link:reference-iam-platform-roles.html#organization-admin-roles[Organization admin] | Manage all folders, fleets, members, and resources in the organization. Configure LLM integrations, notification delivery, and services without an explicit access role.
 
-Users with this role manage your organization by creating folders and fleets, assigning roles, adding users, and managing systems if they have the proper credentials.
+| link:reference-iam-platform-roles.html#organization-admin-roles[Folder or fleet admin]| Manage assigned folders and fleets, including their members and resources, without receiving access across the organization.
 
-
-
-| link:reference-iam-platform-roles.html#organization-admin-roles[Folder or fleet admin]|	Allows a user unrestricted access to assigned fleets and folders. Can add members to folders or fleets they manage, as well as perform any task and use any data service or application on resources within the folder or fleet they are assigned. 
-
-| link:reference-iam-platform-roles.html#federation-roles[Federation admin]|	Allows a user to create and manage directory service federations with the Console so users can authenticate with their existing directory credentials. 
-| link:reference-iam-platform-roles.html#federation-roles[Federation viewer]|	Allows a user to view existing directory service federations with the Console. Cannot create or manage federations.
-| link:reference-iam-console-operations-roles.html[Console operations admin]| Configure email, proxy, and migration settings and view Console configuration and migration alerts.
+| link:reference-iam-platform-roles.html#federation-roles[Federation admin]|	Create and manage directory service integrations.
+| link:reference-iam-platform-roles.html#federation-roles[Federation viewer]|	View directory service integrations without changing them.
+| link:reference-iam-console-operations-roles.html[Console operations admin]| Configure notification delivery, proxy, and migration settings and view Console configuration and migration alerts.
 | link:reference-iam-console-operations-roles.html[Console operations viewer]| View email, proxy, and migration settings and Console migration alerts.
-| link:reference-iam-platform-roles.html#super-admin-roles[Super admin]| Gives the user all of admin roles. This role is designed for smaller organizations that may not need to distribute Console responsibilities across multiple users. 
-| link:reference-iam-platform-roles.html#super-admin-roles[Super viewer]|	Gives the user all viewer roles. This role is designed for smaller organizations that may not need to distribute Console responsibilities across multiple users.
+| link:reference-iam-platform-roles.html#super-admin-roles[Super admin]| Grant all administrator role permissions. Use this role when a small organization does not distribute Console responsibilities across specialists.
+| link:reference-iam-platform-roles.html#super-admin-roles[Super viewer]|	Grant all viewer role permissions. Use this role when a member needs broad visibility without change permissions.
 
 
 
@@ -51,15 +49,16 @@ Users with this role manage your organization by creating folders and fleets, as
 == Application roles
 The following is a list of roles in the application category. Each role grants specific permissions within its designated scope. Users without the required application or platform role cannot access the respective application.
 
+link:concept-iam-choose-roles.html#application-role-examples[Review application role examples].
 
 [cols="1,2",options="header"]
 |===
 | Application role | Responsibilities
 
-|link:reference-iam-analyst-roles.html[Operation support analyst] | Provides access to alerts and monitoring tools such as the Audit page.
-| link:reference-iam-storage-roles.html[Storage admin] | Administer storage health and governance functions, discover storage resources, as well as modify and delete existing systems.
+|link:reference-iam-analyst-roles.html[Operations support analyst] | Monitor alerts, notifications, and audit activity.
+| link:reference-iam-storage-roles.html[Storage admin] | Manage storage health and governance, discover storage resources, and modify existing systems.
 | link:reference-iam-storage-roles.html[Storage viewer] | View storage health and governance functions, as well as view previously discovered storage resources. Cannot discover, modify, or delete existing storage systems.
-| link:reference-iam-storage-roles.html[System health specialist] | Administer storage and health and governance functions, all permissions of the Storage admin except cannot modify or delete existing systems.
+| link:reference-iam-storage-roles.html[System health specialist] | Manage storage health and governance and discover systems without modifying or deleting systems.
 | link:reference-iam-labels-roles.html[Label admin] | Create and manage the label catalog and labeling rules. Assigned only at the organization level. Cannot apply labels to a storage resource unless also assigned the Label user role.
 | link:reference-iam-labels-roles.html[Label user] | Apply existing labels during system discovery, during provisioning, or from inventory. Cannot create or manage labels or labeling rules.
 |===
@@ -76,6 +75,7 @@ link:reference-console-assistant-operations.html[Learn about supported Console a
 == Data service roles
 The following is a list of roles in the data service category. Each role grants specific permissions within its designated scope. Users who do not have the required data service role or a platform role will be unable to access the data service.
 
+link:concept-iam-choose-roles.html#data-service-role-examples[Review data service role examples].
 
 [cols="1,2",options="header"]
 |===
@@ -84,21 +84,10 @@ The following is a list of roles in the data service category. Each role grants 
 | Responsibilities
 
 | link:reference-iam-backup-rec-roles.html[Backup and recovery super admin] | Perform any actions in NetApp Backup and Recovery.
-| link:reference-iam-backup-rec-roles.html[Backup and recovery admin] | Perform backups to local snapshots, replicate to secondary storage, and back up to object storage.
-| link:reference-iam-backup-rec-roles.html[Backup and recovery restore admin] | Restore workloads in the Backup and Recovery.
+| link:reference-iam-backup-rec-roles.html[Backup and recovery backup admin] | Perform backups to local snapshots, replicate to secondary storage, and back up to object storage.
+| link:reference-iam-backup-rec-roles.html[Backup and recovery restore admin] | Restore workloads with NetApp Backup and Recovery.
 | link:reference-iam-backup-rec-roles.html[Backup and recovery clone admin] | Clone applications and data in the Backup and Recovery.
-| link:reference-iam-backup-rec-roles.html[Backup and recovery viewer] | View Backup and Recovery information.
-| Classification viewer | Allows users to view NetApp Data Classification scan results.
-
-
-Users with this role can view compliance information and generate reports for resources that they have permission to access. These users can't enable or disable scanning of volumes, buckets, or database schemas. Data Classification does not have an admin role.
-| SnapCenter admin | Provides the ability to back up snapshots from on-premises ONTAP clusters using NetApp Backup and Recovery for applications. A member who has this role can complete the following actions:
-
-* Complete any action from Backup and Recovery > Applications
-* Manage all systems in the fleets and folders for which they have permissions
-* Use all NetApp Console services 
-
-SnapCenter does not have a viewer role.
+| link:reference-iam-backup-rec-roles.html[Backup and recovery backup viewer] | View Backup and Recovery information.
 
 |===
 

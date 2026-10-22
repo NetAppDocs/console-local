@@ -54,6 +54,8 @@ sidebar:
         url: /concept-folders-fleets-overview.html
       - title: Learn about role-based access control (RBAC)
         url: /concept-iam-rbac.html
+      - title: Choose access roles
+        url: /concept-iam-choose-roles.html
     - title: Set up your Console organization
       entries:
       - title: Create folders and fleets
@@ -73,17 +75,23 @@ sidebar:
         - title: NetApp Console access roles
           url: /reference-iam-predefined-roles.html
         - title: Platform roles
-          url: /reference-iam-platform-roles.html
-        - title: Console operations roles
-          url: /reference-iam-console-operations-roles.html
-        - title: Operations support analyst roles
-          url: /reference-iam-analyst-roles.html
-        - title: Storage roles
-          url: /reference-iam-storage-roles.html
-        - title: Backup and Recovery roles
-          url: /reference-iam-backup-rec-roles.html
-        - title: Label roles
-          url: /reference-iam-labels-roles.html
+          entries:
+          - title: Platform role permissions
+            url: /reference-iam-platform-roles.html
+          - title: Console operations roles
+            url: /reference-iam-console-operations-roles.html
+        - title: Application roles
+          entries:
+          - title: Operations support analyst role
+            url: /reference-iam-analyst-roles.html
+          - title: Storage roles
+            url: /reference-iam-storage-roles.html
+          - title: Label roles
+            url: /reference-iam-labels-roles.html
+        - title: Data service roles
+          entries:
+          - title: Backup and Recovery roles
+            url: /reference-iam-backup-rec-roles.html
     - title: Configure Console integrations and services
       entries:
       - title: Integrate NetApp Console with Active Directory

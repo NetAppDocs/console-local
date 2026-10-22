@@ -15,8 +15,11 @@ summary: Configure an explicit or transparent proxy server for NetApp Console lo
 [.lead]
 Configure an explicit or transparent proxy server for NetApp Console local deployment when network policies require outbound internet traffic to pass through a proxy. 
 
+.Required access roles
+Super admin, Organization admin, or Console operations admin. link:reference-iam-console-operations-roles.html[Learn about Console operations roles].
+// SME review: Confirm Console operations admin access for proxy configuration.
 
-== Supported proxyconfigurations
+== Supported proxy configurations
 
 Confirm your proxy type, protocol, and hosting location are supported to plan outbound connectivity for Console local deployment.
 

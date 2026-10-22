@@ -130,6 +130,14 @@ Custom dashboards let you build personalized monitoring views by assembling card
 
 RBAC lets you assign predefined, least-privilege roles to members at the organization, folder, or fleet level, and the same role grants different effective access depending on the scope where you assign it. This lets you give broad access to central administrators while limiting regional or team admins to the fleets they manage. link:concept-iam-rbac.html[Learn about role-based access control].
 
+.Can I assign any role at the organization, folder, or fleet scope?
+
+You can assign roles at any scope unless the role reference documents a restriction. Choose the narrowest scope that includes the resources the member needs.
+
+.How do permissions combine when a member has multiple roles?
+
+Permissions are additive. Each role grants its permissions within its assigned scope, and an additional role does not remove permissions from another assignment.
+
 .How does role inheritance work, and can I override it at a lower scope?
 
 A role assigned at the organization or folder level is inherited by all child folders, fleets, and resources beneath it, so your folder and fleet design determines how broadly an assignment applies. You can't override inherited access at a lower scope—to change it, modify the assignment at the higher scope where you originally granted it. link:concept-iam-rbac.html#role-inheritance[Learn about role inheritance in NetApp Console local deployment].
@@ -140,7 +148,7 @@ NetApp Console local deployment groups predefined roles into three categories:
 
 * *Platform roles*: Console administration permissions, such as Organization admin, Folder or fleet admin, Federation admin, and Super admin or Super viewer.
 * *Application roles*: Storage and monitoring permissions, such as Storage admin, Storage viewer, and Operations support analyst.
-* *Data service roles*: Permissions for specific data services, such as the Backup and Recovery roles and Classification viewer.
+* *Data service roles*: Permissions for specific data services, such as the Backup and Recovery roles.
 
 link:reference-iam-predefined-roles.html[Learn about the predefined access roles].
 

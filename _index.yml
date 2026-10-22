@@ -42,6 +42,8 @@ indexpage:
           url: /task-iam-manage-folders-fleets.html
         - title: Add members and assign roles
           url: /task-iam-manage-members-permissions.html
+        - title: Choose access roles
+          url: /concept-iam-choose-roles.html
         - title: Integrate with Active Directory
           url: /task-iam-active-directory-integrate.html
     - title: Provision and standardize storage

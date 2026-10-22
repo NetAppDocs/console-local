@@ -14,7 +14,11 @@ summary: "Remove a storage system from a fleet, or permanently delete it from Ne
 [.lead]
 Remove a storage system from a fleet when it no longer needs to be managed within that fleet's scope, or permanently delete a system from the organization when you no longer want NetApp Console local deployment to manage it at all.
 
-Before you begin, ensure that you have the required permissions: removing a system from a fleet requires delete permission on that fleet, and permanently deleting a system from the organization requires the Organization admin role.
+.Required access role
+Organization admin. link:reference-iam-platform-roles.html#organization-admin-roles[Learn about Organization admin permissions].
+// SME review: Confirm that Organization admin is required to remove a system from a fleet and to permanently delete it.
+
+Only an Organization admin can remove a system from a fleet or permanently delete it from the organization.
 
 == Remove a system from a fleet
 

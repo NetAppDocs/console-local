@@ -5,7 +5,7 @@ keywords: user, directory user, directory users, service account, member, role, 
 summary: Add members and assign roles to provide permissions across different levels of your organization's resource hierarchy.
 ---
 
-= Add members to your NetApp Console local deployment organization
+= Add members and assign roles in NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -13,7 +13,7 @@ summary: Add members and assign roles to provide permissions across different le
 :imagesdir: ./media/
 
 [.lead]
-Add members to your NetApp Console local deployment organization and assign roles to grant access at the organization, folder, or fleet level for users, service accounts, and directory users.
+Add users, service accounts, and directory members to NetApp Console local deployment, then assign roles at the required resource scope.
 
 .Required access roles
 Super admin, Organization admin, or Folder or fleet admin (for folders and fleets that they are administering). link:reference-iam-predefined-roles.html[Learn about access roles].
@@ -26,7 +26,7 @@ Super admin, Organization admin, or Folder or fleet admin (for folders and fleet
 
 
 
-== Understand how access is granted in NetApp Console local deployment          
+== Understand role scope and inheritance
 NetApp Console uses role-based access control (RBAC) to manage permissions. Assign roles to members to provide the required access. Each role defines allowed actions for specific resources.
 
 Note the following about granting access in NetApp Console local deployment:
@@ -71,7 +71,6 @@ Note the following:
 
 ** You can select only the folders and fleets for which you have permissions.
 ** When you select an organization or folder, you grant the member permissions to all its contents.
-** You can only assign the *Organization admin* role at the organization level.
 
 . *Select a category* then select a *Role* that gives the member the starting permissions they need for the organization, folder, or fleet you selected.
 
@@ -112,7 +111,6 @@ Note the following:
 +
 ** You can only select from the folders and fleets for which you have permissions.
 ** Selecting an organization or folder grants the member permissions to all its contents.
-** You can only assign the *Organization admin* role at the organization level.
 
 . Select a *Category* then select a *Role* that gives the service account the starting permissions it needs for the organization, folder, or fleet you selected.
 
@@ -148,7 +146,6 @@ Note the following:
 +
 ** You can only select from the folders and fleets for which you have permissions.
 ** Selecting an organization or folder grants the member permissions to all its contents.
-** You can only assign the *Organization admin* role at the organization level.
 
 . Select a *Category* then select a *Role* that gives the directory group the starting permissions its members need for the organization, folder, or fleet you selected.
 
@@ -177,7 +174,6 @@ Note the following:
 +
 ** You can only select from the folders and fleets for which you have permissions.
 ** Selecting an organization or folder grants the member permissions to all its contents.
-** You can only assign the *Organization admin* role at the organization level.
 
 . Select a *Category* then select a *Role* that gives the directory user the starting permissions they need for the organization, folder, or fleet you selected.
 
@@ -206,7 +202,6 @@ Note the following:
 +
 ** You can only select from the folders and fleets for which you have permissions.
 ** Selecting an organization or folder grants the member permissions to all its contents.
-** You can only assign the *Organization admin* role at the organization level.
 
 . Select a *Category* then select a *Role* that gives the directory group the starting permissions its members need for the organization, folder, or fleet you selected.
 
