@@ -19,11 +19,11 @@ Manage labels in NetApp Console local deployment to attach business context, suc
 * In addition to your existing access role, ensure you're assigned the Label admin role to create or manage the label catalog and labeling rules, or the Label user role to apply existing labels. link:reference-iam-labels-roles.html[Learn about label access roles].
 * Discover at least one ONTAP system so there are resources to label.
 
-// TODO: Confirm exact screen names and remaining system rule condition field with engineering/UX before publishing.
+// TODO: Confirm exact screen names with engineering/UX before publishing.
 
-== Manage the label catalog
+== Manage the labels catalog
 
-The label catalog defines which keys are available to use across your organization. Each key has its own set of allowed values.
+The labels catalog defines which keys are available to use across your organization. Each key has its own set of allowed values.
 
 === Create a label
 
@@ -45,7 +45,7 @@ The label catalog defines which keys are available to use across your organizati
 
 === Edit or delete a label
 
-You can edit or delete a label key as long as it isn't currently in use by a labeling rule or attached to a storage resource. Editing a key also lets you add or remove individual allowed values for that key.
+You can edit or delete a label as long as it isn't currently in use by a labeling rule or attached to a storage resource. Editing a label also lets you add or remove individual allowed values for that label.
 
 .Steps
 
@@ -53,29 +53,27 @@ You can edit or delete a label key as long as it isn't currently in use by a lab
 
 . Select *Labels catalog*.
 
-. For the key you want to update, select *…*, and then select *Edit* or *Delete*.
+. For the label you want to update, select the action menu image:icon-action.png["An icon that is three side-by-side dots"], and then select *Edit* or *Delete*.
 +
-* Selecting *Edit* opens the same dialog used to create the key, where you can update the key name, description, or list of allowed values (add new values, or remove values that are no longer needed).
-* Selecting *Delete* removes the entire key, including all of its allowed values.
+* Selecting *Edit* opens the *Edit label* dialog, where you can update the description or list of allowed values (add new values, or remove values that are no longer needed). The key name can't be changed after the label is created.
+* Selecting *Delete* removes the entire label, including all of its allowed values.
 
 . Confirm your changes.
 +
-NOTE: You can't delete a label that's referenced by a labeling rule or currently attached to a storage resource. Remove the reference from the rule or the resource first, and then delete the label. You also can't remove an individual allowed value while a labeling rule uses it, and you can't remove the last remaining allowed value from an enum key; delete the key instead. Key names are case-insensitive, so you can't create a new key that differs from an existing one only by case.
+NOTE: You can't delete a label that's referenced by a labeling rule or currently attached to a storage resource. Remove the reference from the rule or the resource first, and then delete the label. You also can't remove an individual allowed value while a labeling rule uses it, and you can't remove the last remaining allowed value from an enum label; delete the label instead. Key names are case-insensitive, so you can't create a new label that differs from an existing one only by case.
 
-// TODO: Confirm what happens to resources already assigned a value that is later removed from the key's list of allowed values (for example, whether the label is cleared or the value stays until reapplied).
+// TODO: Confirm what happens to resources already assigned a value that is later removed from the label's list of allowed values (for example, whether the label is cleared or the value stays until reapplied).
 
 == Manage labeling rules
 
 A labeling rule automatically applies a label to resources of a given type (system, SVM, volume, or LUN) that match conditions you define. Each resource type has its own set of matchable conditions, for example:
 
-* *Systems*: system type, system name, IP address, and system machine.
-* *SVMs*: allowed protocols, parent system, and other SVM properties.
-* *Volumes*: total (data) capacity, parent system, aggregate, and other volume properties.
-* *LUNs*: LUN-specific properties.
+* *Systems*: system type, system, IP address, and system version.
+* *SVMs*: name, system, and allowed protocols.
+* *Volumes*: name, total data capacity, storage VM, system, and local tier.
+* *LUNs*: parent system type, name, total capacity, and system.
 
 You can add multiple conditions to a rule to narrow its scope, for example, a rule that matches systems where *System type* is *On-premises ONTAP* to label all your on-premises ONTAP systems. You can also exclude specific resources from the rule using exceptions, even if those resources match the rule's conditions.
-
-// TODO: Confirm the exact name of the fourth system condition field (transcribed as "system machine") with engineering/UX before publishing.
 
 === Create a labeling rule
 
@@ -90,11 +88,11 @@ You can add multiple conditions to a rule to narrow its scope, for example, a ru
 . Enter the following:
 +
 * *Rule name*: Enter a unique name for the rule.
-* *Resource type*: Select the type of resource this rule targets (system, SVM, volume, or LUN).
-* *Frequency*: Select *Run automatically* to apply the label to all matching resources now and to any resources that match in the future, or *Run once* to apply the label only to resources that match at that moment. A *Run once* rule stops applying labels after it runs, until you run it again.
+* *Storage resources*: Select the type of resource this rule targets (system, SVM, volume, or LUN).
+* *Apply to child objects*: (Optional) Also apply this rule's label to the resources beneath the matched resource. For a system, this cascades to its SVMs, their volumes, and those volumes' LUNs (for ONTAP), or directly to its LUNs (for E-Series). A StorageGRID system has no labelable children, so this setting has no effect for StorageGRID. This setting isn't available for a rule on a LUN, since a LUN is always the end of the hierarchy.
+* *Rule frequency*: Select *Run automatically* to apply the label to all matching resources now and to any resources that match in the future, or *Run once* to apply the label only to resources that match at that moment. A *Run once* rule stops applying labels after it runs, until you run it again.
 * *Conditions*: Add one or more conditions, specific to the resource type, that a resource must match for the rule to apply.
 * *Label to apply*: Select the label key and value this rule applies to matching resources, for example `Site=RTP`.
-* *Also apply to children*: (Optional) Also apply this rule's label to the resources beneath the matched resource. For a system, this cascades to its SVMs, their volumes, and those volumes' LUNs (for ONTAP), or directly to its LUNs (for E-Series). A StorageGRID system has no labelable children, so this setting has no effect for StorageGRID. This setting isn't available for a rule on a LUN, since a LUN is always the end of the hierarchy.
 * *Exceptions*: (Optional) Exclude specific resources from the rule, even if they match the conditions, using the same kind of conditions.
 
 . Select *Test rule* to preview which resources the rule will affect, along with the new label and any labels already attached to those resources.
@@ -109,7 +107,7 @@ You can add multiple conditions to a rule to narrow its scope, for example, a ru
 
 . Select *Rules*.
 
-. For the rule you want to update, select *…*, and then select one of the following:
+. For the rule you want to update, select the action menu image:icon-action.png["An icon that is three side-by-side dots"], and then select one of the following:
 +
 * *Edit* or *Delete*.
 * *Enable* or *Disable*: Disabling a *Run automatically* rule stops it from applying new labels, but labels it already assigned remain unchanged.
@@ -117,17 +115,17 @@ You can add multiple conditions to a rule to narrow its scope, for example, a ru
 
 . Confirm your changes.
 +
-NOTE: You can't change a rule's resource type or *Also apply to children* setting after you create it. To change either one, delete the rule and create a new one with the settings you want. Deleting a rule removes the labels that rule applied, including any it applied to children. Editing a rule's name, conditions, exceptions, or label re-runs the rule: resources that no longer match lose that rule's label, and new matches gain it. Labels applied by other rules or applied by hand are not affected.
+NOTE: You can't change a rule's resource type or *Apply to child objects* setting after you create it. To change either one, delete the rule and create a new one with the settings you want. Deleting a rule removes the labels that rule applied, including any it applied to children. Editing a rule's name, conditions, exceptions, or label re-runs the rule: resources that no longer match lose that rule's label, and new matches gain it. Labels applied by other rules or applied by hand are not affected.
 
 == Apply labels during discovery or provisioning
 
-System discovery and provisioning each include an optional labels step, so you can apply a label to a system, volume, or LUN as part of that workflow instead of waiting for a labeling rule to run. Labels are applied the moment the resource is discovered or created, and appear next to the resource in *Inventory* immediately, so the business context is always visible alongside it. For example, a newly discovered system can receive a label such as `Environment=Dev`, which then appears on that system in *Inventory* right away. This label stays on the system only; the SVMs, volumes, and LUNs discovered along with it don't inherit the label unless a labeling rule with *Also apply to children* applies it to them separately.
+System discovery and provisioning each include an optional labels step, so you can apply a label to a system, volume, or LUN as part of that workflow instead of waiting for a labeling rule to run. Labels are applied the moment the resource is discovered or created, and appear next to the resource in *Inventory* immediately, so the business context is always visible alongside it. For example, a newly discovered system can receive a label such as `Environment=Dev`, which then appears on that system in *Inventory* right away. This label stays on the system only; the SVMs, volumes, and LUNs discovered along with it don't inherit the label unless a labeling rule with *Apply to child objects* applies it to them separately.
 
 When you provision a volume, the system details show any labels already attached to the parent system, and you can apply additional labels to the volume itself in the same flow. The volume then appears in the *Volumes* tab of *Inventory* with its labels already applied. LUN provisioning follows the same pattern, with labels available as an optional section, but a label you apply to a LUN during provisioning stays on that LUN only. If that provisioning flow also creates the LUN's parent volume, the new volume doesn't receive the LUN's labels; to label the volume as you create it, use *Add volume* instead, or add the label to the existing volume from *Inventory*.
 
 .Steps
 
-. Start the system discovery or provisioning workflow (for example, select *Add systems*, or provision a volume or LUN).
+. Start the system discovery or provisioning workflow (for example, select *Add system*, or provision a volume or LUN).
 
 . When you reach the labels step, select one or more label keys and values to apply.
 
@@ -140,6 +138,8 @@ When you provision a volume, the system details show any labels already attached
 You can add, update, or remove labels directly from *Inventory*, without leaving the page. This works whether a resource already has labels, was onboarded before labels existed, or doesn't have any labels yet. You can only add, update, or remove labels applied manually (by you or another Label user); a label applied by a labeling rule is visible but locked, and can only be removed by editing or deleting that rule. If you don't have the Label user role but can open the resource, you can still see its labels column, use the labels filter, and read its label chips, but you can't add, update, or remove them.
 
 .Steps
+
+. Select *Storage > Fleets*.
 
 . Select *Inventory*.
 
