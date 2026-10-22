@@ -83,6 +83,8 @@ link:concept-iam-choose-roles.html#data-service-role-examples[Review data servic
 | Data service role
 | Responsibilities
 
+| link:reference-iam-ai-data-engine-roles.html[AI Data Engine administrator] | Manage all AI Data Engine capabilities, including users, resources, configuration, policies, and file actions.
+| link:reference-iam-ai-data-engine-roles.html[AI Data Engine viewer] | View dashboards, search metadata, export reports, tag files, manage business tags, and create monitor only policies.
 | link:reference-iam-backup-rec-roles.html[Backup and recovery super admin] | Perform any actions in NetApp Backup and Recovery.
 | link:reference-iam-backup-rec-roles.html[Backup and recovery backup admin] | Perform backups to local snapshots, replicate to secondary storage, and back up to object storage.
 | link:reference-iam-backup-rec-roles.html[Backup and recovery restore admin] | Restore workloads with NetApp Backup and Recovery.

@@ -90,6 +90,8 @@ sidebar:
             url: /reference-iam-labels-roles.html
         - title: Data service roles
           entries:
+          - title: AI Data Engine roles
+            url: /reference-iam-ai-data-engine-roles.html
           - title: Backup and Recovery roles
             url: /reference-iam-backup-rec-roles.html
     - title: Configure Console integrations and services

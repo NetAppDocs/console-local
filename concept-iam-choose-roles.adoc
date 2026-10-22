@@ -89,7 +89,14 @@ link:reference-iam-labels-roles.html[Review label role permissions].
 [#data-service-role-examples]
 == Choose data service roles
 
-Use data service roles to separate protection, recovery, cloning, classification, and application protection responsibilities.
+Use data service roles to separate AI Data Engine administration, investigation, protection, recovery, and cloning responsibilities.
+
+[#govern-ai-data-engine-access]
+=== Govern AI Data Engine access
+
+Consider a data governance team that needs broad investigation and reporting access but limits service administration to a few trusted members. Assign *AI Data Engine administrator* to no more than two or three members who manage users, resources, configuration, policies, and file actions. Assign *AI Data Engine viewer* to members who investigate metadata, export reports, tag files, manage business tags, and create monitor only policies without changing service settings.
+
+link:reference-iam-ai-data-engine-roles.html[Review AI Data Engine role permissions].
 
 === Coordinate data protection responsibilities
 

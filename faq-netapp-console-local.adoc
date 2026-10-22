@@ -148,7 +148,7 @@ NetApp Console local deployment groups predefined roles into three categories:
 
 * *Platform roles*: Console administration permissions, such as Organization admin, Folder or fleet admin, Federation admin, and Super admin or Super viewer.
 * *Application roles*: Storage and monitoring permissions, such as Storage admin, Storage viewer, and Operations support analyst.
-* *Data service roles*: Permissions for specific data services, such as the Backup and Recovery roles.
+* *Data service roles*: Permissions for specific data services, such as AI Data Engine and Backup and Recovery.
 
 link:reference-iam-predefined-roles.html[Learn about the predefined access roles].
 

@@ -1,0 +1,89 @@
+---
+sidebar: sidebar
+permalink: reference-iam-ai-data-engine-roles.html
+keywords: AI Data Engine roles, AI Data Engine administrator, AI Data Engine viewer, role permissions, access roles, IAM, RBAC, NetApp Console local
+summary: Compare AI Data Engine administrator and viewer permissions before you assign access in NetApp Console local deployment.
+---
+
+= AI Data Engine roles for NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Assign AI Data Engine roles in NetApp Console local deployment to control who administers the service and who uses its investigation and reporting capabilities.
+
+link:concept-iam-choose-roles.html#data-service-role-examples[Review examples for choosing data service roles].
+
+== AI Data Engine role responsibilities
+
+AI Data Engine administrator::
+Provides full access to all AI Data Engine capabilities. NetApp recommends assigning this role to no more than two or three members per deployment.
+
+AI Data Engine viewer::
+Provides limited access to AI Data Engine. Members can view information, search metadata, export reports, tag files, manage business tags, and create monitor only policies. They cannot modify settings or archive, copy, or delete files.
+
+== AI Data Engine role permissions
+
+[cols="2,1,1",options="header"]
+|===
+| Capability
+| AI Data Engine administrator
+| AI Data Engine viewer
+
+| Manage users and roles
+| Yes
+| No
+
+| Manage data resources
+| Yes
+| No
+
+| Configure the system
+| Yes
+| No
+
+| View dashboards
+| Yes
+| Yes
+
+| Search metadata in Investigation
+| Yes
+| Yes
+
+| Export reports
+| Yes
+| Yes
+
+| Create monitor only policies
+| Yes
+| Yes
+
+| Create policies that perform actions
+| Yes
+| No
+
+| Tag files
+| Yes
+| Yes
+
+| Archive, copy, or delete files
+| Yes
+| No
+
+| Clean up duplicate files
+| Yes
+| No
+
+| Manage business tags
+| Yes
+| Yes
+
+|===
+
+== Related links
+
+* link:reference-iam-predefined-roles.html[Compare all access roles]
+* link:concept-iam-rbac.html[Learn how role scope controls access]

@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar
 permalink: concept-netapp-console-local.html
-keywords: netapp console local, overview, self-hosted, data sovereignty, storage management, ONTAP, fleet management, RBAC, policy enforcement, storage governance
+keywords: netapp console local, overview, self-hosted, data sovereignty, storage management, ONTAP, fleet management, RBAC, policy enforcement, storage governance, AI Data Engine, data investigation, data governance
 summary: "Learn about NetApp Console local deployment, a self-hosted storage management platform you can deploy in your own environment."
 ---
 = Learn about NetApp Console local deployment
@@ -80,6 +80,13 @@ Configure email and webhook delivery channels so alerts reach the right teams wh
 NetApp Console local deployment can connect to your own large language model (LLM) to provide AI-assisted storage management. You can describe a workload in plain language to get a provisioning plan, ask the Console to investigate an active alert, or get contextual answers about your storage environment. Every AI action stays within the guardrails of your storage classes and the role-based access controls that apply to your account, and you must confirm sensitive operations before they proceed. Console local deployment sends requests only to the LLM endpoint your administrators configure.
 
 * link:concept-llm-integration.html[Learn about LLM integration in NetApp Console local deployment].
+
+== Investigate and govern data with AI Data Engine
+
+NetApp Console local deployment includes AI Data Engine for data investigation and governance. Use dashboards and metadata search to understand data, export reports for review, and apply business tags and policies to support governance workflows. AI Data Engine roles separate full administration and file actions from investigation and monitor only access.
+
+* link:reference-iam-ai-data-engine-roles.html[Review AI Data Engine role permissions].
+// TODO: Add a cross-reference to the public AI Data Engine documentation when it is available.
 
 == Back up and restore storage with NetApp Backup and Recovery
 
