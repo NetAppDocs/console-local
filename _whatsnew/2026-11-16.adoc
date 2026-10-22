@@ -1,3 +1,15 @@
+=== Control Console settings with Console operations roles
+
+You can now assign Console operations roles in NetApp Console local deployment. Console operations admins can configure notification delivery, proxy, and migration settings. Console operations viewers can review those settings and related alerts without changing them. https://docs.netapp.com/us-en/console-local/reference-iam-console-operations-roles.html[Learn about Console operations roles^].
+
+=== Use AI Data Engine in NetApp Console local deployment
+
+AI Data Engine is now available in NetApp Console local deployment. Assign the AI Data Engine administrator role to members who need full access, or assign the AI Data Engine viewer role to members who view information, export reports, create monitor only policies, and tag files without changing settings or archiving, copying, or deleting files. https://docs.netapp.com/us-en/console-local/reference-iam-ai-data-engine-roles.html[Learn about AI Data Engine roles^].
+
+=== Manage notifications with storage roles
+
+Storage admins can now view, create, modify, and delete notification rules in NetApp Console local deployment. Storage viewers can view notifications without changing the rules. https://docs.netapp.com/us-en/console-local/reference-iam-storage-roles.html[Learn about storage role permissions^] and https://docs.netapp.com/us-en/console-local/task-alert-rules-manage.html[Learn about notification rules^].
+
 === Assign roles to Active Directory groups
 
 You can now search for Active Directory groups when you add members to NetApp Console local deployment and assign them access roles at the organization, folder, or fleet level. This makes it easier to onboard directory-backed teams by granting the right role to the correct group in one step and adding additional roles when broader access is needed. https://docs.netapp.com/us-en/console-local/task-iam-manage-members-permissions.html[Learn about Active Directory group roles^] and https://docs.netapp.com/us-en/console-local/task-iam-active-directory-integrate.html[Learn about Active Directory integration^].
