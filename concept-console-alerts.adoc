@@ -53,6 +53,8 @@ Each alert includes a severity and an impact area:
 
 Create notification rules to determine which alerts generate notifications and who receives them. A notification rule has the following characteristics:
 
+Storage admins can view, create, modify, and delete notification rules. Storage viewers can view notifications but cannot manage notification rules. link:reference-iam-storage-roles.html[Learn about storage role permissions].
+
 * It matches alerts on the service (such as ONTAP management or Backup and Recovery), severity, impact area, and target system.
 * For email delivery, it sends notifications to users with the specified access roles. For webhook delivery, it sends alert data to the configured endpoint—access to that data is controlled by the receiving application, not by Console local deployment.
 * It applies to all systems in the organization.

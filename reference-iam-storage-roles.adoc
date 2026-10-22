@@ -21,7 +21,7 @@ Administrators can assign storage roles to users for the following storage resou
 
 Storage resources: 
 
-* On-premises ONTAP clusters
+* Supported storage systems
 
 Console services and features:
 
@@ -43,11 +43,19 @@ The following table shows the actions each storage role performs.
 4+| *Storage Management*:
 | Discover new resources (add systems) | Yes | Yes | No
 | View added systems in the assigned scope | Yes | Yes | Yes
-| Delete systems from the Console| No | No | No
+| Delete systems from the Console | Yes | No | No
+| Remove systems from a fleet | No | No | No
 | Modify systems| Yes | No | No
 4+| *System manager access*
 | May enter credentials | Yes | Yes | No
+4+| *Notifications*
+| View notifications | Yes | No | Yes
+| Create notification rules | Yes | No | No
+| Modify notification rules | Yes | No | No
+| Delete notification rules | Yes | No | No
 
 
 |===
+
+You need the Organization admin role to remove a system from a fleet.
 

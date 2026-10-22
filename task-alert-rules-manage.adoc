@@ -19,6 +19,8 @@ Configure notification rules in NetApp Console local deployment to control which
 .Required access roles
 Super admin, Organization admin, Storage admin, Operations support analyst, or any of the admin roles for NetApp Backup and Recovery. link:reference-iam-predefined-roles.html[Learn about access roles].
 
+Storage viewers can view notifications but cannot create, modify, or delete notification rules.
+
 Use notification rules to route the right alerts and events to the right people through the channels that fit your environment, while reducing noise from signals that aren't relevant to you. Notification rules complement the Alerts and Events pages: you investigate or remediate an alert, or review an event, then use rules to control how similar signals are delivered in the future.
 
 A notification rule matches on *Alerts*, *Events*, or *Both*, plus conditions you define—such as service and severity—and then delivers a notification through the channels you select. Alert-specific conditions, such as impact area, apply only when the rule matches alerts. Event-specific conditions, such as event category, apply only when the rule matches events. The Console local deployment includes a default notification rule that you can view and adjust, and you can create your own custom rules. You can also mute rules to temporarily suppress notifications during planned events like maintenance windows.
