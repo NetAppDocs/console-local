@@ -20,13 +20,15 @@ Before you begin, ensure that you have the required permissions: removing a syst
 
 .Steps
 
-. Select *Storage > Fleets > Systems*.
+. Select *Storage > Fleets*.
+
+. Select *Systems*.
 
 . Use the *Fleet* filter to select the fleet that contains the system you want to remove.
 
-. Select the system, and then select the action menu (*⋮*) > *Remove from fleet*.
+. Select the system, and then from the action menu image:icon-action.png["An icon that is three side-by-side dots"], select *Remove from fleet*.
 
-. Confirm the removal.
+. Select *Remove system*.
 +
 The system is removed from the selected fleet. If the system belongs to other fleets, it remains visible in those fleets, and the underlying storage system itself isn't affected. You can add the system back to the fleet later.
 
@@ -36,7 +38,13 @@ NOTE: This option is available only when the system belongs to a single fleet an
 
 .Steps
 
-. Follow the steps above to open the *Remove from fleet* dialog for the system.
+. Select *Storage > Fleets*.
+
+. Select *Systems*.
+
+. Use the *Fleet* filter to select the fleet that contains the system you want to remove.
+
+. Select the system, and then from the action menu image:icon-action.png["An icon that is three side-by-side dots"], select *Remove from fleet*.
 
 . Select *Confirm permanent delete from org*.
 

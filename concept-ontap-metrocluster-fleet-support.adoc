@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: concept-ontap-metrocluster-fleet-support.html
 keywords: metrocluster, mcc, protection relationships, snapmirror, disaster recovery, ontap, netapp console local
-summary: "Learn how NetApp Console local deployment discovers ONTAP MetroCluster (MCC) systems and shows protection relationship health alongside the rest of your fleet."
+summary: "Learn how NetApp Console local deployment discovers ONTAP MetroCluster systems and shows protection relationship health alongside the rest of your fleet."
 ---
 = Learn about ONTAP MetroCluster support in NetApp Console local deployment
 :hardbreaks:
@@ -12,7 +12,7 @@ summary: "Learn how NetApp Console local deployment discovers ONTAP MetroCluster
 :imagesdir: ./media/
 
 [.lead]
-NetApp Console local deployment discovers ONTAP MetroCluster (MCC) systems and shows their protection relationship health alongside the rest of your fleet, so you don't need a separate tool to track MCC status.
+NetApp Console local deployment discovers ONTAP MetroCluster systems and shows their protection relationship health alongside the rest of your fleet, so you don't need a separate tool to track MetroCluster status.
 
 // BLUEXPDOC-1446 - Backlog, no PRD yet. Full GA scope (minimal, per Jira): (1) discover/onboard
 // primary+secondary MCC nodes, (2) MCC relationship health on the Systems page, (3) differentiate
