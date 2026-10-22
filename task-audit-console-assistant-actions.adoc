@@ -16,12 +16,14 @@ Investigate storage changes requested through the Console assistant in NetApp Co
 
 include::_include/ai-preview.adoc[]
 
-.Required access
-Your assigned role must allow you to view the Audit page. Permission to use the Console assistant does not by itself grant audit access. Review link:reference-iam-platform-roles.html[platform role permissions] and link:reference-iam-analyst-roles.html[analyst role permissions].
+.Required roles
+Super admin, Organization admin, Folder and fleet admin, Operations support analyst, Super viewer, Organization viewer, or Folder and fleet viewer. Permission to use the Console assistant does not by itself grant access to the Audit page. link:reference-iam-predefined-roles.html[Learn about access roles].
 
 The *Console assistant actions* view on the *Audit* page shows requested actions and their results. Each row groups the resource changes associated with one request initiated through the Console assistant. Expand a row to review the Console assistant's access settings and the outcome of each resource change.
 
 Use this view to audit Console assistant actions that create, modify, or delete storage resources. Read-only questions and analysis are not included in this audit view.
+
+Console local deployment does not store Console assistant chat prompts or responses as separate audit events. The audit view shows a summary of the requested action and confirmed operations that call audited service APIs. It does not expose internal AI processing details.
 
 For activity outside the Console assistant, link:task-audit-console-activity.html[review Console audit activity].
 
@@ -73,8 +75,10 @@ For example, a request to create a 100 GB volume with weekly snapshots shows *Pa
 
 == Download Console assistant audit records as a CSV file
 
+Download Console assistant audit records to preserve evidence for compliance reviews or incident investigations.
+
 .Steps
 . From *Administration > Audit*, select *Console assistant actions*.
 . Select the download icon in the upper right corner of the requests table.
 +
-The Console downloads the audit records as a CSV file.
+The Console downloads the audit records as a CSV file. The export does not include raw chat prompts, Console assistant responses, or internal AI processing details.

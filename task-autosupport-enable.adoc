@@ -17,7 +17,7 @@ Configure AutoSupport in NetApp Console local deployment to automatically send s
 You can also manually send AutoSupport messages as needed. link:task-get-help.html[Learn how to manually send log files to share with NetApp support].
 
 .Required access roles
-Super admin or Console operations admin. link:reference-iam-predefined-roles.html[Learn about access roles].
+Super admin or Console operations admin. link:reference-iam-console-operations-roles.html[Learn about Console operations roles].
 
 
 

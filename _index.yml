@@ -70,6 +70,8 @@ indexpage:
       links:
         - title: Use the NetApp Console assistant
           url: /task-console-asst-use.html
+        - title: Audit Console assistant actions
+          url: /task-audit-console-assistant-actions.html
         - title: Supported LLM providers and models
           url: /reference-llm-supported-models.html
     - title: Maintain Console local deployment

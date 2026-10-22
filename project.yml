@@ -74,6 +74,8 @@ sidebar:
           url: /reference-iam-predefined-roles.html
         - title: Platform roles
           url: /reference-iam-platform-roles.html
+        - title: Console operations roles
+          url: /reference-iam-console-operations-roles.html
         - title: Operations support analyst roles
           url: /reference-iam-analyst-roles.html
         - title: Storage roles

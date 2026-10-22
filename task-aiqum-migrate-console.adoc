@@ -20,7 +20,7 @@ Before you migrate, review readiness, feature coverage, and migration considerat
 
 .Required roles
 
-Super admin or Console operations admin. link:reference-iam-predefined-roles.html[Learn about access roles].
+Super admin or Console operations admin. link:reference-iam-console-operations-roles.html[Learn about Console operations roles].
 
 Run the readiness scan and parity assessment to check coverage. Select resources and review dry-run results before you migrate.
 
