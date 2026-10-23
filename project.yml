@@ -34,7 +34,7 @@ sidebar:
       url: /concept-storage-classes.html
     - title: Learn about LLM integration (AI-assisted management)
       url: /concept-llm-integration.html
-    - title: Learn about NetApp Backup and Recovery
+    - title: Learn about data services
       url: /concept-data-services.html
   - title: Install and set up
     entries:
@@ -94,6 +94,8 @@ sidebar:
             url: /reference-iam-ai-data-engine-roles.html
           - title: Backup and Recovery roles
             url: /reference-iam-backup-rec-roles.html
+          - title: Disaster Recovery roles
+            url: /reference-iam-disaster-rec-roles.html
     - title: Configure Console integrations and services
       entries:
       - title: Integrate NetApp Console with Active Directory

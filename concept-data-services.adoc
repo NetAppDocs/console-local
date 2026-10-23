@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar
 permalink: concept-data-services.html
-keywords: data services, data protection, data mobility, backup, replication, netapp console
-summary: "Learn about using NetApp Backup and Recovery  in NetApp Console local deployment for protecting and managing your data."
+keywords: data services, data protection, disaster recovery, data governance, backup, restore, failover, replication, AI Data Engine, data service roles, netapp console
+summary: "Learn about the data services in NetApp Console local deployment that protect, recover, and govern your data: NetApp Backup and Recovery, NetApp Disaster Recovery, and AI Data Engine."
 ---
-= Learn about NetApp Backup and Recovery in NetApp Console local deployment
+= Learn about data services in NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -12,6 +12,12 @@ summary: "Learn about using NetApp Backup and Recovery  in NetApp Console local 
 :imagesdir: ./media/
 
 [.lead]
+Use data services in NetApp Console local deployment to protect, recover, and govern your data from the same interface that you use to manage your storage.
+
+NetApp Console local deployment includes the following data services. You control who can use each service by assigning data service roles at the organization, folder, or fleet level.
+
+== NetApp Backup and Recovery
+
 NetApp Backup and Recovery is a data service that provides efficient, secure, and cost-effective data protection for all your ONTAP workloads, including volumes, databases, virtual machines, and Kubernetes workloads.
 
 A workload is a logical grouping of resources within a system that is managed as a single unit for protection, governance, detection, and recovery. In Backup and Recovery, a workload is the unit you protect. Its meaning depends on the data source: for Kubernetes a workload is an application, for VM environments it's a virtual machine, and for database environments it's a database.
@@ -20,4 +26,31 @@ Support for Backup and Recovery is already built in to all ONTAP systems, so the
 
 NOTE: NetApp Backup and Recovery is in preview mode for NetApp Console local deployment. The service is not yet generally available, and the features and functionality are subject to change.
 
-link:https://docs.netapp.com/us-en/data-services-backup-recovery/index.html[Learn more about NetApp Backup and Recovery.^].
+* link:reference-iam-backup-rec-roles.html[Review Backup and Recovery role permissions].
+* https://docs.netapp.com/us-en/data-services-backup-recovery/index.html[Learn more about NetApp Backup and Recovery^].
+
+== NetApp Disaster Recovery
+
+// SME review: Confirm that the Disaster Recovery capabilities described in this section apply to NetApp Console local deployment.
+NetApp Disaster Recovery is a data service that protects workloads against site outages and data corruption events, such as ransomware. You can replicate your on-premises VMware workloads that run on ONTAP storage to a VMware software-defined data center in a public cloud or to another on-premises site that serves as your disaster recovery site.
+
+Disaster Recovery roles separate administration, replication planning, failovers, and read-only access, so each team member gets only the access their recovery duties require.
+
+* link:reference-iam-disaster-rec-roles.html[Review Disaster Recovery role permissions].
+* https://docs.netapp.com/us-en/data-services-disaster-recovery/index.html[Learn more about NetApp Disaster Recovery^].
+
+== AI Data Engine
+
+AI Data Engine is a data service for data investigation and governance. Use dashboards and metadata search to understand your data, export reports for review, and apply business tags and policies to support governance workflows.
+
+AI Data Engine roles separate full administration and file actions from investigation and monitor only access.
+
+// TODO: Add a cross-reference to the public AI Data Engine documentation when it is available.
+* link:reference-iam-ai-data-engine-roles.html[Review AI Data Engine role permissions].
+
+== Choose who can use data services
+
+Members need the required data service role or a platform role to use a data service. Plan which members need which roles before you assign them.
+
+* link:concept-iam-choose-roles.html#data-service-role-examples[Learn how to choose data service roles].
+* link:reference-iam-predefined-roles.html#data-service-roles[Review all documented data service roles].

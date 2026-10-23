@@ -14,7 +14,7 @@ indexpage:
           url: /concept-manage-storage.html
         - title: Learn about LLM integration (AI-assisted management)
           url: /concept-llm-integration.html
-        - title: Learn about NetApp Backup and Recovery
+        - title: Learn about data services
           url: /concept-data-services.html
         - title: Compare NetApp Console local deployment and NetApp Console
           url: /console-differences.html

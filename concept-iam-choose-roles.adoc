@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar
 permalink: concept-iam-choose-roles.html
-keywords: choose roles, user access, access strategy, access planning, roles, permissions, least privilege, separation of duties, delegated administration, regional administration, role combinations, role assignment, scope, inheritance, organization admin, folder or fleet admin, federation admin, console operations admin, super admin, storage admin, system health specialist, storage viewer, operations support analyst, label admin, label user, AI Data Engine administrator, AI Data Engine viewer, backup and recovery roles, NetApp Console local deployment
+keywords: choose roles, user access, access strategy, access planning, roles, permissions, least privilege, separation of duties, delegated administration, regional administration, role combinations, role assignment, scope, inheritance, organization admin, folder or fleet admin, federation admin, console operations admin, super admin, storage admin, system health specialist, storage viewer, operations support analyst, label admin, label user, AI Data Engine administrator, AI Data Engine viewer, backup and recovery roles, disaster recovery admin, disaster recovery failover admin, disaster recovery application admin, disaster recovery viewer, NetApp Console local deployment
 summary: Plan which NetApp Console local deployment roles each user needs for Console administration, storage management, and data services.
 ---
 
@@ -107,6 +107,18 @@ Find the description that matches the user's job and assign the role beside it. 
 
 | Reviews protection information without performing actions
 | link:reference-iam-backup-rec-roles.html#backup-and-recovery-backup-viewer[*Backup and recovery backup viewer*]
+
+| Oversees every Disaster Recovery action, including setup
+| link:reference-iam-disaster-rec-roles.html#disaster-recovery-admin[*Disaster recovery admin*]
+
+| Performs failovers, failbacks, and migrations
+| link:reference-iam-disaster-rec-roles.html#disaster-recovery-failover-admin[*Disaster recovery failover admin*]
+
+| Creates replication plans and runs test failovers
+| link:reference-iam-disaster-rec-roles.html#disaster-recovery-application-admin[*Disaster recovery application admin*]
+
+| Reviews recovery information without performing actions
+| link:reference-iam-disaster-rec-roles.html#disaster-recovery-viewer[*Disaster recovery viewer*]
 |===
 
 [#choose-scope]
@@ -181,7 +193,7 @@ Plan around these boundaries when a storage team adds supported storage systems 
 [#data-service-role-examples]
 == Choose roles for data services
 
-Decide who administers AI Data Engine and who protects, restores, clones, or reviews data.
+Decide who administers AI Data Engine, who protects, restores, or clones data, and who plans and runs disaster recovery.
 
 [#govern-ai-data-engine-access]
 === Limit AI Data Engine administration
@@ -201,6 +213,17 @@ Assign each Backup and Recovery role at the scope that contains the resources th
 
 * link:reference-iam-backup-rec-roles.html[Review Backup and Recovery role permissions].
 * link:reference-iam-predefined-roles.html#data-service-roles[Review all documented data service roles].
+
+[#separate-recovery-responsibilities]
+=== Divide replication planning from failover
+
+Plan around these boundaries when a recovery team replicates workloads and runs failovers:
+
+* *Disaster recovery application admin* creates and modifies replication plans and runs test failovers, but can't perform failovers, failbacks, or migrations.
+* *Disaster recovery failover admin* performs failovers, failbacks, and migrations and can also create and modify replication plans, but can't add sites or clusters.
+* Only *Disaster recovery admin* adds sites or clusters, discovers workloads, and creates reports. Plan for a user who can complete that setup.
+
+* link:reference-iam-disaster-rec-roles.html[Review Disaster Recovery role permissions].
 
 [#plan-member-types]
 == Assign roles to service accounts and directory groups

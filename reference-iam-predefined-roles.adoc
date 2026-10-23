@@ -90,6 +90,10 @@ link:concept-iam-choose-roles.html#data-service-role-examples[Learn how to choos
 | link:reference-iam-backup-rec-roles.html[Backup and recovery restore admin] | Restore workloads with NetApp Backup and Recovery.
 | link:reference-iam-backup-rec-roles.html[Backup and recovery clone admin] | Clone applications and data in the Backup and Recovery.
 | link:reference-iam-backup-rec-roles.html[Backup and recovery backup viewer] | View Backup and Recovery information.
+| link:reference-iam-disaster-rec-roles.html#disaster-recovery-admin[Disaster recovery admin] | Perform any actions in NetApp Disaster Recovery.
+| link:reference-iam-disaster-rec-roles.html#disaster-recovery-failover-admin[Disaster recovery failover admin] | Perform failovers and migrations in NetApp Disaster Recovery.
+| link:reference-iam-disaster-rec-roles.html#disaster-recovery-application-admin[Disaster recovery application admin] | Create and modify replication plans and initiate test failovers in NetApp Disaster Recovery.
+| link:reference-iam-disaster-rec-roles.html#disaster-recovery-viewer[Disaster recovery viewer] | View NetApp Disaster Recovery information without performing actions.
 
 |===
 

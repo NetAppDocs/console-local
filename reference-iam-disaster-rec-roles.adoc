@@ -1,0 +1,81 @@
+---
+sidebar: sidebar
+permalink: reference-iam-disaster-rec-roles.html
+keywords: disaster recovery, failover, failback, replication plans, business continuity, recovery readiness, separation of duties, Disaster recovery admin, Disaster recovery failover admin, Disaster recovery application admin, Disaster recovery viewer, NetApp Disaster Recovery
+summary: Assign Disaster Recovery roles to separate recovery administration, failover, replication planning, and viewing responsibilities in NetApp Console local deployment.
+---
+
+= Disaster Recovery roles for NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Assign Disaster Recovery roles in NetApp Console local deployment to separate recovery administration, failovers, replication planning, and viewing responsibilities.
+
+link:concept-iam-choose-roles.html#data-service-role-examples[Learn how to choose data service roles].
+
+// SME review: Confirm that the Disaster Recovery role permissions in this topic, which come from the NetApp Console (SaaS) documentation, apply to Console local deployment.
+
+The service uses the following roles that are specific to NetApp Disaster Recovery.
+
+* [[disaster-recovery-admin]]*Disaster recovery admin*: Perform any actions in NetApp Disaster Recovery.
+* [[disaster-recovery-failover-admin]]*Disaster recovery failover admin*: Perform failovers and migrations in NetApp Disaster Recovery.
+* [[disaster-recovery-application-admin]]*Disaster recovery application admin*: Create and modify replication plans and initiate test failovers in NetApp Disaster Recovery.
+* [[disaster-recovery-viewer]]*Disaster recovery viewer*: View information in NetApp Disaster Recovery, but not perform any actions.
+
+All Disaster Recovery permissions apply only to resources within the organization, folder, or fleet scope where you assign the role.
+
+link:reference-iam-predefined-roles.html[Compare all documented access roles].
+
+== Disaster Recovery permissions for common actions
+
+The following table indicates the actions that each NetApp Disaster Recovery role can perform.
+
+[cols="28,18,18,18,18",options="header",width="100%"]
+|===
+| Action
+| Disaster recovery admin
+| Disaster recovery failover admin
+| Disaster recovery application admin
+| Disaster recovery viewer
+
+5+| *Activation and discovery*
+| Activate license | Yes | No | Yes | No
+| Initiate free trial | Yes | No | No | No
+| Initiate discovery of workloads | Yes | No | No | No
+| View dashboard and all tabs | Yes | Yes | Yes | Yes
+| View license information | Yes | Yes | Yes | Yes
+| View credentials | Yes | Yes | No | No
+| Create, update, or delete credentials | Yes | Yes | No | No
+
+5+| *Sites*
+| View sites | Yes | Yes | Yes | Yes
+| Add, modify, or delete sites or clusters | Yes | No | No | No
+| View clusters | Yes | No | No | No
+
+5+| *Replication plans*
+| View replication plans | Yes | Yes | Yes | Yes
+| View replication plan details | Yes | Yes | Yes | Yes
+| Create or modify replication plans | Yes | Yes | Yes | No
+| Create reports | Yes | No | No | No
+| View snapshots | Yes | Yes | Yes | Yes
+| Perform failover tests | Yes | Yes | Yes | No
+| Perform failovers | Yes | Yes | No | No
+| Perform failbacks | Yes | Yes | No | No
+| Perform migrations | Yes | Yes | No | No
+
+5+| *Settings*
+| Create or modify AppVaults | Yes | Yes | No | No
+| Create or modify resource transformations | Yes | Yes | No | No
+
+5+| *Resource groups*
+| View resource groups | Yes | Yes | Yes | Yes
+| Create, modify, or delete resource groups | Yes | No | Yes | No
+
+5+| *Job monitoring*
+| View jobs | Yes | No | Yes | Yes
+| Cancel jobs | Yes | Yes | Yes | No
+|===
