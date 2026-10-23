@@ -16,10 +16,10 @@ summary: "Set up identity and access in NetApp Console local deployment by creat
 In NetApp Console local deployment, set up your folder and fleet hierarchy, add members and starting permissions, and add and place resources in the correct fleets so the right teams can access and manage them.
 
 .Required access roles
-Super admin, Organization admin, or Folder or fleet admin. link:reference-iam-predefined-roles.html[Learn about access roles].
+Organization admin or Super admin. link:reference-iam-predefined-roles.html[Learn about access roles].
 
 
-You need the *Organization admin* or *Super admin* role to complete initial setup. After setup, manage resources, member access, and fleet access as your organization changes.
+To have another user finish setting up a particular fleet, assign that user the *Folder or fleet admin* role for the fleet. After setup, manage resources, member access, and fleet access as your organization changes.
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png[One] Add or discover resources
 
@@ -30,7 +30,7 @@ Add systems to Console local deployment. During initial setup, systems are typic
 Learn how to create or discover resources:
 
 [role="quick-margin-list"]
-* https://docs.netapp.com/us-en/storage-management-ontap-onprem/index.html[On-premises ONTAP clusters^]
+* link:task-add-systems.html[Add storage systems to NetApp Console local deployment]
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png[Two] Create your folder and fleet hierarchy
 
@@ -54,7 +54,14 @@ Adding or discovering a system in Console local deployment automatically associa
 Add members and assign them roles at the organization, folder, or fleet level based on what they manage.
 
 [role="quick-margin-para"]
-link:task-iam-manage-members-permissions.html[Learn how to manage members and their permissions].
+Before you add members, configure an email server, because Console local deployment sends user invitations through it. link:task-console-configure-notifications-delivery.html#configure-an-email-server[Learn how to configure an email server].
+
+[role="quick-margin-para"]
+Plan the roles your members need, and then add them:
+
+[role="quick-margin-list"]
+* link:concept-iam-choose-roles.html[Choose access roles for NetApp Console local deployment users]
+* link:task-iam-manage-members-permissions.html[Learn how to manage members and their permissions]
 
 == After initial setup
 

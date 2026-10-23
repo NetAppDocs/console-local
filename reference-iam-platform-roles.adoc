@@ -28,8 +28,8 @@ The following tables indicate the actions that each Console local deployment pla
 |===
 
 | Task
-| Organization admin
-| Folder or fleet admin
+| [[organization-admin]]Organization admin
+| [[folder-or-fleet-admin]]Folder or fleet admin
 
 
 
@@ -59,8 +59,8 @@ The following tables indicate the actions that each Console local deployment pla
 |===
 
 | Task
-| Federation admin
-| Federation viewer
+| [[federation-admin]]Federation admin
+| [[federation-viewer]]Federation viewer
 
 
 | Create, update, enable, disable, or delete directory service integrations| Yes | No
@@ -86,10 +86,10 @@ The *Super admin* role includes every documented administrator permission, and t
 | Role
 | Access
 
-| Super admin
+| [[super-admin]]Super admin
 | Includes all administrator role permissions.
 
-| Super viewer
+| [[super-viewer]]Super viewer
 | Includes all viewer role permissions.
 
 |===

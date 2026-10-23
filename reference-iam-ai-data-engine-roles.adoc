@@ -19,10 +19,10 @@ link:concept-iam-choose-roles.html#data-service-role-examples[Learn how to choos
 
 == AI Data Engine role responsibilities
 
-AI Data Engine administrator::
+[[ai-data-engine-administrator]]AI Data Engine administrator::
 Provides full access to all AI Data Engine capabilities. NetApp recommends assigning this role to no more than two or three members per deployment.
 
-AI Data Engine viewer::
+[[ai-data-engine-viewer]]AI Data Engine viewer::
 Provides limited access to AI Data Engine. Members can view information, search metadata, export reports, tag files, manage business tags, and create monitor only policies. They cannot modify settings or archive, copy, or delete files.
 
 == AI Data Engine role permissions

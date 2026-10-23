@@ -1,11 +1,11 @@
 ---
 sidebar: sidebar
 permalink: concept-iam-choose-roles.html
-keywords: access governance, least privilege, delegated administration, separation of duties, operational oversight, data protection accountability, access role selection, platform roles, application roles, data service roles, role assignment scope, NetApp Console local deployment
-summary: Choose documented platform, application, and data service roles for common administration, storage, monitoring, governance, and protection responsibilities.
+keywords: choose roles, user access, access strategy, access planning, roles, permissions, least privilege, separation of duties, delegated administration, regional administration, role combinations, role assignment, scope, inheritance, organization admin, folder or fleet admin, federation admin, console operations admin, super admin, storage admin, system health specialist, storage viewer, operations support analyst, label admin, label user, AI Data Engine administrator, AI Data Engine viewer, backup and recovery roles, NetApp Console local deployment
+summary: Plan which NetApp Console local deployment roles each user needs for Console administration, storage management, and data services.
 ---
 
-= Choose access roles for NetApp Console local deployment
+= Choose access roles for NetApp Console local deployment users
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -13,125 +13,208 @@ summary: Choose documented platform, application, and data service roles for com
 :imagesdir: ./media/
 
 [.lead]
-Choose NetApp Console local deployment access roles that match each member's responsibilities and required organization, folder, or fleet scope.
+Plan NetApp Console local deployment user access so each person's roles match their Console administration, storage, and data service duties.
 
-Members can hold multiple roles when their responsibilities span Console administration, storage operations, and data services. Start with the role category that matches the work, then confirm its permissions before you assign it.
+Decide who administers Console local deployment, who works with storage, and who protects or investigates data. Then give each user the narrowest role that covers their job, at the folder or fleet that holds the resources they need.
 
-link:concept-iam-rbac.html[Learn how roles and scope control access].
-link:reference-iam-predefined-roles.html[Compare all documented access roles].
+* link:concept-iam-rbac.html[Learn how roles and scope control access].
+* link:reference-iam-predefined-roles.html[Compare all documented access roles].
+* link:concept-folders-fleets-overview.html#organization-design-examples[Learn how folders and fleets set the boundary of an assignment].
 
-[#platform-role-examples]
-== Choose platform roles
+[#prepare-before-assigning-roles]
+== Prepare your organization first
 
-Use platform roles to delegate Console administration, identity integration, and operational configuration.
+Set up these items before you assign roles, because they shape your plan:
 
-=== Coordinate platform administration across teams
+* Add your systems and organize them into folders and fleets. You assign roles at these scopes. link:task-iam-fleet-mgmt-get-started.html[Learn how to set up identity and access].
+* Integrate your directory service if you plan to add directory users or groups. link:task-iam-active-directory-integrate.html[Learn how to integrate with your directory service].
+* Configure an email server so you can add users. link:task-console-configure-notifications-delivery.html[Learn how to configure an email server].
 
-Consider an enterprise that organizes supported storage systems by region. An *Organization admin* creates regional folders and fleets, associates storage resources, and assigns *Folder or fleet admin* access to regional leads. A *Federation admin* manages the corporate directory service integration, while a *Console operations admin* configures notification delivery, proxy, and migration settings. *Federation viewer* and *Console operations viewer* provide configuration visibility without change access. This structure delegates regional administration while keeping resource organization and access under central control.
+[#match-jobs-to-roles]
+== Start with what each user does
 
-[#delegate-platform-administration]
-=== Delegate administration across regions
+Find the description that matches the user's job and assign the role beside it. When a job spans several rows, assign each role. Permissions from every role are additive.
 
-Delegate regional administration by assigning *Organization admin* to central governance leads and *Folder or fleet admin* to regional leads. Preserve oversight across the organization while regional teams manage local resources and members independently.
+[cols="3,2",options="header"]
+|===
+| The user | Assign
 
-* Assign *Organization admin* to members who organize storage resources into folders and fleets and assign access across the organization. This role can also configure LLM integration and notification delivery.
-* Assign *Folder or fleet admin* at a regional folder so a local lead can manage its fleets, resources, and members.
-* Assign *Federation admin* to identity specialists who manage directory service integrations.
-* Assign *Federation viewer* to auditors who verify directory service configurations without changing them.
-* Assign *Console operations admin* to operations specialists who configure notification delivery, proxy, and migration settings and review related alerts.
-* Assign *Console operations viewer* to support staff who monitor operational settings without changing the configuration.
+2+| *Administers Console local deployment*
 
-link:reference-iam-platform-roles.html[Review platform role permissions].
-link:reference-iam-console-operations-roles.html[Review Console operations role permissions].
+| Organizes resources into folders and fleets and manages access across the whole organization
+| link:reference-iam-platform-roles.html#organization-admin[*Organization admin*]
 
-[#centralize-platform-administration]
-=== Centralize administration in a small organization
+| Leads a region or team and manages its fleets, resources, and members
+| link:reference-iam-platform-roles.html#folder-or-fleet-admin[*Folder or fleet admin*] at that folder or fleet, plus link:reference-iam-console-operations-roles.html#console-operations-admin[*Console operations admin*] if the user also configures notification delivery
 
-Centralize administration when a small storage team needs broad access and does not separate responsibilities among specialists.
+| Manages the corporate directory service integration
+| link:reference-iam-platform-roles.html#federation-admin[*Federation admin*]
 
-* Assign *Super admin* to senior members who manage Console features, storage, and data services.
-* Assign *Super viewer* to members who need broad visibility without permission to change resources or settings.
+| Reviews the directory service integration without changing it
+| link:reference-iam-platform-roles.html#federation-viewer[*Federation viewer*]
 
-Use *Super admin* sparingly. Assign more specific roles when members do not need full administrative access.
+| Configures notification delivery, proxy, and migration settings
+| link:reference-iam-console-operations-roles.html#console-operations-admin[*Console operations admin*]
 
-[#application-role-examples]
-== Choose application roles
+| Checks operational settings without changing them
+| link:reference-iam-console-operations-roles.html#console-operations-viewer[*Console operations viewer*]
 
-Use application roles to separate storage management, health monitoring, audit access, and label governance.
+| Handles all Console administration, storage, and data services for a small team
+| link:reference-iam-platform-roles.html#super-admin[*Super admin*], plus link:reference-iam-labels-roles.html#label-user[*Label user*] if the user applies labels
 
-=== Coordinate storage operations and governance
+| Needs broad visibility without making changes, such as an auditor
+| link:reference-iam-platform-roles.html#super-viewer[*Super viewer*]
 
-Consider a storage team that adds supported storage systems to regional fleets and monitors their health. *Storage admin* members discover and modify systems, while *System health specialist* members manage system health without modifying or removing systems. *Operations support analyst* members monitor alerts, notifications, and audit activity. A *Label admin* maintains approved labels and labeling rules, while *Label user* members apply those labels during discovery, provisioning, or inventory management. This structure separates storage changes, monitoring, and label governance without granting broad platform access.
+2+| *Manages and monitors storage*
 
-[#delegate-storage-operations]
-=== Delegate storage operations
+| Discovers and modifies storage systems
+| link:reference-iam-storage-roles.html#storage-admin[*Storage admin*], plus link:reference-iam-platform-roles.html#organization-admin[*Organization admin*] or link:reference-iam-platform-roles.html#super-admin[*Super admin*] if the user must remove systems from a fleet
 
-Give storage specialists the access they need for supported storage systems without granting broader Console administration permissions.
+| Discovers systems and manages their health, but must not modify or delete them
+| link:reference-iam-storage-roles.html#system-health-specialist[*System health specialist*]
 
-* Assign *Storage admin* to members who discover and modify storage systems.
-* Assign *System health specialist* to members who manage storage health but must not modify or remove systems.
-* Assign *Storage viewer* to members who monitor systems within their assigned scope without managing them.
+| Monitors storage systems and notifications without managing them
+| link:reference-iam-storage-roles.html#storage-viewer[*Storage viewer*]
 
-link:reference-iam-storage-roles.html[Review storage role permissions].
+| Monitors alerts, notifications, and audit activity
+| link:reference-iam-analyst-roles.html#operations-support-analyst[*Operations support analyst*]
 
-[#separate-monitoring-label-governance]
-=== Separate monitoring and label governance
+| Maintains the label catalog and labeling rules
+| link:reference-iam-labels-roles.html#label-admin[*Label admin*] at the organization level, plus link:reference-iam-labels-roles.html#label-user[*Label user*] if the user also applies labels
 
-Separate operational monitoring from label governance so each team can complete its work without receiving unrelated permissions.
+| Applies approved labels to storage resources
+| link:reference-iam-labels-roles.html#label-user[*Label user*]
 
-* Assign *Operations support analyst* to support staff who monitor alerts, notifications, and audit activity.
-* Assign *Label admin* to governance specialists who maintain the label catalog and labeling rules.
-* Assign *Label user* at the appropriate scope to operations staff who apply approved labels to storage resources.
+2+| *Works with data services*
 
-link:reference-iam-analyst-roles.html[Review Operations support analyst permissions].
-link:reference-iam-labels-roles.html[Review label role permissions].
+| Administers AI Data Engine
+| link:reference-iam-ai-data-engine-roles.html#ai-data-engine-administrator[*AI Data Engine administrator*]
 
-[#data-service-role-examples]
-== Choose data service roles
+| Investigates data and exports reports in AI Data Engine without changing service settings
+| link:reference-iam-ai-data-engine-roles.html#ai-data-engine-viewer[*AI Data Engine viewer*]
 
-Use data service roles to separate AI Data Engine administration, investigation, protection, recovery, and cloning responsibilities.
+| Oversees every Backup and Recovery action, including setup
+| link:reference-iam-backup-rec-roles.html#backup-and-recovery-super-admin[*Backup and recovery super admin*]
 
-[#govern-ai-data-engine-access]
-=== Govern AI Data Engine access
+| Creates protection policies and backups
+| link:reference-iam-backup-rec-roles.html#backup-and-recovery-backup-admin[*Backup and recovery backup admin*]
 
-Consider a data governance team that needs broad investigation and reporting access but limits service administration to a few trusted members. Assign *AI Data Engine administrator* to no more than two or three members who manage users, resources, configuration, policies, and file actions. Assign *AI Data Engine viewer* to members who investigate metadata, export reports, tag files, manage business tags, and create monitor only policies without changing service settings.
+| Restores workloads
+| link:reference-iam-backup-rec-roles.html#backup-and-recovery-restore-admin[*Backup and recovery restore admin*]
 
-link:reference-iam-ai-data-engine-roles.html[Review AI Data Engine role permissions].
+| Creates and manages application and data clones
+| link:reference-iam-backup-rec-roles.html#backup-and-recovery-clone-admin[*Backup and recovery clone admin*]
 
-=== Coordinate data protection responsibilities
+| Reviews protection information without performing actions
+| link:reference-iam-backup-rec-roles.html#backup-and-recovery-backup-viewer[*Backup and recovery backup viewer*]
+|===
 
-Consider a protection team that safeguards application workloads across its fleets. A *Backup and recovery backup admin* creates protection policies that use local snapshots, secondary storage replication, and object storage backups. A *Backup and recovery restore admin* recovers workloads, while a *Backup and recovery clone admin* creates application and data clones. A *Backup and recovery backup viewer* reviews protection information, while a *Backup and recovery super admin* oversees the complete service when one lead needs full access.
+[#choose-scope]
+== Choose where to assign each role
 
-[#separate-protection-responsibilities]
-=== Separate backup, restore, and clone responsibilities
+Assign each role at the narrowest scope that covers the user's work:
 
-Separate protection duties when backup operators, recovery specialists, and application teams own different parts of the data protection process.
+* Assign at the organization to give a user the role across every folder and fleet.
+* Assign at a folder to give a user the same access across all fleets in one region or department.
+* Assign at a fleet to limit a user to that fleet's resources.
 
-* Assign *Backup and recovery super admin* to protection leads who manage every Backup and Recovery action.
-* Assign *Backup and recovery backup admin* to operators who create protection policies and backups.
-* Assign *Backup and recovery restore admin* to recovery specialists who restore workloads.
-* Assign *Backup and recovery clone admin* to application teams that create and manage clones.
+A folder assignment applies to every fleet under it. An assignment at a lower scope adds permissions and can't remove access that the user inherits from a higher scope. Check each role reference for documented scope restrictions.
 
-Assign each Backup and Recovery role at the scope that contains the resources the member needs to protect or review.
-
-[#provide-data-service-visibility]
-=== Provide Backup and Recovery visibility
-
-Give reviewers access to protection information without permission to perform Backup and Recovery actions.
-
-* Assign *Backup and recovery backup viewer* to members who review Backup and Recovery information without performing actions.
-
-link:reference-iam-backup-rec-roles.html[Review Backup and Recovery role permissions].
-link:reference-iam-predefined-roles.html#data-service-roles[Review all documented data service roles].
+* link:concept-iam-rbac.html#role-inheritance[Learn how role inheritance works].
 
 [#combine-roles-and-scope]
-== Combine roles and choose scope
+== Combine roles for users with mixed duties
 
-Assign multiple roles when one member owns responsibilities across categories. Permissions from every role assignment are additive.
+Some jobs need more than one role. The table lists common pairings, such as *Label admin* with *Label user*. Jobs that cross categories need combinations too. For example, a user who manages storage systems and protection for the same fleet needs *Storage admin* and *Backup and recovery backup admin* at that fleet.
 
-Apply each role at the organization, folder, or fleet scope that matches the resources the member needs to access. Check the role reference for any documented scope restriction.
+[#platform-role-examples]
+== Choose roles for Console administration
 
-For example, assign *Storage admin* and *Backup and recovery backup admin* at one fleet when a storage administrator manages both storage systems and protection for that fleet.
+Decide how to divide Console administration among central leads, regional leads, and specialists.
 
-link:task-iam-manage-members-permissions.html[Add members and assign initial roles].
-link:task-iam-manage-roles.html[Manage role assignments for a member].
+[#delegate-platform-administration]
+=== Delegate administration to regional leads
+
+In an organization that groups storage systems by region, divide administration by responsibility:
+
+* Central governance leads hold *Organization admin*. This role also configures LLM integration and can remove a system from a fleet or permanently delete it.
+* Regional leads hold *Folder or fleet admin* on their regional folder. They manage its fleets, resources, and members and can discover or modify systems. They manage permissions only for the folders and fleets they administer. They can't remove a system from a fleet, permanently delete a system, configure an LLM integration, or configure notification delivery.
+* Identity specialists hold *Federation admin*. Auditors who verify the directory service integration hold *Federation viewer*.
+* Operations specialists hold *Console operations admin*. Support staff who monitor settings without changing them hold *Console operations viewer*.
+
+[#centralize-platform-administration]
+=== Keep administration with a small team
+
+When a small storage team keeps Console responsibilities together, assign *Super admin* to senior users and *Super viewer* to users who need read-only visibility. Use *Super admin* sparingly, and assign more specific roles when users do not need full administrative access.
+// SME review: Confirm whether to recommend a number of Organization admin and Super admin users, similar to the two or three recommended for AI Data Engine administrator.
+
+* link:concept-folders-fleets-overview.html#organization-design-examples[See how a small organization can group resources in folders and fleets].
+* link:reference-iam-platform-roles.html[Review platform role permissions].
+* link:reference-iam-console-operations-roles.html[Review Console operations role permissions].
+
+[#decide-console-assistant-access]
+=== Decide who can use the Console assistant
+
+Assign *Organization admin* or *Super admin* to the users who configure the LLM integration. Until they do, no member can use the Console assistant. Members then use the assistant only on the resources their roles and scope allow.
+
+* link:reference-console-assistant-operations.html[Learn about supported Console assistant operations].
+
+[#application-role-examples]
+== Choose roles for storage management and monitoring
+
+Decide who changes storage systems, who only watches them, and who governs labels.
+
+=== Divide storage, monitoring, and label work
+
+Plan around these boundaries when a storage team adds supported storage systems to fleets and monitors their health:
+
+* *Storage admin* can discover, modify, and delete systems in Console local deployment. Removing a system from a fleet requires Organization admin or Super admin.
+* *System health specialist* can enter System Manager credentials but can't view notifications.
+* *Storage viewer* can view notifications within the assigned scope but can't discover systems.
+* *Operations support analyst* can configure alerts, not only view them.
+* *Label user* can be limited to a folder or fleet. *Label admin* applies only at the organization level.
+
+* link:reference-iam-storage-roles.html[Review storage role permissions].
+* link:reference-iam-analyst-roles.html[Review Operations support analyst permissions].
+* link:reference-iam-labels-roles.html[Review label role permissions].
+
+[#data-service-role-examples]
+== Choose roles for data services
+
+Decide who administers AI Data Engine and who protects, restores, clones, or reviews data.
+
+[#govern-ai-data-engine-access]
+=== Limit AI Data Engine administration
+
+Limit *AI Data Engine administrator* to two or three users. This role administers users, resources, configuration, policies, and file actions inside AI Data Engine, and it does not replace Organization admin for Console local deployment membership.
+
+*AI Data Engine viewer* can still tag files, manage business tags, and create monitor-only policies. Archiving, copying, and deleting files stays with the administrator.
+
+* link:reference-iam-ai-data-engine-roles.html[Review AI Data Engine role permissions].
+
+[#separate-protection-responsibilities]
+=== Divide backup, restore, and clone work
+
+A protection team can give backup, restore, and clone duties to different users across the fleets it protects. Among the Backup and Recovery roles, only *Backup and recovery super admin* adds hosts, installs plugins, adds credentials, and activates the license. When you separate the other duties, plan for a user who can complete that setup.
+
+Assign each Backup and Recovery role at the scope that contains the resources the user needs to protect or review.
+
+* link:reference-iam-backup-rec-roles.html[Review Backup and Recovery role permissions].
+* link:reference-iam-predefined-roles.html#data-service-roles[Review all documented data service roles].
+
+[#plan-member-types]
+== Assign roles to service accounts and directory groups
+
+Give service accounts, directory users, and directory groups roles the same way you give them to local users. Every member needs at least one role to access Console local deployment.
+
+* Assign a role to a directory group to give all its members the same access.
+* Give each service account the narrowest role its integration needs.
+
+[#review-access]
+== Review access as responsibilities change
+
+Review access when a member changes jobs, joins a new team, or leaves. Add or change roles to match the new duties. To end all of a member's access, remove the member, because you can't remove a member's last role.
+
+* link:task-iam-manage-roles.html[Review the roles a member holds across your organization].
+* link:task-iam-users-fleets-assign.html[Review who has access to a folder or fleet].
+* link:task-iam-manage-members-permissions.html[Add members and assign initial roles].

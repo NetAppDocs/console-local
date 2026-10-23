@@ -25,8 +25,8 @@ link:concept-iam-choose-roles.html#platform-role-examples[Learn how to choose pl
 |===
 
 | Permission
-| Console operations admin
-| Console operations viewer
+| [[console-operations-admin]]Console operations admin
+| [[console-operations-viewer]]Console operations viewer
 
 | View email and proxy configuration
 | Yes

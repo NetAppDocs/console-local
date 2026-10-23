@@ -21,11 +21,11 @@ link:concept-iam-choose-roles.html#data-service-role-examples[Learn how to choos
 
 The service uses the following roles that are specific to NetApp Backup and Recovery. 
 
-* *Backup and recovery super admin*: Perform any actions in NetApp Backup and Recovery.
-* *Backup and recovery backup admin*: Perform backups to local snapshots, replicate to secondary storage, and back up to object storage actions in NetApp Backup and Recovery. 
-* *Backup and recovery restore admin*: Restore workloads using NetApp Backup and Recovery. 
-* *Backup and recovery clone admin*: Clone applications and data using NetApp Backup and Recovery. 
-* *Backup and recovery backup viewer*: View information in NetApp Backup and Recovery, but not perform any actions.
+* [[backup-and-recovery-super-admin]]*Backup and recovery super admin*: Perform any actions in NetApp Backup and Recovery.
+* [[backup-and-recovery-backup-admin]]*Backup and recovery backup admin*: Perform backups to local snapshots, replicate to secondary storage, and back up to object storage actions in NetApp Backup and Recovery. 
+* [[backup-and-recovery-restore-admin]]*Backup and recovery restore admin*: Restore workloads using NetApp Backup and Recovery. 
+* [[backup-and-recovery-clone-admin]]*Backup and recovery clone admin*: Clone applications and data using NetApp Backup and Recovery. 
+* [[backup-and-recovery-backup-viewer]]*Backup and recovery backup viewer*: View information in NetApp Backup and Recovery, but not perform any actions.
 
 All Backup and Recovery permissions apply only to resources within the organization, folder, or fleet scope where you assign the role.
 

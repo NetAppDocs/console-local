@@ -17,6 +17,7 @@ Assign the Operations support analyst role in NetApp Console local deployment to
 
 link:concept-iam-choose-roles.html#application-role-examples[Learn how to choose application roles].
 
+[[operations-support-analyst]]
 == Operations support analyst permissions
 [cols="1,2",options="header"]
 

@@ -35,9 +35,9 @@ The following table shows the actions each storage role performs.
 [cols=4*,options="header",cols="40,20a,20a,20a", width="100%"]
 |===
 | Feature and action
-| Storage admin
-| System health specialist
-| Storage viewer
+| [[storage-admin]]Storage admin
+| [[system-health-specialist]]System health specialist
+| [[storage-viewer]]Storage viewer
 
 
 4+| *Storage Management*:
@@ -57,5 +57,5 @@ The following table shows the actions each storage role performs.
 
 |===
 
-You need the Organization admin role to remove a system from a fleet.
+You need the Organization admin or Super admin role to remove a system from a fleet.
 
