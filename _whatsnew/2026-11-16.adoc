@@ -85,7 +85,7 @@ Prepare for the NetApp Console local deployment 5.1.0 inbound port allowlist so 
 
 Use AWS or Azure credentials in NetApp Console local deployment to connect NetApp Backup and Recovery to authorized cloud backup targets. Manage separate credential sets for different accounts or access scopes. https://docs.netapp.com/us-en/console-local/task-adding-aws-accounts.html[Learn about AWS credentials^] or https://docs.netapp.com/us-en/console-local/task-adding-azure-accounts.html[Learn about Azure credentials^].
 
-=== Control NetApp Disaster Recovery access with Disaster Recovery roles
+=== Use NetApp Disaster Recovery in NetApp Console local deployment
 
-NetApp Disaster Recovery is now supported in NetApp Console local deployment. Assign the Disaster recovery admin role to members who need full access, the Disaster recovery failover admin role to members who perform failovers and migrations, the Disaster recovery application admin role to members who create replication plans and run test failovers, or the Disaster recovery viewer role to members who view information without performing actions. https://docs.netapp.com/us-en/console-local/reference-iam-disaster-rec-roles.html[Learn about Disaster Recovery roles^].
+NetApp Console local deployment now supports NetApp Disaster Recovery. Assign Disaster recovery admin for full access, Disaster recovery failover admin for failovers and migrations, Disaster recovery application admin for replication plans and test failovers, or Disaster recovery viewer for read-only access. https://docs.netapp.com/us-en/console-local/reference-iam-disaster-rec-roles.html[Learn about Disaster Recovery roles^] and https://docs.netapp.com/us-en/console-local/concept-data-services.html[Learn about data services^].
 

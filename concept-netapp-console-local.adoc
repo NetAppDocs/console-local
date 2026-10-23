@@ -96,7 +96,7 @@ Beyond provisioning and monitoring, NetApp Console local deployment gives you ac
 
 == Recover workloads with NetApp Disaster Recovery
 
-NetApp Console local deployment also gives you access to NetApp Disaster Recovery so you can protect your workloads against site outages and data corruption events from the same interface. Disaster Recovery roles separate administration, replication planning, failovers, and read-only access, so each team member gets only the access their recovery duties require.
+NetApp Console local deployment also gives you access to NetApp Disaster Recovery, so you can protect workloads against site outages and data corruption from the same interface. Assign Disaster Recovery roles to give each member only the access their recovery duties require.
 
 * link:reference-iam-disaster-rec-roles.html[Review Disaster Recovery role permissions].
 * https://docs.netapp.com/us-en/data-services-disaster-recovery/index.html[Learn more about NetApp Disaster Recovery^].

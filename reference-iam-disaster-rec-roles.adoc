@@ -19,20 +19,20 @@ link:concept-iam-choose-roles.html#data-service-role-examples[Learn how to choos
 
 // SME review: Confirm that the Disaster Recovery role permissions in this topic, which come from the NetApp Console (SaaS) documentation, apply to Console local deployment.
 
-The service uses the following roles that are specific to NetApp Disaster Recovery.
+NetApp Disaster Recovery has the following roles:
 
-* [[disaster-recovery-admin]]*Disaster recovery admin*: Perform any actions in NetApp Disaster Recovery.
-* [[disaster-recovery-failover-admin]]*Disaster recovery failover admin*: Perform failovers and migrations in NetApp Disaster Recovery.
-* [[disaster-recovery-application-admin]]*Disaster recovery application admin*: Create and modify replication plans and initiate test failovers in NetApp Disaster Recovery.
-* [[disaster-recovery-viewer]]*Disaster recovery viewer*: View information in NetApp Disaster Recovery, but not perform any actions.
+* [[disaster-recovery-admin]]*Disaster recovery admin*: Perform any action.
+* [[disaster-recovery-failover-admin]]*Disaster recovery failover admin*: Perform failovers and migrations.
+* [[disaster-recovery-application-admin]]*Disaster recovery application admin*: Create and modify replication plans and initiate test failovers.
+* [[disaster-recovery-viewer]]*Disaster recovery viewer*: View information without performing actions.
 
-All Disaster Recovery permissions apply only to resources within the organization, folder, or fleet scope where you assign the role.
+Each role applies only to the resources in the organization, folder, or fleet where you assign it.
 
 link:reference-iam-predefined-roles.html[Compare all documented access roles].
 
-== Disaster Recovery permissions for common actions
+== Disaster Recovery role permissions
 
-The following table indicates the actions that each NetApp Disaster Recovery role can perform.
+The table shows the actions each role can perform.
 
 [cols="28,18,18,18,18",options="header",width="100%"]
 |===
