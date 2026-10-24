@@ -25,6 +25,7 @@ link:concept-iam-choose-roles.html[Learn how to choose access roles].
 NetApp Console local deployment supports the following types of members:
 
 * _Users_: Individual users can either be local users you add to NetApp Console local deployment who use local credentials or directory users who authenticate through your integrated Active Directory or LDAP service. Both types of users can be assigned roles in NetApp Console local deployment to access resources.
+* _Directory groups_: Groups from your integrated Active Directory. Assign a role to a group to give all its members the same access.
 * _Service accounts_: Non-human accounts that applications or services use to interact with NetApp Console local deployment through APIs. You can add service accounts directly to your Console local deployment organization. 
 
 link:task-iam-manage-members-permissions.html#add-members[Learn how to add members to your organization.]

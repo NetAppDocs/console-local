@@ -22,13 +22,9 @@ Decide who administers Console local deployment, who works with storage, and who
 * link:concept-folders-fleets-overview.html#organization-design-examples[Learn how folders and fleets set the boundary of an assignment].
 
 [#prepare-before-assigning-roles]
-== Prepare your organization first
+== Prepare before you assign roles
 
-Set up these items before you assign roles, because they shape your plan:
-
-* Add your systems and organize them into folders and fleets. You assign roles at these scopes. link:task-iam-fleet-mgmt-get-started.html[Learn how to set up identity and access].
-* Integrate your directory service if you plan to add directory users or groups. link:task-iam-active-directory-integrate.html[Learn how to integrate with your directory service].
-* Configure an email server so you can add users. link:task-console-configure-notifications-delivery.html[Learn how to configure an email server].
+Create your folders and fleets first, because you assign roles at these scopes. Small organizations can use the default fleet. Before you add members, you also set up an email server and, for directory users, your directory service. link:task-iam-fleet-mgmt-get-started.html[Learn how to set up identity and access].
 
 [#match-jobs-to-roles]
 == Start with what each user does
@@ -132,17 +128,21 @@ Assign each role at the narrowest scope that covers the user's work:
 
 A folder assignment applies to every fleet under it. An assignment at a lower scope adds permissions and can't remove access that the user inherits from a higher scope. Check each role reference for documented scope restrictions.
 
+Jobs that cross categories need a role from each category at the same scope. For example, a user who manages storage systems and protection for one fleet needs *Storage admin* and *Backup and recovery backup admin* at that fleet.
+
 * link:concept-iam-rbac.html#role-inheritance[Learn how role inheritance works].
-
-[#combine-roles-and-scope]
-== Combine roles for users with mixed duties
-
-Some jobs need more than one role. The table lists common pairings, such as *Label admin* with *Label user*. Jobs that cross categories need combinations too. For example, a user who manages storage systems and protection for the same fleet needs *Storage admin* and *Backup and recovery backup admin* at that fleet.
 
 [#platform-role-examples]
 == Choose roles for Console administration
 
 Decide how to divide Console administration among central leads, regional leads, and specialists.
+
+[#plan-first-user-roles]
+=== Decide what the first user keeps
+
+The first user to sign in holds only *Organization admin* and *Console operations admin*. After you add other administrators, leave these roles with that user or move them to one or more other users. Console local deployment always needs at least one Organization admin, so assign the role to another user before you remove it from the first user.
+
+* link:task-iam-manage-roles.html[Review the roles a member holds across your organization].
 
 [#delegate-platform-administration]
 === Delegate administration to regional leads
@@ -164,18 +164,14 @@ When a small storage team keeps Console responsibilities together, assign *Super
 * link:reference-iam-platform-roles.html[Review platform role permissions].
 * link:reference-iam-console-operations-roles.html[Review Console operations role permissions].
 
-[#decide-console-assistant-access]
-=== Decide who can use the Console assistant
 
-Assign *Organization admin* or *Super admin* to the users who configure the LLM integration. Until they do, no member can use the Console assistant. Members then use the assistant only on the resources their roles and scope allow.
-
-* link:reference-console-assistant-operations.html[Learn about supported Console assistant operations].
 
 [#application-role-examples]
 == Choose roles for storage management and monitoring
 
 Decide who changes storage systems, who only watches them, and who governs labels.
 
+[#divide-storage-monitoring-label-work]
 === Divide storage, monitoring, and label work
 
 Plan around these boundaries when a storage team adds supported storage systems to fleets and monitors their health:
@@ -228,13 +224,13 @@ Plan around these boundaries when a recovery team replicates workloads and runs 
 [#plan-member-types]
 == Assign roles to service accounts and directory groups
 
-Give service accounts, directory users, and directory groups roles the same way you give them to local users. Every member needs at least one role to access Console local deployment.
+Give service accounts, directory users, and directory groups roles the same way you give them to users. Every member needs at least one role to access Console local deployment.
 
 * Assign a role to a directory group to give all its members the same access.
 * Give each service account the narrowest role its integration needs.
 
 [#review-access]
-== Review access as responsibilities change
+== Review Console local deployment access as responsibilities change
 
 Review access when a member changes jobs, joins a new team, or leaves. Add or change roles to match the new duties. To end all of a member's access, remove the member, because you can't remove a member's last role.
 

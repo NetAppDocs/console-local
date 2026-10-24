@@ -25,6 +25,8 @@ Super admin or Organization admin. link:reference-iam-predefined-roles.html[Lear
 
 * Install NetApp Console local deployment in your vCenter. link:task-install-console-local-ova.html[Install NetApp Console local deployment].
 
+* Sign in for the first time. The first user to sign in automatically receives the *Organization admin* and *Console operations admin* roles. link:task-iam-fleet-mgmt-get-started.html#sign-in-for-the-first-time[Learn what the first user can do].
+
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png[Two] Plan your organization
 
 [role="quick-margin-list"]
@@ -32,27 +34,30 @@ Super admin or Organization admin. link:reference-iam-predefined-roles.html[Lear
 
 * Understand how role-based access control (RBAC) grants members the access they need. link:concept-iam-rbac.html[Learn about role-based access control in NetApp Console local deployment].
 
-* Review the identity and access management workflow. link:task-iam-fleet-mgmt-get-started.html[Get started with IAM for fleet and resource management].
+* Decide which roles each member needs. link:concept-iam-choose-roles.html[Choose access roles].
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png[Three] Set up your organization
 
-[role="quick-margin-list"]
-* Add your storage systems to NetApp Console local deployment. link:task-add-systems.html[Add storage systems].
+[role="quick-margin-para"]
+Complete these tasks in order. link:task-iam-fleet-mgmt-get-started.html[Get started with identity and access] explains the workflow in more detail.
 
+[role="quick-margin-list"]
 * Create the folder and fleet hierarchy that matches your business structure. link:task-iam-manage-folders-fleets.html[Create folders and fleets].
 
-* Associate resources with the correct folders and fleets. link:task-iam-manage-resources.html[Associate resources to folders and fleets].
+* Add your storage systems to the right fleets. link:task-add-systems.html[Add storage systems].
+
+* Configure an email server, because Console local deployment sends member invitations through it. link:task-console-configure-notifications-delivery.html#configure-an-email-server[Configure an email server].
+
+* Integrate with Active Directory if you want directory users to access Console local deployment. link:task-iam-active-directory-integrate.html[Integrate with Active Directory].
 
 * Add members and assign their initial roles. link:task-iam-manage-members-permissions.html[Add members and assign roles].
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png[Four] Configure integrations and services
 
 [role="quick-margin-list"]
-* Integrate with Active Directory so that directory users can access the Console local deployment. link:task-iam-active-directory-integrate.html[Integrate with Active Directory].
-
 * Connect your large language model (LLM) to enable the Console assistant and AI-assisted management. link:task-llm-connect.html[Connect your LLM].
 
-* Configure how the Console local deployment delivers notifications. link:task-console-configure-notifications-delivery.html[Configure notification delivery].
+* Configure other ways that Console local deployment delivers notifications, such as webhooks. link:task-console-configure-notifications-delivery.html[Configure notification delivery].
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png[Five] Set up NetApp Backup and Recovery
 

@@ -48,14 +48,14 @@ sidebar:
         url: /reference-ports-on-prem.html
     - title: Plan your Console organization
       entries:
-      - title: Get started with identity and access
-        url: /task-iam-fleet-mgmt-get-started.html
       - title: Learn about folders and fleets
         url: /concept-folders-fleets-overview.html
       - title: Learn about role-based access control (RBAC)
         url: /concept-iam-rbac.html
       - title: Choose access roles
         url: /concept-iam-choose-roles.html
+      - title: Get started with identity and access
+        url: /task-iam-fleet-mgmt-get-started.html
     - title: Set up your Console organization
       entries:
       - title: Create folders and fleets
@@ -242,6 +242,8 @@ sidebar:
           url: /task-adding-azure-accounts.html
     - title: Manage users and access
       entries:
+      - title: Learn about secure access
+        url: /concept-secure-access.html
       - title: Manage member access (member-centric)
         url: /task-iam-manage-roles.html
       - title: Manage fleet access assignments (fleet-centric)

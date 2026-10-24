@@ -25,7 +25,7 @@ When you integrate with your Active Directory, you can indicate a backup domain 
 
 [NOTE]
 ====
-*You can assign roles to existing federated groups within your Active Directory as long as they are included in the directory search bases you configure in Console local deployment.
+* You can assign roles to existing federated groups within your Active Directory as long as they are included in the directory search bases you configure in Console local deployment.
 * Console local deployment supports only one Active Directory integration at a time. After you set up an integration, the Console disables the *Add integration* button.
 * Directory users do not configure or use multi-factor authentication (MFA). Console local deployment supports MFA only for local users. link:task-manage-member-security.html[Learn how to manage member security settings].
 ====

@@ -22,8 +22,6 @@ Super admin, Organization admin, or Folder or fleet admin (for folders and fleet
 
 * Create the folder and fleet hierarchy that matches your organization. link:task-iam-manage-folders-fleets.html[Learn how to organize your resources with folders and fleets].
 * Associate resources with the correct fleets before you assign member access. link:task-iam-manage-resources.html[Learn how to manage resources in folders and fleets].
-* If you are adding a directory user, integrate your directory service first. link:task-iam-active-directory-integrate.html[Learn how to integrate with your directory service].
-
 
 
 == Understand role scope and inheritance
@@ -39,7 +37,7 @@ Note the following about granting access in NetApp Console local deployment:
 
 NetApp Console supports three types of members: user accounts, directory users and groups, and service accounts.
 
-NOTE: You must first configure an email server to use with Console local deployment before you can add users. link:task-console-configure-notifications-delivery.html[Learn how to configure an email server.]
+include::_include/add-members-prerequisites.adoc[]
 
 Directory users and groups authenticate through your integrated directory service, but you must still add each directory user or group individually and assign roles in Console local deployment. Add local users and service accounts directly in the Console.
 
