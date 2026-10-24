@@ -47,10 +47,13 @@ Select the fleet, and then add your systems. Console local deployment automatica
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png[Three] Add members and assign roles
 
 [role="quick-margin-para"]
+Add members and assign them roles at the organization, folder, or fleet level, based on what each member manages.
+
+[role="quick-margin-para"]
 include::_include/add-members-prerequisites.adoc[]
 
 [role="quick-margin-para"]
-Add members and assign them roles at the organization, folder, or fleet level, based on what each member manages. Plan the roles first, and then add the members:
+Plan the roles first, and then add the members:
 
 [role="quick-margin-list"]
 * link:concept-iam-choose-roles.html[Choose access roles for NetApp Console local deployment users]
