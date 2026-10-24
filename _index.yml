@@ -46,7 +46,7 @@ indexpage:
           url: /task-upgrade-console-local.html
         - title: Audit NetApp Console local deployment operations
           url: /task-audit-console-activity.html
-    - title: Add and organize storage systems
+    - title: Onboard, organize, and upgrade storage systems
       links:
         - title: Add storage systems to NetApp Console local deployment
           url: /task-add-systems.html
@@ -56,10 +56,10 @@ indexpage:
           url: /concept-manage-storage.html
         - title: Learn about labels
           url: /concept-labels.html
-        - title: Learn about ONTAP MetroCluster support
-          url: /concept-ontap-metrocluster-fleet-support.html
-        - title: Remove storage systems
-          url: /task-remove-systems.html
+        - title: Learn about ONTAP fleet upgrades
+          url: /concept-ontap-fleet-upgrades.html
+        - title: Monitor ONTAP fleet upgrade readiness and status
+          url: /task-fleet-upgrades-monitor.html
     - title: Provision and standardize storage
       links:
         - title: Learn about storage classes and policies
@@ -96,10 +96,6 @@ indexpage:
           url: /reference-alert-remediation.html
         - title: Investigate a volume with the Workload Analyzer
           url: /concept-workload-analyzer.html
-        - title: Learn about ONTAP fleet upgrades
-          url: /concept-ontap-fleet-upgrades.html
-        - title: Monitor ONTAP fleet upgrade readiness and status
-          url: /task-fleet-upgrades-monitor.html
     - title: Automate with the APIs
       links:
         - title: NetApp Console local deployment API reference
