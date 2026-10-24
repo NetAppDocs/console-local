@@ -11,6 +11,7 @@ summary: "Review the customer-facing operation categories supported by the Conso
 :linkattrs:
 :imagesdir: ./media/
 
+// TODO: We still need to determine how to document the Console assistant. Related Jira tickets: BLUEXPDOC-1427 (AI search and chat experience) and BLUEXPDOC-1435 (Agentic Platform Enablement, Full GA).
 [.lead]
 Use the Console assistant in NetApp Console local deployment to ask natural-language questions and perform selected storage operations. Available operations depend on your assigned access role.
 include::_include/ai-preview.adoc[]

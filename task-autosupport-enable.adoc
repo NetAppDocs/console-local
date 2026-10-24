@@ -16,6 +16,8 @@ Configure AutoSupport in NetApp Console local deployment to automatically send s
 
 You can also manually send AutoSupport messages as needed. link:task-get-help.html[Learn how to manually send log files to share with NetApp support].
 
+NOTE: Console local deployment enables AutoSupport automatically. Use this task to review the configuration or change when messages are sent.
+
 .Required roles
 Super admin or Console operations admin. link:reference-iam-console-operations-roles.html[Learn about Console operations roles].
 
@@ -25,20 +27,7 @@ Super admin or Console operations admin. link:reference-iam-console-operations-r
 
 .Steps
 . Select *Administration > Console* to view the Systems configurations page.
-. Select *Configure* on the *AutoSupport messages* tile to open the AutoSupport configuration page.
-. Mark the check box to enable AutoSupport messages.
-. Select a day and time to send AutoSupport messages. 
-. Select *Configure* to save the AutoSupport configuration.
-
-
-
-
-== Update when AutoSupport messages are sent
-
-You can update the schedule for sending AutoSupport messages at any time by revisiting the AutoSupport configuration page and selecting a new day and time.
-
-.Steps
-. Select *Administration > Console* to view the Systems configurations page.
 . Select *Edit* on the *AutoSupport messages* tile to open the AutoSupport configuration page.
-. Change the day and time to send AutoSupport messages. 
+. Review the AutoSupport settings.
+. To change the settings, update the check box that enables AutoSupport messages or the day and time to send them.
 . Select *Save* to save the AutoSupport configuration.
