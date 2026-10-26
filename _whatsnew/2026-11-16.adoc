@@ -93,7 +93,7 @@ NetApp Console local deployment now discovers and monitors ONTAP MetroCluster pr
 
 ==== Use AI Data Engine in NetApp Console local deployment
 
-AI Data Engine is now available in NetApp Console local deployment. Assign the AI Data Engine administrator role to members who need full access, or assign the AI Data Engine viewer role to members who view information, export reports, create monitor only policies, and tag files without changing settings or archiving, copying, or deleting files. https://docs.netapp.com/us-en/console-local/reference-iam-ai-data-engine-roles.html[Learn about AI Data Engine roles^].
+AI Data Engine is now available in NetApp Console local deployment. Use it to investigate and govern your data: review dashboards, search metadata, export reports, and apply business tags and policies. Assign the AI Data Engine administrator role to members who need full access, including managing users, resources, settings, and policies that archive, copy, or delete files. Assign the AI Data Engine viewer role to members who investigate data, export reports, create monitor only policies, and tag files without changing settings. https://docs.netapp.com/us-en/console-local/reference-iam-ai-data-engine-roles.html[Learn about AI Data Engine roles^] and https://docs.netapp.com/us-en/console-local/concept-data-services.html[Learn about data services^].
 
 ==== Use NetApp Disaster Recovery in NetApp Console local deployment
 
