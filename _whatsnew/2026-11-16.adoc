@@ -1,5 +1,7 @@
 === Administration features
 
+New administration features help you control access to NetApp Console local deployment, keep sign in available during directory outages, secure network connections, and trace activity.
+
 ==== Control Console settings with Console operations roles
 
 You can now assign Console operations roles in NetApp Console local deployment. Console operations admins can configure notification delivery, proxy, and migration settings. Console operations viewers can review those settings and related alerts without changing them. https://docs.netapp.com/us-en/console-local/reference-iam-console-operations-roles.html[Learn about Console operations roles^].
@@ -29,9 +31,9 @@ You can now install a CA-signed HTTPS certificate for NetApp Console local deplo
 You can now review storage-changing requests initiated through the Console assistant in the Audit page. Identify who initiated each request, review its overall status and resource-level results, and download the audit records as a CSV file. Your role must allow you to view the Audit page. https://docs.netapp.com/us-en/console-local/task-audit-console-assistant-actions.html[Learn about Console assistant audits^].
 
 // SME review (BLUEXPDOC-1267): Confirm the Audit page behavior before publishing this entry.
-==== Search and trace activity on the Audit page
+==== Trace Console actions to ONTAP changes with correlation IDs
 
-You can now see Console local deployment, ONTAP, and API events together in the Audit page. Filter events by time range, fleet, system, event type, user, or outcome, search for specific events, and select an event to review its details. Console local deployment also adds a correlation ID to audit records and to the ONTAP objects that it creates or updates, so you can trace a Console action to the ONTAP change that it made. Console and ONTAP audit logs both name the user who ran the operation. https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html[Learn about auditing activity^].
+You can now trace a Console action to the ONTAP change that it made. Console local deployment adds one correlation ID to the Console audit event, the ONTAP audit logs, and the comment on the ONTAP object that the operation creates or updates. Both audit logs name the user who ran the operation, so you can build one timeline in your SIEM tool, such as Splunk. https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html[Learn about auditing activity^].
 
 ==== Configure AutoSupport message delivery
 
@@ -46,6 +48,8 @@ Prepare for the NetApp Console local deployment 5.1.0 inbound port allowlist so 
 Use AWS or Azure credentials in NetApp Console local deployment to connect NetApp Backup and Recovery to authorized cloud backup targets. Manage separate credential sets for different accounts or access scopes. https://docs.netapp.com/us-en/console-local/task-adding-aws-accounts.html[Learn about AWS credentials^] or https://docs.netapp.com/us-en/console-local/task-adding-azure-accounts.html[Learn about Azure credentials^].
 
 === Storage management features
+
+New storage management features help you monitor fleet health and protection, route and resolve alerts, label and provision storage, migrate from Active IQ Unified Manager, and plan ONTAP upgrades.
 
 ==== Manage notifications with storage roles
 
@@ -90,6 +94,10 @@ You can now view fleet-wide upgrade readiness, CVE exposure, and ONTAP version d
 ==== Monitor MetroCluster fleet relationships
 
 NetApp Console local deployment now discovers and monitors ONTAP MetroCluster protection relationships alongside other protection relationship types, so you can track MetroCluster health from the same unified fleet view. https://docs.netapp.com/us-en/console-local/concept-ontap-metrocluster-fleet-support.html[Learn about MetroCluster fleet support^].
+
+=== Data services features
+
+You can now use AI Data Engine and NetApp Disaster Recovery in NetApp Console local deployment, with dedicated roles that control who can investigate data, manage policies, and run recovery operations.
 
 ==== Use AI Data Engine in NetApp Console local deployment
 

@@ -128,7 +128,7 @@ The Console shows the client secret only once. Copy it securely; you can recreat
 
 Add a group from your integrated directory service and grant its members their first roles. For example, add a new storage engineers group from Active Directory and assign the Storage admin role on the `Production-US-East` fleet so its members can work in that fleet.
 
-You must first configure your directory service before you can add directory users. link:task-iam-active-directory-integrate.html[Learn how to integrate with your directory service].
+You must first configure your directory service before you can add directory groups. link:task-iam-active-directory-integrate.html[Learn how to integrate with your directory service].
 
 
 
@@ -146,7 +146,6 @@ Note the following:
 ** Selecting an organization or folder grants the member permissions to all its contents.
 
 . Select a *Category* then select a *Role* that gives the directory group the starting permissions its members need for the organization, folder, or fleet you selected.
-
 +
 link:reference-iam-predefined-roles.html[Learn about access roles].
 
@@ -179,35 +178,3 @@ Note the following:
 link:reference-iam-predefined-roles.html[Learn about access roles].
 
 . To give the user additional access to other folders, fleets, or roles, select *Add role*, choose the folder or fleet, role category, and select a role.
-
-== Add a directory group to your organization
-
-Add a group from your integrated directory service and grant its members their first roles. For example, add a new storage engineers group from Active Directory and assign the Storage admin role on the `Production-US-East` fleet so its members can work in that fleet.
-
-You must first configure your directory service before you can add directory users. link:task-iam-active-directory-integrate.html[Learn how to integrate with your directory service].
-
-
-
-.Steps
-. Select *Administration > Identity and access*.
-. Select *Members*.
-. Select *Add a member*.
-. For *Member Type*, select *Directory group*.               
-. Enter the name of the directory group that you want to add. This name must match the name associated with the group's login in your directory.
-. Use the *Select an organization, folder, or fleet* section to choose where the directory group needs access.
-+
-Note the following:
-+
-** You can only select from the folders and fleets for which you have permissions.
-** Selecting an organization or folder grants the member permissions to all its contents.
-
-. Select a *Category* then select a *Role* that gives the directory group the starting permissions its members need for the organization, folder, or fleet you selected.
-
-+
-link:reference-iam-predefined-roles.html[Learn about access roles].
-
-. To give the group additional access to other folders, fleets, or roles, select *Add role*, choose the folder or fleet, role category, and select a role.
-
-
-
-
