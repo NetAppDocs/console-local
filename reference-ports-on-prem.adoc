@@ -15,9 +15,9 @@ summary: Review the inbound ports that NetApp Console local deployment allows or
 [.lead]
 Review the ports that NetApp Console local deployment allows or blocks so you can configure network access before installation or upgrade.
 
-== Inbound access policy for NetApp Console local deployment
+== Allowed inbound ports for NetApp Console local deployment
 
-Starting with release 5.1.0, Console local deployment permits inbound TCP traffic from your network only on ports 22, 443, and 6443 after a fresh installation or upgrade. The Console local deployment VM firewall blocks all other inbound traffic. NetApp does not support exceptions to this allowlist.
+Starting with release 5.1.0, Console local deployment permits inbound TCP traffic from your network only on ports 22, 443, and 6443 after a fresh installation or upgrade. The Console local deployment VM firewall enforces this policy and blocks all other inbound traffic. NetApp does not support exceptions to this allowlist.
 
 // Sources:
 // https://netapp.atlassian.net/wiki/spaces/UMF/pages/688325617/Ports+to+be+blocked+for+NetApp+Console+Local+-+November+2026+GA
@@ -32,7 +32,7 @@ Starting with release 5.1.0, Console local deployment permits inbound TCP traffi
 Before you upgrade to release 5.1.0, identify integrations or management processes that use blocked ports and move them to an allowed port, such as HTTPS on port 443. Integrations that use blocked ports stop working after the upgrade. For example, if you access the web interface on TCP port 9083, change the URL to use HTTPS on TCP port 443.
 ====
 
-Allow only the ports that you need through your network firewall.
+If your network uses an external firewall in front of the VM, allow the following inbound ports through it. Limit ports 22 and 6443 to the sources and conditions shown.
 
 [cols="10,10,40,40",width=100%,options="header"]
 |===
@@ -71,7 +71,7 @@ You do not need to allow external access to ports 10250, 9091, or 9100. These po
 
 == Blocked inbound ports for NetApp Console local deployment
 
-Console local deployment blocks all inbound ports that are not in the preceding table, including the following:
+Console local deployment blocks all other inbound ports, including the following:
 
 * TCP 21 (FTP)
 * TCP 23 (Telnet)
@@ -86,4 +86,4 @@ Review link:reference-local-known-limitations.html[known limitations for Console
 
 == Required outbound port for NTP
 
-Allow the Console local deployment VM to reach your NTP servers over UDP port 123 for time synchronization.
+Allow the Console local deployment VM to reach your Network Time Protocol (NTP) servers over UDP port 123 for time synchronization.
