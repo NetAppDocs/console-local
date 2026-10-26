@@ -44,7 +44,7 @@ indexpage:
           url: /task-install-ca-cert.html
         - title: Upgrade NetApp Console local deployment
           url: /task-upgrade-console-local.html
-        - title: Audit NetApp Console local deployment operations
+        - title: Audit NetApp Console local deployment activity
           url: /task-audit-console-activity.html
     - title: Onboard, organize, and upgrade storage systems
       links:

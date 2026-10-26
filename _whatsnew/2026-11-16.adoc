@@ -28,6 +28,11 @@ You can now install a CA-signed HTTPS certificate for NetApp Console local deplo
 
 You can now review storage-changing requests initiated through the Console assistant in the Audit page. Identify who initiated each request, review its overall status and resource-level results, and download the audit records as a CSV file. Your role must allow you to view the Audit page. https://docs.netapp.com/us-en/console-local/task-audit-console-assistant-actions.html[Learn about Console assistant audits^].
 
+// SME review (BLUEXPDOC-1267): Confirm the Audit page behavior and that correlation ID support ships in 5.1.0 before publishing this entry.
+==== Search and trace activity on the Audit page
+
+You can now see Console local deployment, ONTAP, and API events together in the Audit page. Filter events by time range, fleet, system, event type, user, or outcome, search for specific events, and select an event to review its details. Console local deployment also adds a correlation ID to audit records and to the ONTAP objects that it creates or updates, so you can trace a Console action to the ONTAP change that it made. Console and ONTAP audit logs both name the user who ran the operation. https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html[Learn about auditing activity^].
+
 ==== Configure AutoSupport message delivery
 
 You can now enable AutoSupport to automatically send storage system logs and alerts to NetApp Support from NetApp Console local deployment. Choose a day and time for messages, and update the schedule when needed. https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html[Learn about AutoSupport configuration^].

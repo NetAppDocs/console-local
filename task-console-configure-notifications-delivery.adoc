@@ -71,6 +71,7 @@ If the test fails, re-verify the settings you entered and double-check that Cons
 
 == Configure a webhook
 
+// SME review (BLUEXPDOC-1267): Confirm whether the JSON and OTEL formats and the Test webhook step also apply when the webhook receives audit logs from the Audit page.
 Set up webhooks to send notifications from Console local deployment to other tools or services. You can configure multiple webhooks, each pointing to a different endpoint. For example, one for a SIEM and another for an on-call paging service. 
 
 After you create a webhook, users with the Storage admin role can assign it to specific alert rules. For example, they can send critical alerts to email while sending all alerts to a third-party monitoring tool through a webhook.

@@ -63,19 +63,20 @@ Identify failed resource changes within a partially completed Console assistant 
 
 A request can contain multiple resource changes with different results. An overall *Partial* status does not mean that every resource change failed.
 
+For example, a request to create a 100 GB volume with weekly snapshots shows *Partial (2/3)* when volume and snapshot policy creation succeed, but applying the policy to the volume fails. The failed action shows `quota_exceeded` in the *Details* column. These results identify policy application as the incomplete part of the request.
+
 .Steps
 . In *Console assistant actions*, find a request with a *Partial* status.
 . Expand the request and review the *Resource changes* table.
 . Identify which actions show *Success* and which show *Failed*.
 . Review the *Details* value for each failed action to identify the reported error.
-+
-For example, a request to create a 100 GB volume with weekly snapshots shows *Partial (2/3)* when volume and snapshot policy creation succeed, but applying the policy to the volume fails. The failed action shows `quota_exceeded` in the *Details* column. These results identify policy application as the incomplete part of the request.
 
 == Download audit records
 
 Download Console assistant audit records to preserve evidence for compliance reviews or incident investigations.
 
 .Steps
+// SME review (BLUEXPDOC-1267): The main Audit page now uses an Export CSV button. Confirm whether the Console assistant actions view still uses the download icon, and whether the correlation ID appears in this view.
 . From *Administration > Audit*, select *Console assistant actions*.
 . Select the download icon in the upper right corner of the requests table.
 +
