@@ -1,91 +1,95 @@
-=== Control Console settings with Console operations roles
+=== Administration features
+
+==== Control Console settings with Console operations roles
 
 You can now assign Console operations roles in NetApp Console local deployment. Console operations admins can configure notification delivery, proxy, and migration settings. Console operations viewers can review those settings and related alerts without changing them. https://docs.netapp.com/us-en/console-local/reference-iam-console-operations-roles.html[Learn about Console operations roles^].
 
-=== Use AI Data Engine in NetApp Console local deployment
-
-AI Data Engine is now available in NetApp Console local deployment. Assign the AI Data Engine administrator role to members who need full access, or assign the AI Data Engine viewer role to members who view information, export reports, create monitor only policies, and tag files without changing settings or archiving, copying, or deleting files. https://docs.netapp.com/us-en/console-local/reference-iam-ai-data-engine-roles.html[Learn about AI Data Engine roles^].
-
-=== Manage notifications with storage roles
-
-Storage admins can now view, create, modify, and delete notification rules in NetApp Console local deployment. Storage viewers can view notifications without changing the rules. https://docs.netapp.com/us-en/console-local/reference-iam-storage-roles.html[Learn about storage role permissions^] and https://docs.netapp.com/us-en/console-local/task-alert-rules-manage.html[Learn about notification rules^].
-
-=== Assign roles to Active Directory groups
+==== Assign roles to Active Directory groups
 
 You can now search for Active Directory groups when you add members to NetApp Console local deployment and assign them access roles at the organization, folder, or fleet level. This makes it easier to onboard directory-backed teams by granting the right role to the correct group in one step and adding additional roles when broader access is needed. https://docs.netapp.com/us-en/console-local/task-iam-manage-members-permissions.html[Learn about Active Directory group roles^] and https://docs.netapp.com/us-en/console-local/task-iam-active-directory-integrate.html[Learn about Active Directory integration^].
 
-=== Maintain authentication availability during Active Directory maintenance
+==== Maintain authentication availability during Active Directory maintenance
+
 You can now add multiple domain controllers to support Active Directory failover and improve high availability for directory authentication. Additionally, you can specify multiple user search bases (OUs) to better scope directory searches. https://docs.netapp.com/us-en/console-local/task-iam-active-directory-integrate.html[Learn about Active Directory integration^].
 
-=== Maintain access during Active Directory outages
+==== Maintain access during Active Directory outages
 
 You can now activate a local admin account to maintain emergency access to NetApp Console local deployment when Active Directory is unavailable. This break-glass account gives administrators a secure way to regain access, manage users, and update roles while directory services are down or undergoing maintenance. https://docs.netapp.com/us-en/console-local/task-iam-activate-local-admin-account.html[Learn about local administrator access^].
 
-=== Route outbound Console traffic through a proxy
+==== Route outbound Console traffic through a proxy
 
 You can now configure a proxy server for NetApp Console local deployment to manage outbound connectivity through your network infrastructure. This helps ensure secure and controlled access to external services while maintaining compliance with your organization's network policies. https://docs.netapp.com/us-en/console-local/task-proxy-configure.html[Learn about proxy server configuration^].
 
-=== Protect Console connections with a CA-signed certificate
+==== Protect Console connections with a CA-signed certificate
 
 You can now install a CA-signed HTTPS certificate for NetApp Console local deployment to ensure secure communication over HTTPS. This helps protect sensitive data and maintain compliance with your organization's security policies. https://docs.netapp.com/us-en/console-local/task-install-ca-cert.html[Learn about CA-signed HTTPS certificates^].
 
-=== Migrate from Active IQ Unified Manager
-
-You can now move cluster management from Active IQ Unified Manager (AIQUM) to NetApp Console local deployment. Check migration readiness and feature parity, review dry-run results, and re-onboard eligible clusters in bulk. Preview supported alert and label context before import, and use migration history to track progress and pending actions. The migration does not transfer every AIQUM setting or history item. https://docs.netapp.com/us-en/console-local/concept-aiqum-migration.html[Learn about migration planning^] and https://docs.netapp.com/us-en/console-local/task-aiqum-migrate-console.html[Learn about cluster migration^].
-
-=== Review Console assistant actions in the Audit page
+==== Review Console assistant actions in the Audit page
 
 You can now review storage-changing requests initiated through the Console assistant in the Audit page. Identify who initiated each request, review its overall status and resource-level results, and download the audit records as a CSV file. Your role must allow you to view the Audit page. https://docs.netapp.com/us-en/console-local/task-audit-console-assistant-actions.html[Learn about Console assistant audits^].
 
-=== View events alongside alerts
-
-You can now view a live feed of operational events—discrete, point-in-time occurrences such as automatic volume resizing or Autonomous Engine actions—from the Events tab on the Alerts Overview page. Events are retained for a rolling 3-day window and are shown separately from stateful alerts. https://docs.netapp.com/us-en/console-local/task-console-events-monitor.html[Learn about viewing events^] and https://docs.netapp.com/us-en/console-local/concept-console-alerts.html[Learn about alerts and events^].
-
-=== Route notifications for alerts, events, or both
-
-You can now create notification rules that match on alerts, events, or both, with conditions scoped to fleets, systems, or storage classes. This lets you route operational events—such as job completions—through the same notification channels you already use for alerts. https://docs.netapp.com/us-en/console-local/task-alert-rules-manage.html[Learn about configuring notification rules^].
-
-=== Monitor protection and health across your fleet inventory
-
-NetApp Console local deployment fleet inventory now includes Protection and Health views alongside the existing Capacity, Performance, and Security views. Review fleet-wide SnapMirror protection coverage and replication health, and monitor hardware and operational health across systems, SVMs, volumes, and more. https://docs.netapp.com/us-en/console-local/concept-monitor-fleets-inventory.html[Learn about monitoring fleets using inventory^].
-
-=== Tag and organize storage with labels
-
-You can now create a label catalog and organization-wide labeling rules, and apply labels manually to systems, SVMs, volumes, and LUNs during discovery or provisioning. Use the Label admin and Label user roles to control who can manage the catalog versus who can apply labels to storage. https://docs.netapp.com/us-en/console-local/concept-labels.html[Learn about labels^].
-
-=== Get system recommendations when provisioning storage
-
-When provisioning a volume or LUN with a storage class selected, you can now choose from top recommended systems ranked by how well they match the storage class policies, or view all suitable systems that meet capacity requirements. Volume and LUN creation now runs as a background job, with notifications when the job starts, completes, or fails. https://docs.netapp.com/us-en/console-local/task-provisioning-manual.html[Learn about provisioning storage^].
-
-=== Add StorageGRID and E-Series systems
-
-You can now add StorageGRID and E-Series systems to NetApp Console local deployment, in addition to on-premises ONTAP clusters, using the same guided add-system flow. https://docs.netapp.com/us-en/console-local/task-add-systems.html[Learn about adding systems^].
-
-=== Group and bulk-remediate alerts
-
-You can now review alerts grouped by alert rule from the Remediable alerts tab, and apply a single remediation action or dismissal across the entire group instead of handling each alert individually. https://docs.netapp.com/us-en/console-local/reference-alert-remediation.html[Learn about alert remediation actions^].
-
-=== Plan and monitor ONTAP system upgrades
-
-You can now view fleet-wide upgrade readiness, CVE exposure, and ONTAP version distribution from the Upgrades dashboard, and plan single-system upgrades with automated prechecks and postchecks. Track in-progress upgrades and review upgrade history across your fleet. https://docs.netapp.com/us-en/console-local/concept-ontap-fleet-upgrades.html[Learn about ONTAP fleet upgrades^] and https://docs.netapp.com/us-en/console-local/task-fleet-upgrades-monitor.html[Learn about monitoring upgrades^].
-
-=== Monitor MetroCluster fleet relationships
-
-NetApp Console local deployment now discovers and monitors ONTAP MetroCluster protection relationships alongside other protection relationship types, so you can track MetroCluster health from the same unified fleet view. https://docs.netapp.com/us-en/console-local/concept-ontap-metrocluster-fleet-support.html[Learn about MetroCluster fleet support^].
-
-=== Configure AutoSupport message delivery
+==== Configure AutoSupport message delivery
 
 You can now enable AutoSupport to automatically send storage system logs and alerts to NetApp Support from NetApp Console local deployment. Choose a day and time for messages, and update the schedule when needed. https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html[Learn about AutoSupport configuration^].
 
-=== Inbound port allowlist for NetApp Console local deployment 5.1.0
+==== Inbound port allowlist for NetApp Console local deployment 5.1.0
 
 Prepare for the NetApp Console local deployment 5.1.0 inbound port allowlist so required connections remain available after installation or upgrade. Console local deployment permits inbound TCP traffic only on ports 22, 443, 6443, 10250, 9091, and 9100. Move connections that use other inbound ports to supported secure ports. https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html[Learn about network ports for NetApp Console local deployment^].
 
-=== AWS and Azure credentials for NetApp Backup and Recovery
+==== AWS and Azure credentials for NetApp Backup and Recovery
 
 Use AWS or Azure credentials in NetApp Console local deployment to connect NetApp Backup and Recovery to authorized cloud backup targets. Manage separate credential sets for different accounts or access scopes. https://docs.netapp.com/us-en/console-local/task-adding-aws-accounts.html[Learn about AWS credentials^] or https://docs.netapp.com/us-en/console-local/task-adding-azure-accounts.html[Learn about Azure credentials^].
 
-=== Use NetApp Disaster Recovery in NetApp Console local deployment
+=== Storage management features
+
+==== Manage notifications with storage roles
+
+Storage admins can now view, create, modify, and delete notification rules in NetApp Console local deployment. Storage viewers can view notifications without changing the rules. https://docs.netapp.com/us-en/console-local/reference-iam-storage-roles.html[Learn about storage role permissions^] and https://docs.netapp.com/us-en/console-local/task-alert-rules-manage.html[Learn about notification rules^].
+
+==== Migrate from Active IQ Unified Manager
+
+You can now move cluster management from Active IQ Unified Manager (AIQUM) to NetApp Console local deployment. Check migration readiness and feature parity, review dry-run results, and re-onboard eligible clusters in bulk. Preview supported alert and label context before import, and use migration history to track progress and pending actions. The migration does not transfer every AIQUM setting or history item. https://docs.netapp.com/us-en/console-local/concept-aiqum-migration.html[Learn about migration planning^] and https://docs.netapp.com/us-en/console-local/task-aiqum-migrate-console.html[Learn about cluster migration^].
+
+==== View events alongside alerts
+
+You can now view a live feed of operational events from the Events tab on the Alerts Overview page. Events are discrete occurrences that happen at a single point in time, such as automatic volume resizing or Autonomous Engine actions. Events are retained for a rolling 3-day window and are shown separately from stateful alerts. https://docs.netapp.com/us-en/console-local/task-console-events-monitor.html[Learn about viewing events^] and https://docs.netapp.com/us-en/console-local/concept-console-alerts.html[Learn about alerts and events^].
+
+==== Route notifications for alerts, events, or both
+
+You can now create notification rules that match on alerts, events, or both, with conditions scoped to fleets, systems, or storage classes. This lets you route operational events, such as job completions, through the same notification channels you already use for alerts. https://docs.netapp.com/us-en/console-local/task-alert-rules-manage.html[Learn about configuring notification rules^].
+
+==== Monitor protection and health across your fleet inventory
+
+NetApp Console local deployment fleet inventory now includes Protection and Health views alongside the existing Capacity, Performance, and Security views. Review fleet-wide SnapMirror protection coverage and replication health, and monitor hardware and operational health across systems, SVMs, volumes, and more. https://docs.netapp.com/us-en/console-local/concept-monitor-fleets-inventory.html[Learn about monitoring fleets using inventory^].
+
+==== Tag and organize storage with labels
+
+You can now create a label catalog and organization-wide labeling rules, and apply labels manually to systems, SVMs, volumes, and LUNs during discovery or provisioning. Use the Label admin and Label user roles to control who can manage the catalog versus who can apply labels to storage. https://docs.netapp.com/us-en/console-local/concept-labels.html[Learn about labels^].
+
+==== Get system recommendations when provisioning storage
+
+When provisioning a volume or LUN with a storage class selected, you can now choose from top recommended systems ranked by how well they match the storage class policies, or view all suitable systems that meet capacity requirements. Volume and LUN creation now runs as a background job, with notifications when the job starts, completes, or fails. https://docs.netapp.com/us-en/console-local/task-provisioning-manual.html[Learn about provisioning storage^].
+
+==== Add StorageGRID and E-Series systems
+
+You can now add StorageGRID and E-Series systems to NetApp Console local deployment, in addition to on-premises ONTAP clusters, using the same guided add-system flow. https://docs.netapp.com/us-en/console-local/task-add-systems.html[Learn about adding systems^].
+
+==== Group and bulk-remediate alerts
+
+You can now review alerts grouped by alert rule from the Remediable alerts tab, and apply a single remediation action or dismissal across the entire group instead of handling each alert individually. https://docs.netapp.com/us-en/console-local/reference-alert-remediation.html[Learn about alert remediation actions^].
+
+==== Plan and monitor ONTAP system upgrades
+
+You can now view fleet-wide upgrade readiness, CVE exposure, and ONTAP version distribution from the Upgrades dashboard, and plan single-system upgrades with automated prechecks and postchecks. Track in-progress upgrades and review upgrade history across your fleet. https://docs.netapp.com/us-en/console-local/concept-ontap-fleet-upgrades.html[Learn about ONTAP fleet upgrades^] and https://docs.netapp.com/us-en/console-local/task-fleet-upgrades-monitor.html[Learn about monitoring upgrades^].
+
+==== Monitor MetroCluster fleet relationships
+
+NetApp Console local deployment now discovers and monitors ONTAP MetroCluster protection relationships alongside other protection relationship types, so you can track MetroCluster health from the same unified fleet view. https://docs.netapp.com/us-en/console-local/concept-ontap-metrocluster-fleet-support.html[Learn about MetroCluster fleet support^].
+
+==== Use AI Data Engine in NetApp Console local deployment
+
+AI Data Engine is now available in NetApp Console local deployment. Assign the AI Data Engine administrator role to members who need full access, or assign the AI Data Engine viewer role to members who view information, export reports, create monitor only policies, and tag files without changing settings or archiving, copying, or deleting files. https://docs.netapp.com/us-en/console-local/reference-iam-ai-data-engine-roles.html[Learn about AI Data Engine roles^].
+
+==== Use NetApp Disaster Recovery in NetApp Console local deployment
 
 NetApp Console local deployment now supports NetApp Disaster Recovery. Assign Disaster recovery admin for full access, Disaster recovery failover admin for failovers and migrations, Disaster recovery application admin for replication plans and test failovers, or Disaster recovery viewer for read-only access. https://docs.netapp.com/us-en/console-local/reference-iam-disaster-rec-roles.html[Learn about Disaster Recovery roles^] and https://docs.netapp.com/us-en/console-local/concept-data-services.html[Learn about data services^].
-
