@@ -22,56 +22,46 @@ Trace changes and identify who performed them in NetApp Console local deployment
 Super admin, Organization admin, Folder and fleet admin, Operations support analyst, Super viewer, Organization viewer, or Folder and fleet viewer. link:reference-iam-predefined-roles.html[Learn about access roles].
 
 
-Use the Audit page to find out who did what and when. Search and filter activity, review event details, trace Console actions to ONTAP changes, download audit logs as a CSV file, or send them to external applications through webhooks.
+On the Audit page, you can search and filter activity, review event details, trace Console actions to ONTAP changes, download audit logs as a CSV file, and export them to external applications through webhooks.
 
 To review storage changes that users requested through the Console assistant, use the *Console assistant actions* view in the Audit page. link:task-audit-console-assistant-actions.html[Audit Console assistant actions].
 
 == What the audit logs record
 
-Audit logs record activity in your organization, including actions that users, APIs, service accounts, and the Console assistant perform. The Audit page shows Console local deployment, ONTAP, and API events in one table, so you can trace a change from request to system. Use the records to identify who performed an action and to investigate changes to resources, storage, and security settings.
+Audit logs record activity in your organization, including actions that users, APIs, service accounts, and the Console assistant perform. Use the audit logs to identify who performed an action and to investigate changes to resources, storage, and security settings.
 
 // SME review (BLUEXPDOC-1267): Confirm the event sources shown in the unified table (Console local deployment, ONTAP, and API) and how ONTAP events are labeled.
-The Audit page shows the following types of activity:
+The Audit page shows events from three sources in one table: Console local deployment, your ONTAP systems, and API requests. You can trace a change from request to system.
+
+Console local deployment events cover the following types of activity:
 
 * Identity and access management (IAM): managing your organization, such as adding users, creating fleets, and associating resources.
 * Storage management: managing storage resources, including manual, automated, and AI-assisted (agentic) provisioning.
 * Console administration: managing system settings, configuring integrations, and other administrative tasks.
-* ONTAP and API events: activity on your ONTAP systems and requests through APIs.
 
 
-== Audit user activity from the Audit page
+[#audit-user-activity-from-the-audit-page]
+== Search and filter audit activity
 
-Monitor administrative activity to trace changes across your Console local deployment when you resolve incidents or verify accountability.
+Narrow the Audit page to the events that you need, such as identity and access management changes, to confirm who modified resources and to support security investigations.
 
-For example, use the *Fleet* filter to show actions for a specific fleet, or the *User* filter to show actions by a specific user account.
+For example, use the *Event Type* filter to show identity and access management actions, the *Fleet* filter to show actions for a specific fleet, or the *User* filter to show actions by a specific user account.
 
 // SME review (BLUEXPDOC-1267): Confirm the final filter names and the full filter set. The redesigned page lists Time Range, Fleet, System, Event Type, User, and Outcome. The previous topic listed time range, service, action, resource, user, and status. Also confirm the search bar searches all columns.
-.Steps
-
-. Select *Administration > Audit*.
-
-. Use the filters above the table to narrow activity by *Time Range*, *Fleet*, *System*, *Event Type*, *User*, or *Outcome*.
-
-. To find a specific event, enter a keyword in the search bar.
-+
-The table updates as you change the filters or search.
-
-=== Filter audit logs for identity and access management actions
-
-Review access management changes to confirm who modified organizational resources and to support security investigations.
-
-For example, use the *User* filter to show IAM actions by a specific user account.
-
 // SME review (BLUEXPDOC-1267): Confirm the filter and value that show identity and access management events. The previous steps used the Service filter with the Tenancy value, and the redesigned page lists Event Type instead of Service.
 .Steps
 
 . Select *Administration > Audit*.
 
-. Select *Event Type* and then select the identity and access management event types.
+. Use the filters above the table to narrow activity by *Time Range*, *Fleet*, *System*, *Event Type*, *User*, or *Outcome*.
++
+To show identity and access management actions, select *Event Type* and then select the identity and access management event types.
 
-. Use the other filters to refine the results.
+. To find a specific event, enter a keyword in the search bar.
++
+The table updates as you change the filters or search.
 
-=== Review event details
+== Review event details
 
 Review the full details of an event to confirm who performed it, which system it affected, and how the request was made.
 
@@ -94,16 +84,13 @@ The event details panel opens on the right.
 +
 The panel stays open as you move between events.
 
-=== Trace a Console action to ONTAP with a correlation ID
+== Trace a Console action to ONTAP with a correlation ID
 
-Match a Console audit record to the change it made on ONTAP to identify who made the change and investigate it from request to result.
+Find the Console user and audit event behind a change on an ONTAP system, and match them across Console and ONTAP records.
 
-// SME review (BLUEXPDOC-1267): Confirm which operations add the ID to the ONTAP comment (the design says POST and PATCH writes for volumes, LUNs, SVMs, aggregates, and other objects) and what happens when the comment would exceed the ONTAP comment length limit.
-Each operation has one correlation ID. The same ID appears in the Console audit record and in the ONTAP audit logs. Console local deployment also adds it to the comment of the ONTAP object that the operation creates or updates. Both audit logs name the user who ran the operation, not a generic Console user. Use the ID in your security information and event management (SIEM) tool, such as Splunk, to build one timeline of the operation.
+Each operation has one correlation ID. The same ID appears in the Console audit event and in the ONTAP audit logs, and Console local deployment adds it to the comment of the ONTAP object that the operation creates or updates. Both audit logs name the user who ran the operation, not a generic Console user. Use the ID in your security information and event management (SIEM) tool, such as Splunk, to build one timeline of the operation.
 
-Console local deployment keeps existing comment text and adds the correlation ID to it when it creates or updates an object. It does not change the comment when it reads or deletes an object.
-
-For example, when you create a volume named `vol_01`, the Console audit record and the `vol_01` comment show the same ID, such as `correlationId:8bcf2f56-a56f-4e24-bd62-55aeed13b74f`.
+For example, when you create a volume named `vol_01`, the Console audit event and the `vol_01` comment show the same ID, such as `correlationId:8bcf2f56-a56f-4e24-bd62-55aeed13b74f`.
 
 // SME review (BLUEXPDOC-1267): Confirm where the correlation ID appears in the Console UI (table column, event details, CSV file, or API) and whether you can search or filter by it.
 .Steps
@@ -114,37 +101,37 @@ For example, when you create a volume named `vol_01`, the Console audit record a
 
 . In the event details, copy the correlation ID.
 
-. In your SIEM tool or the ONTAP audit logs, search for `correlationId:<ID>`, replacing `<ID>` with the copied ID.
+. In your SIEM tool or the ONTAP audit logs, search for `correlationId:<ID>`, replacing `<ID>` with the copied ID. link:https://docs.netapp.com/us-en/ontap/system-admin/ontap-implements-audit-logging-concept.html[Learn about ONTAP audit logging^].
 
 .Result
 The ONTAP audit logs and the matching ONTAP object comment contain the same correlation ID, and the ONTAP audit logs name the user who ran the operation. You can confirm who made the change and what it affected.
 
-=== Download audit logs from the Audit page
+// SME review (BLUEXPDOC-1267): Confirm which operations add the ID to the ONTAP comment (the design says POST and PATCH writes for volumes, LUNs, SVMs, aggregates, and other objects) and what happens when the comment would exceed the ONTAP comment length limit.
+NOTE: Console local deployment keeps existing comment text and adds the correlation ID to it when it creates or updates an object. It does not change the comment when it reads or deletes an object.
+
+== Download audit logs
 
 Preserve an independent record of organizational actions for compliance reviews and incident investigations.
 
 // SME review (BLUEXPDOC-1267): Confirm what the CSV file contains. The ticket says the export matches the currently visible table data. The previous topic said the file includes all audit log columns even when you apply filters or change the displayed columns, and used a download icon instead of an Export CSV button.
 .Steps
+. Select *Administration > Audit*.
 . Apply filters for the events to download.
-. In the *Audit* page, select *Export CSV*.
+. Select *Export CSV*.
 +
 The CSV file contains the events that the table currently shows.
 
-
 == Export audit logs to external applications
 
-Send audit records to applications that notify your team or start review workflows when configuration changes or other recorded actions need attention.
+Export audit logs to applications that notify your team or start review workflows when configuration changes or other recorded actions need attention.
+
+Create, select, or deactivate webhook destinations to control which applications receive your audit logs.
 
 // TODO: Add syslog destinations when they are supported (BLUEXPDOC-1267).
-The destination list shows the name, endpoint, and status of each webhook.
-
-* If no webhooks exist, create one from the Audit page. The new destination is active by default.
-* If webhooks exist, select one or more destinations to receive audit logs.
-* To stop exporting audit logs to a destination, deactivate it from the Audit page.
 
 === Create your first webhook destination
 
-Create your first webhook destination to let an external application respond to administrative activity.
+Let an external application respond to recorded activity by creating your first webhook destination.
 
 // SME review (BLUEXPDOC-1267): Confirm the log forwarding destination form has a Send test event button, and confirm the label. Also confirm the JSON and OTEL formats described in the webhook task apply to audit log delivery.
 .Steps
@@ -159,20 +146,22 @@ You return to the Audit page. The new webhook appears in the destination list an
 
 === Select existing webhook destinations
 
-Deliver audit logs to applications that already have webhooks so their workflows can use administrative activity records.
+Export audit logs to applications that already have webhooks so their workflows can act on recorded activity.
 
 .Steps
 . Select *Administration > Audit > Export audit logs*.
-. Select *Select destination* to view the available webhooks.
+. Select *Select destination* to open the list of available webhooks.
++
+The destination list shows the name, endpoint, and status of each webhook.
 . Select the checkbox next to each webhook destination that you want to use.
-. Select *Select destination* to confirm your choices.
+. Select *Select destination* again to confirm your choices.
 
 .Result
 The selected webhooks appear in the destination list as active.
 
 === Deactivate an audit log destination
 
-Stop sending audit logs to an application when its workflow no longer needs administrative activity records.
+Stop exporting audit logs to an application when its workflow no longer needs them.
 
 // SME review (BLUEXPDOC-1267): The ticket describes an enable and disable toggle on each destination card. Confirm the control name and update these steps if deactivating uses a toggle.
 .Steps
