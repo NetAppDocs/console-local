@@ -31,7 +31,7 @@ link:concept-iam-choose-roles.html#application-role-examples[Learn how to choose
 
 
 | View the Audit page and notifications |Yes
-| View, download, and configure alerts | Yes
+| View and download alerts, and configure alert notification rules | Yes
 
 
 |===

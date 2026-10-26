@@ -17,7 +17,7 @@ Review the ports that NetApp Console local deployment allows or blocks so you ca
 
 == Inbound access policy for NetApp Console local deployment
 
-Starting with release 5.1.0, Console local deployment permits inbound TCP traffic only on ports 443, 22, 6443, 10250, 9091, and 9100 after a fresh installation or upgrade. The Console local deployment VM firewall blocks all other inbound traffic. NetApp does not support exceptions to this allowlist.
+Starting with release 5.1.0, Console local deployment permits inbound TCP traffic from your network only on ports 22, 443, and 6443 after a fresh installation or upgrade. The Console local deployment VM firewall blocks all other inbound traffic. NetApp does not support exceptions to this allowlist.
 
 // Sources:
 // https://netapp.atlassian.net/wiki/spaces/UMF/pages/688325617/Ports+to+be+blocked+for+NetApp+Console+Local+-+November+2026+GA
@@ -27,24 +27,29 @@ Starting with release 5.1.0, Console local deployment permits inbound TCP traffi
 // 1. Does an upgrade warn customers about connections that the new policy will block?
 // 2. For customers currently using port 9083, is changing the URL to HTTPS on port 443 the only required migration step?
 
-=== Customer access ports
+[IMPORTANT]
+====
+Before you upgrade to release 5.1.0, identify integrations or management processes that use blocked ports and move them to an allowed port, such as HTTPS on port 443. Integrations that use blocked ports stop working after the upgrade. For example, if you access the web interface on TCP port 9083, change the URL to use HTTPS on TCP port 443.
+====
 
-A port allowed by the Console local deployment VM firewall is not automatically a customer firewall requirement. Allow TCP port 443 from networks that need access to the web interface. Allow TCP port 22 from authorized management hosts only when maintenance requires SSH access. If NetApp directs you to use the platform API, allow TCP port 6443 only from authorized management hosts.
+Allow only the ports that you need through your network firewall.
 
-[cols="10,10,20,60",width=100%,options="header"]
+[cols="10,10,40,40",width=100%,options="header"]
 |===
 
 | Port
 | Protocol
-| Requirement
 | Purpose
+| When to allow
 
-| 443 | TCP | Web interface | HTTPS access to the Console local deployment web interface
-| 22 | TCP | Maintenance | SSH access for authorized maintenance and diagnostics
-| 6443 | TCP | Optional management | Platform API access when directed by NetApp
+| 22 | TCP | SSH access for authorized maintenance and diagnostics | From authorized management hosts only, and only when maintenance requires SSH access
+| 443 | TCP | HTTPS access to the Console local deployment web interface | From networks that need access to the web interface
+| 6443 | TCP | Platform API access | From authorized management hosts only, and only when NetApp directs you to use the platform API
 
 |===
 
+// Hidden from publication. Remove the block comment markers to restore this section.
+////
 === Ports reserved for NetApp Console local deployment operations
 
 You do not need to allow external access to ports 10250, 9091, or 9100. These ports support internal Console local deployment operations. Do not expose them through an external firewall unless NetApp directs you to.
@@ -62,26 +67,23 @@ You do not need to allow external access to ports 10250, 9091, or 9100. These po
 
 |===
 
-== Required outbound port for NTP
-
-Allow the Console local deployment VM to reach your NTP servers over UDP port 123 for time synchronization.
+////
 
 == Blocked inbound ports for NetApp Console local deployment
 
-Console local deployment blocks every inbound port that is not in the allowlist. An upgrade to release 5.1.0 applies this policy automatically.
+Console local deployment blocks all inbound ports that are not in the preceding table, including the following:
 
-The blocked ports include the following unsecured ports:
+* TCP 21 (FTP)
+* TCP 23 (Telnet)
+* TCP 80 (HTTP)
+* TCP 8000
+* TCP 8080
+* TCP 8088
+* TCP 8888
+* TCP 9083
 
-* 21 for FTP
-* 23 for Telnet
-* 80 for HTTP
-* 8000
-* 8080
-* 8088
-* 8888
+Review link:reference-local-known-limitations.html[known limitations for Console local deployment] for related restrictions before installation or upgrade.
 
-Console local deployment also blocks inbound access to TCP port 9083. Use HTTPS on TCP port 443 to access the web interface.
+== Required outbound port for NTP
 
-Before you upgrade, identify integrations or management processes that use blocked ports and move them to approved secure ports.
-
-Review link:reference-local-known-limitations.html[known limitations for Console local deployment] before installation or upgrade.
+Allow the Console local deployment VM to reach your NTP servers over UDP port 123 for time synchronization.

@@ -50,9 +50,9 @@ The following table shows the actions each storage role performs.
 | May enter credentials | Yes | Yes | No
 4+| *Notifications*
 | View notifications | Yes | No | Yes
-| Create notification rules | Yes | No | No
-| Modify notification rules | Yes | No | No
-| Delete notification rules | Yes | No | No
+| Create alert notification rules | Yes | No | No
+| Modify alert notification rules | Yes | No | No
+| Delete alert notification rules | Yes | No | No
 
 
 |===

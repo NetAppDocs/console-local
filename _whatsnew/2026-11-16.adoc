@@ -41,7 +41,7 @@ You can now enable AutoSupport to automatically send storage system logs and ale
 
 ==== Inbound port allowlist for NetApp Console local deployment 5.1.0
 
-Prepare for the NetApp Console local deployment 5.1.0 inbound port allowlist so required connections remain available after installation or upgrade. Console local deployment permits inbound TCP traffic only on ports 22, 443, 6443, 10250, 9091, and 9100. Move connections that use other inbound ports to supported secure ports. https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html[Learn about network ports for NetApp Console local deployment^].
+Prepare for the NetApp Console local deployment 5.1.0 inbound port allowlist so required connections remain available after installation or upgrade. Console local deployment permits inbound TCP traffic from your network only on ports 22, 443, and 6443. Move connections that use other inbound ports to supported secure ports. https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html[Learn about network ports for NetApp Console local deployment^].
 
 ==== AWS and Azure credentials for NetApp Backup and Recovery
 
@@ -53,7 +53,7 @@ New storage management features help you monitor fleet health and protection, ro
 
 ==== Manage notifications with storage roles
 
-Storage admins can now view, create, modify, and delete notification rules in NetApp Console local deployment. Storage viewers can view notifications without changing the rules. https://docs.netapp.com/us-en/console-local/reference-iam-storage-roles.html[Learn about storage role permissions^] and https://docs.netapp.com/us-en/console-local/task-alert-rules-manage.html[Learn about notification rules^].
+Storage admins can now view, create, modify, and delete alert notification rules in NetApp Console local deployment. Storage viewers can view notifications without changing the rules. https://docs.netapp.com/us-en/console-local/reference-iam-storage-roles.html[Learn about storage role permissions^] and https://docs.netapp.com/us-en/console-local/task-alert-rules-manage.html[Learn about notification rules^].
 
 ==== Migrate from Active IQ Unified Manager
 
