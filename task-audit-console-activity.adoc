@@ -19,7 +19,6 @@ summary: "Search and filter audit activity in NetApp Console local deployment, t
 Trace changes and identify who performed them in NetApp Console local deployment to support incident investigations and compliance reviews.
 
 .Required roles
-// SME review (BLUEXPDOC-1267): Confirm the roles required to view the Audit page and to manage log forwarding destinations are unchanged for 5.1.0.
 Super admin, Organization admin, Folder and fleet admin, Operations support analyst, Super viewer, Organization viewer, or Folder and fleet viewer. link:reference-iam-predefined-roles.html[Learn about access roles].
 
 
@@ -106,7 +105,6 @@ Console local deployment keeps existing comment text and adds the correlation ID
 
 For example, when you create a volume named `vol_01`, the Console audit record and the `vol_01` comment show the same ID, such as `correlationId:8bcf2f56-a56f-4e24-bd62-55aeed13b74f`.
 
-// SME review (BLUEXPDOC-1267): Confirm that correlation ID support ships in 5.1.0 and is not behind a feature flag. The design page (Correlation ID: Bridging NetApp Console and ONTAP Audit Trails) is marked as a proposed design pending review.
 // SME review (BLUEXPDOC-1267): Confirm where the correlation ID appears in the Console UI (table column, event details, CSV file, or API) and whether you can search or filter by it.
 .Steps
 
