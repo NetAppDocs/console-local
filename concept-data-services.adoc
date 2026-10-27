@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: concept-data-services.html
 keywords: data services, data protection, disaster recovery, data governance, backup, restore, failover, replication, AI Data Engine, data service roles, netapp console
-summary: "Learn about the data services in NetApp Console local deployment that protect, recover, and govern your data: NetApp Backup and Recovery, NetApp Disaster Recovery, and AI Data Engine."
+summary: "Learn about the data services in NetApp Console local deployment that protect, recover, and govern your data, including NetApp Backup and Recovery, NetApp Disaster Recovery, and AI Data Engine."
 ---
 = Learn about data services in NetApp Console local deployment
 :hardbreaks:
