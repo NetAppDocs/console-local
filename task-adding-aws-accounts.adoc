@@ -90,36 +90,15 @@ Connect Backup and Recovery to authorized Amazon S3 buckets so you can use them 
 .Before you begin
 
 * Discover at least one workload in NetApp Backup and Recovery.
-* Configure the ONTAP cluster to read and write backup data in the S3 buckets.
+* Configure the ONTAP cluster to read and write backup data in the S3 buckets. For the ONTAP permissions, refer to https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html#set-up-s3-permissions[Set up S3 permissions for NetApp Backup and Recovery^].
 
-.Steps
+Discover the backup target in NetApp Backup and Recovery, and choose the AWS credentials that you stored in Console local deployment. Backup and Recovery discovers the Amazon S3 buckets that the credentials are authorized to access and makes them available as backup targets. For the steps, refer to https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#discover-a-backup-target[Discover a backup target in NetApp Backup and Recovery^].
 
-. From the NetApp Backup and Recovery menu, select *Backup targets*.
-
-. Select *Discover backup target*.
-
-. Select *AWS*, and then select *Next*.
-
-. Choose the stored AWS credentials, and then select *Next*.
-
-. Select *Discover*.
-
-.Result
-
-Backup and Recovery discovers the Amazon S3 buckets that the credentials are authorized to access and makes them available as backup targets.
+// SME review (BLUEXPDOC-1523): Confirm that the Backup and Recovery steps to discover a backup target and to change its credentials match Console local deployment. Those Backup and Recovery topics describe a Console agent and a "Choose credentials location" step, and this topic describes the stored credentials on the Cloud credentials page.
+// TODO (BLUEXPDOC-1523): Change the reference to a Console agent in the Backup and Recovery topics so that it applies to Console local deployment.
 
 == Change credentials for an Amazon S3 backup target
 
 Maintain access to an existing Amazon S3 backup target by assigning another authorized credential set.
 
-.Steps
-
-. From the NetApp Backup and Recovery menu, select *Backup targets*.
-
-. For the AWS backup target, select the action menu and then select *Change credentials*.
-
-. Select the stored AWS credentials.
-
-. Select *Done*.
-
-For more information about discovering and managing targets, refer to https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html[Discover offsite backup targets in NetApp Backup and Recovery^].
+To assign another stored AWS credential set to the backup target, refer to https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#change-credentials-for-a-backup-target[Change credentials for a backup target in NetApp Backup and Recovery^].

@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: faq-netapp-console-local.html
-keywords: faq, frequently asked questions, frequently asked questions about netapp console local, netapp console local, storage classes, storage class policies, storage fleets, folders, rbac, role inheritance, active directory, mfa, workload analyzer, alerts, custom dashboards, llm, ai-assisted management, backup and recovery, audit, ontap
-summary: "Frequently asked questions about NetApp Console local deployment, including deployment, storage classes, fleets, RBAC, monitoring, AI-assisted management, and data protection."
+keywords: faq, frequently asked questions, frequently asked questions about netapp console local, netapp console local, storage classes, storage class policies, storage fleets, folders, rbac, role inheritance, active directory, mfa, workload analyzer, alerts, custom dashboards, llm, ai-assisted management, backup and recovery, audit, ontap, migration, active iq unified manager, aiqum
+summary: "Frequently asked questions about NetApp Console local deployment, including deployment, storage classes, fleets, RBAC, monitoring, AI-assisted management, data protection, and migration from Active IQ Unified Manager."
 ---
 
 = FAQ for NetApp Console local deployment
@@ -195,3 +195,11 @@ NetApp Console local deployment gives you access to NetApp Backup and Recovery s
 .How does NetApp Console local deployment support auditing and audit log export?
 
 Every administrative action generates an audit record that you can review and filter from the Audit page. You can download audit logs as a CSV file or export them through webhooks to external applications configured to send notifications or start automated workflows. link:task-audit-console-activity.html[Audit NetApp Console local deployment activity].
+
+== Migration from Active IQ Unified Manager
+
+.What can I migrate from Active IQ Unified Manager to NetApp Console local deployment?
+
+You can use a guided migration wizard to import your Unified Manager clusters, local and remote users, directory server and email server settings, and custom performance service levels into Console local deployment. After the migration succeeds, you can also import up to 90 days of historical capacity and performance data for the migrated clusters. Console local deployment doesn't import every resource, such as system-defined performance service levels, performance service levels that set peak IOPS by allocated space, or OpenLDAP directory servers. link:concept-aiqum-migration.html[Plan your migration from Active IQ Unified Manager].
+
+// SME review (BLUEXPDOC-1430): Confirm that performance service levels that set peak IOPS by allocated space are not migrated. Source is the Open Items decision record (UMF-40749, edited Oct 20), which has not been checked against the current product.
