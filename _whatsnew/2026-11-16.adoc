@@ -1,6 +1,6 @@
 === Administration features
 
-New administration features help you control access to NetApp Console local deployment, keep sign in available during directory outages, secure network connections, and trace activity.
+New administration features help you control access to NetApp Console local deployment, keep sign in available during directory outages, secure network connections, trace activity, and migrate from Active IQ Unified Manager.
 
 ==== Control Console settings with Console operations roles
 
@@ -47,17 +47,17 @@ Prepare for the NetApp Console local deployment 5.1.0 inbound port allowlist so 
 
 Use AWS or Azure credentials in NetApp Console local deployment to connect NetApp Backup and Recovery to authorized cloud backup targets. Manage separate credential sets for different accounts or access scopes. https://docs.netapp.com/us-en/console-local/task-adding-aws-accounts.html[Learn about AWS credentials^] or https://docs.netapp.com/us-en/console-local/task-adding-azure-accounts.html[Learn about Azure credentials^].
 
+==== Migrate from Active IQ Unified Manager
+
+You can move your Active IQ Unified Manager clusters, users, and settings to NetApp Console local deployment in one guided migration so that you can manage them in one place. The migration imports clusters, local and remote users, directory server and email server settings, and custom performance service levels. After the migration succeeds, you can import up to 90 days of historical data to keep your capacity and performance trends. https://docs.netapp.com/us-en/console-local/concept-aiqum-migration.html[Learn about migration planning^] and https://docs.netapp.com/us-en/console-local/task-aiqum-migrate-console.html[Learn about migrating from Unified Manager^].
+
 === Storage management features
 
-New storage management features help you monitor fleet health and protection, route and resolve alerts, label and provision storage, migrate from Active IQ Unified Manager, and plan ONTAP upgrades.
+New storage management features help you monitor fleet health and protection, route and resolve alerts, label and provision storage, and plan ONTAP upgrades.
 
 ==== Manage notifications with storage roles
 
 Storage admins can now view, create, modify, and delete alert notification rules in NetApp Console local deployment. Storage viewers can view notifications without changing the rules. https://docs.netapp.com/us-en/console-local/reference-iam-storage-roles.html[Learn about storage role permissions^] and https://docs.netapp.com/us-en/console-local/task-alert-rules-manage.html[Learn about notification rules^].
-
-==== Migrate from Active IQ Unified Manager
-
-You can move your Active IQ Unified Manager clusters, users, and settings to NetApp Console local deployment in one guided migration so that you can manage them in one place. The migration imports clusters, local and remote users, directory server and email server settings, and custom performance service levels. After the migration succeeds, you can import up to 90 days of historical data to keep your capacity and performance trends. https://docs.netapp.com/us-en/console-local/concept-aiqum-migration.html[Learn about migration planning^] and https://docs.netapp.com/us-en/console-local/task-aiqum-migrate-console.html[Learn about migrating from Unified Manager^].
 
 ==== View events alongside alerts
 
