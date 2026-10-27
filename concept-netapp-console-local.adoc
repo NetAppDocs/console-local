@@ -26,7 +26,7 @@ NetApp Console local deployment runs in your own infrastructure, so your team co
 * link:task-console-local-vm-config.html[Maintain your vCenter or ESXi host for NetApp Console local deployment].
 * link:reference-ports-on-prem.html[Review network ports for NetApp Console local deployment].
 
-* link:concept-aiqum-migration.html[Plan your migration from Active IQ Unified Manager]. If you manage clusters with Active IQ Unified Manager, plan how to move cluster management to NetApp Console local deployment and review which settings you can carry forward. 
+* link:concept-aiqum-migration.html[Plan your migration from Active IQ Unified Manager]. If you manage clusters with Active IQ Unified Manager, review which resources you can migrate, such as clusters, users, and performance service levels, and plan how to move them to NetApp Console local deployment.
 
 == Automate storage operations with APIs and service accounts
 

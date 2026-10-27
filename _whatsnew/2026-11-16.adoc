@@ -57,7 +57,7 @@ Storage admins can now view, create, modify, and delete alert notification rules
 
 ==== Migrate from Active IQ Unified Manager
 
-You can now move cluster management from Active IQ Unified Manager (AIQUM) to NetApp Console local deployment. Check migration readiness and feature parity, review dry-run results, and re-onboard eligible clusters in bulk. Preview supported alert and label context before import, and use migration history to track progress and pending actions. The migration does not transfer every AIQUM setting or history item. https://docs.netapp.com/us-en/console-local/concept-aiqum-migration.html[Learn about migration planning^] and https://docs.netapp.com/us-en/console-local/task-aiqum-migrate-console.html[Learn about cluster migration^].
+You can move your Active IQ Unified Manager clusters, users, and settings to NetApp Console local deployment in one guided migration so that you can manage them in one place. The migration imports clusters, local and remote users, directory server and email server settings, and custom performance service levels. After the migration succeeds, you can import up to 90 days of historical data to keep your capacity and performance trends. https://docs.netapp.com/us-en/console-local/concept-aiqum-migration.html[Learn about migration planning^] and https://docs.netapp.com/us-en/console-local/task-aiqum-migrate-console.html[Learn about migrating from Unified Manager^].
 
 ==== View events alongside alerts
 

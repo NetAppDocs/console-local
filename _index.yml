@@ -50,7 +50,7 @@ indexpage:
       links:
         - title: Add storage systems to NetApp Console local deployment
           url: /task-add-systems.html
-        - title: Migrate AIQUM-managed storage systems
+        - title: Migrate from Active IQ Unified Manager
           url: /task-aiqum-migrate-console.html
         - title: Learn about managing storage with NetApp Console local deployment
           url: /concept-manage-storage.html

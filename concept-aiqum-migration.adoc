@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: concept-aiqum-migration.html
-keywords: Active IQ Unified Manager, AIQUM, migration, NCL, migration readiness, cluster re-onboarding, feature parity
-summary: "Plan your migration from Active IQ Unified Manager to NetApp Console local deployment by reviewing readiness, capability coverage, and migration considerations."
+keywords: Active IQ Unified Manager, AIQUM, migration, NCL, clusters, users, roles, directory server, email server, performance service levels, performance policies, storage classes, fleet, validation, historical data
+summary: "Decide which Active IQ Unified Manager resources to carry into NetApp Console local deployment, and plan for what the migration does not import."
 ---
 = Plan your migration from Active IQ Unified Manager to NetApp Console local deployment
 :hardbreaks:
@@ -12,20 +12,119 @@ summary: "Plan your migration from Active IQ Unified Manager to NetApp Console l
 :imagesdir: ./media/
 
 [.lead]
-Plan your move from Active IQ Unified Manager (AIQUM) to NetApp Console local deployment by checking which capabilities you can carry forward and where you need alternatives.
+// Jira: BLUEXPDOC-1430
 
-== Onboard your clusters
+Decide which resources to carry from Active IQ Unified Manager (Unified Manager) into NetApp Console local deployment, and plan for the items that the migration does not import.
 
-Onboard AIQUM-managed clusters to NetApp Console local deployment without manually re-entering their existing configuration.
+== Resources you can migrate from Active IQ Unified Manager
 
-== Assess migration coverage
+You can migrate supported objects and configurations from Unified Manager to Console local deployment. The migration wizard discovers the following resources and lets you choose which ones to import:
 
-Review the readiness scan and feature parity results to identify which AIQUM capabilities NetApp Console local deployment supports, partially supports, or does not cover. Use the results to plan how you will manage any gaps.
+[cols="1,3",options="header"]
+|===
+| Resource | How Console local deployment imports it
 
-Review migration previews before you proceed. Do not assume the migration transfers every AIQUM setting or history item.
+| Clusters
+| Console local deployment adds the clusters that you select to a fleet named *Unified Manager Fleet*. You provide the ONTAP admin credentials for each cluster.
 
-== Prepare for the transition
+| Local users
+| Console local deployment imports the users that you select and assigns each user a Console local deployment role. Console local deployment does not ask for passwords. It sends each imported user an email invitation to set one.
 
-Choose which clusters to manage in NetApp Console local deployment and review dry-run results before you migrate. Dry runs and migrations can take minutes to hours. Track progress and pending actions in migration history so you can respond to issues.
+| Remote users
+| Console local deployment imports the users that you select and assigns each user a Console local deployment role. Remote users sign in with the directory server.
 
-link:task-aiqum-migrate-console.html[Migrate your Active IQ Unified Manager information to NetApp Console local deployment].
+| Directory server
+| You choose to migrate the Unified Manager directory server or not to migrate one. Console local deployment uses the directory server for remote user sign-in. Console local deployment migrates only an enabled Active Directory server.
+
+| Email server
+| You choose to use the email server that is already configured in Console local deployment or to migrate the Unified Manager email server. Console local deployment uses the email server to invite local users and send notifications.
+
+| Performance service levels
+| Console local deployment imports each custom performance service level that you select as a performance policy and creates a storage class for each imported policy.
+|===
+
+After the migration succeeds, you can also import up to 90 days of historical data. link:#historical-data-you-can-import[Learn about historical data].
+
+// SME review (BLUEXPDOC-1430): Confirm whether other Unified Manager settings, such as alert settings, thresholds, and labels, are migrated. The previous version of this topic stated that the migration does not transfer every setting. Confirm the list of settings that are not migrated.
+
+== Resource dependencies in a Unified Manager migration
+
+Some resources depend on other resources:
+
+* Console local deployment imports local users only if Unified Manager or Console local deployment has an email server.
+* Console local deployment imports remote users only if Unified Manager or Console local deployment has a directory server. If you choose not to migrate a directory server, Console local deployment does not migrate remote users.
+* If Console local deployment already has a directory server configured, Console local deployment does not migrate the Unified Manager directory server.
+
+== Resources that Console local deployment does not import from Unified Manager
+
+Console local deployment does not import every discovered resource. The wizard shows whether each resource is ready to import and explains why it is not.
+
+* *System-defined performance service levels*: Console local deployment already includes system-defined performance policies.
+* *Custom performance service levels that match an existing Console local deployment performance policy*: Console local deployment does not import duplicates.
+* *Users that Console local deployment cannot import*: Console local deployment does not import database users, locked users, the maintenance user, or remote groups. Console local deployment also does not import a user who already exists in Console local deployment with the same email address.
+* *OpenLDAP directory servers*: Console local deployment migrates only Active Directory.
+
+// SME review (BLUEXPDOC-1430): Confirm the reasons that a user cannot be imported against the information icon text in the UI, and confirm that performance service levels that set peak IOPS by allocated space cannot be imported.
+
+[#user-roles-in-console]
+== Console local deployment roles for imported Unified Manager users
+
+Console local deployment assigns each imported user a role based on the user's role in Unified Manager:
+
+[cols="1,1,1",options="header"]
+|===
+| Role in Unified Manager | Role in Console local deployment | Scope
+
+| Application Administrator
+| Super admin
+| Organization
+
+| Storage Administrator
+| Storage admin
+| Fleet
+
+| Operator
+| Storage viewer
+| Fleet
+|===
+
+For roles with fleet scope, Console local deployment assigns the role for *Unified Manager Fleet*. Console local deployment does not migrate user groups.
+
+// SME review (BLUEXPDOC-1430): Confirm that the fleet scope is Unified Manager Fleet and that these role names match the Console role names.
+
+== Unified Manager migration wizard steps and statuses
+
+The migration wizard has three steps:
+
+. *Discover*: Console local deployment connects to Unified Manager with the administrator credentials that you provide and discovers the resources that you can import. Nothing in Unified Manager changes.
+. *Review and validate resources*: You select the resources to migrate, provide passwords for password-protected resources, and validate your selections. Console local deployment reports validation errors for each section so that you can fix them.
+. *Migrate*: You review a summary that compares the resources to migrate with the resources discovered in Unified Manager, and then start the migration.
+
+Validation and migration run in the background and can take several minutes. You can leave the wizard and track progress on the *Migrate Active IQ Unified Manager* page. The *Migration* table shows the status of each run, such as *Validation Failed*, *Migrating*, and *Migrated*, and the next action that you can take.
+
+[#historical-data-you-can-import]
+== Historical data you can import from Unified Manager
+
+After a migration succeeds, you can import up to 90 days of capacity and performance history for the clusters that you migrated, so that charts in Console local deployment show trends from before the migration.
+
+You do not import this data directly from the wizard. You download an exporter tool from Console local deployment, run it on the Unified Manager host, and upload the file that it creates.
+
+Consider the following before you import historical data:
+
+* Console local deployment imports data for the previous 90 days only. For capacity history, it imports one data point for each day for the most recent 30 days, and one data point for each week for the remaining 60 days. For performance history, it imports more detailed data for the most recent 30 days and hourly rollups for the remaining 60 days.
+* If Unified Manager has no records for a period, the charts in Console local deployment show a gap. Console local deployment does not fill gaps with a value of zero.
+* You can upload one file for each migration run, and Console local deployment imports only one file at a time.
+* If an import fails or only partly succeeds, you can retry it up to three times. Console local deployment keeps the file for 72 hours after the import ends.
+
+// SME review (BLUEXPDOC-1430): Confirm which metrics Console imports, the performance history resolution (the decision log says one data point for each day for the last 30 days at 5-minute granularity, and hourly rollups for the remaining 60 days), and the file retention period (24 hours, later changed to 72 hours).
+
+== Requirements and limits for a Unified Manager migration
+
+* A Console operations admin can run a migration.
+* Console local deployment supports migrating from Unified Manager 9.13 or later, and migrating clusters that run ONTAP 9.12 or later.
+* The wizard saves your progress at each step. Resume a run within 72 hours of when it starts. After 72 hours, start a new run.
+* You can migrate the same Unified Manager instance more than once. Objects that you already imported are skipped.
+
+// SME review (BLUEXPDOC-1430): Confirm whether Super admin can also run a migration, and confirm whether a failed migration can be retried. Confirm the supported Unified Manager and ONTAP versions.
+
+link:task-aiqum-migrate-console.html[Migrate Active IQ Unified Manager to NetApp Console local deployment].

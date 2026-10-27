@@ -1,12 +1,11 @@
 ---
 sidebar: sidebar
 permalink: task-aiqum-migrate-console.html
-keywords: Active IQ Unified Manager, AIQUM, migration, NetApp Console local deployment, cluster migration, readiness, alerts, labels
-summary: "Move clusters managed by Active IQ Unified Manager to NetApp Console local deployment while retaining supported context and reducing manual alert and label recreation."
+keywords: Active IQ Unified Manager, AIQUM, migration, NetApp Console local deployment, cluster migration, users, directory server, email server, performance service levels, validate, fleet, historical data, import history, exporter
+summary: "Migrate clusters, users, directory server and email server settings, and performance service levels from Active IQ Unified Manager to NetApp Console local deployment, and then import up to 90 days of historical data."
 ---
 
-
-= Migrate Active IQ Unified Manager clusters to NetApp Console
+= Migrate Active IQ Unified Manager to NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -14,23 +13,195 @@ summary: "Move clusters managed by Active IQ Unified Manager to NetApp Console l
 :imagesdir: ./media/
 
 [.lead]
-Move cluster management from Active IQ Unified Manager (AIQUM) to NetApp Console local deployment and bring forward supported alert and label context instead of recreating it manually.
+// Jira: BLUEXPDOC-1430
 
-Before you migrate, review readiness, feature coverage, and migration considerations. link:concept-aiqum-migration.html[Plan your migration from Active IQ Unified Manager].
+Move your clusters, users, directory server and email server settings, and performance service levels from Active IQ Unified Manager (Unified Manager) to NetApp Console local deployment so that you can manage them in one place. After the migration succeeds, import up to 90 days of capacity and performance history to keep your trend data.
 
 .Required roles
+Console operations admin. link:reference-iam-console-operations-roles.html[Learn about Console operations roles].
 
-Super admin or Console operations admin. link:reference-iam-console-operations-roles.html[Learn about Console operations roles].
+// SME review (BLUEXPDOC-1430): Confirm whether Super admin can also run a migration. The design page (UMF "AIQUM to NCL Migration - SMTP/LDAP and Users") says that an Organization admin starts a migration.
 
-Run the readiness scan and parity assessment to check coverage. Select resources and review dry-run results before you migrate.
+== Before you begin
 
-Re-onboard eligible clusters in bulk. Review alert and label previews and classifications before import; the migration does not automatically replicate all existing alert and label settings.
+Collect the following details so that the migration wizard can connect to Unified Manager and your clusters without validation errors:
 
-A dry run or migration can take minutes to hours. Leave the wizard and use migration history to track progress and pending actions; retry a migration if it fails.
+* The address of your Unified Manager instance, and the user name and password of an administrator account.
+* The ONTAP admin password for each cluster that you want to migrate.
+* The password for the Unified Manager email server, if you want to migrate it.
+* The password for the Unified Manager directory server, if you want to migrate it.
 
+Make sure that Console local deployment can reach your Unified Manager instance and your clusters.
+
+Console local deployment supports migrating from Unified Manager 9.13 or later, and migrating clusters that run ONTAP 9.12 or later.
+
+// SME review (BLUEXPDOC-1430): Confirm the supported Unified Manager and ONTAP versions (from SPSPM-3897), the minimum permissions of the Unified Manager administrator account, and the network requirements.
+
+== Time limits and repeat runs for Unified Manager migrations
+
+Plan when to run and rerun a migration so that you finish within the saved-progress window and avoid repeating completed work.
+
+* The wizard saves your progress at each step. Resume a run from its pending action within 72 hours of when it starts. After 72 hours, start a new run.
+* Validation and migration run in the background and can take several minutes. You can leave the wizard and track progress on the *Migrate Active IQ Unified Manager* page.
+* You can migrate the same Unified Manager instance more than once. Objects that you already imported are skipped.
+
+== Migrate clusters, users, and settings from Active IQ Unified Manager
+
+Choose which Unified Manager resources to bring into Console local deployment, and check them before migration so that you import only what you intend.
 
 .Steps
 
 . Select *Administration > Migrate Active IQ Unified Manager*.
-. Enter the FQDN:port of your Active IQ Unified Manager instance.
-. Enter the credentials for your Active IQ Unified Manager instance.
+
+. Select *Start migration*.
+
+. On the *Discover* page, enter the *Unified Manager address*, *User name*, and *Password*, and then select *Next*.
++
+Console local deployment connects to Unified Manager and discovers the resources that you can import. Nothing in Unified Manager changes.
+
+. On the *Review and validate resources* page, review each section and update the selections as needed. By default, Console local deployment selects all eligible resources.
+
+.. In *Clusters*, enter the ONTAP admin password for each cluster that you want to migrate. The user name is filled in as `admin`. Clear the check box for any cluster that you do not want to migrate.
++
+Console local deployment adds the selected clusters to a fleet named *Unified Manager Fleet*. If Unified Manager has a valid certificate for a cluster, Console local deployment uses it when it adds the cluster.
++
+If a cluster user name is empty, enter it manually.
++
+// SME review (BLUEXPDOC-1430): Confirm how the Update password bulk action works and whether the user name can be changed for each cluster.
+
+.. In *Email server*, choose which email server to use to invite local users and send notifications:
++
+* *Console*: Use the email server that is already configured in Console local deployment. Console local deployment does not migrate the Unified Manager email server.
+* *Unified Manager*: Migrate the Unified Manager email server. Enter the email server password.
++
+If neither Console local deployment nor Unified Manager has an email server, Console local deployment cannot import local users.
+
+.. In *Directory server*, choose which directory server to use for remote user sign-in:
++
+* *Unified Manager*: Migrate the Unified Manager directory server. Select a primary server, optionally select *Add additional server*, and enter the password.
+* *None*: Do not migrate a directory server.
++
+Console local deployment migrates only an enabled Active Directory server. Console local deployment does not migrate an OpenLDAP server. If Console local deployment already has a directory server configured, Console local deployment does not migrate the Unified Manager directory server.
+
+.. In *Local users*, select the users to import.
++
+The *Role in Console* column shows the Console local deployment role that each user receives. link:concept-aiqum-migration.html#user-roles-in-console[Learn which Console local deployment role each user receives].
++
+If *Ready to import* is *No* for a user, Console local deployment cannot import that user. To see the reason, select the information icon. To list only users that are ready or not ready, filter the *Ready to import* column.
++
+Console local deployment does not ask for local user passwords. After the migration, Console local deployment sends each imported user an email invitation to set a password.
+
+.. In *Remote users*, select the users to import.
++
+Console local deployment imports remote users only if Unified Manager or Console local deployment has a directory server. If you choose *None* for the directory server, Console local deployment does not migrate remote users.
+
+.. In *Performance service levels*, select the custom performance service levels to import.
++
+Console local deployment imports each performance service level as a performance policy and creates a storage class for each imported policy so that workloads keep their performance settings. Console local deployment cannot import system-defined performance service levels, because Console local deployment already includes system-defined performance policies. Console local deployment also cannot import a custom performance service level that matches an existing Console local deployment performance policy.
++
+// SME review (BLUEXPDOC-1430): The Open Items page says that Console still creates a storage class and binds workloads for system-defined performance service levels, even though it does not import them. Confirm what users see and whether to describe it. Also confirm that a performance service level that sets peak IOPS by allocated space cannot be imported.
+
+. Select *Validate*.
++
+Validation can take several minutes. To close the progress window while validation runs, select *Leave*. Track progress on the *Migrate Active IQ Unified Manager* page.
++
+If you chose to migrate the Unified Manager email server, validation sends a test email to the email address of your Console local deployment user.
++
+// SME review (BLUEXPDOC-1430): Confirm the test email behavior. The design page describes a test email with a placeholder subject line that is sent when validation runs.
+
+. If validation fails, fix the errors and validate again. link:#fix-validation-errors[Fix validation errors].
+
+. When validation succeeds, select *Next*.
+
+. On the *Migrate* page, review the *Discovered and selected resources* table. The table compares the resources to migrate with the resources that Console local deployment discovered in Unified Manager.
+
+. Select *Migrate*.
++
+The wizard closes and the migration runs in the background.
+
+. On the *Migrate Active IQ Unified Manager* page, track the *Migration status* of the run. The status changes from *Migrating* to *Migrated*.
+
+// SME review (BLUEXPDOC-1430): Confirm what the failed-migration status and pending action look like, and whether you can retry a failed migration. The design page lists a Retry migration action.
+
+[#fix-validation-errors]
+== Fix validation errors in a Unified Manager migration
+
+Correct the credentials or resource selections that blocked validation so that you can continue the migration without starting over.
+
+If validation fails, Console local deployment highlights the sections that have errors. Fix the errors in the wizard, or leave the wizard and return to the run later.
+
+.Steps
+
+. If you left the wizard, go to *Administration > Migrate Active IQ Unified Manager*. In the *Migration* table, find the run with the *Validation Failed* status, and then select *Fix errors*.
+
+. Expand each section that shows *Validation failed*.
+
+. To see why a cluster failed validation, select the error icon next to the cluster.
++
+For example, Console local deployment might report that the cluster rejected the credentials (HTTP 401 Unauthorized) or that the cluster could not be reached.
+
+. Fix the errors:
++
+* Enter the correct password for the cluster, email server, or directory server.
+* Clear the check box for any cluster that you do not want to migrate, such as a cluster that is unreachable.
+
+. Select *Validate*.
+
+Resume the run within 72 hours of when it starts. After 72 hours, start a new run.
+
+If you add a resource to Console local deployment after discovery, validation fails. Start the run again from discovery to find the new resource.
+
+// SME review (BLUEXPDOC-1430): Confirm how users rediscover resources in the UI. The design page says that rediscovery appends new resources and does not change the existing ones.
+
+== Confirm migrated clusters and users in Console local deployment
+
+Verify that the clusters and users you selected arrived in Console local deployment so that you can identify any that did not import.
+
+Complete these checks after the migration status is *Migrated*.
+
+.Steps
+
+. To confirm the clusters, go to the *Fleets* page and open *Unified Manager Fleet*. The fleet lists the clusters that you migrated.
++
+// SME review (BLUEXPDOC-1430): Confirm the menu path to the Fleets page.
+
+. To confirm the users, select *Administration > Identity and access > Members*. The list shows the local users and remote users that you imported.
+
+. Optional: To confirm that an imported remote user can sign in, sign in to Console local deployment as that user. The user sees the migrated clusters in *Unified Manager Fleet*.
+
+[#import-historical-data]
+== Import up to 90 days of Unified Manager history
+
+Import up to 90 days of capacity and performance history for the clusters that you migrated so that your charts in Console local deployment include trends from before the migration. If Unified Manager has no records for a period, the chart shows a gap instead of a value of zero.
+
+To import the data, you download an exporter tool from Console local deployment, run it on the Unified Manager host to extract the history, and upload the result to Console local deployment.
+
+.Before you import
+
+* Access to the Unified Manager host.
+* Only one history import can run at a time. Console local deployment disables uploading while another import is in progress, including imports for other migration runs.
+* You can upload only one file for each migration run.
+
+.Steps
+
+. Select *Administration > Migrate Active IQ Unified Manager*.
+
+. In the *Migration* table, find the run with the *Migrated* status, and then select *Import history*.
+
+. Download the exporter tool bundle.
+
+. Copy the bundle to the Unified Manager host, extract it, and run the exporter tool.
++
+The tool creates a compressed file that contains the historical data.
+
+. Copy the compressed file to a computer from which you can access Console local deployment, and then upload the file.
++
+Console local deployment validates the file and then imports the data in the background.
+
+. Track the import in the *History status* column of the *Migration* table.
+
+If an import fails or only partly succeeds, retry it up to three times. Console local deployment keeps the uploaded file for 72 hours after the import ends, whether it completes, fails, or partly succeeds. After that, Console local deployment deletes the file, and you cannot retry.
+
+// SME review (BLUEXPDOC-1430): The Import history steps come from engineering design pages (UMF "Open Items" and the audit actions page), not from the UI. Confirm the button and field names, how the exporter bundle is downloaded and started, the exporter prerequisites (the recording shows a database user with read access to the performance schema), the folder from which the tool runs on the OVA, Windows, and Linux hosts, the History status values, and whether the file retention time is shown in the UI.
+// SME review (BLUEXPDOC-1430): Confirm which metrics Console imports (see UMF "AIQUM to NCL Metrics Mapping: Performance and Capacity Overview"), and confirm the retention period (the decision log says 24 hours, later changed to 72 hours).
+// SME review (BLUEXPDOC-1430): Confirm that a failed migration that has begun a history import cannot be retried.

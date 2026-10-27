@@ -78,7 +78,7 @@ sidebar:
         url: /reference-permissions-azure.html
       - title: Manage Azure credentials
         url: /task-adding-azure-accounts.html
-    - title: Migrate AIQUM-managed storage systems
+    - title: Migrate from Active IQ Unified Manager
       url: /task-aiqum-migrate-console.html
   - title: Manage access
     entries:
