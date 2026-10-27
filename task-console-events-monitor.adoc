@@ -24,6 +24,8 @@ NOTE: The Events tab retains records for a rolling 3-day window. This window isn
 
 == View the events feed
 
+Check recent events, such as automatic volume resizes, to understand what changed on your resources in the last 3 days.
+
 .Steps
 . Select *Health > Alerts > Overview*.
 . Select the *Events* tab.

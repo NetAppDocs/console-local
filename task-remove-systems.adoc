@@ -21,6 +21,8 @@ An Organization admin or Super admin can remove a system from a fleet or permane
 
 == Remove a system from a fleet
 
+Narrow a fleet's scope without affecting the storage system itself or its membership in other fleets.
+
 .Steps
 
 . Select *Storage > Fleets*.
@@ -36,6 +38,8 @@ An Organization admin or Super admin can remove a system from a fleet or permane
 The system is removed from the selected fleet. If the system belongs to other fleets, it remains visible in those fleets, and the underlying storage system itself isn't affected. You can add the system back to the fleet later.
 
 == Permanently delete a system from the organization
+
+Permanently delete a system when you no longer want it managed anywhere in the organization, knowing that you must add it again to manage it.
 
 NOTE: This option is available only when the system belongs to a single fleet and you have the Organization admin or Super admin role.
 

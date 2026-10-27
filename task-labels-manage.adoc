@@ -27,6 +27,8 @@ The labels catalog defines which keys are available to use across your organizat
 
 === Create a label
 
+Define a label key and its allowed values so that your team can describe storage resources in consistent business terms.
+
 .Steps
 
 . Select *Administration > Labels*.
@@ -44,6 +46,8 @@ The labels catalog defines which keys are available to use across your organizat
 . Select *Create*.
 
 === Edit or delete a label
+
+Keep your label catalog current by changing allowed values or retiring labels that your organization no longer uses.
 
 You can edit or delete a label as long as it isn't currently in use by a labeling rule or attached to a storage resource. Editing a label also lets you add or remove individual allowed values for that label.
 
@@ -77,6 +81,8 @@ You can add multiple conditions to a rule to narrow its scope, for example, a ru
 
 === Create a labeling rule
 
+Apply a label automatically to every resource that matches your conditions so that you don't have to label resources one at a time.
+
 .Steps
 
 . Select *Administration > Labels*.
@@ -101,6 +107,8 @@ You can add multiple conditions to a rule to narrow its scope, for example, a ru
 
 === Manage an existing labeling rule
 
+Keep the labels that a rule applies accurate as your environment changes by adjusting, pausing, or removing the rule.
+
 .Steps
 
 . Select *Administration > Labels*.
@@ -119,6 +127,8 @@ NOTE: You can't change a rule's resource type or *Apply to child objects* settin
 
 == Apply labels during discovery or provisioning
 
+Label a new system, volume, or LUN as you add it so that its business context is visible from the start.
+
 System discovery and provisioning each include an optional labels step, so you can apply a label to a system, volume, or LUN as part of that workflow instead of waiting for a labeling rule to run. Labels are applied the moment the resource is discovered or created, and appear next to the resource in *Inventory* immediately, so the business context is always visible alongside it. For example, a newly discovered system can receive a label such as `Environment=Dev`, which then appears on that system in *Inventory* right away. This label stays on the system only; the SVMs, volumes, and LUNs discovered along with it don't inherit the label unless a labeling rule with *Apply to child objects* applies it to them separately.
 
 When you provision a volume, the system details show any labels already attached to the parent system, and you can apply additional labels to the volume itself in the same flow. The volume then appears in the *Volumes* tab of *Inventory* with its labels already applied. LUN provisioning follows the same pattern, with labels available as an optional section, but a label you apply to a LUN during provisioning stays on that LUN only. If that provisioning flow also creates the LUN's parent volume, the new volume doesn't receive the LUN's labels; to label the volume as you create it, use *Add volume* instead, or add the label to the existing volume from *Inventory*.
@@ -134,6 +144,8 @@ When you provision a volume, the system details show any labels already attached
 == Manage labels from Inventory
 
 // TODO: Consider moving this section to concept-monitor-fleets-inventory.adoc (or a dedicated Inventory task page, if one gets created) since this is Inventory functionality, not Labels administration.
+
+Keep a resource's labels accurate by adding, updating, or removing them directly from your inventory view.
 
 You can add, update, or remove labels directly from *Inventory*, without leaving the page. This works whether a resource already has labels, was onboarded before labels existed, or doesn't have any labels yet. You can only add, update, or remove labels applied manually (by you or another Label user); a label applied by a labeling rule is visible but locked, and can only be removed by editing or deleting that rule. If you don't have the Label user role but can open the resource, you can still see its labels column, use the labels filter, and read its label chips, but you can't add, update, or remove them.
 

@@ -27,6 +27,8 @@ For activity outside the Console assistant, link:task-audit-console-activity.htm
 
 == Review requested actions
 
+Check the overall result of each Console assistant request to identify which storage changes completed and which need follow-up.
+
 .Steps
 . Select *Administration > Audit*.
 . Select *Console assistant actions*.
