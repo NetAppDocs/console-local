@@ -54,5 +54,5 @@ link:concept-iam-choose-roles.html#platform-role-examples[Learn how to choose pl
 
 |===
 
-// SME review (BLUEXPDOC-1430): Confirm the complete list of permissions for Console operations admin and Console operations viewer on the Console > System configurations page, including AutoSupport and webhook destinations. The table lists only email, proxy, notification delivery, and migration permissions.
+// SME review (BLUEXPDOC-1528): Confirm the complete list of permissions for Console operations admin and Console operations viewer on the Console > System configurations page, including AutoSupport and webhook destinations. The table lists only email, proxy, notification delivery, and migration permissions.
 

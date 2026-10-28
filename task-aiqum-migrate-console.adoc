@@ -110,8 +110,6 @@ Console local deployment imports each performance service level as a performance
 Validation can take several minutes. To close the progress window while validation runs, select *Leave*. Track progress on the *Migrate Active IQ Unified Manager* page.
 +
 If you chose to migrate the Unified Manager email server, validation sends a test email to the email address of your Console local deployment user.
-+
-// SME review (BLUEXPDOC-1430): Confirm the test email behavior. The design page describes a test email with a placeholder subject line that is sent when validation runs.
 
 . If validation fails, fix the errors and validate again. link:#fix-validation-errors[Fix validation errors].
 
@@ -166,8 +164,6 @@ Complete these checks after the migration status is *Migrated*.
 .Steps
 
 . To confirm the clusters, go to the *Fleets* page and open *Unified Manager Fleet*. The fleet lists the clusters that you migrated.
-+
-// SME review (BLUEXPDOC-1430): Confirm the menu path to the Fleets page.
 
 . To confirm the users, select *Administration > Identity and access > Members*. The list shows the local users and remote users that you imported.
 
