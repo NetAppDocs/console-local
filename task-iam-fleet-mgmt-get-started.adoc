@@ -21,7 +21,7 @@ Organization admin or Super admin. link:reference-iam-predefined-roles.html[Lear
 [#sign-in-for-the-first-time]
 == Sign in for the first time
 
-The first user to sign in to NetApp Console local deployment automatically receives only the *Organization admin* and *Console operations admin* roles. With these roles, that user adds other members and configures the integrations that adding members requires, such as an email server.
+The first user to sign in to NetApp Console local deployment automatically receives only the *Organization admin* and *Console operations admin* roles. With these roles, that user adds other members and configures everything on the Console > System configurations page, such as the email server that adding members requires. That user can also migrate from Active IQ Unified Manager without adding a role. link:task-aiqum-migrate-console.html[Learn how to migrate from Active IQ Unified Manager].
 
 After you add other administrators, decide whether the first user keeps these roles or whether you move them to one or more other users. link:concept-iam-choose-roles.html#plan-first-user-roles[Learn how to choose access roles].
 

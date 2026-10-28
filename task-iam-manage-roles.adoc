@@ -52,6 +52,7 @@ You can adjust a member's access whenever responsibilities change. For example, 
 link:task-iam-manage-members-permissions.html#add-members[Learn how to add members and assign roles].
 
 
+[#add-an-access-role-to-an-existing-member]
 === Add an access role to an existing member
 
 Grant a member an additional role at the organization, folder, or fleet level when their responsibilities expand. For example, give a Storage admin the Backup and recovery backup admin role at the organization level so they can manage protection tasks across every fleet without losing their existing storage permissions.

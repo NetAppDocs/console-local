@@ -35,8 +35,8 @@ link:concept-iam-choose-roles.html#platform-role-examples[Learn how to choose pl
 
 | link:reference-iam-platform-roles.html#federation-roles[Federation admin]|	Create and manage directory service integrations.
 | link:reference-iam-platform-roles.html#federation-roles[Federation viewer]|	View directory service integrations without changing them.
-| link:reference-iam-console-operations-roles.html[Console operations admin]| Configure notification delivery, proxy, and migration settings and view Console configuration and migration alerts.
-| link:reference-iam-console-operations-roles.html[Console operations viewer]| View email, proxy, and migration settings and Console migration alerts.
+| link:reference-iam-console-operations-roles.html[Console operations admin]| Configure the settings on the Console > System configurations page, such as notification delivery, proxy, and migration, and view Console configuration and migration alerts.
+| link:reference-iam-console-operations-roles.html[Console operations viewer]| View the settings on the Console > System configurations page, such as email, proxy, and migration, and Console migration alerts.
 | link:reference-iam-platform-roles.html#super-admin-roles[Super admin]| Grant all administrator role permissions. Use this role when a small organization does not distribute Console responsibilities across specialists.
 | link:reference-iam-platform-roles.html#super-admin-roles[Super viewer]|	Grant all viewer role permissions. Use this role when a member needs broad visibility without change permissions.
 

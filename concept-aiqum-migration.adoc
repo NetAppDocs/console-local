@@ -43,7 +43,7 @@ You can migrate supported objects and configurations from Unified Manager to Con
 | Console local deployment imports each custom performance service level that you select as a performance policy and creates a storage class for each imported policy.
 |===
 
-After the migration succeeds, you can also import up to 90 days of historical data. link:#historical-data-you-can-import[Learn about historical data].
+After the migration succeeds, you can also import 90 days of historical data. link:#historical-data-you-can-import[Learn about historical data].
 
 // SME review (BLUEXPDOC-1430): Confirm whether other Unified Manager settings, such as alert settings, thresholds, and labels, are migrated. The previous version of this topic stated that the migration does not transfer every setting. Confirm the list of settings that are not migrated.
 
@@ -90,6 +90,10 @@ Console local deployment assigns each imported user a role based on the user's r
 
 For roles with fleet scope, Console local deployment assigns the role for *Unified Manager Fleet*. Console local deployment does not migrate user groups.
 
+Console local deployment assigns the Super admin role to every Application Administrator. If your organization follows least-privilege practices, review the imported assignments and give each user a more specific role if the user doesn't need full administrative access. link:reference-iam-platform-roles.html#super-admin-roles[Learn about Super admin permissions].
+
+// SME review (BLUEXPDOC-1430): Confirm that every Application Administrator becomes a Super admin and that you can reassign these users to more specific roles after the migration.
+
 // SME review (BLUEXPDOC-1430): Confirm that the fleet scope is Unified Manager Fleet and that these role names match the Console role names.
 
 == Unified Manager migration wizard steps and statuses
@@ -105,7 +109,7 @@ Validation and migration run in the background and can take several minutes. You
 [#historical-data-you-can-import]
 == Historical data you can import from Unified Manager
 
-After a migration succeeds, you can import up to 90 days of capacity and performance history for the clusters that you migrated, so that charts in Console local deployment show trends from before the migration.
+After a migration succeeds, you can import 90 days of capacity and performance history for the clusters that you migrated, so that charts in Console local deployment show trends from before the migration.
 
 You do not import this data directly from the wizard. You download an exporter tool from Console local deployment, run it on the Unified Manager host, and upload the file that it creates.
 
@@ -120,11 +124,11 @@ Consider the following before you import historical data:
 
 == Requirements and limits for a Unified Manager migration
 
-* A Console operations admin can run a migration.
+* A user who has the Super admin or Console operations admin role can run a migration. On a new installation of release 5.1.0, the first user to sign in has the Organization admin and Console operations admin roles automatically. After you upgrade to release 5.1.0, add the Console operations admin role to a user who already has the Organization admin role, and then migrate. That user can then grant access to other users and create additional fleets instead of continuing to use the migrated fleet. link:task-upgrade-console-local.html#assign-console-operations-admin-before-migration[Learn what to do after you upgrade]. link:task-aiqum-migrate-console.html#before-you-begin[Learn about the roles that you need to migrate].
 * Console local deployment supports migrating from Unified Manager 9.13 or later, and migrating clusters that run ONTAP 9.12 or later.
 * The wizard saves your progress at each step. Resume a run within 72 hours of when it starts. After 72 hours, start a new run.
 * You can migrate the same Unified Manager instance more than once. Objects that you already imported are skipped.
 
-// SME review (BLUEXPDOC-1430): Confirm whether Super admin can also run a migration, and confirm whether a failed migration can be retried. Confirm the supported Unified Manager and ONTAP versions.
+// SME review (BLUEXPDOC-1430): Confirm whether a failed migration can be retried. Confirm the supported Unified Manager and ONTAP versions.
 
 link:task-aiqum-migrate-console.html[Migrate Active IQ Unified Manager to NetApp Console local deployment].

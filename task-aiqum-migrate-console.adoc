@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: task-aiqum-migrate-console.html
 keywords: Active IQ Unified Manager, AIQUM, migration, NetApp Console local deployment, cluster migration, users, directory server, email server, performance service levels, validate, fleet, historical data, import history, exporter
-summary: "Migrate clusters, users, directory server and email server settings, and performance service levels from Active IQ Unified Manager to NetApp Console local deployment, and then import up to 90 days of historical data."
+summary: "Migrate clusters, users, directory server and email server settings, and performance service levels from Active IQ Unified Manager to NetApp Console local deployment, and then import 90 days of historical data."
 ---
 
 = Migrate Active IQ Unified Manager to NetApp Console local deployment
@@ -15,14 +15,18 @@ summary: "Migrate clusters, users, directory server and email server settings, a
 [.lead]
 // Jira: BLUEXPDOC-1430
 
-Move your clusters, users, directory server and email server settings, and performance service levels from Active IQ Unified Manager (Unified Manager) to NetApp Console local deployment so that you can manage them in one place. After the migration succeeds, import up to 90 days of capacity and performance history to keep your trend data.
+Move your clusters, users, directory server and email server settings, and performance service levels from Active IQ Unified Manager (Unified Manager) to NetApp Console local deployment so that you can manage them in one place. After the migration succeeds, import 90 days of capacity and performance history to keep your trend data.
 
 .Required roles
-Console operations admin. link:reference-iam-console-operations-roles.html[Learn about Console operations roles].
+Super admin or Console operations admin. link:reference-iam-console-operations-roles.html[Learn about Console operations roles].
 
-// SME review (BLUEXPDOC-1430): Confirm whether Super admin can also run a migration. The design page (UMF "AIQUM to NCL Migration - SMTP/LDAP and Users") says that an Organization admin starts a migration.
-
+[#before-you-begin]
 == Before you begin
+
+Confirm that you have the Super admin or Console operations admin role so that you can start the migration. How you get the role depends on how you deployed Console local deployment:
+
+* *New installation of release 5.1.0*: The first user to sign in receives the Organization admin and Console operations admin roles automatically, so that user can migrate without adding a role. If you moved either role to another user, link:task-iam-manage-roles.html[review the roles that each member holds] to confirm who has the Console operations admin role.
+* *Upgrade to release 5.1.0*: link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member[Add the Console operations admin role] to a user who already has the Organization admin role before you migrate, so that the same user can then grant access to other users and create additional fleets. Use the Super admin role only if your organization already uses it, because it grants more access than the migration needs. link:task-upgrade-console-local.html#assign-console-operations-admin-before-migration[Learn what to do after you upgrade].
 
 Collect the following details so that the migration wizard can connect to Unified Manager and your clusters without validation errors:
 
@@ -169,10 +173,12 @@ Complete these checks after the migration status is *Migrated*.
 
 . Optional: To confirm that an imported remote user can sign in, sign in to Console local deployment as that user. The user sees the migrated clusters in *Unified Manager Fleet*.
 
-[#import-historical-data]
-== Import up to 90 days of Unified Manager history
+After you confirm the migration, a user who has the Organization admin role can grant other users access and create additional fleets instead of continuing to use *Unified Manager Fleet*. link:task-iam-manage-members-permissions.html[Learn how to add members and assign roles]. link:task-iam-manage-folders-fleets.html[Learn how to manage folders and fleets].
 
-Import up to 90 days of capacity and performance history for the clusters that you migrated so that your charts in Console local deployment include trends from before the migration. If Unified Manager has no records for a period, the chart shows a gap instead of a value of zero.
+[#import-historical-data]
+== Import 90 days of Unified Manager history
+
+Import 90 days of capacity and performance history for the clusters that you migrated so that your charts in Console local deployment include trends from before the migration. If Unified Manager has no records for a period, the chart shows a gap instead of a value of zero.
 
 To import the data, you download an exporter tool from Console local deployment, run it on the Unified Manager host to extract the history, and upload the result to Console local deployment.
 

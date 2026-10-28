@@ -49,7 +49,7 @@ Find the description that matches the user's job and assign the role beside it. 
 | Reviews the directory service integration without changing it
 | link:reference-iam-platform-roles.html#federation-viewer[*Federation viewer*]
 
-| Configures notification delivery, proxy, and migration settings
+| Configures the settings on the Console > System configurations page, such as notification delivery, proxy, and migration
 | link:reference-iam-console-operations-roles.html#console-operations-admin[*Console operations admin*]
 
 | Checks operational settings without changing them
@@ -140,7 +140,7 @@ Decide how to divide Console administration among central leads, regional leads,
 [#plan-first-user-roles]
 === Decide what the first user keeps
 
-The first user to sign in holds only *Organization admin* and *Console operations admin*. After you add other administrators, leave these roles with that user or move them to one or more other users. Console local deployment always needs at least one Organization admin, so assign the role to another user before you remove it from the first user.
+The first user to sign in holds only *Organization admin* and *Console operations admin*. The Organization admin role lets that user manage access and fleets. The Console operations admin role lets that user configure everything on the Console > System configurations page, including a migration from Active IQ Unified Manager. After you add other administrators, leave these roles with that user or move them to one or more other users. If you move the Console operations admin role, assign it to a user who also has the Organization admin role, so that the same user can configure settings, migrate, and then grant access to other users. Console local deployment always needs at least one Organization admin, so assign the role to another user before you remove it from the first user.
 
 * link:task-iam-manage-roles.html[Review the roles a member holds across your organization].
 

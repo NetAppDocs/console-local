@@ -38,6 +38,8 @@ Review link:reference-ports-on-prem.html[network ports for NetApp Console local 
 +
 NOTE: You set the maintenance password when you deployed the OVA. link:task-install-console-local-ova.html[Learn about NetApp Console local deployment in VMware vCenter].
 
+* If you plan to migrate from Active IQ Unified Manager (Unified Manager) after you upgrade to release 5.1.0, plan to add the Console operations admin role to a user who already has the Organization admin role. link:#assign-console-operations-admin-before-migration[Learn what to do after you upgrade].
+
 == Download the NetApp Console local deployment upgrade ISO
 
 Download the correct ISO for your supported upgrade path so the maintenance console can verify and apply the new release.
@@ -113,3 +115,20 @@ The maintenance console verifies the ISO before it applies the upgrade. If verif
 .Result
 
 NetApp Console local deployment upgrades to the new release. Keep the pre-upgrade snapshot until you confirm that Console local deployment operates correctly. Then remove the snapshot according to your organization's retention policy.
+
+[#assign-console-operations-admin-before-migration]
+== Assign the Console operations admin role before you migrate from Unified Manager
+
+Give the user who runs your migration the Console operations admin role before you start so that the migration isn't blocked by missing permissions.
+
+After you upgrade to release 5.1.0, you can migrate from Unified Manager to Console local deployment. Add the Console operations admin role before you migrate. The sequence is to upgrade, add the role, and then migrate.
+
+New installations of release 5.1.0 don't need this step, because the first user to sign in receives the Organization admin and Console operations admin roles automatically. link:task-aiqum-migrate-console.html#before-you-begin[Learn about the roles that you need to migrate].
+
+.Steps
+
+. Complete the upgrade in this topic and confirm that you can access the Console local deployment web interface.
+
+. Add the Console operations admin role to a user who already has the Organization admin role, so that the user can migrate and then grant access and create additional fleets. Use the Super admin role only if your organization already uses it. link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member[Learn how to add an access role to an existing member].
+
+. Sign in as that user and start the migration. link:task-aiqum-migrate-console.html[Learn how to migrate from Unified Manager to Console local deployment].

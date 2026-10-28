@@ -24,8 +24,6 @@ sidebar:
       url: /concept-netapp-console-local.html
     - title: Compare NetApp Console local deployment and NetApp Console
       url: /console-differences.html
-    - title: Learn about migrating from Active IQ Unified Manager
-      url: /concept-aiqum-migration.html
     - title: Learn about identity and access management
       url: /concept-identity-and-access-management.html
     - title: Learn about fleet management
@@ -79,7 +77,11 @@ sidebar:
       - title: Manage Azure credentials
         url: /task-adding-azure-accounts.html
     - title: Migrate from Active IQ Unified Manager
-      url: /task-aiqum-migrate-console.html
+      entries:
+      - title: Plan your migration
+        url: /concept-aiqum-migration.html
+      - title: Migrate to NetApp Console local deployment
+        url: /task-aiqum-migrate-console.html
   - title: Manage access
     entries:
     - title: Learn about folders and fleets
