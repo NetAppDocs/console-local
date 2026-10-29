@@ -1,6 +1,6 @@
 === Administration features
 
-New administration features help you control access to NetApp Console local deployment, keep sign in available during directory outages, secure network connections, trace activity, configure AutoSupport, manage cloud credentials, and migrate from Active IQ Unified Manager.
+New administration features help you control access to NetApp Console local deployment, keep sign in available during directory outages, secure network connections, trace activity, configure AutoSupport, manage cloud credentials, increase the VM size, and migrate from Active IQ Unified Manager.
 
 ==== Control access to system settings with Console operations roles
 
@@ -50,6 +50,10 @@ You can now connect NetApp Backup and Recovery to your cloud backup targets with
 ==== Migrate from Active IQ Unified Manager
 
 You can now move your Active IQ Unified Manager clusters, users, and settings to NetApp Console local deployment in one guided migration, and then import 90 days of historical data to keep your trends. To migrate, you need the Super admin or Console operations admin role. After an upgrade, add the Console operations admin role first. https://docs.netapp.com/us-en/console-local/concept-aiqum-migration.html[Learn about migration planning^] and https://docs.netapp.com/us-en/console-local/task-aiqum-migrate-console.html[Learn about migrating from Unified Manager^].
+
+==== Increase the NetApp Console local deployment VM size
+
+You can now increase the VM size so that Console local deployment can manage more storage systems as your environment grows. Add the CPU and memory for the larger deployment size in vSphere, and then select that size in the maintenance console. After the change, you can't move back to a smaller size. https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html[Learn about increasing the VM size^].
 
 === Storage management features
 
