@@ -28,10 +28,10 @@ You can migrate supported objects and configurations from Unified Manager to Con
 | Console local deployment adds the clusters that you select to a fleet named *Unified Manager Fleet*. You provide the ONTAP admin credentials for each cluster.
 
 | Local users
-| Console local deployment imports the users that you select and assigns each user a Console local deployment role. Console local deployment does not ask for passwords. It sends each imported user an email invitation to set one.
+| Console local deployment imports the users that you select and assigns each user a role.
 
 | Remote users
-| Console local deployment imports the users that you select and assigns each user a Console local deployment role. Remote users sign in with the directory server.
+| Console local deployment imports the users that you select and assigns each user a role. Remote users sign in with the directory server.
 
 | Directory server
 | You choose to migrate the Unified Manager directory server or not to migrate one. Console local deployment uses the directory server for remote user sign-in. Console local deployment migrates only an enabled Active Directory server.
@@ -45,26 +45,34 @@ You can migrate supported objects and configurations from Unified Manager to Con
 
 After the migration succeeds, you can also import 90 days of historical data. link:#historical-data-you-can-import[Learn about historical data].
 
-// SME review (BLUEXPDOC-1430): Confirm whether other Unified Manager settings, such as alert settings, thresholds, and labels, are migrated. The previous version of this topic stated that the migration does not transfer every setting. Confirm the list of settings that are not migrated.
-
+[#resource-dependencies]
 == Resource dependencies in a Unified Manager migration
 
 Some resources depend on other resources:
 
-* Console local deployment imports local users only if Unified Manager or Console local deployment has an email server.
-* Console local deployment imports remote users only if Unified Manager or Console local deployment has a directory server. If you choose not to migrate a directory server, Console local deployment does not migrate remote users.
-* If Console local deployment already has a directory server configured, Console local deployment does not migrate the Unified Manager directory server.
+* *Local users*: Console local deployment imports them only if Unified Manager or Console local deployment has an email server.
+* *Remote users*: Console local deployment imports them only in these cases:
+** Console local deployment has no directory server, and you migrate the Unified Manager directory server.
+** Console local deployment already has a directory server with the same settings as the Unified Manager directory server.
+* *Directory server*: If Console local deployment already has a directory server, the wizard disables the option to migrate the Unified Manager directory server.
 
+// SME review (BLUEXPDOC-1430): Confirm which directory server settings must match for Console local deployment to import remote users, and whether the migration supports only an enabled Active Directory server. The case rules come from an SME comment on this ticket (Oct 29, Mayank Keshari) and the Unified Manager state-flow design page.
+
+[#resources-not-imported]
 == Resources that Console local deployment does not import from Unified Manager
 
 Console local deployment does not import every discovered resource. The wizard shows whether each resource is ready to import and explains why it is not.
 
-* *System-defined performance service levels*: Console local deployment already includes system-defined performance policies.
+* *System-defined performance service levels*: Console local deployment already includes system-defined performance policies. For each level, it creates a storage class if one does not exist and associates your workloads with it.
 * *Custom performance service levels that match an existing Console local deployment performance policy*: Console local deployment does not import duplicates.
-* *Users that Console local deployment cannot import*: Console local deployment does not import database users, locked users, the maintenance user, or remote groups. Console local deployment also does not import a user who already exists in Console local deployment with the same email address.
+* *Performance service levels that set peak IOPS by allocated space*: Console local deployment does not import these levels.
+* *Users that Console local deployment cannot import*:
+** Database users, locked users, the maintenance user, and remote groups.
+** A user who already exists in Console local deployment with the same email address.
+** A remote user when no directory server is available in Unified Manager or after the migration.
+** A local user when no email server is available after the migration.
 * *OpenLDAP directory servers*: Console local deployment migrates only Active Directory.
-
-// SME review (BLUEXPDOC-1430): Confirm the reasons that a user cannot be imported against the information icon text in the UI, and confirm that performance service levels that set peak IOPS by allocated space cannot be imported.
+* *Other Unified Manager settings*: Console local deployment migrates only the resources in the preceding table. It does not migrate other settings, such as alert settings, thresholds, and labels.
 
 [#user-roles-in-console]
 == Console local deployment roles for imported Unified Manager users
@@ -92,19 +100,32 @@ For roles with fleet scope, Console local deployment assigns the role for *Unifi
 
 Console local deployment assigns the Super admin role to every Application Administrator. If your organization follows least-privilege practices, review the imported assignments and give each user a more specific role if the user doesn't need full administrative access. link:reference-iam-platform-roles.html#super-admin-roles[Learn about Super admin permissions].
 
-// SME review (BLUEXPDOC-1430): Confirm that every Application Administrator becomes a Super admin and that you can reassign these users to more specific roles after the migration.
+== Migration statuses and next actions in a Unified Manager migration
 
-// SME review (BLUEXPDOC-1430): Confirm that the fleet scope is Unified Manager Fleet and that these role names match the Console role names.
+The migration wizard has three steps: *Discover*, *Review and validate resources*, and *Migrate*. Validation and migration run in the background and can take several minutes. You can leave the wizard and track progress on the *Migrate Active IQ Unified Manager* page.
 
-== Unified Manager migration wizard steps and statuses
+The *Migration* table shows the status of each run and the next action that you can take:
 
-The migration wizard has three steps:
+[cols="1,3",options="header"]
+|===
+| Status | Next action
 
-. *Discover*: Console local deployment connects to Unified Manager with the administrator credentials that you provide and discovers the resources that you can import. Nothing in Unified Manager changes.
-. *Review and validate resources*: You select the resources to migrate, provide passwords for password-protected resources, and validate your selections. Console local deployment reports validation errors for each section so that you can fix them.
-. *Migrate*: You review a summary that compares the resources to migrate with the resources discovered in Unified Manager, and then start the migration.
+| *Validation Failed*
+| Select *Fix errors*, correct the errors, and validate again.
 
-Validation and migration run in the background and can take several minutes. You can leave the wizard and track progress on the *Migrate Active IQ Unified Manager* page. The *Migration* table shows the status of each run, such as *Validation Failed*, *Migrating*, and *Migrated*, and the next action that you can take.
+| *Migrating*
+| Wait for the migration to finish. You do not need to take any action.
+
+| *Migrated*
+| Optionally select *Import history* to import 90 days of historical data.
+
+| *Failed*
+| Select the pending action, *Migrate*.
+|===
+
+// SME review (BLUEXPDOC-1430): Confirm what the Migrate pending action does after a failed migration, such as whether it retries only the failed resources.
+
+If discovery fails and you exit the wizard, select *Rediscover* for the run.
 
 [#historical-data-you-can-import]
 == Historical data you can import from Unified Manager
@@ -115,20 +136,16 @@ You do not import this data directly from the wizard. You download an exporter t
 
 Consider the following before you import historical data:
 
-* Console local deployment imports data for the previous 90 days only. For capacity history, it imports one data point for each day for the most recent 30 days, and one data point for each week for the remaining 60 days. For performance history, it imports more detailed data for the most recent 30 days and hourly rollups for the remaining 60 days.
+* Console local deployment imports data for the previous 90 days only. For capacity history, it imports one data point for each day for the most recent 30 days, and one data point for each week for the remaining 60 days. For performance history, it imports 5-minute samples for the most recent 30 days and hourly rollups for the remaining 60 days.
 * If Unified Manager has no records for a period, the charts in Console local deployment show a gap. Console local deployment does not fill gaps with a value of zero.
-* You can upload one file for each migration run, and Console local deployment imports only one file at a time.
-* If an import fails or only partly succeeds, you can retry it up to three times. Console local deployment keeps the file for 72 hours after the import ends.
 
-// SME review (BLUEXPDOC-1430): Confirm which metrics Console imports, the performance history resolution (the decision log says one data point for each day for the last 30 days at 5-minute granularity, and hourly rollups for the remaining 60 days), and the file retention period (24 hours, later changed to 72 hours).
+// SME review (BLUEXPDOC-1430): Confirm which metrics Console local deployment imports so that this topic can list them. The metrics mapping design page that an SME linked on this ticket (Oct 29) was not accessible when this topic was edited.
 
 == Requirements and limits for a Unified Manager migration
 
-* A user who has the Super admin or Console operations admin role can run a migration. On a new installation of release 5.1.0, the first user to sign in has the Organization admin and Console operations admin roles automatically. After you upgrade to release 5.1.0, add the Console operations admin role to a user who already has the Organization admin role, and then migrate. That user can then grant access to other users and create additional fleets instead of continuing to use the migrated fleet. link:task-upgrade-console-local.html#assign-console-operations-admin-before-migration[Learn what to do after you upgrade]. link:task-aiqum-migrate-console.html#before-you-begin[Learn about the roles that you need to migrate].
+* A user who has the Super admin or Console operations admin role can run a migration. link:task-aiqum-migrate-console.html#before-you-begin[Learn how to get the role that you need].
 * Console local deployment supports migrating from Unified Manager 9.13 or later, and migrating clusters that run ONTAP 9.12 or later.
-* The wizard saves your progress at each step. Resume a run within 72 hours of when it starts. After 72 hours, start a new run.
-* You can migrate the same Unified Manager instance more than once. Objects that you already imported are skipped.
 
-// SME review (BLUEXPDOC-1430): Confirm whether a failed migration can be retried. Confirm the supported Unified Manager and ONTAP versions.
+// SME review (BLUEXPDOC-1430): Confirm whether the Unified Manager Operator role is enough for the migration or whether it needs Storage Administrator, and confirm the network requirements. The versions come from SPSPM-3897.
 
-link:task-aiqum-migrate-console.html[Migrate Active IQ Unified Manager to NetApp Console local deployment].
+link:task-aiqum-migrate-console.html[Learn how to migrate from Unified Manager to Console local deployment].
