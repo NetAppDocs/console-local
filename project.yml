@@ -240,6 +240,8 @@ sidebar:
       url: /task-upgrade-console-local.html
     - title: Maintain the NetApp Console VM
       url: /task-console-local-vm-config.html
+    - title: Increase the NetApp Console VM size
+      url: /task-console-local-increase-vm-size.html
     - title: Manage licenses in NetApp Console local deployment
       url: /task-manage-licenses.html
     - title: Audit NetApp Console local deployment activity

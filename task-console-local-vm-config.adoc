@@ -20,6 +20,7 @@ Perform these maintenance tasks using the VM web console:
 * Restart the Console local deployment
 * Update static routes
 * Update search domains
+* link:task-console-local-increase-vm-size.html[Increase the VM size]
 
 .Limitations
 You can only view (not update) information about the IP address, DNS, and gateways through the maintenance console.
