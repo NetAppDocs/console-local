@@ -18,7 +18,7 @@ Compare predefined roles in NetApp Console local deployment before you assign ac
 
 [[platform-roles]]
 == Platform roles
-Platform roles grant NetApp Console local deployment administration permissions, including role assignment and user management. The Console local deployment has several platform roles. 
+Platform roles administer Console local deployment, such as organizations, access, and configuration, including role assignment and user management. The Console local deployment has several platform roles.
 
 link:concept-iam-choose-roles.html#platform-role-examples[Learn how to choose platform roles].
 
@@ -47,7 +47,7 @@ link:concept-iam-choose-roles.html#platform-role-examples[Learn how to choose pl
 
 [[application-roles]]
 == Application roles
-The following is a list of roles in the application category. Each role grants specific permissions within its designated scope. Users without the required application or platform role cannot access the respective application.
+Application roles cover the work you do in Console local deployment itself, such as managing storage, monitoring alerts and audit activity, and applying labels. Each role grants specific permissions within its designated scope.
 
 link:concept-iam-choose-roles.html#application-role-examples[Learn how to choose application roles].
 
@@ -66,14 +66,9 @@ link:concept-iam-choose-roles.html#application-role-examples[Learn how to choose
 
 
 
-== Console assistant access
-
-An Organization admin or Super admin must configure an LLM integration before members can use the Console assistant. Each member can view or change only the resources allowed by their assigned roles and organization, folder, or fleet scope.
-link:reference-console-assistant-operations.html[Learn about supported Console assistant operations.]
-
 [[data-service-roles]]
 == Data service roles
-The following is a list of roles in the data service category. Each role grants specific permissions within its designated scope. Users who do not have the required data service role or a platform role will be unable to access the data service.
+Data service roles cover the use of a data service that you access through Console local deployment, such as Backup and Recovery. Each role grants specific permissions within its designated scope. Users who do not have the required data service role or a platform role will be unable to access the data service.
 
 link:concept-iam-choose-roles.html#data-service-role-examples[Learn how to choose data service roles].
 

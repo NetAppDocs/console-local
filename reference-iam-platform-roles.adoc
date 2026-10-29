@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar
 permalink: reference-iam-platform-roles.html
-keywords: resource organization, delegated administration, centralized governance, regional autonomy, secure user access, least privilege, Organization admin, Folder or fleet admin, Federation admin, Federation viewer, Super admin, Super viewer
+keywords: resource organization, delegated administration, centralized governance, regional autonomy, secure user access, least privilege, Organization admin, Folder or fleet admin, Federation admin, Federation viewer, Super admin, Super viewer, platform roles
 summary: Assign platform roles to delegate Console administration, member access, and directory service management.
 ---
 
@@ -23,7 +23,10 @@ The following tables indicate the actions that each Console local deployment pla
 
 
 [[organization-admin-roles]]
-== Organization administration role permissions
+== Organization admin and Folder or fleet admin permissions
+
+Compare what Organization admins and Folder or fleet admins can do to decide who manages your whole organization and who manages only an assigned folder or fleet.
+
 [cols="2,1,1",options="header"]
 |===
 
@@ -54,7 +57,10 @@ The following tables indicate the actions that each Console local deployment pla
 |===
 
 [[federation-roles]]
-== Federation role permissions
+== Federation admin and Federation viewer permissions
+
+Compare Federation admin and Federation viewer permissions to decide who sets up directory service integrations and who can only view them.
+
 [cols="2,1,1",options="header"]
 |===
 
@@ -72,7 +78,7 @@ The following tables indicate the actions that each Console local deployment pla
 
 
 [[super-admin-roles]]
-== Super role permissions
+== Super admin and Super viewer permissions
 
 The *Super admin* role provides full access to manage Console features, storage, and data services. This role suits those overseeing administration and governance. In contrast, the *Super viewer* role offers read-only access, ideal for auditors or stakeholders who need visibility without making changes.
 

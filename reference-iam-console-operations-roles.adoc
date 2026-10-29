@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: reference-iam-console-operations-roles.html
-keywords: operational continuity, configuration oversight, controlled administration, migration readiness, network compliance, notification delivery, Console operations admin, Console operations viewer, proxy configuration, email configuration, migration configuration, Console alerts
-summary: Use Console operations roles to separate configuration access from read-only access for operational settings in NetApp Console local deployment.
+keywords: operational continuity, configuration oversight, controlled administration, migration readiness, network compliance, notification delivery, Console operations admin, Console operations viewer, proxy configuration, email configuration, migration configuration, Console alerts, platform roles
+summary: Use Console operations roles to separate configuration access from read-only access for operational settings in NetApp Console local deployment. Console operations admin and viewer are platform roles.
 ---
 
 = Console operations roles for NetApp Console local deployment
@@ -13,13 +13,15 @@ summary: Use Console operations roles to separate configuration access from read
 :imagesdir: ./media/
 
 [.lead]
-Assign Console operations roles in NetApp Console local deployment to control who views or configures the settings on the Console > System configurations page, such as email, proxy, notification delivery, and migration.
+Assign Console operations roles in NetApp Console local deployment to control who views or configures the settings on the Console > System configurations page, such as email, proxy, notification delivery, and migration. Console operations admin and viewer are link:reference-iam-predefined-roles.html#platform-roles[platform roles].
 
 The first user to sign in to Console local deployment receives the Organization admin and Console operations admin roles automatically, so that user can configure everything on the Console > System configurations page, including a migration from Active IQ Unified Manager. To give another user these permissions, add the Console operations admin role to that user. link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member[Learn how to add an access role to an existing member].
 
 link:concept-iam-choose-roles.html#platform-role-examples[Learn how to choose platform roles].
 
 == Console operations role permissions
+
+Compare Console operations admin and Console operations viewer permissions to decide who configures the Console > System configurations page and who can only view it.
 
 [cols="2,1,1",options="header"]
 |===

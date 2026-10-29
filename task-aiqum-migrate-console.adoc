@@ -180,7 +180,7 @@ To import the data, you download an exporter tool from Console local deployment,
 
 .Before you import
 
-* Access to the Unified Manager host.
+* Ensure that NetApp Console local deployment has access to the Unified Manager host.
 * Only one history import can run at a time. Console local deployment disables uploading while another import is in progress, including imports for other migration runs.
 * You can upload only one file for each migration run.
 

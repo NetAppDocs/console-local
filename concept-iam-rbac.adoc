@@ -36,9 +36,9 @@ NetApp Console local deployment includes predefined roles that you can assign to
 
 NetApp Console local deployment roles use least-privilege principles that ensure members have only the permissions needed for their tasks, and categorizes roles by the type of access they provide:
 
-* Platform roles: Provide Console local deployment administration permissions
-* Data service roles: Provide permissions for managing specific data services, such as Backup and Recovery
-* Application roles: Provide permissions for managing storage as well as audit Console local deployment events and alerts
+* Platform roles: Administer Console local deployment, such as organizations, access, and configuration.
+* Application roles: Do work in Console local deployment itself, such as managing storage, monitoring alerts and audit activity, and applying labels.
+* Data service roles: Use a data service that you access through Console local deployment, such as Backup and Recovery.
 
 You can assign roles at the organization, folder, or fleet scope unless a role has a documented scope restriction. Assign multiple roles when a member's responsibilities span role categories. Permissions from every role assignment are additive.
 

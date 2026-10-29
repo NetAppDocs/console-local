@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: reference-iam-disaster-rec-roles.html
-keywords: disaster recovery, failover, failback, replication plans, business continuity, recovery readiness, separation of duties, Disaster recovery admin, Disaster recovery failover admin, Disaster recovery application admin, Disaster recovery viewer, NetApp Disaster Recovery
-summary: Assign Disaster Recovery roles to separate recovery administration, failover, replication planning, and viewing responsibilities in NetApp Console local deployment.
+keywords: disaster recovery, failover, failback, replication plans, business continuity, recovery readiness, separation of duties, Disaster recovery admin, Disaster recovery failover admin, Disaster recovery application admin, Disaster recovery viewer, NetApp Disaster Recovery, data service roles
+summary: Assign Disaster Recovery roles to separate recovery administration, failover, replication planning, and viewing responsibilities in NetApp Console local deployment. Disaster Recovery roles are data service roles.
 ---
 
 = Disaster Recovery roles for NetApp Console local deployment
@@ -13,7 +13,7 @@ summary: Assign Disaster Recovery roles to separate recovery administration, fai
 :imagesdir: ./media/
 
 [.lead]
-Assign Disaster Recovery roles in NetApp Console local deployment to separate recovery administration, failovers, replication planning, and viewing responsibilities.
+Assign Disaster Recovery roles in NetApp Console local deployment to separate recovery administration, failovers, replication planning, and viewing responsibilities. Disaster Recovery roles are link:reference-iam-predefined-roles.html#data-service-roles[data service roles].
 
 link:concept-iam-choose-roles.html#data-service-role-examples[Learn how to choose data service roles].
 
@@ -32,7 +32,7 @@ link:reference-iam-predefined-roles.html[Compare all documented access roles].
 
 == Disaster Recovery role permissions
 
-The table shows the actions each role can perform.
+Compare Disaster Recovery role permissions to decide who administers recovery, who runs failovers and migrations, who plans replication, and who can only view.
 
 [cols="28,18,18,18,18",options="header",width="100%"]
 |===

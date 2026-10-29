@@ -146,9 +146,9 @@ A role assigned at the organization or folder level is inherited by all child fo
 
 NetApp Console local deployment groups predefined roles into three categories:
 
-* *Platform roles*: Console administration permissions, such as Organization admin, Folder or fleet admin, Federation admin, and Super admin or Super viewer.
-* *Application roles*: Storage and monitoring permissions, such as Storage admin, Storage viewer, and Operations support analyst.
-* *Data service roles*: Permissions for specific data services, such as AI Data Engine and Backup and Recovery.
+* *Platform roles*: Administer Console local deployment, such as organizations, access, and configuration. Examples include Organization admin, Folder or fleet admin, Federation admin, and Super admin or Super viewer.
+* *Application roles*: Do work in Console local deployment itself, such as managing storage, monitoring alerts and audit activity, and applying labels. Examples include Storage admin, Storage viewer, and Operations support analyst.
+* *Data service roles*: Use a data service that you access through Console local deployment. Examples include AI Data Engine and Backup and Recovery.
 
 link:reference-iam-predefined-roles.html[Learn about the predefined access roles].
 

@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: reference-iam-storage-roles.html
-keywords: storage governance, system health oversight, controlled system changes, operational visibility, delegated storage management, least privilege, Storage admin, Storage viewer, System health specialist, storage system discovery, storage system permissions, system credentials
-summary: Assign storage roles to control who manages storage systems, addresses system health, or views storage information.
+keywords: storage governance, system health oversight, controlled system changes, operational visibility, delegated storage management, least privilege, Storage admin, Storage viewer, System health specialist, storage system discovery, storage system permissions, system credentials, application roles
+summary: Assign storage roles to control who manages storage systems, addresses system health, or views storage information. Storage roles are application roles.
 ---
 
 = Storage roles for NetApp Console local deployment
@@ -13,7 +13,7 @@ summary: Assign storage roles to control who manages storage systems, addresses 
 :imagesdir: ./media/
 
 [.lead]
-Assign storage roles in NetApp Console local deployment to separate system administration, health management, and monitoring responsibilities.
+Assign storage roles in NetApp Console local deployment to separate system administration, health management, and monitoring responsibilities. Storage roles are link:reference-iam-predefined-roles.html#application-roles[application roles].
 
 link:concept-iam-choose-roles.html#application-role-examples[Learn how to choose application roles].
 
@@ -29,7 +29,7 @@ Console services and features:
 
 == Storage role permissions
 
-The following table shows the actions each storage role performs.
+Compare Storage admin, System health specialist, and Storage viewer permissions to decide who manages systems, who handles discovery and health, and who can only view storage.
 // SME review: Confirm the complete System health specialist permission boundary beyond the actions listed in this table.
 
 [cols=4*,options="header",cols="40,20a,20a,20a", width="100%"]

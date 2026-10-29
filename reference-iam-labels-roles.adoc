@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: reference-iam-labels-roles.html
-keywords: label governance, consistent metadata, storage organization, policy compliance, controlled label use, delegated labeling, Label admin, Label user, label catalog, labeling rules, label application, role assignment scope
-summary: Assign Label admin and Label user roles to separate label governance from applying approved labels to storage resources.
+keywords: label governance, consistent metadata, storage organization, policy compliance, controlled label use, delegated labeling, Label admin, Label user, label catalog, labeling rules, label application, role assignment scope, application roles
+summary: Assign Label admin and Label user roles to separate label governance from applying approved labels to storage resources. Label admin and Label user are application roles.
 ---
 
 = Label roles for NetApp Console local deployment
@@ -15,7 +15,7 @@ summary: Assign Label admin and Label user roles to separate label governance fr
 // TODO: Revisit whether Label admin/Label user warrant their own page, or whether they should be folded into an existing roles reference page, once the Labels feature set and its documentation footprint are more settled.
 
 [.lead]
-Assign label roles in NetApp Console local deployment to control who manages label governance and who applies approved labels to storage resources.
+Assign label roles in NetApp Console local deployment to control who manages label governance and who applies approved labels to storage resources. Label admin and Label user are link:reference-iam-predefined-roles.html#application-roles[application roles].
 
 link:concept-iam-choose-roles.html#application-role-examples[Learn how to choose application roles].
 
@@ -26,7 +26,7 @@ link:concept-iam-choose-roles.html#application-role-examples[Learn how to choose
 
 == Label role permissions
 
-The following table shows the actions each label role performs.
+Compare Label admin and Label user permissions to decide who manages the label catalog and rules and who applies approved labels to storage resources.
 
 [cols=3*,options="header",cols="40,20a,20a",width="100%"]
 |===

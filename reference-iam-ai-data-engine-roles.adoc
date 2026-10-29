@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: reference-iam-ai-data-engine-roles.html
-keywords: data governance, investigation efficiency, reporting visibility, controlled file actions, policy oversight, administrative risk reduction, AI Data Engine administrator, AI Data Engine viewer, metadata search, monitor only policies, business tags, file actions
-summary: Compare AI Data Engine administrator and viewer permissions before you assign access in NetApp Console local deployment.
+keywords: data governance, investigation efficiency, reporting visibility, controlled file actions, policy oversight, administrative risk reduction, AI Data Engine administrator, AI Data Engine viewer, metadata search, monitor only policies, business tags, file actions, data service roles
+summary: Compare AI Data Engine administrator and viewer permissions before you assign access in NetApp Console local deployment. AI Data Engine roles are data service roles.
 ---
 
 = AI Data Engine roles for NetApp Console local deployment
@@ -13,7 +13,7 @@ summary: Compare AI Data Engine administrator and viewer permissions before you 
 :imagesdir: ./media/
 
 [.lead]
-Assign AI Data Engine roles in NetApp Console local deployment to control who administers the service and who uses its investigation and reporting capabilities.
+Assign AI Data Engine roles in NetApp Console local deployment to control who administers the service and who uses its investigation and reporting capabilities. AI Data Engine roles are link:reference-iam-predefined-roles.html#data-service-roles[data service roles].
 
 link:concept-iam-choose-roles.html#data-service-role-examples[Learn how to choose data service roles].
 
@@ -26,6 +26,8 @@ Each role applies only to the resources in the organization, folder, or fleet wh
 
 // SME review (BLUEXPDOC-1531): Confirm each capability in this table for the AI Data Engine administrator and viewer roles in Console local deployment. Also confirm how the roles combine with the platform roles.
 == AI Data Engine role permissions
+
+Compare AI Data Engine administrator and viewer permissions to decide who administers the service and who uses it for investigation and reporting.
 
 [cols="2,1,1",options="header"]
 |===
