@@ -77,7 +77,7 @@ Add the vCPUs and memory that the larger size requires so that the VM check pass
 . Select *OK*.
 +
 The VM web console might disconnect. If it does, close the web console window and launch it again.
-// SME review (BLUEXPDOC-1533): The Milestone demo recording shows the VM powered on when the CPU and memory were changed, and the VM web console disconnected after OK. Confirm whether the VM can be hot-added while powered on or must be powered off, whether the console disconnect is expected, whether the CPU and memory reservations must match the new size, and whether disk space must also increase.
+// SME review (BLUEXPDOC-1533): The Milestone demo recording shows the VM powered on when the CPU and memory were changed, and the VM web console disconnected after OK. Confirm whether the VM can be hot-added while powered on or must be powered off, whether the console disconnect is expected, whether the CPU and memory reservations must match the new size, and whether disk space must also increase. The step above says to keep the CPU and memory reserved, but none of the Confluence pages checked (TDS 732695147, NCL Resource Templates 740039646, QA TDS 715585993) mentions a vSphere CPU reservation. Confirm whether the reservation is required, and for which size.
 
 == Select a larger deployment size in the maintenance console
 
