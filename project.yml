@@ -64,17 +64,18 @@ sidebar:
       entries:
       - title: Learn about cloud provider credentials
         url: /concept-cloud-provider-credentials.html
+      - title: AWS credentials
         entries:
         - title: Learn about AWS credentials
           url: /concept-accounts-aws.html
-          entries:
-          - title: AWS IAM policies and permissions
-            url: /reference-permissions-aws.html
-          - title: Manage AWS credentials
-            url: /task-adding-aws-accounts.html
-      - title: Learn about Azure credentials
-        url: /concept-accounts-azure.html
+        - title: AWS IAM policies and permissions
+          url: /reference-permissions-aws.html
+        - title: Manage AWS credentials
+          url: /task-adding-aws-accounts.html
+      - title: Azure credentials
         entries:
+        - title: Learn about Azure credentials
+          url: /concept-accounts-azure.html
         - title: Azure custom role and permissions
           url: /reference-permissions-azure.html
         - title: Manage Azure credentials
