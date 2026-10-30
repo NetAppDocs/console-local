@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar
 permalink: task-install-console-local-ova.html
-keywords: install, on-premises installation, vCenter, ESXi, VMware, OVA, NetApp Console local deployment
+keywords: install, on-premises installation, vCenter, ESXi, VMware, OVA, deployment size, small, medium, large, NetApp Console local deployment
 summary: Install NetApp Console local deployment in VMware vCenter by deploying the OVA from a local system or content library.
 ---
 
@@ -21,9 +21,22 @@ Download the OVA or copy its URL from the NetApp Support Site.
 
 Before installation, confirm that the VM host meets the requirements and that NetApp Console local deployment can access required networks. To use NetApp data services such as NetApp Backup and Recovery, create cloud provider credentials for NetApp Console local deployment.
 
+=== Choose a deployment size for NetApp Console local deployment
+
+Choose a deployment size based on how many ONTAP, StorageGRID, and E-Series systems you plan to manage.
+
+The host must have the vCPUs and reserved memory of the size that you choose. You can move to a larger size later, but you can't move to a smaller size. link:task-console-local-increase-vm-size.html[Learn how to increase the VM size].
+
+.Deployment sizes
+include::_include/deployment-sizes.adoc[]
+
+// SME review (BLUEXPDOC-1533): Confirm the Small, Medium, and Large values for a new installation. The values come from the resize topic. The public installation topic lists only 16 vCPUs and 64 GB, which equal Medium. Confirm whether the disk space of 596 GB changes with the deployment size. The Confluence page "SML Disk Sizing Recommendation for Connector OVA" (Oct 13, proposed) says that the Medium and Large disk targets are not yet defined and that the current OVA disks total about 645 GB. Confirm the disk requirement for each size, and whether the CPU is reserved. The public installation topic says that the CPU is reserved, and the resize topic leaves it unreserved for now.
+
 === Review VMware host requirements for NetApp Console local deployment
 
 Confirm that the host meets the requirements before you deploy NetApp Console local deployment.
+
+In addition to the vCPUs and reserved memory for your deployment size, the host must meet these requirements:
 
 include::_include/os-reqs.adoc[tag=vmhost]
 
@@ -43,7 +56,7 @@ Deploy the preconfigured OVA in your VMware vCenter environment.
 
 . Download the Console local deployment software from the https://mysupport.netapp.com/site/products/all/details/ncl/downloads-tab[NetApp Support Site^].
 
-=== Deploy NetApp Console local deployment in VMware vCenter
+=== Deploy the NetApp Console local deployment OVA in VMware vCenter
 
 Log in to VMware vCenter to deploy NetApp Console local deployment.
 
@@ -73,6 +86,7 @@ a| . Go to your content library and select the Console OVA.
 . Select a compute resource, and then select *Next*.
 . Review the template details, and then select *Next*.
 . Accept the license agreement, and then select *Next*.
+. Select the deployment size for your environment, and then select *Next*.
 . Choose an explicit proxy, transparent proxy, or no proxy.
 . Select a datastore that meets the host requirements, and then select *Next*.
 . Select an IPv4 network with outbound access to the required endpoints, and then select *Next*.
@@ -99,7 +113,9 @@ The vSphere task bar displays the deployment progress.
 
 . Power on the VM.
 
-== Secure NetApp Console local deployment with a CA-signed certificate
+// SME review (BLUEXPDOC-1533): Confirm where the OVA deployment wizard offers the deployment size, the name of the field or step, which size is the default, and whether the wizard shows the vCPUs and memory for each size. The new step after the license agreement is a placeholder for the position.
+
+== Replace the self-signed certificate with a CA-signed HTTPS certificate
 
 Replace the default self-signed certificate with a CA-signed HTTPS certificate to meet your organization's security requirements.
 

@@ -16,35 +16,15 @@ summary: Increase the CPU and memory of the NetApp Console local deployment VM b
 // Jira: BLUEXPDOC-1533
 Increase the VM size so that NetApp Console local deployment can manage more storage systems as your environment grows.
 
-A deployment size sets the CPU and memory that Console local deployment uses and the maximum number of storage systems that it manages.
+A deployment size sets the CPU and memory that Console local deployment uses and the approximate number of storage systems that it manages.
 
-== Deployment sizes
+== Choose a deployment size
 
-Review the vCPUs, memory, and storage system limits for each size so that you choose a size that fits your environment. The VM must have at least the vCPUs and memory of the size that you choose.
+Choose a size based on how many ONTAP, StorageGRID, and E-Series systems you plan to manage. The VM must have at least the vCPUs and memory of the size that you choose.
 
-[cols="1,1,1,1",options="header"]
-|===
-| Deployment size
-| vCPUs
-| Memory
-| Maximum storage systems
+include::_include/deployment-sizes.adoc[]
 
-| Small
-| 10
-| 44 GB
-| 10
-
-| Medium
-| 16
-| 64 GB
-| 40
-
-| Large
-| 20
-| 72 GB
-| 80
-|===
-// SME review (BLUEXPDOC-1533): Confirm the Large requirements (20 vCPUs and 72 GB) for release 5.1.0. The Small and Medium values and the storage system limits match the maintenance console in the Milestone demo recording (Oct 29): Small to Medium requires 16 vCPUs and 64 GB, and the console lists Medium as up to 40 storage systems and Large as up to 80. The Large values come from the TDS "SML Deployment Size Change (HA OVA)" (Confluence page 732695147). "NCL Resource Templates - Sizing Math and Justification" (page 740039646) lists Medium as 60 GB and Large as 32 vCPUs and 128 GB. Also confirm how the 16 vCPU and 64 GB requirement in the installation topic relates to Small, which the TDS lists as the default.
+// SME review (BLUEXPDOC-1533): Confirm the Large requirements (20 vCPUs and 72 GB) for release 5.1.0. The Small and Medium values and the storage system limits match the maintenance console in the Milestone demo recording (Oct 29): Small to Medium requires 16 vCPUs and 64 GB, and the console lists Medium as up to 40 storage systems and Large as up to 80. The Large values come from the TDS "SML Deployment Size Change (HA OVA)" (Confluence page 732695147). "NCL Resource Templates - Sizing Math and Justification" (page 740039646) lists Medium as 60 GB and Large as 32 vCPUs and 128 GB. The system ranges (about 10, 10 to 40, and 40 to 80), the inclusion of StorageGRID and E-Series systems, and the memory reservation requirement come from the writer (Oct 30), not from a checked source. Confirm them.
 
 [#before-you-begin]
 == Before you begin
@@ -53,7 +33,7 @@ Confirm that your environment is ready so that the size change finishes once it 
 
 * You can only move to a larger size. After the change is applied, you can't move back to a smaller size.
 * Small can move to Medium or Large. Medium can move to Large.
-* Confirm that the ESXi host has enough unreserved CPU and memory for the larger size. link:task-install-console-local-ova.html[Review the VMware host requirements].
+* Confirm that the ESXi host has enough CPU and enough unreserved memory for the larger size. link:task-install-console-local-ova.html[Review the VMware host requirements].
 * Ensure that you have vCenter permissions to edit VM settings and access the VM web console.
 * Obtain the `maint` user password.
 +
@@ -72,12 +52,12 @@ Add the vCPUs and memory that the larger size requires so that the VM check pass
 
 . Right-click the VM and select *Edit Settings*.
 
-. Increase the *CPU* and *Memory* values to at least the values for the deployment size that you want. For example, set *CPU* to `16` and *Memory* to `64` GB for Medium. Keep the CPU and memory reserved.
+. Increase the *CPU* and *Memory* values to at least the values for the deployment size that you want. For example, set *CPU* to `16` and *Memory* to `64` GB for Medium. Reserve the memory.
 
 . Select *OK*.
 +
 The VM web console might disconnect. If it does, close the web console window and launch it again.
-// SME review (BLUEXPDOC-1533): The Milestone demo recording shows the VM powered on when the CPU and memory were changed, and the VM web console disconnected after OK. Confirm whether the VM can be hot-added while powered on or must be powered off, whether the console disconnect is expected, whether the CPU and memory reservations must match the new size, and whether disk space must also increase. The step above says to keep the CPU and memory reserved, but none of the Confluence pages checked (TDS 732695147, NCL Resource Templates 740039646, QA TDS 715585993) mentions a vSphere CPU reservation. Confirm whether the reservation is required, and for which size.
+// SME review (BLUEXPDOC-1533): The Milestone demo recording shows the VM powered on when the CPU and memory were changed, and the VM web console disconnected after OK. Confirm whether the VM can be hot-added while powered on or must be powered off, whether the console disconnect is expected, whether the memory reservation must match the new size, and whether disk space must also increase. The step above says to reserve the memory, and the topic does not require a CPU reservation for now. None of the Confluence pages checked (TDS 732695147, NCL Resource Templates 740039646, QA TDS 715585993) mentions a vSphere reservation, and the current public installation topic says that the CPU is also reserved. Confirm that the memory reservation is required, and for which sizes. Follow up: does the CPU also need a reservation, and for which sizes?
 
 == Select a larger deployment size in the maintenance console
 
