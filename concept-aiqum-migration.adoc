@@ -120,10 +120,8 @@ The *Migration* table shows the status of each run and the next action that you 
 | Optionally select *Import history* to import 90 days of historical data.
 
 | *Failed*
-| Select the pending action, *Migrate*.
+| Select the pending action, *Migrate*, to retry only the failed resources.
 |===
-
-// SME review (BLUEXPDOC-1430): Confirm what the Migrate pending action does after a failed migration, such as whether it retries only the failed resources.
 
 If discovery fails and you exit the wizard, select *Rediscover* for the run.
 
@@ -139,7 +137,7 @@ Consider the following before you import historical data:
 * Console local deployment imports data for the previous 90 days only. For capacity history, it imports one data point for each day for the most recent 30 days, and one data point for each week for the remaining 60 days. For performance history, it imports 5-minute samples for the most recent 30 days and hourly rollups for the remaining 60 days.
 * If Unified Manager has no records for a period, the charts in Console local deployment show a gap. Console local deployment does not fill gaps with a value of zero.
 
-// SME review (BLUEXPDOC-1430): Confirm which metrics Console local deployment imports so that this topic can list them. The metrics mapping design page that an SME linked on this ticket (Oct 29) was not accessible when this topic was edited.
+link:reference-aiqum-metrics-mapping.html[Learn which charts show imported history and what does not carry over].
 
 == Requirements and limits for a Unified Manager migration
 

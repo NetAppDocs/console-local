@@ -46,10 +46,8 @@ Console local deployment supports migrating from Unified Manager 9.13 or later, 
 Plan when to run and rerun a migration so that you finish within the saved-progress window and avoid repeating completed work.
 
 * The wizard saves your progress at each step. Resume a run from its pending action within 72 hours of when it starts. After 72 hours, start a new run.
-* The run uses the resources and settings that the wizard discovers. It does not include changes that you make in Unified Manager or Console local deployment after discovery.
+* The run uses the resources and settings that the wizard discovers. It does not include changes that you make in Unified Manager or Console local deployment after discovery. To include those changes, start a new run.
 * You can migrate the same Unified Manager instance more than once. Console local deployment marks objects that you already imported as failed and shows the reason.
-
-// SME review (BLUEXPDOC-1430): Confirm how users include changes that they make after discovery, such as by starting a new run. SME comments on this ticket (Oct 29) describe the snapshot behavior but not how to include later changes.
 
 == Migrate clusters, users, and settings from Active IQ Unified Manager
 
@@ -122,9 +120,7 @@ If you chose to migrate the Unified Manager email server, validation sends a tes
 +
 The wizard closes and the migration runs in the background.
 
-. On the *Migrate Active IQ Unified Manager* page, track the *Migration status* of the run. The status changes from *Migrating* to *Migrated*. If the migration fails, the status is *Failed* and the pending action is *Migrate*.
-
-// SME review (BLUEXPDOC-1430): Confirm what the Migrate pending action does after a failed migration, such as whether it retries only the failed resources.
+. On the *Migrate Active IQ Unified Manager* page, track the *Migration status* of the run. The status changes from *Migrating* to *Migrated*. If the migration fails, the status is *Failed* and the pending action is *Migrate*. Select *Migrate* to retry only the failed resources.
 
 [#fix-validation-errors]
 == Fix validation errors in a Unified Manager migration
@@ -167,13 +163,15 @@ After you confirm the migration, a user who has the Organization admin role can 
 [#import-historical-data]
 == Import 90 days of Unified Manager history
 
-Import 90 days of capacity and performance history for the clusters that you migrated so that your charts in Console local deployment include trends from before the migration.
+Import 90 days of capacity and performance history for the clusters that you migrated so that your charts in Console local deployment include trends from before the migration. link:reference-aiqum-metrics-mapping.html[Learn which charts show imported history and what does not carry over].
 
 .Before you import
 
-* Make sure that Console local deployment can access the Unified Manager host.
-* Only one history import can run at a time, across all migration runs.
-* You can upload only one file for each migration run.
+* Make sure that the Unified Manager host has Java 11 or later.
+* Make sure that you have a MySQL account with read (SELECT) access to the `netapp_performance`, `netapp_model`, `ocum`, and `opm` databases. The README in the exporter bundle shows how to create one.
+* Make sure that the host where you run the exporter can reach the Unified Manager MySQL instance. This is usually the Unified Manager host.
+* Run one history import at a time. Console local deployment allows only one import across all migration runs.
+* Upload only one file for each migration run.
 
 .Steps
 
@@ -181,21 +179,30 @@ Import 90 days of capacity and performance history for the clusters that you mig
 
 . In the *Migration* table, find the run with the *Migrated* status, and then select *Import history*.
 
-. Download the exporter tool bundle.
-
-. Copy the bundle to the Unified Manager host, extract it, and run the exporter tool. Follow the README in the bundle for the prerequisites and the steps for your Unified Manager installation.
+. Select *Download* to get the exporter bundle (a `.tar` file).
 +
-The tool creates a compressed file that contains the historical data.
+The bundle contains a JAR file, a README, and a manifest file. Each bundle works for one migration only. For another migration, download a new bundle and use the JAR and manifest from the same download.
 
-. Copy the compressed file to a computer from which you can access Console local deployment, and then upload the file.
+. Copy the bundle to the Unified Manager host and extract it. Use the commands on the page, and follow the README for your host type (VMware vSphere OVA, Linux, or Windows).
+
+. Run the exporter with your MySQL user name, and enter the MySQL password when prompted.
 +
-Console local deployment validates the file and then imports the data in the background.
+The exporter creates a signed `.zst` archive of the historical data, named `data.ndjson.zst` by default.
++
+If the exporter warns that it skipped some groups, the file still exists, but it lacks data for those metric groups on the clusters that the warning lists. Save the output in case you contact support.
++
+If the exporter reports "export aborted" after it loses the MySQL connection, the file is incomplete. Don't upload it. Fix the MySQL problem and run the exporter again. It starts over.
+
+. Copy the archive to a computer that can access Console local deployment. In step 4, *Upload the archive*, select the archive, and then select *Import*.
++
+Console local deployment validates the file and imports the data in the background. You can leave the page after the import starts.
 
 . Track the import in the *History status* column of the *Migration* table.
 +
 The status is *n/a* until you upload the file. After you upload it, the status changes to *Importing*, and then to *Completed*, *Partially completed*, or *Failed*.
 
-If an import fails or only partly succeeds, select the pending action to retry. You can retry up to three times within 72 hours of when the import ends.
+If an import fails or only partly succeeds, select *Import again* on the *Import historical data* page. Console local deployment keeps the data that it already imported and skips it. You can import again up to three times within three days of the first attempt. After that, Console local deployment deletes the uploaded archive, and you must start a new migration and import the history from it.
 
-// SME review (BLUEXPDOC-1430): The Import history steps come from engineering design pages, not the UI. Confirm the button and field names, how users download and start the exporter bundle, and whether the UI shows the file retention time.
-// SME review (BLUEXPDOC-1430): Confirm which metrics Console local deployment imports so that this topic can list them. The metrics mapping design page that an SME linked on this ticket (Oct 29) was not accessible when this topic was edited.
+// SME review (BLUEXPDOC-1430): The Import history steps now match the UI screenshots that Bidhan Thapa added to this ticket (Oct 29) and the exporter README (Confluence page 709601294, version 8). The screenshots do not show the Migration table, so confirm how users reach the Import historical data page from the pending action and from the Import again button. Confirm the History status values.
+// SME review (BLUEXPDOC-1430): Confirm the exporter prerequisites (Java 11 or later, and read access to the four Unified Manager databases) and that the README is included in the downloaded bundle. The README says that the Windows host might need the full path to the Unified Manager JDK, and that the OVA, Linux, and Windows hosts use different users and folders. This topic defers to the README for those details.
+// SME review (BLUEXPDOC-1430): Confirm whether the export window can differ for each cluster. The README says that each cluster's export window comes from the manifest and that clusters can have different windows.

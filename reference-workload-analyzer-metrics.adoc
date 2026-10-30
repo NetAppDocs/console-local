@@ -14,6 +14,8 @@ summary: "Reference for all metrics available in the Workload Analyzer, organize
 [.lead]
 In NetApp Console local deployment, the Workload Analyzer shows metrics across six sections. Each metric description explains how the analyzer renders the metric on the chart and what it indicates about volume behavior.
 
+include::_include/aiqum-imported-history-note.adoc[]
+
 
 === QoS reference lines in latency charts
 

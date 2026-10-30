@@ -265,6 +265,8 @@ sidebar:
       url: /reference-cluster-compliance-categories.html
     - title: Storage VM security compliance categories
       url: /reference-svm-compliance-categories.html
+    - title: Historical data imported from Active IQ Unified Manager
+      url: /reference-aiqum-metrics-mapping.html
   - title: Knowledge and support
     entries:
     - title: Get help

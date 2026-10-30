@@ -1,0 +1,2 @@
+NOTE: If you migrated from Active IQ Unified Manager, some charts show your imported history.
+link:reference-aiqum-metrics-mapping.html[Learn which charts show imported history and what history does not carry over.]
