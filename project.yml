@@ -60,21 +60,19 @@ sidebar:
         url: /task-llm-troubleshoot-integration.html
       - title: Configure AutoSupport
         url: /task-autosupport-enable.html
-    - title: Set up cloud provider credentials
+    - title: Learn about cloud provider credentials
+      url: /concept-cloud-provider-credentials.html
+    - title: AWS credentials
       entries:
-      - title: Learn about cloud provider credentials
-        url: /concept-cloud-provider-credentials.html
-      - title: Add AWS credentials
+      - title: Add, update, and delete credentials
         url: /task-adding-aws-accounts.html
-      - title: Update or delete AWS credentials
-        url: /task-update-delete-aws-accounts.html
-      - title: AWS IAM policies and permissions
+      - title: IAM policies and permissions
         url: /reference-permissions-aws.html
-      - title: Add Azure credentials
+    - title: Azure credentials
+      entries:
+      - title: Add, update, and delete credentials
         url: /task-adding-azure-accounts.html
-      - title: Update or delete Azure credentials
-        url: /task-update-delete-azure-accounts.html
-      - title: Azure custom role and permissions
+      - title: Custom role and permissions
         url: /reference-permissions-azure.html
     - title: Migrate from Active IQ Unified Manager
       entries:
