@@ -47,6 +47,7 @@ Plan when to run and rerun a migration so that you finish within the saved-progr
 
 * Console local deployment saves your progress at each step. Resume a run from its pending action within 72 hours of when it starts. After 72 hours, start a new run.
 * The run uses the resources and settings that Console local deployment discovers. It does not include changes that you make in Unified Manager or Console local deployment after discovery. To include those changes, start a new run.
+* If you add a directory server to Console local deployment after discovery, the migration does not replace it. Console local deployment marks the Unified Manager directory server as failed and shows the reason.
 * You can migrate the same Unified Manager instance more than once. Console local deployment marks objects that you already imported as failed and shows the reason.
 
 == Migrate clusters, users, and settings from Active IQ Unified Manager
@@ -108,7 +109,7 @@ Console local deployment imports each selected performance service level as a pe
 +
 Validation can take several minutes. To close the progress window while validation runs, select *Leave*. Track progress on the *Migrate Active IQ Unified Manager* page.
 +
-If you chose to migrate the Unified Manager email server, validation sends a test email to the email address of your Console local deployment user.
+If you chose to migrate the Unified Manager email server, validation sends a test email with the subject "Test SMTP Config for Unified Manager to Console Migration" to the email address of your Console local deployment user.
 
 . If validation fails, fix the errors and validate again. link:#fix-validation-errors[Fix validation errors].
 
