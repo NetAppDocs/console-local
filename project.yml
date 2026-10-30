@@ -58,24 +58,27 @@ sidebar:
         url: /task-llm-connect.html
       - title: Troubleshoot LLM integration
         url: /task-llm-troubleshoot-integration.html
-    - title: Configure AutoSupport
-      url: /task-autosupport-enable.html
+      - title: Configure AutoSupport
+        url: /task-autosupport-enable.html
     - title: Set up cloud provider credentials
       entries:
       - title: Learn about cloud provider credentials
         url: /concept-cloud-provider-credentials.html
-      - title: Learn about AWS credentials
-        url: /concept-accounts-aws.html
-      - title: AWS IAM policies and permissions
-        url: /reference-permissions-aws.html
-      - title: Manage AWS credentials
-        url: /task-adding-aws-accounts.html
+        entries:
+        - title: Learn about AWS credentials
+          url: /concept-accounts-aws.html
+          entries:
+          - title: AWS IAM policies and permissions
+            url: /reference-permissions-aws.html
+          - title: Manage AWS credentials
+            url: /task-adding-aws-accounts.html
       - title: Learn about Azure credentials
         url: /concept-accounts-azure.html
-      - title: Azure custom role and permissions
-        url: /reference-permissions-azure.html
-      - title: Manage Azure credentials
-        url: /task-adding-azure-accounts.html
+        entries:
+        - title: Azure custom role and permissions
+          url: /reference-permissions-azure.html
+        - title: Manage Azure credentials
+          url: /task-adding-azure-accounts.html
     - title: Migrate from Active IQ Unified Manager
       entries:
       - title: Plan your migration
