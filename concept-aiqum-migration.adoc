@@ -16,9 +16,16 @@ summary: "Decide which Active IQ Unified Manager resources to carry into NetApp 
 
 Decide which resources to carry from Active IQ Unified Manager (Unified Manager) into NetApp Console local deployment, and plan for the items that the migration does not import.
 
+== Requirements and limits for a Unified Manager migration
+
+* A user who has the Super admin or Console operations admin role can run a migration. link:task-aiqum-migrate-console.html#before-you-begin[Learn how to get the role that you need].
+* Console local deployment supports migrating from Unified Manager 9.13 or later, and migrating clusters that run ONTAP 9.12 or later.
+
+// SME review (BLUEXPDOC-1430): Confirm whether the Unified Manager Operator role is enough for the migration or whether it needs Storage Administrator, and confirm the network requirements. The versions come from SPSPM-3897.
+
 == Resources you can migrate from Active IQ Unified Manager
 
-You can migrate supported objects and configurations from Unified Manager to Console local deployment. The migration wizard discovers the following resources and lets you choose which ones to import:
+The migration wizard discovers the following Unified Manager resources and lets you choose which ones to import:
 
 [cols="1,3",options="header"]
 |===
@@ -43,7 +50,7 @@ You can migrate supported objects and configurations from Unified Manager to Con
 | Console local deployment imports each custom performance service level that you select as a performance policy and creates a storage class for each imported policy.
 |===
 
-After the migration succeeds, you can also import 90 days of historical data. link:#historical-data-you-can-import[Learn about historical data].
+After the migration succeeds, you can also import 90 days of historical data.
 
 [#resource-dependencies]
 == Resource dependencies in a Unified Manager migration
@@ -72,7 +79,7 @@ Console local deployment does not import every discovered resource. The wizard s
 ** A remote user when no directory server is available in Unified Manager or after the migration.
 ** A local user when no email server is available after the migration.
 * *OpenLDAP directory servers*: Console local deployment migrates only Active Directory.
-* *Other Unified Manager settings*: Console local deployment migrates only the resources in the preceding table. It does not migrate other settings, such as alert settings, thresholds, and labels.
+* *Other Unified Manager settings*: Console local deployment migrates only clusters, users, the directory server, the email server, and performance service levels. It does not migrate other settings, such as alert settings, thresholds, and labels.
 
 [#user-roles-in-console]
 == Console local deployment roles for imported Unified Manager users
@@ -138,12 +145,5 @@ Consider the following before you import historical data:
 * If Unified Manager has no records for a period, the charts in Console local deployment show a gap. Console local deployment does not fill gaps with a value of zero.
 
 link:reference-aiqum-metrics-mapping.html[Learn which charts show imported history and what does not carry over].
-
-== Requirements and limits for a Unified Manager migration
-
-* A user who has the Super admin or Console operations admin role can run a migration. link:task-aiqum-migrate-console.html#before-you-begin[Learn how to get the role that you need].
-* Console local deployment supports migrating from Unified Manager 9.13 or later, and migrating clusters that run ONTAP 9.12 or later.
-
-// SME review (BLUEXPDOC-1430): Confirm whether the Unified Manager Operator role is enough for the migration or whether it needs Storage Administrator, and confirm the network requirements. The versions come from SPSPM-3897.
 
 link:task-aiqum-migrate-console.html[Learn how to migrate from Unified Manager to Console local deployment].

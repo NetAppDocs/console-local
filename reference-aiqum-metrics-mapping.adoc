@@ -18,7 +18,8 @@ After you migrate from Active IQ Unified Manager (Unified Manager), you can impo
 
 // SME review (BLUEXPDOC-1430): The imported metrics come from the UMF Confluence metrics mapping design page (page ID 680379300, version 7), not from the UI. The page describes metrics as "migratable". Confirm that the history import covers the objects and metrics that this page describes.
 
-link:concept-aiqum-migration.html#historical-data-you-can-import[Learn about the historical data that you can import]. link:task-aiqum-migrate-console.html#import-historical-data[Learn how to import Unified Manager history].
+* link:concept-aiqum-migration.html#historical-data-you-can-import[Learn about the historical data that you can import]
+* link:task-aiqum-migrate-console.html#import-historical-data[Learn how to import Unified Manager history]
 
 == What history carries over
 
@@ -27,7 +28,7 @@ Console local deployment imports 90 days of history for the clusters that you mi
 Keep these points in mind:
 
 * Charts show a gap for any period when Unified Manager has no data. Console local deployment does not fill gaps with a value of zero.
-* Some Unified Manager data has no equivalent in Console local deployment. Some charts therefore show partial history, or none, for the period before the migration. The next two sections show which.
+* Some Unified Manager data has no equivalent in Console local deployment. Some charts therefore show partial history, or none, for the period before the migration.
 * Aggregate, cluster, and LUN performance history requires ONTAP 9.15.0 or later. FC, NVMe/FC, and Flash Cache history exists only for clusters that have that hardware.
 * Capacity forecasts need historical capacity data. The imported capacity history gives forecasts data from before the migration.
 
@@ -36,7 +37,7 @@ Keep these points in mind:
 
 == Where imported history appears in Console local deployment
 
-Use this table to see which views in Console local deployment show imported history, which Unified Manager chart each view replaces, and what history does not carry over.
+These views in Console local deployment show imported history.
 
 [cols="2,2,3,3",options="header"]
 |===
@@ -97,11 +98,11 @@ Use this table to see which views in Console local deployment show imported hist
 
 == Metrics and data that Console local deployment does not import
 
-Console local deployment has no equivalent for the following Unified Manager metrics and data, so it does not import them. The last column shows where you might notice the gap.
+Console local deployment has no equivalent for the following Unified Manager metrics and data, so it does not import them.
 
 [cols="1,1,3,2",options="header"]
 |===
-| Type | Object | Not imported | Where you might notice it
+| Type | Object | Not imported | Where you might notice the gap
 
 | Performance
 | Storage VM (SVM)
@@ -111,12 +112,12 @@ Console local deployment has no equivalent for the following Unified Manager met
 | Performance
 | Disk
 | All disk metrics.
-| {empty}
+| None identified
 
 | Performance
 | Processor
 | All processor metrics.
-| {empty}
+| None identified
 
 | Performance
 | QoS
@@ -131,7 +132,7 @@ Console local deployment has no equivalent for the following Unified Manager met
 | Performance
 | VMware and datastore
 | All VMware and datastore metrics.
-| {empty}
+| None identified
 
 | Performance
 | FabricPool volume
@@ -141,37 +142,37 @@ Console local deployment has no equivalent for the following Unified Manager met
 | Performance
 | Aggregate
 | Metrics for HDD and SSD tier splits and for consistency points.
-| {empty}
+| None identified
 
 | Performance
 | Node
 | Metrics for HA projection headroom and for local users.
-| {empty}
+| None identified
 
 | Performance
 | LUN
 | Metrics for partial blocks.
-| {empty}
+| None identified
 
 | Performance
 | NIC
 | Utilization and error rate metrics.
-| {empty}
+| None identified
 
 | Performance
 | CIFS
 | Read and write throughput metrics. Block count and base latency metrics.
-| {empty}
+| None identified
 
 | Performance
 | NFS
 | Protocol-independent NFS metrics. Block count and base latency metrics.
-| {empty}
+| None identified
 
 | Performance
 | External cache
 | The cache read throughput metric.
-| {empty}
+| None identified
 
 | Capacity
 | Cluster
@@ -186,21 +187,21 @@ Console local deployment has no equivalent for the following Unified Manager met
 | Capacity
 | Infinite Volume
 | All Infinite Volume capacity metrics.
-| {empty}
+| None identified
 
 | Capacity
 | External cache
 | All external cache capacity metrics.
-| {empty}
+| None identified
 
 | Capacity
 | All objects
 | Clone space savings and total committed space. Unified Manager internal values, such as the sample count and snapshot count.
-| {empty}
+| None identified
 
 |===
 
-// SME review (BLUEXPDOC-1430): Confirm that this table matches the design page, which lists these items as having no match. Confirm the wording "has no equivalent" for each item, and confirm the storage VM and QoS rows. The "Where you might notice it" column is inferred from the Workload Analyzer and dashboard topics. The design page groups the QoS policy settings and the ratios (cache miss rate, logical size, operations per TB, storage efficiency) together as having no match.
+// SME review (BLUEXPDOC-1430): Confirm that this table matches the design page, which lists these items as having no match. Confirm the wording "has no equivalent" for each item, and confirm the storage VM and QoS rows. The "Where you might notice the gap" column is inferred from the Workload Analyzer and dashboard topics. Confirm the "None identified" entries in that column. For each such row, confirm whether Console local deployment collects the metric at all, and whether any chart or card reads it. If none does, confirm that we can say "No chart or card is affected" instead. The design page groups the QoS policy settings and the ratios (cache miss rate, logical size, operations per TB, storage efficiency) together as having no match.
 
 // HOLD (BLUEXPDOC-1430): The table of imported metrics by object, the detailed metric-by-metric mapping, and the label tables are commented out. Two label notes were also removed from the table of data that is not imported: the qtree label is always empty for imported QoS data, and Console local deployment has no separate label metrics for CIFS, NFS, WAFL, and external cache. The Unified Manager public APIs and documentation do not expose the internal metric names, and the Console local deployment metric names do not appear in the UI or in public documentation. Publish the commented-out content only if an SME confirms that customers can see these names and that an audience needs the mapping. Before publishing, confirm the metric names, the label names, and the NFS metric names ("{version}Ops" and so on, with the version in each name).
 

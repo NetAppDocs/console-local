@@ -28,7 +28,7 @@ Make sure that you have the required role. How you get it depends on how you dep
 * *New installation of release 5.1.0*: The first user to sign in has the Organization admin and Console operations admin roles, so that user can migrate. If you moved either role to another user, link:task-iam-manage-roles.html[review the roles that each member holds] to find who has the Console operations admin role.
 * *Upgrade to release 5.1.0*: link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member[Add the Console operations admin role] to a user who already has the Organization admin role, and then migrate with that user. link:task-upgrade-console-local.html#assign-console-operations-admin-before-migration[Learn what to do after you upgrade].
 
-Collect the following details so that the migration wizard can connect to Unified Manager and your clusters without validation errors:
+Collect the following details so that you can connect Console local deployment to Unified Manager and your clusters without validation errors:
 
 * The address of your Unified Manager instance, and the user name and password of an administrator account.
 * The ONTAP admin password for each cluster that you want to migrate.
@@ -45,8 +45,8 @@ Console local deployment supports migrating from Unified Manager 9.13 or later, 
 
 Plan when to run and rerun a migration so that you finish within the saved-progress window and avoid repeating completed work.
 
-* The wizard saves your progress at each step. Resume a run from its pending action within 72 hours of when it starts. After 72 hours, start a new run.
-* The run uses the resources and settings that the wizard discovers. It does not include changes that you make in Unified Manager or Console local deployment after discovery. To include those changes, start a new run.
+* Console local deployment saves your progress at each step. Resume a run from its pending action within 72 hours of when it starts. After 72 hours, start a new run.
+* The run uses the resources and settings that Console local deployment discovers. It does not include changes that you make in Unified Manager or Console local deployment after discovery. To include those changes, start a new run.
 * You can migrate the same Unified Manager instance more than once. Console local deployment marks objects that you already imported as failed and shows the reason.
 
 == Migrate clusters, users, and settings from Active IQ Unified Manager
@@ -67,7 +67,7 @@ If discovery fails and you exit the wizard, select *Rediscover* for the run in t
 
 . On the *Review and validate resources* page, review each section and update the selections as needed. By default, Console local deployment selects all eligible resources.
 
-.. In *Clusters*, enter the ONTAP admin password for each cluster that you want to migrate. The wizard fills in the user name as `admin`. If the user name is empty, enter it. Clear the check box for any cluster that you do not want to migrate.
+.. In *Clusters*, enter the ONTAP admin password for each cluster that you want to migrate. The user name defaults to `admin`. If the user name is empty, enter it. Clear the check box for any cluster that you do not want to migrate.
 +
 To update the passwords of several clusters at once, use the *Update password* bulk action. This action changes passwords only, not user names.
 +
@@ -76,7 +76,7 @@ Console local deployment adds the selected clusters to a fleet named *Unified Ma
 .. In *Email server*, choose which email server to use to invite local users and send notifications:
 +
 * *Console*: Use the email server that Console local deployment already has.
-* *Unified Manager*: Migrate the Unified Manager email server. If the email server requires a password, enter it. Otherwise, the wizard does not show a password field.
+* *Unified Manager*: Migrate the Unified Manager email server. If the email server requires a password, enter it. Otherwise, no password field appears.
 +
 If neither Console local deployment nor Unified Manager has an email server, Console local deployment cannot import local users.
 
@@ -85,7 +85,7 @@ If neither Console local deployment nor Unified Manager has an email server, Con
 * *Unified Manager*: Migrate the Unified Manager directory server. Select a primary server, optionally select *Add additional server*, and enter the password.
 * *None*: Do not migrate a directory server.
 +
-Console local deployment migrates only an enabled Active Directory server. The wizard disables this section if Console local deployment already has a directory server or if Unified Manager has none.
+Console local deployment migrates only an enabled Active Directory server. You can't migrate a directory server if Console local deployment already has one or if Unified Manager has none.
 // SME review (BLUEXPDOC-1430): Confirm that the migration supports only an enabled Active Directory server. This comes from an engineering design page, not the UI.
 
 .. In *Local users*, select the users to import.
@@ -170,8 +170,7 @@ Import 90 days of capacity and performance history for the clusters that you mig
 * Make sure that the Unified Manager host has Java 11 or later.
 * Make sure that you have a MySQL account with read (SELECT) access to the `netapp_performance`, `netapp_model`, `ocum`, and `opm` databases. The README in the exporter bundle shows how to create one.
 * Make sure that the host where you run the exporter can reach the Unified Manager MySQL instance. This is usually the Unified Manager host.
-* Run one history import at a time. Console local deployment allows only one import across all migration runs.
-* Upload only one file for each migration run.
+* Run one history import at a time, and upload one archive for each migration run.
 
 .Steps
 
@@ -205,4 +204,5 @@ If an import fails or only partly succeeds, select *Import again* on the *Import
 
 // SME review (BLUEXPDOC-1430): The Import history steps now match the UI screenshots that Bidhan Thapa added to this ticket (Oct 29) and the exporter README (Confluence page 709601294, version 8). The screenshots do not show the Migration table, so confirm how users reach the Import historical data page from the pending action and from the Import again button. Confirm the History status values.
 // SME review (BLUEXPDOC-1430): Confirm the exporter prerequisites (Java 11 or later, and read access to the four Unified Manager databases) and that the README is included in the downloaded bundle. The README says that the Windows host might need the full path to the Unified Manager JDK, and that the OVA, Linux, and Windows hosts use different users and folders. This topic defers to the README for those details.
+// SME review (BLUEXPDOC-1430): Confirm the import limits. Does Console local deployment block or queue a second history import while one is in progress, even for a different migration run? Must the single archive for a migration run include every cluster that the user wants history for, since the user cannot upload a second file?
 // SME review (BLUEXPDOC-1430): Confirm whether the export window can differ for each cluster. The README says that each cluster's export window comes from the manifest and that clusters can have different windows.
