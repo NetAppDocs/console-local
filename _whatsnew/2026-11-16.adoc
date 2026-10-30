@@ -1,6 +1,6 @@
 === Administration features
 
-New administration features help you control access to NetApp Console local deployment, keep sign in available during directory outages, secure network connections, trace activity, configure AutoSupport, manage cloud credentials, increase the VM size, and migrate from Active IQ Unified Manager.
+New administration features help you control access to NetApp Console local deployment, keep sign in available during directory outages, secure network connections, trace activity, configure AutoSupport, manage cloud credentials, choose and increase the VM size, and migrate from Active IQ Unified Manager.
 
 ==== Control access to system settings with Console operations roles
 
@@ -39,9 +39,9 @@ You can now follow an action in NetApp Console local deployment to the ONTAP cha
 
 You can now enable AutoSupport to send storage system logs and alerts from NetApp Console local deployment to NetApp Support on a schedule that you choose. https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html[Learn about AutoSupport configuration^].
 
-==== Prepare for the inbound port allowlist in release 5.1.0
+==== Move connections off blocked inbound ports before you upgrade
 
-Before you install or upgrade to NetApp Console local deployment 5.1.0, move connections that use other inbound ports to ports 22, 443, or 6443 so that required connections stay available. Release 5.1.0 permits inbound TCP traffic from your network only on those ports. https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html[Learn about network ports for NetApp Console local deployment^].
+Release 5.1.0 blocks all inbound traffic to NetApp Console local deployment except on TCP ports 22, 443, and 6443. Integrations and management processes that use other ports, such as TCP port 9083 for the web interface, stop working after you install or upgrade. Before you upgrade, move those connections to an allowed port, such as HTTPS on port 443. NetApp doesn't support exceptions. https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html[Learn about network ports for NetApp Console local deployment^].
 
 ==== Manage AWS and Azure credentials for NetApp Backup and Recovery
 
@@ -51,9 +51,10 @@ You can now connect NetApp Backup and Recovery to your cloud backup targets with
 
 You can now move your Active IQ Unified Manager clusters, users, and settings to NetApp Console local deployment in one guided migration, and then import 90 days of historical data to keep your trends. To migrate, you need the Super admin or Console operations admin role. After an upgrade, add the Console operations admin role first. https://docs.netapp.com/us-en/console-local/concept-aiqum-migration.html[Learn about migration planning^] and https://docs.netapp.com/us-en/console-local/task-aiqum-migrate-console.html[Learn about migrating from Unified Manager^].
 
-==== Increase the NetApp Console local deployment VM size
+// SME review (BLUEXPDOC-1533): Confirm that the OVA deployment wizard offers the deployment size before you publish this entry.
+==== Choose a deployment size and increase it later
 
-You can now increase the VM size so that Console local deployment can manage more storage systems as your environment grows. Add the CPU and memory for the larger deployment size in vSphere, and then select that size in the maintenance console. After the change, you can't move back to a smaller size. https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html[Learn about increasing the VM size^].
+You can now choose a Small, Medium, or Large deployment size when you install NetApp Console local deployment, based on the number of storage systems that you plan to manage. As your environment grows, increase the size so that Console local deployment can manage more storage systems: add the CPU and memory in vSphere, and then select the larger size in the maintenance console. After the change, you can't move back to a smaller size. https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html[Learn about installing from an OVA^] and https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html[Learn about increasing the VM size^].
 
 === Storage management features
 
