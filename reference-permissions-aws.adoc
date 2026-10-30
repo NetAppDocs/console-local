@@ -17,7 +17,7 @@ Grant the AWS permissions that the NetApp Console local deployment VM needs to m
 
 Assign the permissions to the IAM user whose access key ID and secret access key you add to Console local deployment. The Console local deployment VM uses these credentials to make AWS API requests.
 
-The ONTAP cluster needs separate permissions to read and write backup data in the S3 buckets. For the ONTAP policy and current destination requirements, refer to https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html#set-up-s3-permissions[Set up S3 permissions for NetApp Backup and Recovery^].
+Backup and Recovery also requires S3 permissions for the ONTAP cluster. For the ONTAP policy and current destination requirements, refer to https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html#set-up-s3-permissions[Set up S3 permissions for NetApp Backup and Recovery^].
 
 == AWS IAM policies for NetApp Console local deployment
 
