@@ -145,6 +145,8 @@ Chart type affects how quickly you can interpret trends, comparisons, distributi
 
 Performance templates focus on latency, throughput, and utilization signals that indicate workload pressure.
 
+include::_include/aiqum-imported-history-note.adoc[]
+
 [cols="25,20,55",options="header"]
 |===
 | Template | Chart type | Description
