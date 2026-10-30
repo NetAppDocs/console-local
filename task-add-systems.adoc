@@ -18,8 +18,6 @@ Before you begin, ensure that you have the required permissions to add storage s
 
 If Active IQ Unified Manager manages the clusters you want to add, you can migrate them, along with users and other supported settings, instead of adding them one at a time. link:concept-aiqum-migration.html[Learn about migrating from Active IQ Unified Manager] and link:task-aiqum-migrate-console.html[migrate from Active IQ Unified Manager].
 
-//tsharp edited the first steps of this to be more specific. We can't assume they know where to go to add a system. Needs a team discussion to ensure our orientation steps are consistent across the docs.
-
 NOTE: You can also start this task from the *Console Assistant* panel. On the dashboard, select *Get started*, expand *Add system* under *Recommended actions*, and select *Add*. Because this entry point isn't already scoped to a fleet, the form also includes a *Fleet* field where you select the destination fleet.
 
 .Steps
@@ -56,7 +54,6 @@ NOTE: You can also add a storage system from the *Administration > Identity and 
 Add both partner clusters to the same fleet so you can see the protection relationship between them.
 
 // BLUEXPDOC-1446 - Demo 2026-10-27. UI strings below were read from the demo.
-// SME review (BLUEXPDOC-1446): confirm the table control name, the relationships dialog title, the connection status values, and whether adding the secondary system to this fleet removes it from the other fleet. Source: 2026-10-27 demo notes.
 // SME review (BLUEXPDOC-1446): confirm whether both partner clusters must be added in different fleets and then connected, or whether both can be added to the same fleet, and what the resulting workflow is for each path. The 2026-10-27 demo showed only the different-fleet path. Source: 2026-10-27 demo notes.
 
 .Steps
@@ -69,7 +66,6 @@ Add both partner clusters to the same fleet so you can see the protection relati
 
 . From the menu, select *On-premises ONTAP*.
 
-// SME review (BLUEXPDOC-1446): confirm whether the address for each partner cluster is that site's cluster management IP address or a MetroCluster IP address. Source: 2026-10-27 demo notes.
 . Enter the cluster management IP address, user name, and password for that partner cluster.
 
 . Use the *Approve certificate* dialog box to approve the system certificate:
@@ -82,7 +78,6 @@ Add both partner clusters to the same fleet so you can see the protection relati
 . Review the information you entered and select *Add*.
 +
 Console local deployment adds the system and identifies it as a MetroCluster system. When the partner cluster is not yet added, the *Connection* section states: "The IP address you entered belongs to a MetroCluster system. Specify the secondary system."
-// SME review (BLUEXPDOC-1446): confirm whether "Specify the secondary system" is only a status message or whether the Connection section has a control to select the partner. Source: 2026-10-27 demo notes.
 // SME review (BLUEXPDOC-1446): confirm what you can still do with a MetroCluster system when only one partner cluster is added. Source: 2026-10-27 demo notes.
 
 . Select *Storage > Fleets*.
