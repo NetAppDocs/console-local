@@ -14,7 +14,7 @@ summary: "Learn how labels in NetApp Console local deployment let you attach bus
 [.lead]
 // Jira: Labels in NCL - Catalog, rules, and API for storage business context
 
-A label is a key-value pair, for example `Site=Bangalore`, `Environment=Production`, or `Application=ERP`, that you attach to a system, SVM, volume, or LUN to record the business context behind that storage. Labels are managed centrally under Administration and shared across your organization, giving NetApp Console local deployment and the people who use it a shared vocabulary for answering questions that infrastructure details alone can't, such as which app a volume supports, which site it belongs to, or who owns it.
+A label is a key-value pair, for example `Site=Bangalore`, `Environment=Production`, or `Application=ERP`, that you attach to a system, SVM, volume, or LUN to record the business context behind that storage. Labels are managed centrally under *Administration* and shared across your organization, giving NetApp Console local deployment and the people who use it a shared vocabulary for answering questions that infrastructure details alone can't, such as which app a volume supports, which site it belongs to, or who owns it.
 
 == What labels solve
 
@@ -27,12 +27,12 @@ Without labels, information about which application, site, environment, or owner
 
 Labels in Console local deployment are built from a few related concepts:
 
-* *Labels catalog*: The vocabulary of label keys available in your deployment. Each key has a defined set of allowed values. You can't edit or delete a key or an allowed value while it's in use by a labeling rule, an object assignment, or a filter; remove those dependencies first.
+* *Labels catalog*: The vocabulary of label keys available in your deployment. Each key has a defined set of values. You can't edit or delete a key or a value while it's in use by a labeling rule, an object assignment, or a filter; remove those dependencies first.
 * *Labeling rules*: Automated rules that apply a label to resources of a given type (system, SVM, volume, or LUN) based on conditions specific to that resource type, for example system name or IP address for systems, or allowed protocols and parent system for SVMs. A rule can run once or on an ongoing basis, and you can preview which resources a rule will affect before you save it.
 * *Inheritance*: An optional setting on a labeling rule, called *Apply to child objects*, that copies the rule's label from the matched object down to its children, for example from a system to the SVMs, volumes, and LUNs beneath it. Inheritance only happens through a rule; labels you apply manually or during provisioning stay on that one object. A child can override an inherited value with its own value, and the child's value takes precedence. link:task-labels-manage.html[Learn how to create a labeling rule].
 * *Labels API*: An API for creating, reading, updating, and querying labels, used by other Console local deployment features and integrations to read and write labels.
 
-You define and manage the labels catalog and labeling rules under Administration. The Label admin role owns this configuration and is assigned only at the organization level, and can't apply labels to a storage resource unless it's also assigned the Label user role. The Label user role can apply existing labels to storage resources but can't create or manage labels or labeling rules. It can be assigned at the organization, folder, or fleet level to scope which storage it can label. Organization admin assigns the Label admin and Label user roles to members but doesn't gain catalog or label-apply rights by holding Organization admin alone. link:reference-iam-labels-roles.html[Learn about label access roles].
+You define and manage the labels catalog and labeling rules under *Administration*. The Label admin role owns this configuration, is assigned only at the organization level, and can apply labels to storage resources. The Label user role can apply existing labels to storage resources but can't create or manage labels or labeling rules. It can be assigned at the organization, folder, or fleet level to scope which storage it can label. Organization admin assigns the Label admin and Label user roles to members but doesn't gain catalog or label-apply rights by holding Organization admin alone. link:reference-iam-labels-roles.html[Learn about label access roles].
 
 == Where labels appear in Console local deployment
 
