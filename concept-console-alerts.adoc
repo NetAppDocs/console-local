@@ -72,5 +72,6 @@ Info-level alerts are visible in the Alerts page but are not delivered by notifi
 * link:concept-alert-event-rules.html[Learn about the Alert & Event Rules catalog]
 * link:task-alert-rules-manage.html[Create and manage notification rules]
 * link:reference-ontap-alerts.html[Learn about ONTAP alerts in NetApp Console local deployment]
+* link:reference-e-series-alerts.html[Learn about E-Series alerts in NetApp Console local deployment]
 
 

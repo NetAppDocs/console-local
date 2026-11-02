@@ -254,6 +254,8 @@ sidebar:
       url: /reference-llm-supported-models.html
     - title: ONTAP alerts reference
       url: /reference-ontap-alerts.html
+    - title: E-Series alerts reference
+      url: /reference-e-series-alerts.html
     - title: Health and Protection inventory columns
       url: /reference-inventory-health-protection-columns.html
     - title: Cluster security compliance categories
