@@ -14,7 +14,7 @@ summary: "Reference for StorageGRID alerts monitored in NetApp Console local dep
 [.lead]
 This reference lists the StorageGRID alerts that NetApp Console local deployment monitors for key health conditions, organized by impact area.
 
-// SME review (BLUEXPDOC-1445): Confirm that these 44 alerts are the set to publish. Source: NCL Alerting Intake — StorageGRID, Confluence page 627229967, version 35, 2026-10-12. The page status is still Awaiting StorageGRID team input, the approval gate is unsigned, and section 2.4.1 says the total rule count is 72.
+// BLUEXPDOC-1445: The console Monitors page for Service: StorageGRID lists 44 alerts. NCL Alerting Intake — StorageGRID (Confluence page 627229967, version 35, 2026-10-12) says the total rule count is 72. The console is the set published here. Tenant quota usage high is disabled by default, so the console counts 43 active monitors.
 
 The sections below group alerts by impact area and sort each table alphabetically by alert name.
 

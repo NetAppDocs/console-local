@@ -14,7 +14,7 @@ summary: "Reference for E-Series alerts monitored in NetApp Console local deploy
 [.lead]
 This reference lists the E-Series alerts that NetApp Console local deployment monitors for key health conditions, organized by impact area.
 
-// SME review (BLUEXPDOC-1445): Confirm that these 60 alerts are the set to publish. Source: E-Series NCL Alert Catalog, Confluence page 658355158, version 37, 2026-08-21. The page is marked Work In Progress and calls the list a prioritized first-out subset.
+// BLUEXPDOC-1445: The console Monitors page for Service: E-Series lists 58 alerts. The E-Series NCL Alert Catalog (Confluence page 658355158, version 37, 2026-08-21) also lists Set Controller Failed and SYMbol Cont Service Mode. Those two are omitted because they are not in the console.
 
 The sections below group alerts by impact area and sort each table alphabetically by alert name.
 
@@ -28,19 +28,19 @@ These alerts can affect access to the storage array, a volume, or a drive.
 
 | Bypass Generic
 | Critical
-| Drive by-passed.
+| Drive by-passed
 
 | Channel Failover
 | Critical
-| Individual drive - Degraded path.
+| Individual drive - Degraded path
 
 | Cont Redundancy Loss
 | Critical
-| Controller redundancy lost.
+| Controller redundancy lost
 
 | Controller Removed
 | Critical
-| Controller removed.
+| Controller removed
 
 | Controller Wide Port Has Gone To Failed State
 | Critical
@@ -52,15 +52,15 @@ These alerts can affect access to the storage array, a volume, or a drive.
 
 | Drawer Open Or Removed
 | Critical
-| Drawer open or removed.
+| Drawer open or removed
 
 | Drive Failure
 | Critical
-| Drive failure.
+| Drive failure
 
 | Drive In Volume Group Or Hot Spare In Use Removed
 | Critical
-| Assigned drive or hot spare-in use drive removed.
+| Assigned drive or hot spare-in use drive removed
 
 | Drive No Response
 | Critical
@@ -68,7 +68,7 @@ These alerts can affect access to the storage array, a volume, or a drive.
 
 | Drive Redundancy Loss
 | Critical
-| Drive path redundancy lost.
+| Drive path redundancy lost
 
 | Enclosure Fail
 | Critical
@@ -84,7 +84,7 @@ These alerts can affect access to the storage array, a volume, or a drive.
 
 | Host Connection Redundancy Lost
 | Critical
-| Loss of host-side connection redundancy detected.
+| Loss of host-side connection redundancy detected
 
 | Line Failed
 | Critical
@@ -92,11 +92,11 @@ These alerts can affect access to the storage array, a volume, or a drive.
 
 | Line Missing
 | Critical
-| Controller tray component removed.
+| Controller tray component removed
 
 | LUN Down
 | Critical
-| Volume failure.
+| Volume failure
 
 | Missing Drive Lockdown
 | Critical
@@ -110,21 +110,13 @@ These alerts can affect access to the storage array, a volume, or a drive.
 | Critical
 | Power supply has no power input.
 
-| Set Controller Failed
-| Critical
-| Place controller offline.
-
-| SYMbol Cont Service Mode
-| Critical
-| Place controller in service mode.
-
 | Temperature Sensor Failed
 | Critical
 | Maximum temperature exceeded.
 
 | Temperature Sensor Missing
 | Critical
-| Temperature sensor removed.
+| Temperature sensor removed
 
 | Temperature Sensor Warning
 | Critical
@@ -132,15 +124,15 @@ These alerts can affect access to the storage array, a volume, or a drive.
 
 | Tray Redundancy Loss
 | Critical
-| Drive tray path redundancy lost.
+| Drive tray path redundancy lost
 
 | Vol Xfer Alert
 | Critical
-| Volume not on preferred path due to AVT/RDAC failover.
+| Volume not on preferred path due to AVT/RDAC failover
 
 | Volume Group Incomplete
 | Critical
-| Component incomplete.
+| Component incomplete
 
 | Volume Group Missing
 | Critical
@@ -172,7 +164,7 @@ These alerts indicate that a disk pool is low on free capacity or reserved drive
 | Critical
 | Disk pool utilization exceeded the critical threshold.
 
-| Disk pool utilization warning
+| Disk Pool Utilization Warning
 | Critical
 | Disk pool utilization exceeded the warning threshold.
 
@@ -188,7 +180,7 @@ These alerts point to a drive, battery, pool, or host configuration that the sto
 
 | Configuration Wrong Drive Type
 | Critical
-| Failed drive replaced with wrong drive type.
+| Failed drive replaced with wrong drive type
 
 | Drive Fast Format Failure
 | Critical
@@ -196,7 +188,7 @@ These alerts point to a drive, battery, pool, or host configuration that the sto
 
 | Drive Firmware Unverified
 | Warning
-| Down revision drive firmware detected.
+| Down revision drive firmware detected
 
 | Drive Flash Technology Unsupported
 | Critical
@@ -204,23 +196,23 @@ These alerts point to a drive, battery, pool, or host configuration that the sto
 
 | Incompatible Alignment for Emulation Drive
 | Critical
-| Incompatible alignment for emulation drive.
+| Incompatible alignment for emulation drive
 
 | Incompatible Drive Due To Invalid Configuration
 | Critical
-| Incompatible drive due to invalid configuration on drive.
+| Incompatible drive due to invalid configuration on drive
 
 | Invalid Pool Version
 | Critical
-| Lockdown due to invalid Disk Pool Version.
+| Lockdown due to invalid Disk Pool Version
 
 | Multipath Configuration Error
 | Critical
-| Host multipath driver configuration error detected.
+| Host multipath driver configuration error detected
 
 | OCB Setting Conflict
 | Critical
-| Batteries present but NVSRAM file configured for no batteries.
+| Batteries present but NVSRAM file configured for no batteries
 
 | Physical Drive Has Unsupported Capacity
 | Critical
@@ -228,7 +220,7 @@ These alerts point to a drive, battery, pool, or host configuration that the sto
 
 | Uncertified Drive
 | Critical
-| Uncertified drive detected.
+| Uncertified Drive Detected
 
 | Wrong Sector Size
 | Critical
@@ -264,7 +256,7 @@ These alerts point to a battery, cache, or drive condition that can affect data 
 
 | Battery Missing
 | Critical
-| Battery missing.
+| Battery missing
 
 | BBU Overheated
 | Critical
@@ -276,19 +268,19 @@ These alerts point to a battery, cache, or drive condition that can affect data 
 
 | Copy Then Fail No Spare
 | Critical
-| Waiting for eligible copy destination to start drive copy.
+| Waiting for eligible copy destination to start drive copy
 
 | Dirty Cache Not Flushed On The Only Active Controller
 | Critical
-| Dirty cache not flushed on the only active controller.
+| Dirty cache not flushed on the only active controller
 
 | Drive PFA 2
 | Critical
-| Impending drive failure detected by drive.
+| Impending drive failure detected by drive
 
 | Insufficient Learned Capacity
 | Critical
-| Insufficient learned battery capacity.
+| Insufficient learned battery capacity
 
 | PI Drive Locked Out
 | Critical
@@ -300,10 +292,10 @@ These alerts point to a battery, cache, or drive condition that can affect data 
 
 | Synth Drv PFA
 | Critical
-| Impending drive failure detected by controller.
+| Impending drive failure detected by controller
 
 | Write-back Caching Forcibly Disabled
 | Critical
-| Write-back caching forcibly disabled.
+| Write-back caching forcibly disabled
 
 |===
