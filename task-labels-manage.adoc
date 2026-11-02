@@ -125,22 +125,6 @@ Keep the labels that a rule applies accurate as your environment changes by adju
 +
 NOTE: You can't change a rule's resource type or *Apply to child objects* setting after you create it. To change either one, delete the rule and create a new one with the settings you want. Deleting a rule removes the labels that rule applied, including any it applied to children. Editing a rule's name, conditions, exceptions, or label re-runs the rule: resources that no longer match lose that rule's label, and new matches gain it. Labels applied by other rules or applied by hand are not affected.
 
-== Apply labels during discovery or provisioning
-
-Label a new system, volume, or LUN as you add it so that its business context is visible from the start.
-
-System discovery and provisioning each include an optional labels step, so you can apply a label to a system, volume, or LUN as part of that workflow instead of waiting for a labeling rule to run. Labels are applied the moment the resource is discovered or created, and appear next to the resource in *Inventory* immediately, so the business context is always visible alongside it. For example, a newly discovered system can receive a label such as `Environment=Dev`, which then appears on that system in *Inventory* right away. This label stays on the system only; the SVMs, volumes, and LUNs discovered along with it don't inherit the label unless a labeling rule with *Apply to child objects* applies it to them separately.
-
-When you provision a volume, the system details show any labels already attached to the parent system, and you can apply additional labels to the volume itself in the same flow. The volume then appears in the *Volumes* tab of *Inventory* with its labels already applied. LUN provisioning follows the same pattern, with labels available as an optional section, but a label you apply to a LUN during provisioning stays on that LUN only. If that provisioning flow also creates the LUN's parent volume, the new volume doesn't receive the LUN's labels; to label the volume as you create it, use *Add volume* instead, or add the label to the existing volume from *Inventory*.
-
-.Steps
-
-. Start the system discovery or provisioning workflow (for example, select *Add system*, or provision a volume or LUN).
-
-. When you reach the labels step, select one or more label keys and values to apply.
-
-. Complete the rest of the workflow as usual.
-
 == Manage labels from Inventory
 
 // TODO: Consider moving this section to concept-monitor-fleets-inventory.adoc (or a dedicated Inventory task page, if one gets created) since this is Inventory functionality, not Labels administration.
