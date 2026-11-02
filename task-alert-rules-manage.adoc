@@ -31,6 +31,7 @@ Multiple matching rules can deliver independently for the same alert or event. R
 
 * link:reference-ontap-alerts.html[Learn about ONTAP alerts in NetApp Console local deployment]
 * link:reference-e-series-alerts.html[Learn about E-Series alerts in NetApp Console local deployment]
+* link:reference-storagegrid-alerts.html[Learn about StorageGRID alerts in NetApp Console local deployment]
 
 == Before you begin
 
