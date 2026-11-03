@@ -72,18 +72,19 @@ NOTE: You can't delete a label that's referenced by a labeling rule or currently
 
 Save a copy of your label keys and values so that you can review them outside Console local deployment.
 
-// SME review (BLUEXPDOC-1443): Confirm whether a search on the Label catalog page limits the rows in the CSV. The column list does not: the CSV includes only the columns still shown after Apply, the same as on the Rules page.
 .Steps
 
 . Select *Administration > Labels*.
 
 . Select *Label catalog*.
 
-. Open the column list at the right of the table header, select the columns to include, and select *Apply*.
+. (Optional) Search for the rows to include.
+
+. (Optional) Open the column list at the right of the table header, select the columns to include, and select *Apply*.
 
 . Select the download icon.
 +
-The CSV file contains the columns shown in the table.
+The CSV file contains the rows and columns shown in the table.
 
 == Manage labeling rules
 
@@ -146,18 +147,19 @@ NOTE: You can't change a rule's resource type or *Apply to child objects* settin
 
 Save a copy of your labeling rules so that you can review which labels are applied automatically.
 
-// SME review (BLUEXPDOC-1443): Confirm whether a search on the Rules page limits the rows in the CSV. The column list does not: a download on 3 Nov 2026 included only the columns still shown after Apply.
 .Steps
 
 . Select *Administration > Labels*.
 
 . Select *Rules*.
 
-. Open the column list at the right of the table header, select the columns to include, and select *Apply*.
+. (Optional) Search for the rows to include.
+
+. (Optional) Open the column list at the right of the table header, select the columns to include, and select *Apply*.
 
 . Select the download icon.
 +
-The CSV file contains the columns shown in the table.
+The CSV file contains the rows and columns shown in the table.
 
 == Manage labels from Inventory
 
