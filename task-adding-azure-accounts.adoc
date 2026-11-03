@@ -2,10 +2,10 @@
 sidebar: sidebar
 permalink: task-adding-azure-accounts.html
 keywords: azure, azure blob storage, credentials, add credentials, update credentials, edit credentials, delete credentials, rotate credentials, cloud credentials, service principal, client secret, application id, tenant id, permissions, backup target, backup and recovery
-summary: Add, update, or delete Azure credentials in NetApp Console local deployment so that NetApp Backup and Recovery can use Azure Blob Storage backup targets.
+summary: Create and manage Azure credentials in NetApp Console local deployment so that NetApp Backup and Recovery can use Azure Blob Storage backup targets.
 ---
 
-= Add, update, and delete Azure credentials in NetApp Console local deployment
+= Create and manage Azure credentials for Backup and Recovery in NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -15,6 +15,7 @@ summary: Add, update, or delete Azure credentials in NetApp Console local deploy
 [.lead]
 Add and maintain Azure credentials in NetApp Console local deployment so that NetApp Backup and Recovery can reach your authorized Azure Blob Storage accounts.
 
+[#create-a-microsoft-entra-service-principal-and-client-secret]
 == Create a Microsoft Entra service principal and client secret
 
 Create and authorize a Microsoft Entra service principal so that Console local deployment can manage approved Backup and Recovery resources in Azure.
@@ -37,12 +38,14 @@ Refer to https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-cr
 
 New Azure credentials can take a few minutes to become available.
 
+[#add-azure-credentials-to-netapp-console-local-deployment]
 == Add Azure credentials to NetApp Console local deployment
 
 Store Azure credentials in Console local deployment so Backup and Recovery can discover and manage authorized Azure Blob Storage backup targets.
 
 include::_include/azure-provide-permissions-service-principal.adoc[]
 
+[#use-azure-credentials-with-an-azure-blob-storage-backup-target]
 == Use Azure credentials with an Azure Blob Storage backup target
 
 Connect Backup and Recovery to authorized Azure Blob Storage accounts so you can use them as offsite backup targets.
@@ -56,6 +59,7 @@ Discover the backup target in NetApp Backup and Recovery, and choose the Azure c
 // SME review (BLUEXPDOC-1523): Confirm that the Backup and Recovery steps to discover a backup target and to change its credentials match Console local deployment. Those Backup and Recovery topics describe a Console agent and a "Choose credentials location" step, and this topic describes the stored credentials on the Cloud credentials page.
 // TODO (BLUEXPDOC-1523): Change the reference to a Console agent in the Backup and Recovery topics so that it applies to Console local deployment.
 
+[#update-stored-azure-credentials]
 == Update stored Azure credentials
 
 Replace the stored client secret after you rotate it in Azure so that Backup and Recovery keeps reaching your Azure Blob Storage backup targets.

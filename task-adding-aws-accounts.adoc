@@ -2,10 +2,10 @@
 sidebar: sidebar
 permalink: task-adding-aws-accounts.html
 keywords: aws, amazon s3, credentials, add credentials, update credentials, edit credentials, delete credentials, rotate credentials, cloud credentials, access key, secret key, iam user, permissions, backup target, backup and recovery
-summary: Add, update, or delete AWS credentials in NetApp Console local deployment so that NetApp Backup and Recovery can use Amazon S3 backup targets.
+summary: Create and manage AWS credentials in NetApp Console local deployment so that NetApp Backup and Recovery can use Amazon S3 backup targets.
 ---
 
-= Add, update, and delete AWS credentials in NetApp Console local deployment
+= Create and manage AWS credentials for Backup and Recovery in NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -15,6 +15,7 @@ summary: Add, update, or delete AWS credentials in NetApp Console local deployme
 [.lead]
 Add and maintain AWS credentials in NetApp Console local deployment so that NetApp Backup and Recovery can reach your authorized Amazon S3 buckets.
 
+[#create-an-aws-iam-user-and-access-key]
 == Create an AWS IAM user and access key
 
 Create an IAM user and access key with the required permissions so that Console local deployment can manage authorized Backup and Recovery resources in AWS.
@@ -35,12 +36,14 @@ Refer to https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create
 
 New AWS credentials can take a few minutes to become available.
 
+[#add-aws-credentials-to-netapp-console-local-deployment]
 == Add AWS credentials to NetApp Console local deployment
 
 Store AWS credentials in Console local deployment so Backup and Recovery can discover and manage authorized Amazon S3 backup targets.
 
 include::_include/provide-permissions-access-key.adoc[]
 
+[#use-aws-credentials-with-an-amazon-s3-backup-target]
 == Use AWS credentials with an Amazon S3 backup target
 
 Connect Backup and Recovery to authorized Amazon S3 buckets so you can use them as offsite backup targets.
@@ -56,6 +59,7 @@ Discover the backup target in NetApp Backup and Recovery, and choose the AWS cre
 // SME review (BLUEXPDOC-1523): The Backup and Recovery topic on S3 permissions describes a wizard that passes an IAM user's access key to the ONTAP cluster. Confirm that this applies to Console local deployment and which credentials the ONTAP cluster uses. If it uses the stored credentials, confirm that the stored IAM user needs the ONTAP permissions in that topic. Sources: https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html and https://docs.netapp.com/us-en/data-services-backup-recovery/prev-ontap-backup-onprem-aws.html.
 // TODO (BLUEXPDOC-1523): Change the reference to a Console agent in the Backup and Recovery topics so that it applies to Console local deployment.
 
+[#update-stored-aws-credentials]
 == Update stored AWS credentials
 
 Replace the stored access key after you rotate it in AWS so that Backup and Recovery keeps reaching your Amazon S3 backup targets.
