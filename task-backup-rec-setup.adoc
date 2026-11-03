@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar
 permalink: task-backup-rec-setup.html
-keywords: backup and recovery, set up, get started, preview, license, roles, credentials, data services, netapp console local
+keywords: backup and recovery, set up, get started, preview, license, roles, credentials, AWS credentials, Azure credentials, Amazon S3, Azure Blob Storage, access key, service principal, data services, netapp console local
 summary: "Set up NetApp Backup and Recovery in NetApp Console local deployment by adding the license, assigning roles, adding credentials for cloud backup targets, and preparing the service."
 ---
 
@@ -33,9 +33,10 @@ You need a license only if you want advanced Backup and Recovery services.
 
 == Connect Backup and Recovery to Amazon S3 or Azure Blob Storage
 
-Add credentials only if you back up to Amazon S3 or Azure Blob Storage.
+Add AWS or Azure credentials if you back up to Amazon S3 or Azure Blob Storage. Backup and Recovery uses them to reach your backup target. Console local deployment does not support Google Cloud credentials or cloud marketplace subscriptions.
 
-* Create the credential in AWS or Azure, and then store it in Console local deployment. link:concept-cloud-provider-credentials.html[Learn about AWS and Azure credentials for Backup and Recovery].
+* Create an IAM user access key, and then add it to Console local deployment. link:task-adding-aws-accounts.html[Learn how to add AWS credentials].
+* Create a Microsoft Entra service principal, and then add it to Console local deployment. link:task-adding-azure-accounts.html[Learn how to add Azure credentials].
 
 == Protect your ONTAP workloads with Backup and Recovery
 
