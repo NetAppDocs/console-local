@@ -1,6 +1,6 @@
 === Administration features
 
-New administration features help you control access to NetApp Console local deployment, keep sign in available during directory outages, secure network connections, trace activity, configure AutoSupport, manage cloud credentials, choose and increase the VM size, and migrate from Active IQ Unified Manager.
+New administration features help you control who can access NetApp Console local deployment, keep sign in available during directory outages, secure and route network traffic, trace and audit activity, send AutoSupport data, store cloud credentials for Backup and Recovery, size the deployment for growth, and migrate from Active IQ Unified Manager. Before you upgrade, review the inbound port change, because connections on blocked ports stop working.
 
 ==== Control access to system settings with Console operations roles
 
@@ -58,7 +58,7 @@ You can now choose a Small, Medium, or Large deployment size when you install Ne
 
 === Storage management features
 
-New storage management features help you monitor fleet health and protection, monitor E-Series and StorageGRID alerts, route and resolve alerts, label and provision storage, and plan ONTAP upgrades.
+New storage management features help you add and monitor StorageGRID and E-Series systems, track fleet protection and health, see events alongside alerts, route and bulk-remediate alerts, label and provision storage, and plan ONTAP upgrades.
 
 ==== Manage notifications with storage roles
 
@@ -106,7 +106,7 @@ You can now monitor E-Series and StorageGRID alerts in NetApp Console local depl
 
 === Data services features
 
-You can now use AI Data Engine and NetApp Disaster Recovery in NetApp Console local deployment, with dedicated roles that control who can investigate data, manage policies, and run recovery operations.
+You can now investigate and govern your data with AI Data Engine and recover from site outages with NetApp Disaster Recovery in Console local deployment, with dedicated roles that control who can use each service.
 
 Console local deployment 5.1.0 includes the following data service versions.
 

@@ -21,7 +21,7 @@ link:console-differences.html[Learn the differences between NetApp Console local
 
 == Deploy and maintain Console local deployment in your infrastructure
 
-Your team controls deployment, connectivity, and daily operations.
+Host the control plane on infrastructure that your team manages, so you control its network connectivity and maintenance.
 
 * Install Console local deployment from an OVA in VMware vCenter. link:task-install-console-local-ova.html[Install NetApp Console local deployment].
 * Open the network ports that Console local deployment needs. link:reference-ports-on-prem.html[Review network ports for NetApp Console local deployment].
@@ -40,10 +40,14 @@ Give each team access to only the resources it manages, and keep a record of eve
 
 == Provision storage that meets your standards
 
+Prevent inconsistent configurations by keeping every provisioning request, including plans from your LLM, within the storage classes and access controls that you approve.
+
 * Define storage classes that bundle performance, capacity, and tiering policies, and use them for all provisioning. link:concept-manage-storage.html[Learn about managing storage].
 * Describe a workload in plain language to get a provisioning plan from your large language model (LLM). The plan stays within your storage classes and access controls, and you confirm sensitive operations before they run. link:concept-llm-integration.html[Learn about LLM integration].
 
 == Monitor storage health and remediate issues
+
+Find performance problems and configuration drift across every cluster, and get each alert to the team that can resolve it.
 
 * Watch the health and performance of every cluster on fleet-wide dashboards, and build custom dashboards for your responsibilities. link:concept-monitor-storage.html[Learn about monitoring storage health].
 * Send alerts to the right teams by email or webhook. link:task-console-configure-notifications-delivery.html[Set up notification delivery].
@@ -53,7 +57,7 @@ Give each team access to only the resources it manages, and keep a record of eve
 
 == Protect and govern data with data services
 
-Use data services from the same interface that you use to manage your storage. link:concept-data-services.html[Learn about data services].
+Back up your data, recover from site outages, and investigate your data from the same interface that you use to manage storage. link:concept-data-services.html[Learn about data services].
 
 * Back up and restore your ONTAP workloads. link:task-backup-rec-setup.html[Set up NetApp Backup and Recovery].
 * Protect your workloads against site outages. link:task-disaster-rec-setup.html[Set up NetApp Disaster Recovery].
