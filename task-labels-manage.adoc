@@ -21,9 +21,9 @@ Manage labels in NetApp Console local deployment to attach business context, suc
 
 // TODO: Confirm exact screen names with engineering/UX before publishing.
 
-== Manage the labels catalog
+== Manage the label catalog
 
-The labels catalog defines which keys are available to use across your organization. Each key has its own set of values.
+The label catalog defines which keys are available to use across your organization. Each key has its own set of values.
 
 === Create a label
 
@@ -33,7 +33,7 @@ Define a label key and its values so that your team can describe storage resourc
 
 . Select *Administration > Labels*.
 
-. Select *Labels catalog*.
+. Select *Label catalog*.
 
 . Select *Create label*.
 
@@ -55,7 +55,7 @@ You can edit or delete a label as long as it isn't currently in use by a labelin
 
 . Select *Administration > Labels*.
 
-. Select *Labels catalog*.
+. Select *Label catalog*.
 
 . For the label you want to update, select the action menu image:icon-action.png["An icon that is three side-by-side dots"], and then select *Edit* or *Delete*.
 +
@@ -67,6 +67,23 @@ You can edit or delete a label as long as it isn't currently in use by a labelin
 NOTE: You can't delete a label that's referenced by a labeling rule or currently attached to a storage resource. Remove the reference from the rule or the resource first, and then delete the label. You also can't remove an individual value while a labeling rule uses it, and you can't remove the last remaining value from a label; delete the label instead. Key names are case-insensitive, so you can't create a new label that differs from an existing one only by case.
 
 // TODO: Confirm what happens to resources already assigned a value that is later removed from the label's list of values (for example, whether the label is cleared or the value stays until reapplied).
+
+=== Download the label catalog
+
+Save a copy of your label keys and values so that you can review them outside Console local deployment.
+
+// SME review (BLUEXPDOC-1443): Confirm whether a search on the Label catalog page limits the rows in the CSV. The column list does not: the CSV includes only the columns still shown after Apply, the same as on the Rules page.
+.Steps
+
+. Select *Administration > Labels*.
+
+. Select *Label catalog*.
+
+. Open the column list at the right of the table header, select the columns to include, and select *Apply*.
+
+. Select the download icon.
++
+The CSV file contains the columns shown in the table.
 
 == Manage labeling rules
 
@@ -124,6 +141,23 @@ Keep the labels that a rule applies accurate as your environment changes by adju
 . Confirm your changes.
 +
 NOTE: You can't change a rule's resource type or *Apply to child objects* setting after you create it. To change either one, delete the rule and create a new one with the settings you want. Deleting a rule removes the labels that rule applied, including any it applied to children. Editing a rule's name, conditions, exceptions, or label re-runs the rule: resources that no longer match lose that rule's label, and new matches gain it. Labels applied by other rules or applied by hand are not affected.
+
+=== Download labeling rules
+
+Save a copy of your labeling rules so that you can review which labels are applied automatically.
+
+// SME review (BLUEXPDOC-1443): Confirm whether a search on the Rules page limits the rows in the CSV. The column list does not: a download on 3 Nov 2026 included only the columns still shown after Apply.
+.Steps
+
+. Select *Administration > Labels*.
+
+. Select *Rules*.
+
+. Open the column list at the right of the table header, select the columns to include, and select *Apply*.
+
+. Select the download icon.
++
+The CSV file contains the columns shown in the table.
 
 == Manage labels from Inventory
 
