@@ -41,7 +41,7 @@ NOTE: You can also start this task from the *Console Assistant* panel. On the da
 * If the certificate is embedded, select *Continue without certificate*.
 * Otherwise, select *Upload* to upload a certificate.
 
-. (Optional) Apply one or more labels to the system to record business context, such as site or environment. For more information, see link:task-labels-manage.html[Manage labels].
+. (Optional) Apply one or more labels to the system to record business context, such as site or environment. The label stays on the system. SVMs, volumes, and LUNs discovered with it are labeled only when a labeling rule uses *Apply to child objects*. For more information, see link:task-labels-manage.html[Manage labels].
 
 . Review the information you entered and select *Add*.
 +
@@ -73,7 +73,7 @@ Add both partner clusters to the same fleet so you can see the protection relati
 * If the certificate is embedded, select *Continue without certificate*.
 * Otherwise, select *Upload* to upload a certificate.
 
-. (Optional) Apply one or more labels to the system to record business context, such as site or environment. For more information, see link:task-labels-manage.html[Manage labels].
+. (Optional) Apply one or more labels to the system to record business context, such as site or environment. The label stays on the system. SVMs, volumes, and LUNs discovered with it are labeled only when a labeling rule uses *Apply to child objects*. For more information, see link:task-labels-manage.html[Manage labels].
 
 . Review the information you entered and select *Add*.
 +
@@ -95,7 +95,7 @@ Console local deployment adds the system and identifies it as a MetroCluster sys
 * If the certificate is embedded, select *Continue without certificate*.
 * Otherwise, select *Upload* to upload a certificate.
 
-. (Optional) Apply one or more labels to the partner cluster.
+. (Optional) Apply one or more labels to the partner cluster. The label stays on that cluster. SVMs, volumes, and LUNs discovered with it are labeled only when a labeling rule uses *Apply to child objects*.
 
 . Review the information you entered and select *Add*.
 +

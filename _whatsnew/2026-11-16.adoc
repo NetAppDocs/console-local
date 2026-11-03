@@ -58,7 +58,7 @@ You can now choose a Small, Medium, or Large deployment size when you install Ne
 
 === Storage management features
 
-New storage management features help you monitor fleet health and protection, route and resolve alerts, label and provision storage, and plan ONTAP upgrades.
+New storage management features help you monitor fleet health and protection, monitor E-Series and StorageGRID alerts, route and resolve alerts, label and provision storage, and plan ONTAP upgrades.
 
 ==== Manage notifications with storage roles
 
@@ -99,6 +99,10 @@ You can now view fleet-wide upgrade readiness, CVE exposure, and ONTAP version d
 ==== Monitor MetroCluster fleet relationships
 
 You can now track ONTAP MetroCluster protection relationships and their health in the same fleet view as other protection relationships. https://docs.netapp.com/us-en/console-local/concept-ontap-metrocluster-fleet-support.html[Learn about MetroCluster fleet support^].
+
+==== Monitor E-Series and StorageGRID alerts
+
+You can now monitor E-Series and StorageGRID alerts in NetApp Console local deployment on the same Alerts page as your ONTAP and NetApp Backup and Recovery alerts. Each alert includes a severity and an impact area, and you can include these alerts in notification rules. https://docs.netapp.com/us-en/console-local/reference-e-series-alerts.html[Learn about E-Series alerts^] and https://docs.netapp.com/us-en/console-local/reference-storagegrid-alerts.html[Learn about StorageGRID alerts^].
 
 === Data services features
 

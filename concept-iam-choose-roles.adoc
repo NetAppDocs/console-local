@@ -76,7 +76,7 @@ Find the description that matches the user's job and assign the role beside it. 
 | link:reference-iam-analyst-roles.html#operations-support-analyst[*Operations support analyst*]
 
 | Maintains the label catalog and labeling rules
-| link:reference-iam-labels-roles.html#label-admin[*Label admin*] at the organization level, plus link:reference-iam-labels-roles.html#label-user[*Label user*] if the user also applies labels
+| link:reference-iam-labels-roles.html#label-admin[*Label admin*] at the organization level
 
 | Applies approved labels to storage resources
 | link:reference-iam-labels-roles.html#label-user[*Label user*]

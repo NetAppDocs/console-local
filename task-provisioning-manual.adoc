@@ -52,7 +52,7 @@ NOTE: The storage VM you select determines which protocols are available under *
 .. For NFS access, select the *Export by NFS* checkbox, then choose *Create new policy* and enter a list of client IPs or hostnames, or choose *Select existing policy* and select an export policy from the dropdown.
 .. For SMB/CIFS access, select the *Share by SMB/CIFS* checkbox, then enter a share name, specify the users or groups to grant access, and select a permission level (Full Control, Read+Write, Read Only, or No Access).
 
-. (Optional) Apply one or more labels to the volume to record business context, such as application or environment. For more information, see link:task-labels-manage.html[Manage labels].
+. (Optional) Apply one or more labels to the volume to record business context, such as application or environment. The system details show the labels already on the parent system. Labels you apply in this step are added to the volume. For more information, see link:task-labels-manage.html[Manage labels].
 
 . Select *Add*.
 
@@ -96,7 +96,7 @@ If you didn't select a storage class, all systems in the fleet are listed with n
 ... *New group using existing initiator group*: Select one or more existing initiator groups, then enter a name for the new initiator group.
 ... *Create a new initiator group*: Enter a name for the new initiator group, then select initiators from the discovered list or enter them manually.
 
-. (Optional) Apply one or more labels to the LUNs to record business context, such as application or environment. A label applied to a LUN stays on that LUN only; if this workflow also creates the LUN's parent volume, the new volume doesn't receive the LUN's labels. For more information, see link:task-labels-manage.html[Manage labels].
+. (Optional) Apply one or more labels to the LUNs to record business context, such as application or environment. A label applied to a LUN stays on that LUN only; if this workflow also creates the LUN's parent volume, the new volume doesn't receive the LUN's labels. To label that volume, select *Add*, and then select *Volume*, or add the label from *Inventory*. For more information, see link:task-labels-manage.html[Manage labels].
 
 . Select *Add*.
 

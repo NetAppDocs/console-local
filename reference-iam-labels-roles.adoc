@@ -21,7 +21,7 @@ link:concept-iam-choose-roles.html#application-role-examples[Learn how to choose
 
 == Label role responsibilities
 
-* [[label-admin]]*Label admin*: Owns the label catalog and labeling rules. Can create and manage labels and labeling rules, but can't apply labels to a storage resource unless it's also assigned the Label user role. Assigned only at the organization level.
+* [[label-admin]]*Label admin*: Owns the label catalog and labeling rules. Can create and manage labels and labeling rules, and can apply labels to storage resources. Assigned only at the organization level.
 * [[label-user]]*Label user*: Built for day-to-day operation. Can apply existing labels to storage resources, but can't create labels or labeling rules. Can be assigned at the organization, folder, or fleet level to scope which storage it can label.
 
 == Label role permissions
@@ -39,6 +39,6 @@ Compare Label admin and Label user permissions to decide who manages the label c
 3+| *Labeling rules*
 | Create, edit, delete, enable, or disable a labeling rule | Yes | No
 3+| *Apply labels*
-| Apply an existing label during system discovery, during provisioning, or from inventory | No (unless also assigned Label user) | Yes
+| Apply an existing label during system discovery, during provisioning, or from inventory | Yes | Yes
 
 |===

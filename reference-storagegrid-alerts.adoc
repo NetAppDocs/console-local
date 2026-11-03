@@ -1,0 +1,225 @@
+---
+sidebar: sidebar
+permalink: reference-storagegrid-alerts.html
+keywords: StorageGRID alerts, alert categories, capacity, certificate expiration, netapp console local
+summary: "Reference for StorageGRID alerts monitored in NetApp Console local deployment, organized by impact category."
+---
+= StorageGRID alerts reference in NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+This reference lists the StorageGRID alerts that NetApp Console local deployment monitors for key health conditions, organized by impact area.
+
+// BLUEXPDOC-1445: The console Monitors page for Service: StorageGRID lists 44 alerts. NCL Alerting Intake — StorageGRID (Confluence page 627229967, version 35, 2026-10-12) says the total rule count is 72. The console is the set published here. Tenant quota usage high is disabled by default, so the console counts 43 active monitors.
+
+The sections below group alerts by impact area and sort each table alphabetically by alert name.
+
+== Capacity alerts
+
+These alerts indicate that StorageGRID is low on storage space, node memory, or quota.
+
+[cols="35,15,50",options="header"]
+|===
+| Alert name | Severity | Description
+
+| Appliance cache backup device insufficient capacity
+| Warning
+| There is insufficient cache backup device capacity.
+
+| Low audit log disk capacity
+| Critical
+| The space available for audit logs is low. If this condition is not addressed, S3 operations might fail.
+
+| Low available node memory
+| Critical
+| The amount of RAM available on a node is low.
+
+| Low free space for storage pool
+| Warning
+| The space available for storing object data in the Storage Node is low.
+
+| Low installed node memory
+| Critical
+| The amount of installed memory on a node is low.
+
+| Low metadata storage
+| Critical
+| The space available for storing object metadata is low.
+
+| Low metrics disk capacity
+| Critical
+| The space available for the metrics database is low.
+
+| Low object data storage
+| Warning
+| The space available for storing object data is low.
+
+| Low root disk capacity
+| Critical
+| The space available on the root disk is low.
+
+| Low system data capacity
+| Critical
+| The space available for /var/local is low. If this condition is not addressed, S3 operations might fail.
+
+| Platform Services pending request capacity low
+| Critical
+| The number of Platform Services pending requests is approaching capacity.
+
+| Tenant quota usage high
+| Critical
+| A high percentage of quota space is being used. This rule is disabled by default because it might cause too many notifications.
+
+|===
+
+== Performance alerts
+
+These alerts indicate that a StorageGRID service or disk is overloaded, or that the ILM scan rate or TCP connection count is outside its expected range.
+
+[cols="35,15,50",options="header"]
+|===
+| Alert name | Severity | Description
+
+| Cassandra compactions overloaded
+| Warning
+| The Cassandra compaction process is overloaded.
+
+| Chunk service high goroutine count
+| Warning
+| The chunk service has an unusually high number of goroutines, which might indicate a deadlock or resource leak.
+
+| Disk I/O is very slow
+| Critical
+| Very slow disk I/O might be impacting grid performance.
+
+| ILM scan rate low
+| Critical
+| The ILM scan rate is set to less than 100 objects/second.
+
+| TCP connection usage
+| Critical
+| The number of TCP connections on this node is approaching the maximum number that can be tracked.
+
+|===
+
+== Security alerts
+
+These alerts indicate that a certificate, key, or access setting on StorageGRID needs attention.
+
+[cols="35,15,50",options="header"]
+|===
+| Alert name | Severity | Description
+
+| Admin Proxy CA certificate expiration
+| Critical
+| One or more certificates in the admin proxy server CA bundle is about to expire.
+
+| Appliance UEFI secure boot error
+| Critical
+| An appliance has not been booted securely.
+
+| Expiration of client certificate
+| Critical
+| One or more client certificates are about to expire.
+
+| Expiration of global server certificate for S3
+| Critical
+| The global server certificate for S3 is about to expire.
+
+| Expiration of grid federation certificate
+| Critical
+| One or more grid federation certificates are about to expire.
+
+| Expiration of load balancer endpoint certificate
+| Critical
+| One or more load balancer endpoint certificates are about to expire.
+
+| Expiration of server certificate for Management interface
+| Critical
+| The server certificate used for the management interface is about to expire.
+
+| External syslog CA certificate expiration
+| Critical
+| The certificate authority (CA) certificate used to sign the external syslog server certificate is about to expire.
+
+| External syslog client certificate expiration
+| Critical
+| The client certificate for an external syslog server is about to expire.
+
+| External syslog server certificate expiration
+| Critical
+| The server certificate presented by the external syslog server is about to expire.
+
+| Firewall configuration failure
+| Critical
+| Failed to apply firewall configuration.
+
+| IAM Roles Anywhere end-entity certification expiration
+| Critical
+| IAM Roles Anywhere end-entity certificate is about to expire.
+
+| Identity federation synchronization failure
+| Warning
+| Unable to synchronize federated groups and users from the identity source.
+
+| Identity federation synchronization failure for a tenant
+| Warning
+| Unable to synchronize federated groups and users from the identity source configured by a tenant.
+
+| KMS CA certificate expiration
+| Critical
+| The certificate authority (CA) certificate used to sign the key management server (KMS) certificate is about to expire.
+
+| KMS client certificate expiration
+| Critical
+| The client certificate for a key management server is about to expire.
+
+| KMS configuration failed to load
+| Critical
+| The configuration for the key management server exists but failed to load.
+
+| KMS connectivity error
+| Critical
+| An appliance node could not connect to the key management server for its site.
+
+| KMS encryption key name not found
+| Critical
+| The configured key management server does not have an encryption key that matches the name provided.
+
+| KMS encryption key rotation failed
+| Critical
+| All appliance volumes were successfully decrypted, but one or more volumes could not rotate to the latest key.
+
+| KMS is not configured
+| Critical
+| No key management server exists for this site.
+
+| KMS key failed to decrypt an appliance volume
+| Critical
+| One or more volumes on an appliance with node encryption enabled could not be decrypted with the current KMS key.
+
+| KMS server certificate expiration
+| Critical
+| The server certificate used by the key management server (KMS) is about to expire.
+
+| Reboot required to disable FIPS
+| Warning
+| The security policy doesn't require FIPS mode, but FIPS modules are in use.
+
+| Reboot required to enable FIPS
+| Warning
+| The security policy requires FIPS mode, but FIPS modules aren't in use.
+
+| SSH external access enabled
+| Warning
+| SSH external access has been enabled for more than 24 hours.
+
+| SSH or console login detected
+| Warning
+| In the past 24 hours, a user has logged in with Web Console or SSH.
+
+|===

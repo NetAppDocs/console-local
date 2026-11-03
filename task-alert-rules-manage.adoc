@@ -30,6 +30,8 @@ Notification rules don't change the Alert & Event Rules catalog—they only cont
 Multiple matching rules can deliver independently for the same alert or event. Rules don't have precedence over each other, so if more than one rule matches, each configured delivery channel receives a notification.
 
 * link:reference-ontap-alerts.html[Learn about ONTAP alerts in NetApp Console local deployment]
+* link:reference-e-series-alerts.html[Learn about E-Series alerts in NetApp Console local deployment]
+* link:reference-storagegrid-alerts.html[Learn about StorageGRID alerts in NetApp Console local deployment]
 
 == Before you begin
 
