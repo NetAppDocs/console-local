@@ -59,11 +59,11 @@ Complete these tasks in order. link:task-iam-fleet-mgmt-get-started.html[Get sta
 
 * Configure other ways that Console local deployment delivers notifications, such as webhooks. link:task-console-configure-notifications-delivery.html[Configure notification delivery].
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png[Five] Set up NetApp Backup and Recovery
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png[Five] Set up data services
 
 [role="quick-margin-list"]
-* link:https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html#use-a-netapp-backup-and-recovery-byol-license[Obtain a license for NetApp Backup and Recovery^]. You can skip this step if you do not want access to advanced Backup and Recovery services.
+* Back up and restore your ONTAP workloads. link:task-backup-rec-setup.html[Set up NetApp Backup and Recovery].
 
-* Add the NetApp Backup and Recovery license to NetApp Console local deployment. link:task-manage-licenses.html[Manage licenses in NetApp Console local deployment].
+* Recover workloads after a site outage. link:task-disaster-rec-setup.html[Set up NetApp Disaster Recovery].
 
-* link:https://docs.netapp.com/us-en/data-services-backup-recovery/br-rbac-setup.html[Grant users access to NetApp Backup and Recovery].
+* Investigate and govern your data. link:task-ai-data-engine-setup.html[Set up AI Data Engine].

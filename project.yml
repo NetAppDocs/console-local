@@ -30,8 +30,6 @@ sidebar:
       url: /concept-manage-storage.html
     - title: Learn about LLM integration (AI-assisted management)
       url: /concept-llm-integration.html
-    - title: Learn about data services
-      url: /concept-data-services.html
     - title: Quick start for NetApp Console local deployment setup
       url: /task-quick-start-console-setup.html
     - title: Log in to NetApp Console
@@ -60,20 +58,32 @@ sidebar:
         url: /task-llm-troubleshoot-integration.html
       - title: Configure AutoSupport
         url: /task-autosupport-enable.html
-    - title: Learn about AWS and Azure credentials for Backup and Recovery
-      url: /concept-cloud-provider-credentials.html
-    - title: AWS credentials
+    - title: Set up data services
       entries:
-      - title: Add, update, and delete credentials
-        url: /task-adding-aws-accounts.html
-      - title: IAM policies and permissions for AWS
-        url: /reference-permissions-aws.html
-    - title: Azure credentials
-      entries:
-      - title: Add, update, and delete credentials
-        url: /task-adding-azure-accounts.html
-      - title: Custom role and permissions for Azure
-        url: /reference-permissions-azure.html
+      - title: Learn about data services
+        url: /concept-data-services.html
+      - title: Backup and Recovery
+        entries:
+        - title: Set up Backup and Recovery
+          url: /task-backup-rec-setup.html
+        - title: Learn about AWS and Azure credentials for Backup and Recovery
+          url: /concept-cloud-provider-credentials.html
+        - title: AWS credentials
+          entries:
+          - title: Add, update, and delete credentials
+            url: /task-adding-aws-accounts.html
+          - title: IAM policies and permissions for AWS
+            url: /reference-permissions-aws.html
+        - title: Azure credentials
+          entries:
+          - title: Add, update, and delete credentials
+            url: /task-adding-azure-accounts.html
+          - title: Custom role and permissions for Azure
+            url: /reference-permissions-azure.html
+      - title: Set up Disaster Recovery
+        url: /task-disaster-rec-setup.html
+      - title: Set up AI Data Engine
+        url: /task-ai-data-engine-setup.html
     - title: Migrate from Active IQ Unified Manager
       entries:
       - title: Plan your migration

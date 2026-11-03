@@ -20,6 +20,7 @@ NOTE: NetApp Console local deployment does not require a license. NetApp Backup 
 
 You must have the Super admin or Organization admin role to manage licenses in Console local deployment.
 
+[#add-a-license]
 == Add a license
 
 Add a license to your Console organization by uploading a license file.

@@ -1,0 +1,34 @@
+---
+sidebar: sidebar
+permalink: task-disaster-rec-setup.html
+keywords: disaster recovery, set up, get started, roles, replication plans, failover, failback, data services, netapp console local
+summary: "Set up NetApp Disaster Recovery in NetApp Console local deployment by assigning roles, setting up the service, and creating replication plans to recover workloads."
+---
+
+= Set up NetApp Disaster Recovery in NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Protect your workloads against site outages with NetApp Disaster Recovery by assigning roles in NetApp Console local deployment and then setting up recovery in the service.
+
+// SME review: Confirm that Disaster Recovery needs no Console agent in Console local deployment. The Disaster Recovery prerequisites page says that the service works only with a standard mode Console agent.
+Console local deployment does not use a Console agent. Skip the Console agent prerequisite in the Disaster Recovery documentation.
+
+== Assign Disaster Recovery roles in Console local deployment
+
+* Choose the Disaster Recovery role that matches each member's recovery duties. link:reference-iam-disaster-rec-roles.html[Review Disaster Recovery roles].
+* Assign the role at the organization, folder, or fleet level. link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member[Learn how to add an access role to a member].
+
+== Set up Disaster Recovery
+
+// SME review: Does Disaster Recovery need a license in Console local deployment? task-manage-licenses.adoc says that Backup and Recovery is the only service that supports direct licensing.
+// SME review: The Compare NetApp Console and NetApp Console local deployment page (console-all-family/intro-family.html) lists only Backup and Recovery as supported. Does that page need to add Disaster Recovery?
+* Review the prerequisites for your workload type, and then set up the service. https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-quick-start.html[Learn how to set up Disaster Recovery^].
+
+== Protect and recover workloads in Disaster Recovery
+
+* Add your sites, create replication plans, and fail over or fail back when you need to. https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-quick-start.html[Learn how to configure and run disaster recovery plans^].
