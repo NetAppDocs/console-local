@@ -15,6 +15,8 @@ summary: Create and manage Azure credentials in NetApp Console local deployment 
 [.lead]
 Add and maintain Azure credentials in NetApp Console local deployment so that NetApp Backup and Recovery can reach your authorized Azure Blob Storage accounts.
 
+// SME review (BLUEXPDOC-1523): Which Console local deployment roles can add, update, and delete Azure credentials? For example, Organization admin, Super admin, Folder or fleet admin, or Backup and recovery super admin. We'll add a "Required access roles" block after you confirm.
+
 [#create-a-microsoft-entra-service-principal-and-client-secret]
 == Create a Microsoft Entra service principal and client secret
 

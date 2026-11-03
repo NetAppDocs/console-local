@@ -15,6 +15,8 @@ summary: Create and manage AWS credentials in NetApp Console local deployment so
 [.lead]
 Add and maintain AWS credentials in NetApp Console local deployment so that NetApp Backup and Recovery can reach your authorized Amazon S3 buckets.
 
+// SME review (BLUEXPDOC-1523): Which Console local deployment roles can add, update, and delete AWS credentials? For example, Organization admin, Super admin, Folder or fleet admin, or Backup and recovery super admin. We'll add a "Required access roles" block after you confirm.
+
 [#create-an-aws-iam-user-and-access-key]
 == Create an AWS IAM user and access key
 

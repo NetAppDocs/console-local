@@ -95,7 +95,7 @@ Assign each role at the narrowest scope that covers the user's work:
 
 A folder assignment applies to every fleet under it. An assignment at a lower scope adds permissions and can't remove access that the user inherits from a higher scope.
 
-Assign a user's combined roles at the same scope. For example, a user who manages storage systems and protection for one fleet needs *Storage admin* and *Backup and recovery backup admin* at that fleet.
+Assign each role at the scope that holds the resources for that duty. For example, a user who manages storage systems and protection for one fleet needs *Storage admin* and *Backup and recovery backup admin* at that fleet.
 
 * link:concept-iam-rbac.html#role-inheritance[Learn how role inheritance works].
 
@@ -161,7 +161,8 @@ Decide who administers AI Data Engine, who protects, restores, or clones data, a
 [#govern-ai-data-engine-access]
 === Limit AI Data Engine administration
 
-Limit *AI Data Engine administrator* to two or three users. This role administers users, resources, configuration, policies, and file actions inside AI Data Engine, and it does not replace Organization admin for Console local deployment membership.
+Limit *AI Data Engine administrator* to two or three users. This role administers users, resources, configuration, policies, and file actions inside AI Data Engine.
+// SME review (BLUEXPDOC-1531): Confirm whether AI Data Engine administrator can add members to Console local deployment, or whether Organization admin is still required for membership.
 
 *AI Data Engine viewer* can still tag files, manage business tags, and create monitor only policies. Archiving, copying, and deleting files stays with the administrator.
 
@@ -170,7 +171,7 @@ Limit *AI Data Engine administrator* to two or three users. This role administer
 [#separate-protection-responsibilities]
 === Divide backup, restore, and clone work
 
-A protection team can give backup, restore, and clone duties to different users across the fleets it protects. Among the Backup and Recovery roles, only *Backup and recovery super admin* adds hosts, installs plugins, adds credentials, and activates the license. When you separate the other duties, plan for a user who can complete that setup.
+A protection team can give backup, restore, and clone duties to different users across the fleets it protects. Among the Backup and Recovery roles, only *Backup and recovery super admin* adds hosts, installs plugins, adds host, instance, and vCenter credentials, and activates the license. When you separate the other duties, plan for a user who can complete that setup.
 
 * link:reference-iam-backup-rec-roles.html[Review Backup and Recovery role permissions].
 
