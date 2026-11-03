@@ -108,6 +108,26 @@ You can now monitor E-Series and StorageGRID alerts in NetApp Console local depl
 
 You can now use AI Data Engine and NetApp Disaster Recovery in NetApp Console local deployment, with dedicated roles that control who can investigate data, manage policies, and run recovery operations.
 
+Console local deployment 5.1.0 includes the following data service versions.
+
+// SME review: Confirm the version and release date of each data service included with Console local deployment 5.1.0. The latest public releases are: NetApp Disaster Recovery 4.3.8 (12 October 2026), AI Data Engine 1.3 (26 October 2026), and a NetApp Backup and Recovery release dated 26 October 2026, which has no version number on its what's new page. Also confirm whether Backup and Recovery was included in the 10 August 2026 release, which sets what "Changes since the previous release" means for it.
+[cols="2,1,3",options="header"]
+|===
+| Product name | Version | Changes since the previous release
+
+| NetApp Backup and Recovery
+| TBD
+| Go to the https://docs.netapp.com/us-en/data-services-backup-recovery/whats-new.html[What's new in NetApp Backup and Recovery page^].
+
+| NetApp Disaster Recovery
+| TBD
+| First release in Console local deployment. Go to the https://docs.netapp.com/us-en/data-services-disaster-recovery/release-notes/dr-whats-new.html[What's new in NetApp Disaster Recovery page^].
+
+| AI Data Engine
+| TBD
+| First release in Console local deployment. Go to the https://docs.netapp.com/us-en/ai-data-engine/whats-new.html[What's new in AI Data Engine page^].
+|===
+
 ==== Use AI Data Engine in NetApp Console local deployment
 
 You can now use AI Data Engine in NetApp Console local deployment to investigate and govern your data: review dashboards, search metadata, export reports, and apply business tags and policies. Assign the AI Data Engine administrator role for full access, or the AI Data Engine viewer role for members who investigate data without changing settings. https://docs.netapp.com/us-en/console-local/reference-iam-ai-data-engine-roles.html[Learn about AI Data Engine roles^] and https://docs.netapp.com/us-en/console-local/concept-data-services.html[Learn about data services^].
