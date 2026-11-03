@@ -66,9 +66,10 @@ sidebar:
         entries:
         - title: Set up Backup and Recovery
           url: /task-backup-rec-setup.html
-        - title: Learn about AWS and Azure credentials
-          url: /concept-cloud-provider-credentials.html
+        - title: Cloud credentials
           entries:
+          - title: Learn about AWS and Azure credentials
+            url: /concept-cloud-provider-credentials.html
           - title: AWS credentials
             entries:
             - title: Add, update, and delete credentials
