@@ -84,7 +84,7 @@ The *Super admin* role provides full access to manage Console features, storage,
 
 Organizations should use *Super admin* access sparingly to minimize security risks and align with the principle of least privilege. Most organizations should assign fine-grained roles with only the necessary permissions to reduce risk and improve auditability.
 
-The *Super admin* role includes every documented administrator permission, and the *Super viewer* role includes every documented viewer permission. Assign a separate role for permissions that belong to a nonadministrator or nonviewer role, such as *Label user*.
+The *Super admin* role includes every documented administrator permission, and the *Super viewer* role includes every documented viewer permission.
 
 
 [cols="1,2",options="header"]

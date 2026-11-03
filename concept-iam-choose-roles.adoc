@@ -50,7 +50,7 @@ Find the description that matches the user's job and assign the role beside it. 
 | link:reference-iam-console-operations-roles.html#console-operations-admin[*Console operations admin*], or link:reference-iam-console-operations-roles.html#console-operations-viewer[*Console operations viewer*] to check them without changes
 
 | Handles all administration, storage, and data services for a small team
-| link:reference-iam-platform-roles.html#super-admin[*Super admin*], plus link:reference-iam-labels-roles.html#label-user[*Label user*] if the user applies labels
+| link:reference-iam-platform-roles.html#super-admin[*Super admin*]
 
 | Needs broad visibility without making changes, such as an auditor
 | link:reference-iam-platform-roles.html#super-viewer[*Super viewer*]
