@@ -56,5 +56,5 @@ Compare Console operations admin and Console operations viewer permissions to de
 
 |===
 
-// SME review (BLUEXPDOC-1528): Confirm the complete list of permissions for Console operations admin and Console operations viewer on the Console > System configurations page, including AutoSupport and webhook destinations. The table lists only email, proxy, notification delivery, and migration permissions.
+// SME review (BLUEXPDOC-1528): Proxy configuration by Console operations admin is confirmed. Confirm the rest of the permissions for Console operations admin and Console operations viewer on the Console > System configurations page, including AutoSupport and webhook destinations. Also confirm whether Organization admin permissions changed, and whether Organization admin can configure proxy settings without Console operations admin.
 

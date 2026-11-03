@@ -38,10 +38,10 @@ Find the description that matches the user's job and assign the role beside it. 
 2+| *Administers Console local deployment*
 
 | Organizes resources into folders and fleets and manages access across the whole organization
-| link:reference-iam-platform-roles.html#organization-admin[*Organization admin*]
+| link:reference-iam-platform-roles.html#organization-admin[*Organization admin*], plus link:reference-iam-console-operations-roles.html#console-operations-admin[*Console operations admin*] if the user also configures proxy or migration settings on the Console > System configurations page
 
 | Leads a region or team and manages its fleets, resources, and members
-| link:reference-iam-platform-roles.html#folder-or-fleet-admin[*Folder or fleet admin*] at that folder or fleet, plus link:reference-iam-console-operations-roles.html#console-operations-admin[*Console operations admin*] if the user also configures notification delivery
+| link:reference-iam-platform-roles.html#folder-or-fleet-admin[*Folder or fleet admin*] at that folder or fleet
 
 | Manages the corporate directory service integration
 | link:reference-iam-platform-roles.html#federation-admin[*Federation admin*], or link:reference-iam-platform-roles.html#federation-viewer[*Federation viewer*] to review it without changes
