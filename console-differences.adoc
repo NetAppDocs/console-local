@@ -12,4 +12,5 @@ summary: "NetApp Console is a SaaS application that uses Console agents to manag
 :imagesdir: ./media/
 :allow-uri-read:
 
+// TODO: The included intro-family.adoc (console-all-family repo) says Console local deployment supports only Backup and Recovery. Update it there to add NetApp Disaster Recovery and AI Data Engine, with links to task-disaster-rec-setup.html and task-ai-data-engine-setup.html.
 include::https://raw.githubusercontent.com/NetAppDocs/console-all-family/main/intro-family.adoc[lines=15..-1]

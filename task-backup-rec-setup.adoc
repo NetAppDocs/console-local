@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: task-backup-rec-setup.html
 keywords: backup and recovery, set up, get started, preview, license, roles, credentials, data services, netapp console local
-summary: "Set up NetApp Backup and Recovery in NetApp Console local deployment by enrolling in the preview, adding the license, assigning roles, and adding credentials for cloud backup targets."
+summary: "Set up NetApp Backup and Recovery in NetApp Console local deployment by adding the license, assigning roles, adding credentials for cloud backup targets, and preparing the service."
 ---
 
 = Set up NetApp Backup and Recovery in NetApp Console local deployment
@@ -20,29 +20,23 @@ NOTE: Backup and Recovery is in preview in Console local deployment. Features an
 .Required access roles
 Organization admin or Super admin. link:reference-iam-predefined-roles.html[Learn about access roles].
 
-== Enroll in the Backup and Recovery preview
-
-* Fill out the preview enrollment form. https://docs.netapp.com/us-en/data-services-backup-recovery/concept-start-prereq.html#prepare-to-use-backup-and-recovery-on-netapp-console-local-deployment[Learn how to enroll in the Backup and Recovery preview^].
-
-== Add the Backup and Recovery license in Console local deployment
+== License advanced Backup and Recovery services in Console local deployment
 
 You need a license only if you want advanced Backup and Recovery services.
 
-* Obtain a Backup and Recovery license. https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html#use-a-netapp-backup-and-recovery-byol-license[Learn how to obtain a Backup and Recovery license^].
 * Upload the license file to Console local deployment. link:task-manage-licenses.html#add-a-license[Learn how to add a license].
 
-== Assign Backup and Recovery roles in Console local deployment
+== Control who can use Backup and Recovery in Console local deployment
 
 * Choose the Backup and Recovery role that matches each member's protection duties. link:reference-iam-backup-rec-roles.html[Review Backup and Recovery roles].
 * Assign the role at the organization, folder, or fleet level. link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member[Learn how to add an access role to a member].
 
-== Add AWS or Azure credentials in Console local deployment
+== Connect Backup and Recovery to Amazon S3 or Azure Blob Storage
 
 Add credentials only if you back up to Amazon S3 or Azure Blob Storage.
 
 * Create the credential in AWS or Azure, and then store it in Console local deployment. link:concept-cloud-provider-credentials.html[Learn about AWS and Azure credentials for Backup and Recovery].
 
-== Protect workloads in Backup and Recovery
+== Protect your ONTAP workloads with Backup and Recovery
 
-* Enable Backup and Recovery on the ONTAP systems that you want to protect. https://docs.netapp.com/us-en/data-services-backup-recovery/concept-start-prereq.html#prepare-to-use-backup-and-recovery-on-netapp-console-local-deployment[Learn how to enable Backup and Recovery^].
-* Back up and restore your workloads. https://docs.netapp.com/us-en/data-services-backup-recovery/index.html[Learn how to use NetApp Backup and Recovery^].
+* Enroll in the preview, enable Backup and Recovery on your ONTAP systems, and start protecting workloads. https://docs.netapp.com/us-en/data-services-backup-recovery/concept-start-prereq.html#prepare-to-use-backup-and-recovery-on-netapp-console-local-deployment[Prepare to use Backup and Recovery on NetApp Console local deployment^].

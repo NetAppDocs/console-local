@@ -190,7 +190,7 @@ Your role must allow you to view the Audit page. If you have access, open *Admin
 
 .What data protection capabilities are available from NetApp Console local deployment?
 
-NetApp Console local deployment gives you access to NetApp Backup and Recovery so you can back up and restore data from the same interface, keeping governance consistent and reducing the number of tools your teams operate. link:concept-data-services.html[Learn about data services].
+NetApp Console local deployment gives you access to NetApp Backup and Recovery to back up and restore data, and to NetApp Disaster Recovery to recover workloads after a site outage. You use both from the same interface, which keeps governance consistent and reduces the number of tools your teams operate. link:concept-data-services.html[Learn about data services].
 
 .How does NetApp Console local deployment support auditing and audit log export?
 

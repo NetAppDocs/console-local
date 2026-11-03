@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: task-ai-data-engine-setup.html
 keywords: AI Data Engine, AIDE, set up, get started, deploy, AI hub, roles, data investigation, data governance, data services, netapp console local
-summary: "Set up AI Data Engine in NetApp Console local deployment by assigning roles, deploying it from AI hub, and investigating and governing your data."
+summary: "Set up AI Data Engine in NetApp Console local deployment by assigning roles and then deploying it to investigate and govern your data."
 ---
 
 = Set up AI Data Engine in NetApp Console local deployment
@@ -13,18 +13,17 @@ summary: "Set up AI Data Engine in NetApp Console local deployment by assigning 
 :imagesdir: ./media/
 
 [.lead]
-Investigate and govern your data with AI Data Engine by assigning roles in NetApp Console local deployment, deploying AI Data Engine, and then working in the service.
+Investigate and govern your data with AI Data Engine by assigning roles in NetApp Console local deployment and then deploying AI Data Engine from AI hub.
 
-== Assign AI Data Engine roles in Console local deployment
+// SME review: Which role does a member need to deploy AI Data Engine from AI hub in Console local deployment? Add it to Required access roles when confirmed.
+.Required access roles
+Organization admin or Super admin to assign roles. link:reference-iam-predefined-roles.html[Learn about access roles].
+
+== Control who can use AI Data Engine in Console local deployment
 
 * Choose the AI Data Engine role that matches each member's investigation or governance duties. link:reference-iam-ai-data-engine-roles.html[Review AI Data Engine roles].
 * Assign the role at the organization, folder, or fleet level. link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member[Learn how to add an access role to a member].
 
-== Deploy AI Data Engine from AI hub
+== Deploy AI Data Engine to investigate and govern your data
 
-// SME review: Confirm the menu item under AI hub that starts the AI Data Engine deployment, so that the step can give the full path. The AI Data Engine documentation calls this menu AI data hub.
-* Choose a deployment type, and then deploy AI Data Engine from *AI hub* in Console local deployment. https://docs.netapp.com/us-en/ai-data-engine/deploy/deployment-overview.html#compare-deployment-types[Compare AI Data Engine deployment types^].
-
-== Investigate and govern data in AI Data Engine
-
-* Use dashboards and metadata search, export reports, and apply business tags and policies. https://docs.netapp.com/us-en/ai-data-engine/index.html[Learn how to use AI Data Engine^].
+* Choose a deployment type, and then deploy AI Data Engine from *AI hub* in Console local deployment. https://docs.netapp.com/us-en/ai-data-engine/deploy/deployment-overview.html[Learn about AI Data Engine deployment^].
