@@ -68,18 +68,19 @@ sidebar:
           url: /task-backup-rec-setup.html
         - title: Learn about AWS and Azure credentials
           url: /concept-cloud-provider-credentials.html
-        - title: AWS credentials
           entries:
-          - title: Add, update, and delete credentials
-            url: /task-adding-aws-accounts.html
-          - title: IAM policies and permissions
-            url: /reference-permissions-aws.html
-        - title: Azure credentials
-          entries:
-          - title: Add, update, and delete credentials
-            url: /task-adding-azure-accounts.html
-          - title: Custom role and permissions
-            url: /reference-permissions-azure.html
+          - title: AWS credentials
+            entries:
+            - title: Add, update, and delete credentials
+              url: /task-adding-aws-accounts.html
+            - title: IAM policies and permissions
+              url: /reference-permissions-aws.html
+          - title: Azure credentials
+            entries:
+            - title: Add, update, and delete credentials
+              url: /task-adding-azure-accounts.html
+            - title: Custom role and permissions
+              url: /reference-permissions-azure.html
       - title: Set up Disaster Recovery
         url: /task-disaster-rec-setup.html
       - title: Set up AI Data Engine
