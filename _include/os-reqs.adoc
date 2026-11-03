@@ -15,12 +15,14 @@ The Console agent requires this space in `/var` because Docker or Podman are arc
 
 //tag::vmhost[]
 
+* CPU: 16 cores or 16 vCPUs (reserved)
+* RAM: 64 GB (reserved)
 * Disk space: 596 GB (thick provisioning recommended)
 * vSphere 7.0u3 or higher, with virtual hardware version 19 or higher
 
 [NOTE]
 ====
-* Memory is reserved on the ESXi host when the VM powers on, not just allocated. Ensure the target host has at least the vCPUs and reserved memory that your deployment size requires. Existing VM reservations on the host reduce available capacity.
+* CPU and memory are reserved on the ESXi host when the VM powers on, not just allocated. Ensure the target host has at least 16 CPU cores and 64 GB available as reserved capacity. Existing VM reservations on the host reduce available capacity.
 * The datastore must meet minimum disk write performance: fsync p99 write latency ≤ 20 ms and 4K random write IOPS ≥ 200. Latency above 50 ms or IOPS below 30 causes deployment failure.
 * IPv6 is not supported. A static IPv4 address is required.
 * Install NetApp Console local deployment in a vCenter environment rather than directly on an ESXi host.
@@ -36,6 +38,8 @@ NOTE: The Console agent reserves the UID and GID range of 19000 to 19200. This r
 //tag::ip-range-conflict[]
 NetApp Console local deployment uses fixed address space for inter-service communication. The IP range 10.42.0.0/16 and 10.43.0.0/16 are used for the internal network. Before deploying Console local deployment, ensure these IP ranges are not assigned to other VMs, DHCP scopes, DNS records, or load balancer VIP pools on the VLANs made available to the Console local deployment.
 
+
+link:https://kb.netapp.com/Cloud/ncds/ncld/ncld_kbs/What_are_the_IP_ranges_NetApp_Console_Local_reserves_for_Kubernetes[Learn how to change the IP address of the VM’s interfaces.^]
 
 //end::ip-range-conflict[]
 
