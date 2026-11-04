@@ -42,7 +42,7 @@ include::_include/os-reqs.adoc[tag=vmhost]
 
 === Set up network access for NetApp Console local deployment
 
-Confirm that your network does not use the address ranges reserved for internal communication.
+Confirm that your network does not use the default address ranges for internal communication.
 
 include::_include/os-reqs.adoc[tag=ip-range-conflict]
 

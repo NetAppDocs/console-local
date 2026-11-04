@@ -36,10 +36,7 @@ NOTE: The Console agent reserves the UID and GID range of 19000 to 19200. This r
 //end::manual-uid-range[]
 
 //tag::ip-range-conflict[]
-NetApp Console local deployment uses fixed address space for inter-service communication. The IP range 10.42.0.0/16 and 10.43.0.0/16 are used for the internal network. Before deploying Console local deployment, ensure these IP ranges are not assigned to other VMs, DHCP scopes, DNS records, or load balancer VIP pools on the VLANs made available to the Console local deployment.
-
-
-link:https://kb.netapp.com/Cloud/ncds/ncld/ncld_kbs/What_are_the_IP_ranges_NetApp_Console_Local_reserves_for_Kubernetes[Learn how to change the IP address of the VM’s interfaces.^]
+By default, NetApp Console local deployment uses the 10.42.0.0/16 and 10.43.0.0/16 ranges for its internal pod and service networks. Before you deploy, ensure these ranges are not assigned to other VMs, DHCP scopes, DNS records, or load balancer VIP pools on the VLANs that Console local deployment uses. If they are, deploy Console local deployment, and then change the pod and service network CIDRs. link:task-console-local-vm-config.html#change-pod-service-network-cidrs[Learn how to change the pod and service network CIDRs].
 
 //end::ip-range-conflict[]
 

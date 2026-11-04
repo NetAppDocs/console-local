@@ -1,11 +1,11 @@
 ---
 sidebar: sidebar
 permalink: task-console-local-vm-config.html
-keywords: Console local VM, vcenter, esxi, vm maintenance, Console local maintenance, Console local operating system, Console local host
-summary: You can make changes to your existing VCenter or ESXi host after you deploy Console local deployment.
+keywords: Console local VM, vcenter, esxi, vm maintenance, Console local maintenance, Console local operating system, Console local host, maintenance console, static routes, search domains, CIDR, pod CIDR, service CIDR, pod network, service network, IP range conflict, 10.42.0.0/16, 10.43.0.0/16
+summary: Use the maintenance console of the NetApp Console local deployment VM to update static routes, search domains, and the pod and service network CIDRs, and to access diagnostic tools.
 ---
 
-= Maintain your vCenter or ESXi host for NetApp Console local deployment
+= Maintain the NetApp Console local deployment VM
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -13,13 +13,14 @@ summary: You can make changes to your existing VCenter or ESXi host after you de
 :imagesdir: ./media/
 
 [.lead]
-In NetApp Console local deployment, you can make changes to your existing VCenter or ESXi host after you deploy the Console local deployment.
+After you deploy NetApp Console local deployment, you can maintain its VM from the maintenance console.
 
 Perform these maintenance tasks using the VM web console:
 
 * Restart the Console local deployment
 * Update static routes
 * Update search domains
+* Change the pod and service network CIDRs
 * link:task-console-local-increase-vm-size.html[Increase the VM size]
 
 .Limitations
@@ -27,10 +28,10 @@ You can only view (not update) information about the IP address, DNS, and gatewa
 
 == Access the VM maintenance console
 
-You can access the maintenance console from the VSphere client.
+You can access the maintenance console from the vSphere client.
 
 .Steps
-. Open the VSphere client and log in to your VCenter.
+. Open the vSphere client and log in to your vCenter.
 . Select the VM instance that hosts the Console local deployment.
 . Select *Launch Web Console*.
 . Log in to the VM instance using the user name and password that you specified when you created the VM instance. The username is `maint` and the password is the one that you specified when you created the VM instance.
@@ -41,7 +42,7 @@ You can access the maintenance console from the VSphere client.
 You can change the password for the `maint` user.
 
 .Steps
-. Open the VSphere client and log in to your VCenter.
+. Open the vSphere client and log in to your vCenter.
 . Select the VM instance that hosts the Console local deployment.
 . Select *Launch Web Console*.
 . Log in to the VM instance using the user name and password that you specified when you created the VM instance. The username is `maint` and the password is the one that you specified when you created the VM instance.
@@ -50,11 +51,11 @@ You can change the password for the `maint` user.
 
 === View network settings for the Console local deployment VM
 
-View the network settings for the Console local deployment VM in the VSphere client to confirm or troubleshoot network issues. You can only view (not update) the following network settings: IP address and DNS details.
+View the network settings for the Console local deployment VM in the vSphere client to confirm or troubleshoot network issues. You can only view (not update) the following network settings: IP address and DNS details.
 
 .Steps
 
-. Open the VSphere client and log in to your VCenter.
+. Open the vSphere client and log in to your vCenter.
 . Select the VM instance that hosts the Console local deployment.
 . Select *Launch Web Console*.
 . Log in to the VM instance using the user name and password that you specified when you created the VM instance. The username is `maint` and the password is the one that you specified when you created the VM instance.
@@ -66,7 +67,7 @@ Add, update, or remove static routes for the Console local deployment VM as need
 
 .Steps
 
-. Open the VSphere client and log in to your VCenter.
+. Open the vSphere client and log in to your vCenter.
 . Select the VM instance that hosts the Console local deployment.
 . Select *Launch Web Console*.
 . Log in to the VM instance using the user name and password that you specified when you created the VM instance. The username is `maint` and the password is the one that you specified when you created the VM instance.
@@ -81,15 +82,39 @@ You can update the search domain settings for the Console local deployment VM.
 
 .Steps
 
-. Open the VSphere client and log in to your VCenter.
+. Open the vSphere client and log in to your vCenter.
 . Select the VM instance that hosts the Console local deployment.
 . Select *Launch Web Console*.
 . Log in to the VM instance using the user name and password that you specified when you created the VM instance. The username is `maint` and the password is the one that you specified when you created the VM instance.
-. Enter `2`` to view the `Network Configuration` menu.
+. Enter `2` to view the `Network Configuration` menu.
 . Enter `8` to update the domain search settings and follow the on-screen prompts.
 . Press Enter.
 . Optionally, make additional changes.
 . Enter `9` to commit your changes.
+
+[#change-pod-service-network-cidrs]
+=== Change the pod and service network CIDRs for Console local deployment
+
+Move the pod and service networks off the default 10.42.0.0/16 and 10.43.0.0/16 ranges when they conflict with addresses on your network.
+
+CAUTION: Changing the ranges reinstalls the internal platform and restarts the VM. Console local deployment is unavailable until the restart completes.
+// SME review (BLUEXPDOC-1540): Confirm that data, settings, users, and managed systems are preserved. The demo log shows "Skipping Kubernetes PV/PVC deletion as requested." Also confirm the typical outage length, whether customers should take a VM snapshot first, and whether this option is supported for every deployment size and for HA deployments.
+
+.Steps
+. Open the vSphere client and log in to your vCenter.
+. Select the VM instance that hosts the Console local deployment.
+. Select *Launch Web Console*.
+. Log in to the VM instance using the user name and password that you specified when you created the VM instance. The username is `maint` and the password is the one that you specified when you created the VM instance.
+. Enter `1` to view the `System Configuration` menu.
+. Enter `4` to update the pod and service network CIDRs.
+// SME review (BLUEXPDOC-1540): The demo recording shows option 4 in the System Configuration menu for this change, but the deployment size topic (BLUEXPDOC-1533) uses option 4 for Change deployment size. Confirm the option number for each in release 5.1.0.
+. At the prompts, enter the new pod network CIDR and the new service network CIDR.
+// SME review (BLUEXPDOC-1540): What are the rules for valid ranges, such as the required prefix size, overlap between the two ranges, and private address space?
+. Confirm that the precheck reports `No reachability detected to configured ranges.`
+// SME review (BLUEXPDOC-1540): What happens when the precheck finds a conflict? Does the maintenance console stop, or can the user continue?
+. Enter `yes` to confirm the change.
+// SME review (BLUEXPDOC-1540): The demo prompt reads "Proceed with EAP cleanup now? (yes/no)". Confirm the final prompt wording and what happens if the user enters `no`.
+. Wait for the VM to restart.
 
 
 
@@ -99,7 +124,7 @@ You can update the search domain settings for the Console local deployment VM.
 Access diagnostic tools to troubleshoot issues with the Console local deployment. NetApp Support may ask you to do this when troubleshooting issues.
 
 .Steps
-. Open the VSphere client and log in to your VCenter.
+. Open the vSphere client and log in to your vCenter.
 . Select the VM instance that hosts the Console local deployment.
 . Select *Launch Web Console*.
 . Log in to the VM instance using the user name and password that you specified when you created the VM instance. The username is `maint` and the password is the one that you specified when you created the VM instance.
@@ -115,7 +140,7 @@ SSH access enables advanced terminal features like copy and paste.
 
 
 .Steps
-. Open the VSphere client and log in to your VCenter.
+. Open the vSphere client and log in to your vCenter.
 . Select the VM instance that hosts the Console local deployment.
 . Select *Launch Web Console*.
 . Log in to the VM instance using the user name and password that you specified when you created the VM instance. The username is `maint` and the password is the one that you specified when you created the VM instance.

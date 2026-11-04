@@ -1,6 +1,6 @@
 === Administration features
 
-New administration features help you control who can access NetApp Console local deployment, keep sign in available during directory outages, secure and route network traffic, trace and audit activity, send AutoSupport data, store cloud credentials for Backup and Recovery, size the deployment for growth, and migrate from Active IQ Unified Manager. Before you upgrade, review the inbound port change, because connections on blocked ports stop working.
+Administration features help you set up, secure, and maintain NetApp Console local deployment, including who can access it, how it connects to your network, how activity is audited, and how the VM is configured. Before you upgrade, review the inbound port change, because connections on blocked ports stop working.
 
 ==== Control access to system settings with Console operations roles
 
@@ -56,9 +56,13 @@ You can now move your Active IQ Unified Manager clusters, users, and settings to
 
 You can now choose a Small, Medium, or Large deployment size when you install NetApp Console local deployment, based on the number of storage systems that you plan to manage. As your environment grows, increase the size so that Console local deployment can manage more storage systems: add the CPU and memory in vSphere, and then select the larger size in the maintenance console. After the change, you can't move back to a smaller size. https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html[Learn about installing from an OVA^] and https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html[Learn about increasing the VM size^].
 
+==== Change the pod and service network CIDRs
+
+You can now change the internal pod and service network ranges of NetApp Console local deployment from the maintenance console when the default ranges, 10.42.0.0/16 and 10.43.0.0/16, conflict with your network. The change restarts the VM, so plan for downtime. https://docs.netapp.com/us-en/console-local/task-console-local-vm-config.html#change-pod-service-network-cidrs[Learn how to change the pod and service network CIDRs^].
+
 === Storage management features
 
-New storage management features help you add and monitor StorageGRID and E-Series systems, track fleet protection and health, see events alongside alerts, route and bulk-remediate alerts, label and provision storage, and plan ONTAP upgrades.
+Storage management features help you add, provision, monitor, and protect the storage systems that Console local deployment manages, and respond to their alerts and events.
 
 ==== Manage notifications with storage roles
 
@@ -106,7 +110,7 @@ You can now monitor E-Series and StorageGRID alerts in NetApp Console local depl
 
 === Data services features
 
-You can now investigate and govern your data with AI Data Engine and recover from site outages with NetApp Disaster Recovery in Console local deployment, with dedicated roles that control who can use each service.
+Data services features bring NetApp services that analyze, govern, and protect your data into Console local deployment, with roles that control who can use each service.
 
 Console local deployment 5.1.0 includes the following data service versions.
 

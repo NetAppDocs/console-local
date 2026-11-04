@@ -25,7 +25,7 @@ Host the control plane on infrastructure that your team manages, so you control 
 
 * Install Console local deployment from an OVA in VMware vCenter. link:task-install-console-local-ova.html[Install NetApp Console local deployment].
 * Open the network ports that Console local deployment needs. link:reference-ports-on-prem.html[Review network ports for NetApp Console local deployment].
-* Maintain the vCenter or ESXi host that runs Console local deployment. link:task-console-local-vm-config.html[Maintain the NetApp Console VM].
+* Maintain the VM that runs Console local deployment. link:task-console-local-vm-config.html[Maintain the NetApp Console local deployment VM].
 * Move clusters, users, and performance service levels from Active IQ Unified Manager. link:concept-aiqum-migration.html[Plan your migration from Active IQ Unified Manager].
 
 == Control access and delegate administration
