@@ -17,8 +17,9 @@ Protect your ONTAP workloads with NetApp Backup and Recovery by preparing NetApp
 
 NOTE: Backup and Recovery is in preview in Console local deployment. Features and functionality might change.
 
+// SME review (BLUEXPDOC-1536): Can a Folder or fleet admin add the Backup and Recovery license, or does adding a license still require Super admin or Organization admin? The licenses topic says Super admin or Organization admin.
 .Required access roles
-Organization admin or Super admin. link:reference-iam-predefined-roles.html[Learn about access roles].
+Super admin, Organization admin, or Folder or fleet admin. Adding a license requires Super admin or Organization admin. link:reference-iam-predefined-roles.html[Learn about access roles].
 
 == License advanced Backup and Recovery services in Console local deployment
 
