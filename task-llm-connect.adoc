@@ -19,10 +19,10 @@ include::_include/ai-preview.adoc[]
 .Required access roles
 Super admin or Organization admin. link:reference-iam-predefined-roles.html[Learn about access roles].
 
-After setup, users open the Console assistant from the dashboard and choose an access mode:
+After setup, users open the Console assistant from the dashboard and choose a mode:
 
-* In *Read only* mode, the assistant answers questions and provides guidance without making changes.
-* In *Read/write* mode, the assistant can act on storage infrastructure. It shows details for review and confirmation before each change. For asynchronous operations, such as volume creation, it creates a job that users can check from the assistant.
+* In *Read-only* mode, the assistant answers questions and provides guidance without making changes.
+* In *Read-write* mode, the assistant can act on storage infrastructure. Whether it asks for approval before a change depends on the autonomy level selected for each capability. For asynchronous operations, such as volume creation, it creates a job that users can check from the assistant. link:task-console-asst-use.html#console-assistant-capabilities[Learn how to choose the capabilities and autonomy of the Console assistant].
 
 To connect your LLM, select a provider path, enter endpoint details and API key, and then select a model in *Administration > AI Tools*. Assistant actions stay within your storage policies and role-based access controls.
 
@@ -68,8 +68,8 @@ link:concept-llm-integration.html[Learn about LLM integration in NetApp Console 
 Confirm assistant availability and approval behavior so users can rely on the configured integration for governed operations.
 
 .Steps
-. Open the *Console assistant* in *Read only* mode and run a basic query.
-. Open the *Console assistant* in *Read/write* mode and confirm that storage-changing actions require user confirmation before execution.
+. Open the *Console assistant* in *Read-only* mode and run a basic query.
+. Switch to *Read-write* mode, set *Manage storage* to *Ask*, and confirm that the assistant asks for approval before it changes storage.
 . Verify that the users who need action workflows have the required role-based access controls.
 
 After you complete validation, users can open the Console assistant from the dashboard and describe tasks in plain language. link:task-console-asst-use.html[Learn about using NetApp Console assistant].

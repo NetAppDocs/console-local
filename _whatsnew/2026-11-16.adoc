@@ -108,6 +108,10 @@ You can now track ONTAP MetroCluster protection relationships and their health i
 
 You can now monitor E-Series and StorageGRID alerts in NetApp Console local deployment on the same Alerts page as your ONTAP and NetApp Backup and Recovery alerts. Each alert includes a severity and an impact area, and you can include these alerts in notification rules. https://docs.netapp.com/us-en/console-local/reference-e-series-alerts.html[Learn about E-Series alerts^] and https://docs.netapp.com/us-en/console-local/reference-storagegrid-alerts.html[Learn about StorageGRID alerts^].
 
+==== Control how much the Console assistant does without asking
+
+You can now choose which capabilities the Console assistant uses in NetApp Console local deployment and how much autonomy each one has, so that storage changes get the review your team requires. For Analyze storage and Manage storage, select Off, Ask to approve each new request, or Allow to let the assistant proceed without approval. https://docs.netapp.com/us-en/console-local/task-console-asst-use.html#console-assistant-capabilities[Learn how to choose the capabilities and autonomy of the Console assistant^].
+
 === Data services features
 
 Data services features bring NetApp services that analyze, govern, and protect your data into Console local deployment, with roles that control who can use each service.
