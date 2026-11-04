@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar
 permalink: task-console-local-vm-config.html
-keywords: Console local VM, vcenter, esxi, vm maintenance, Console local maintenance, Console local operating system, Console local host, maintenance console, static routes, search domains, CIDR, pod CIDR, service CIDR, pod network, service network, IP range conflict, 10.42.0.0/16, 10.43.0.0/16
+keywords: Console local VM, vcenter, esxi, vm maintenance, Console local maintenance, Console local operating system, Console local host, maintenance console, static routes, search domains, CIDR, pod CIDR, service CIDR, pod network, service network, IP range conflict, 10.42.0.0, 10.43.0.0
 summary: Use the maintenance console of the NetApp Console local deployment VM to update static routes, search domains, and the pod and service network CIDRs, and to access diagnostic tools.
 ---
 
