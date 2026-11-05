@@ -27,7 +27,7 @@ You deploy NetApp Console local deployment as a virtual appliance in your VMware
 
 .Do I need a license or subscription to use NetApp Console local deployment?
 
-No. You don't need a license or subscription to start using NetApp Console local deployment. However, some NetApp data services accessible from the Console local deployment, such as NetApp Backup and Recovery, are licensed or subscription-based and might have an associated cost. 
+No. You don't need a license or subscription to start using NetApp Console local deployment. However, some NetApp data services that you use from Console local deployment, such as NetApp Backup and Recovery and NetApp Disaster Recovery, use bring-your-own-license (BYOL) licenses and might have an associated cost. link:task-manage-licenses.html[Learn how to manage licenses].
 
 .What is the recommended setup sequence for storage management in NetApp Console local deployment?
 

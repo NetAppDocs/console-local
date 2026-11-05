@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: task-manage-licenses.html
-keywords: licenses, licensing, NetApp Backup and Recovery, NetApp Console local deployment, BYOL, bring-your-own-license, direct license
-summary: "Manage direct licenses for NetApp Backup and Recovery in NetApp Console local deployment."
+keywords: licenses, licensing, NetApp Backup and Recovery, NetApp Disaster Recovery, NetApp Console local deployment, BYOL, bring-your-own-license, direct license
+summary: "Add, update, and remove BYOL licenses for NetApp Backup and Recovery and NetApp Disaster Recovery in NetApp Console local deployment."
 ---
 = Manage licenses in NetApp Console local deployment
 :hardbreaks:
@@ -12,9 +12,7 @@ summary: "Manage direct licenses for NetApp Backup and Recovery in NetApp Consol
 :imagesdir: ./media/
 
 [.lead]
-Manage the NetApp Backup and Recovery license in NetApp Console local deployment. This is a floating license that you can use across all systems associated with your NetApp Console organization. If the license provides sufficient backup capacity, you do not need to purchase another one. You can add, update, and remove the license, and view its consumed capacity, license capacity, and license expiry.
-
-NOTE: NetApp Console local deployment does not require a license. NetApp Backup and Recovery is currently the only service that supports direct licensing in NetApp Console local deployment. This license is also called a bring-your-own-license (BYOL) license. For more information, see the link:https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html[NetApp Backup and Recovery licensing documentation^].
+License NetApp Backup and Recovery and NetApp Disaster Recovery in NetApp Console local deployment by adding and maintaining bring-your-own-license (BYOL) licenses.
 
 .Required access roles
 
@@ -27,7 +25,7 @@ Add a license to your Console organization by uploading a license file.
 
 .Before you begin
 
-You need your cloud service serial number and NetApp Console organization ID to generate the license file.
+You need your cloud service serial number and NetApp Console organization ID to generate the license file. Learn about https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html[Backup and Recovery licensing^] and https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html[Disaster Recovery licensing^].
 
 .Steps
 
@@ -42,6 +40,7 @@ The license appears in the *Direct licenses* table, and the *License and Capacit
 
 == View license status
 
+// SME review (BLUEXPDOC-1389): Does the License and Capacity Distribution summary also show Disaster Recovery capacity, and how?
 Review installed licenses and their status from the *Direct licenses* tab. The table shows the service, serial number, type, consumed capacity, license capacity, and license expiry. The *License and Capacity Distribution* summary shows the number of installed licenses and the capacity allocated to NetApp Backup and Recovery.
 
 From the actions menu image:icon-action.png[An icon with three dots] in each row, you can update or remove a license.
@@ -68,7 +67,7 @@ After the license is updated, the selected row shows the new license capacity an
 
 == Remove a license
 
-Remove a license from your Console organization. Removing a license is permanent. A removed license no longer contributes capacity or duration to NetApp Backup and Recovery. If the license expires, backups from existing policies and restores continue, but you cannot create new backup policies or extend protection to additional workloads and datastores.
+Remove a license from your Console organization. Removing a license is permanent. Learn what happens when a license expires in https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html[Backup and Recovery licensing^] and https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html[Disaster Recovery licensing^].
 
 .Steps
 
