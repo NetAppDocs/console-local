@@ -64,6 +64,6 @@ Complete these tasks in order. link:task-iam-fleet-mgmt-get-started.html[Get sta
 [role="quick-margin-list"]
 * Back up and restore your ONTAP workloads. link:task-backup-rec-setup.html[Set up NetApp Backup and Recovery].
 
-* Recover workloads after a site outage. link:task-disaster-rec-setup.html[Set up NetApp Disaster Recovery].
+* Recover your VMware and Kubernetes applications after an outage, failure, or planned maintenance. link:task-disaster-rec-setup.html[Set up NetApp Disaster Recovery].
 
 * Investigate and govern your data. link:task-ai-data-engine-setup.html[Set up AI Data Engine].

@@ -25,7 +25,7 @@ NetApp Backup and Recovery protects your ONTAP workloads, including volumes, dat
 
 == Recover workloads with NetApp Disaster Recovery
 
-NetApp Disaster Recovery protects workloads against site outages and data corruption, such as ransomware, by replicating them to another site.
+NetApp Disaster Recovery protects your VMware and Kubernetes applications against site outages and data corruption, such as ransomware, by replicating them to another site.
 
 * link:task-disaster-rec-setup.html[Set up NetApp Disaster Recovery in Console local deployment].
 * https://docs.netapp.com/us-en/data-services-disaster-recovery/index.html[Learn more about NetApp Disaster Recovery^].

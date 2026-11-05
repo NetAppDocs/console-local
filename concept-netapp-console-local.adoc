@@ -57,8 +57,8 @@ Find performance problems and configuration drift across every cluster, and get 
 
 == Protect and govern data with data services
 
-Back up your data, recover from site outages, and investigate your data from the same interface that you use to manage storage. link:concept-data-services.html[Learn about data services].
+Back up your data, recover your applications after an outage, and investigate your data from the same interface that you use to manage storage. link:concept-data-services.html[Learn about data services].
 
 * Back up and restore your ONTAP workloads. link:task-backup-rec-setup.html[Set up NetApp Backup and Recovery].
-* Protect your workloads against site outages. link:task-disaster-rec-setup.html[Set up NetApp Disaster Recovery].
+* Protect your VMware and Kubernetes applications and recover them after an outage, failure, or planned maintenance. link:task-disaster-rec-setup.html[Set up NetApp Disaster Recovery].
 * Investigate and govern your data. link:task-ai-data-engine-setup.html[Set up AI Data Engine].
