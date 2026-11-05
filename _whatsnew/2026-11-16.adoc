@@ -118,8 +118,7 @@ Data services features bring NetApp services that analyze, govern, and protect y
 
 Console local deployment 5.1.0 includes the following data service versions.
 
-// SME review: Confirm the version and release date of each data service included with Console local deployment 5.1.0. The latest public releases are: NetApp Disaster Recovery 4.3.8 (12 October 2026), AI Data Engine 1.3 (26 October 2026), and a NetApp Backup and Recovery release dated 26 October 2026, which has no version number on its what's new page. Also confirm whether Backup and Recovery was included in the 10 August 2026 release, which sets what "Changes since the previous release" means for it.
-[cols="2,1,3",options="header"]
+// SME review: Confirm the version and release date of each data service included with Console local deployment 5.1.0. The latest public releases are: NetApp Disaster Recovery 4.3.8 (12 October 2026), AI Data Engine 1.3 (26 October 2026), and a NetApp Backup and Recovery release dated 26 October 2026, which has no version number on its what's new page.[cols="2,1,3",options="header"]
 |===
 | Product name | Version | Changes since the previous release
 

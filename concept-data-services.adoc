@@ -20,14 +20,11 @@ Members need a data service role or a platform role to use a data service. link:
 
 NetApp Backup and Recovery protects your ONTAP workloads, including volumes, databases, virtual machines, and Kubernetes workloads.
 
-NOTE: NetApp Backup and Recovery is in preview in Console local deployment. Features and functionality might change.
-
 * link:task-backup-rec-setup.html[Set up NetApp Backup and Recovery in Console local deployment].
 * https://docs.netapp.com/us-en/data-services-backup-recovery/index.html[Learn more about NetApp Backup and Recovery^].
 
 == Recover workloads with NetApp Disaster Recovery
 
-// SME review: Confirm that the Disaster Recovery capabilities described in this section apply to NetApp Console local deployment.
 NetApp Disaster Recovery protects workloads against site outages and data corruption, such as ransomware, by replicating them to another site.
 
 * link:task-disaster-rec-setup.html[Set up NetApp Disaster Recovery in Console local deployment].
