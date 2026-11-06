@@ -18,7 +18,7 @@ include::_include/ai-preview.adoc[]
 
 Use the Console assistant in *Read-only* mode for questions and analysis without infrastructure changes. Use *Read-write* mode for supported operations that can change storage or ONTAP systems. The autonomy level that you select for each capability determines whether the assistant asks for your approval before it acts. link:task-console-asst-use.html#console-assistant-capabilities[Learn how to choose the capabilities and autonomy of the Console assistant].
 
-// SME review (BLUEXPDOC-1435): Confirm which capability each operation in the table needs. We infer that metrics and analytics need Analyze storage, and that provisioning, remediation, and ONTAP write operations need Manage storage. If Allow on Manage storage skips confirmation, update the confirmation statements in the provisioning, alert, and ONTAP management sections.
+// SME review (BLUEXPDOC-1435): Confirm which capability each operation needs. The 2026-11-05 comment says Analyze storage and Manage storage are the only capabilities, and that Allow on Manage storage writes without approval. It does not map each operation to a capability. This topic treats provisioning, remediation, and ONTAP writes as Manage storage.
 
 == Console assistant capabilities
 
@@ -40,11 +40,11 @@ The Console assistant supports the following operation categories. Available ope
 
 | Storage provisioning
 | Read-write
-| Plan and provision supported volumes or LUNs after reviewing and confirming the proposed operation.
+| Plan and provision supported volumes or LUNs. Approval depends on the Manage storage level.
 
 | Alert investigation and remediation
 | Read-only or Read-write
-| Investigate active alerts and review supported remediation actions before they change storage.
+| Investigate active alerts. A remediation that changes storage follows the Manage storage level.
 
 | ONTAP management
 | Read-only or Read-write
@@ -64,16 +64,16 @@ link:concept-workload-analyzer.html[Learn about Workload Analyzer.]
 
 == Storage provisioning
 
-Describe the workload and its storage requirements in natural language. The assistant can recommend a storage class and placement, identify missing details, and present a provisioning plan for review.
+Describe the workload and its storage requirements in natural language. The assistant can recommend a storage class and placement and identify missing details.
 
-After you approve the plan, the assistant provisions the supported volume or LUN operation within your role permissions and storage-class policies. 
+When *Manage storage* is set to *Ask*, approve the plan before the assistant provisions the volume or LUN. When *Manage storage* is set to *Allow*, the assistant provisions it without asking for approval. The operation stays within your role permissions and storage-class policies.
 link:task-provisioning-agentic.html[Learn how to provision storage with AI-assisted workflows].
 
 == Alert investigation and remediation
 
-Ask the assistant to investigate an active alert. It analyzes the alert and may suggest a remediation action. When a supported remediation changes storage, the assistant presents the action for review and requires confirmation before execution.
+Ask the assistant to investigate an active alert. It analyzes the alert and may suggest a remediation action. When the remediation changes storage and *Manage storage* is set to *Ask*, the assistant asks you to approve it. When *Manage storage* is set to *Allow*, the assistant makes the change without asking.
 
-Review the proposed remediation details and confirm the action before the assistant changes storage.
+When the assistant asks for approval, review the proposed remediation before you approve it.
 
 link:reference-alert-remediation.html[Learn about alert remediation actions.]
 
@@ -81,7 +81,7 @@ link:reference-alert-remediation.html[Learn about alert remediation actions.]
 
 Request a supported management operation for a registered ONTAP system in natural language. Identify the target cluster, storage virtual machine (SVM), or resource when you know it so the assistant can use the correct context.
 
-Review whether your request only reads information or changes an ONTAP system, then confirm any proposed write operation. The available operation set depends on the Console local deployment release and the permissions assigned to your account.
+Review whether your request only reads information or changes an ONTAP system. When *Manage storage* is set to *Ask*, confirm a proposed write before the assistant changes the system. When *Manage storage* is set to *Allow*, the assistant makes the change without asking. The available operation set depends on the Console local deployment release and the permissions assigned to your account.
 
 link:task-console-asst-use.html[Learn about using the Console assistant.]
 

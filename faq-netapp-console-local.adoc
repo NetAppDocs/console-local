@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: faq-netapp-console-local.html
-keywords: faq, frequently asked questions, frequently asked questions about netapp console local, netapp console local, storage classes, storage class policies, storage fleets, folders, rbac, role inheritance, active directory, mfa, workload analyzer, alerts, custom dashboards, llm, ai-assisted management, backup and recovery, audit, ontap, migration, active iq unified manager, aiqum
-summary: "Frequently asked questions about NetApp Console local deployment, including deployment, storage classes, fleets, RBAC, monitoring, AI-assisted management, data protection, and migration from Active IQ Unified Manager."
+keywords: faq, frequently asked questions, netapp console local, license, storage classes, drift, folders, fleets, provisioning, rbac, active directory, mfa, alerts, llm, console assistant, backup and recovery, disaster recovery, audit, migration, active iq unified manager, aiqum
+summary: "Answers about NetApp Console local deployment, including access, storage classes, monitoring, the Console assistant, data protection, and migration from Active IQ Unified Manager."
 ---
 
 = FAQ for NetApp Console local deployment
@@ -13,195 +13,90 @@ summary: "Frequently asked questions about NetApp Console local deployment, incl
 :imagesdir: ./media/
 
 [.lead]
-This FAQ answers common questions about NetApp Console local deployment. It focuses on concepts, prerequisites, and system behavior that are useful when you deploy, set up, and manage the Console local deployment.
+Confirm deployment, access, storage standards, monitoring, the Console assistant, data protection, and migration for NetApp Console local deployment.
 
 == Get started with NetApp Console local deployment
 
-.What is NetApp Console local deployment and why would I use the self-hosted option?
+.What is NetApp Console local deployment?
 
-NetApp Console local deployment is a self-hosted deployment option that runs the Console control plane in your own on-premises environment. It delivers unified storage management and automation—provisioning, policy enforcement, drift detection, and remediation—while keeping your data, metadata, and management traffic entirely within your own infrastructure, so you get operational leverage without sacrificing data sovereignty. link:concept-netapp-console-local.html[Learn about NetApp Console local deployment].
+NetApp Console local deployment is the self-hosted option of NetApp Console. You run the control plane in your own infrastructure and manage storage from one place. link:concept-netapp-console-local.html[Learn about NetApp Console local deployment].
 
-.How do I deploy NetApp Console local deployment?
+.Do I need a license to use NetApp Console local deployment?
 
-You deploy NetApp Console local deployment as a virtual appliance in your VMware vCenter environment using a pre-configured OVA image. After deployment, discover your storage and add members and assign roles to get started. link:concept-deploy-netapp-console-local.html[Learn about deployment options].
+No. You do not need a license to start using NetApp Console local deployment. NetApp Backup and Recovery and NetApp Disaster Recovery use bring-your-own-license (BYOL) licenses. link:task-manage-licenses.html[Learn how to manage licenses].
 
-.Do I need a license or subscription to use NetApp Console local deployment?
+== Storage classes
 
-No. You don't need a license or subscription to start using NetApp Console local deployment. However, some NetApp data services that you use from Console local deployment, such as NetApp Backup and Recovery and NetApp Disaster Recovery, use bring-your-own-license (BYOL) licenses and might have an associated cost. link:task-manage-licenses.html[Learn how to manage licenses].
+.What is a storage class?
 
-.What is the recommended setup sequence for storage management in NetApp Console local deployment?
+A storage class is a reusable template for how storage should behave. When you provision with a storage class, NetApp Console local deployment applies the standards in that class. link:concept-storage-classes.html[Learn about storage classes].
 
-The typical workflow is to discover storage systems into the correct fleets, define storage class policies, create storage classes from those policies, associate classes with the fleets where they apply, provision volumes or LUNs using a class, and then monitor for drift and remediate to keep workloads aligned. link:concept-manage-storage.html[Learn about managing storage].
+.What happens when a workload drifts from its storage class?
 
-== Storage classes and policies
+When a workload no longer matches its storage class, NetApp Console local deployment flags it so that you can investigate and remediate. link:task-storage-class-drift-remediate.html[Remediate storage class drift].
 
-.What is a storage class and why would I use one?
-
-A storage class is a reusable template that captures your organization's storage standards—performance, capacity, security, and data protection—in a single named object assembled from storage class policies. When you provision using a storage class, the Console local deployment enforces those standards automatically without per-workload configuration decisions, and afterward it monitors the workload against the class and alerts you if it drifts out of compliance. link:concept-storage-classes.html[Learn about storage classes].
-
-.What are storage class policies and how do they relate to storage classes?
-
-Storage class policies are the building blocks you combine to construct a storage class. Each policy governs one dimension of storage behavior, so you define policies independently and then assemble them into a class. This lets you reuse the same policy across multiple classes or update a policy in one place and apply that change to every class that uses it. link:concept-storage-class-policies.html[Learn about storage class policies].
-
-.What types of storage class policies can I create?
-
-NetApp Console local deployment includes four types of storage class policies:
-
-* *Performance policy*: Sets expected IOPS/TB, peak IOPS/TB, absolute minimum IOPS, and expected latency targets used for placement and drift detection.
-* *Capacity policy*: Controls space reservation, autogrow, FabricPool tiering, and FlexVol or FlexGroup provisioning for NAS.
-* *Security policy*: Sets encryption, ransomware protection, and FIPS requirements.
-* *Data protection policy*: Sets the number of snapshots retained at each interval for a consistent backup schedule.
-
-link:concept-storage-class-policies.html[Learn about storage class policies].
-
-.Do I have to build storage classes and policies from scratch?
-
-No. The Console local deployment includes system-defined policies across all four policy types and predefined storage classes. You can use them as-is or copy them as a starting point for custom policies and classes tailored to your organization's requirements. link:concept-storage-class-policies.html[Learn about storage class policies].
-
-.What do I need to set up before I can create a storage class?
-
-Before you create a storage class, make sure you:
-
-* Discover at least one ONTAP cluster so the Console local deployment has storage targets to evaluate during placement.
-* Have the Organization admin role.
-* Create the storage class policies that capture your performance, capacity, and other requirements, because classes are assembled from policies.
-
-link:concept-storage-classes.html[Learn about storage classes].
-
-.What happens when a workload drifts out of compliance with its storage class?
-
-After provisioning, the Console local deployment continuously evaluates each workload against its storage class. When a workload drifts—from a direct cluster configuration change or degrading performance—the Console flags the violation immediately and raises an alert. You can follow guided remediation steps or configure automated remediation to resolve common drift conditions. link:concept-storage-classes.html[Learn about storage classes].
-
-== Storage fleets and folders
-
-.What is a storage fleet and why should I use one?
-
-A storage fleet groups storage systems that you manage together. Instead of configuring policies or access cluster by cluster, you apply them once at the fleet level so every cluster in the fleet operates under the same standards, which reduces repetitive work and keeps behavior consistent. link:concept-storage-fleets.html[Learn about storage fleets].
+== Folders and fleets
 
 .What is the difference between folders and fleets?
 
-Folders group related fleets (for example, by region or business unit) and can't have storage systems associated with them directly, while fleets group the storage systems you manage together. Folders are an organizational and access-delegation tool that isn't visible to members without IAM permissions—members access fleets, not folders. link:concept-folders-fleets-overview.html[Learn about folders and fleets].
+In NetApp Console local deployment, folders group fleets and cannot hold storage systems directly. Fleets group the storage systems. When you associate a storage class with a fleet, provisioning in that fleet uses that class. link:concept-folders-fleets-overview.html[Learn about folders and fleets].
 
-.How does associating a storage class with a fleet affect provisioning?
-
-When you associate a storage class with a fleet, the Console local deployment applies that class's policies to all provisioning within the fleet. Workloads provisioned in the fleet automatically inherit the performance, capacity, and tiering rules without administrators selecting or verifying settings, making the fleet-to-class association the primary way to enforce consistent standards across clusters. link:concept-storage-fleets.html[Learn about storage fleets].
-
-== Provisioning storage
+== Provision storage
 
 .What provisioning methods does NetApp Console local deployment support?
 
-NetApp Console local deployment supports three provisioning workflows, all of which enforce storage classes and remain governed by RBAC and audit logging:
+NetApp Console local deployment supports manual, automated, and AI-assisted provisioning. Each method follows your storage classes and access roles. When *Manage storage* is set to *Allow*, AI-assisted provisioning can run without asking for approval. link:concept-manage-storage.html[Learn about managing storage].
 
-* *Manual provisioning*: You choose the target system and configuration details for explicit control.
-* *Automated provisioning*: You provide workload inputs and an optional storage class, and the Console recommends best-fit placement.
-* *AI-assisted (agentic) provisioning*: You describe what you need in natural language, and the Console proposes a plan that you review and approve before it provisions.
+== Monitor storage
 
-link:concept-manage-storage.html[Learn about managing storage].
+.How do I monitor storage health in NetApp Console local deployment?
 
-== Monitoring and alerts
+Use the fleet-wide health and performance dashboards, alerts, and the Workload Analyzer in NetApp Console local deployment. link:concept-monitor-storage.html[Learn about storage monitoring].
 
-.How do I monitor the health and performance of my storage?
+== Control access
 
-NetApp Console local deployment provides fleet-wide health and performance dashboards to spot clusters or volumes that need attention, the Workload Analyzer for deep-dive volume investigation, configurable alerts and notifications, and guided or automated remediation. link:concept-monitor-storage.html[Learn about storage monitoring].
+.How does a role's scope affect what a member can do?
 
-.What does the Workload Analyzer do?
-
-The Workload Analyzer shows a single volume's behavior over time, correlating latency, throughput, IOPS, resource utilization, capacity, and configuration changes within the same window so you can pinpoint root causes. It can help you determine whether storage or another layer, such as networking, is the source of an application issue, and you can act on Fix-It recommendations directly from the analyzer. link:concept-workload-analyzer.html[Learn about the Workload Analyzer].
-
-.Why might a volume have high latency even when performance charts look normal?
-
-Low available capacity can be the cause. When an ONTAP system is more than 85% full, the high utilization can itself cause performance issues, so the Workload Analyzer's capacity section can explain latency that the performance charts alone don't account for. link:concept-workload-analyzer.html[Learn about the Workload Analyzer].
-
-.Where do alerts in NetApp Console local deployment come from, and how are they categorized?
-
-Alerts originate from the ONTAP Event Management System (EMS) on discovered clusters and from NetApp Backup and Recovery operations, consolidated into a single organization-wide view. Each alert identifies the affected system, a severity (such as critical, warning, or informational), and an impact area (capacity, connectivity, data protection, performance, or security). The Console shows alerts only for the fleets your permissions allow. link:concept-console-alerts.html[Learn about alerts].
-
-.How do alert notification rules decide who gets notified?
-
-A notification rule matches alerts on service, severity, impact area, and target system, then delivers notifications to users with specified access roles through email or webhook. Note that rules apply to specific systems, not to fleets, and can be muted during planned maintenance windows. The Console includes default rules and lets you create custom ones. link:concept-console-alerts.html[Learn about alerts].
-
-.What can I do with custom dashboards?
-
-Custom dashboards let you build personalized monitoring views by assembling cards from predefined templates, choosing the scope, metrics, aggregation, target resources, and time window. Templates cover performance, capacity, health, and alerts, and you can scope cards to any level of the ONTAP hierarchy. Each dashboard and card is private to you and shows data only for resources you're authorized to view. link:concept-custom-dashboards.html[Learn about custom dashboards in NetApp Console local deployment].
-
-== Identity and access
-
-.How does role-based access control work in NetApp Console local deployment?
-
-RBAC lets you assign predefined, least-privilege roles to members at the organization, folder, or fleet level, and the same role grants different effective access depending on the scope where you assign it. This lets you give broad access to central administrators while limiting regional or team admins to the fleets they manage. link:concept-iam-rbac.html[Learn about role-based access control].
-
-.Can I assign any role at the organization, folder, or fleet scope?
-
-You can assign roles at any scope unless the role reference documents a restriction. Choose the narrowest scope that includes the resources the member needs.
+In NetApp Console local deployment, you assign a role at the organization, folder, or fleet scope. Child scopes inherit that role, and you cannot override the inherited access at a lower scope. link:concept-iam-rbac.html#role-inheritance[Learn about role inheritance in NetApp Console local deployment].
 
 .How do permissions combine when a member has multiple roles?
 
-Permissions are additive. Each role grants its permissions within its assigned scope, and an additional role does not remove permissions from another assignment.
+Permissions are additive in NetApp Console local deployment. An additional role does not remove permissions from another assignment. link:concept-iam-rbac.html[Learn about role-based access control].
 
-.How does role inheritance work, and can I override it at a lower scope?
+.Can directory users sign in with Active Directory and enable multi-factor authentication?
 
-A role assigned at the organization or folder level is inherited by all child folders, fleets, and resources beneath it, so your folder and fleet design determines how broadly an assignment applies. You can't override inherited access at a lower scope—to change it, modify the assignment at the higher scope where you originally granted it. link:concept-iam-rbac.html#role-inheritance[Learn about role inheritance in NetApp Console local deployment].
+Directory users can sign in to NetApp Console local deployment with their Active Directory credentials. They cannot enable multi-factor authentication (MFA) in Console local deployment. Local users can enable MFA. link:concept-secure-access.html[Learn about secure access]. link:task-manage-member-security.html[Manage member security in NetApp Console local deployment].
 
-.What categories of predefined roles are available?
+== Use the Console assistant
 
-NetApp Console local deployment groups predefined roles into three categories:
+.Which LLM providers does NetApp Console local deployment support?
 
-* *Platform roles*: Administer Console local deployment, such as organizations, access, and configuration. Examples include Organization admin, Folder or fleet admin, Federation admin, and Super admin or Super viewer.
-* *Application roles*: Do work in Console local deployment itself, such as managing storage, monitoring alerts and audit activity, and applying labels. Examples include Storage admin, Storage viewer, and Operations support analyst.
-* *Data service roles*: Use a data service that you access through Console local deployment. Examples include AI Data Engine and Backup and Recovery.
+NetApp Console local deployment supports OpenAI, an OpenAI-compatible service, and Anthropic. An Organization admin or Super admin connects the endpoint and supplies the API key. link:concept-llm-integration.html[Learn about LLM integration].
 
-link:reference-iam-predefined-roles.html[Learn about the predefined access roles].
+.Does enabling the Console assistant send my storage data to a third party?
 
-.Why should I integrate NetApp Console local deployment with Active Directory?
+NetApp Console local deployment sends prompts and related context only to the LLM endpoint you configure. A third-party endpoint receives that data over HTTPS. An internal OpenAI-compatible endpoint keeps that data on your internal path. Assistant actions follow the signed-in user's access roles. link:concept-llm-integration.html[Learn about LLM integration].
 
-Integrating with Active Directory lets users sign in with their existing corporate credentials, eliminating separate Console passwords and letting administrators look up directory users when assigning access. Authorization stays separate: the Console still uses its own roles to control what each member can do. link:concept-secure-access.html[Learn about secure access].
+.How do I control whether the Console assistant changes my storage?
 
-.How does multi-factor authentication work for Console users?
+In *Read-only* mode, the Console assistant in NetApp Console local deployment does not make changes. In *Read-write* mode, it can change storage. Set a capability to *Ask* when you want to approve a change, or to *Allow* when the assistant should make the change without asking. If your role can view the Audit page, you can review the storage changes the assistant made. link:task-console-asst-use.html[Use the NetApp Console assistant]. link:task-audit-console-assistant-actions.html[Audit Console assistant actions].
 
-Local users can enable multi-factor authentication (MFA) to add another verification step that reduces the risk of unauthorized access if credentials are compromised. Directory-authenticated users can't enable MFA through the Console local deployment. link:concept-secure-access.html[Learn about secure access].
+== Protect data and review audit records
 
-== AI-assisted management
+.What data protection can I use from NetApp Console local deployment?
 
-.Which LLM providers does NetApp Console local deployment support for AI-assisted management?
+You can use NetApp Backup and Recovery and NetApp Disaster Recovery from NetApp Console local deployment. link:concept-data-services.html[Learn about data services].
 
-You bring your own subscription or service access for a supported provider type: OpenAI, OpenAI-compatible, or Anthropic, as supported by your release and endpoint. You then supply a valid API key during configuration. You also need outbound network connectivity to the configured endpoint and the Organization admin or Super admin role to configure the integration. link:concept-llm-integration.html[Learn about LLM integration].
+.How can I review and export audit records?
 
-.Does enabling LLM integration send my storage data or queries to a third-party service?
+NetApp Console local deployment records administrative actions. You can review the records and export them. link:task-audit-console-activity.html[Audit NetApp Console local deployment activity].
 
-The Console sends prompts and related context only to the LLM endpoint you configure. If that endpoint is a third-party cloud service, data is sent to that service over HTTPS. If that endpoint is an internal OpenAI-compatible service, data stays on your internal path for that integration. All AI actions also respect your RBAC, and sensitive operations require your confirmation. link:concept-llm-integration.html[Learn about LLM integration].
+== Migrate from Active IQ Unified Manager
 
-.What can the Console assistant do, and how do I control whether it changes my storage?
+.What does the migration from Active IQ Unified Manager not import?
 
-Once you connect an LLM, the Console assistant lets users get guidance, analyze supported metrics, provision storage, investigate alerts, and request supported ONTAP operations using natural language. In *Read only* mode, the assistant does not make changes. In *Read/write* mode, it shows proposed storage-changing actions for review and confirmation before execution. link:task-console-asst-use.html[Use the NetApp Console assistant].
-
-.Which operations does the Console assistant support?
-
-The Console assistant supports conversational guidance, supported read-only metrics analysis, storage provisioning, alert investigation, and selected ONTAP management operations. The available operations depend on the release, configured endpoint, and your role and resource scope. link:reference-console-assistant-operations.html[See supported Console assistant operations].
-
-.What happens when the Console assistant performs an asynchronous operation?
-
-For supported operations that do not complete immediately, the assistant creates a job and can return the current status when you ask about the request. link:task-console-asst-use.html[Use the NetApp Console assistant].
-
-== Data protection and auditing
-
-.How can I review changes made by the Console assistant?
-
-Your role must allow you to view the Audit page. If you have access, open *Administration > Audit* and select *Console assistant actions* to review storage-changing requests and who initiated them. Expand a request to see which resource changes succeeded or failed. link:task-audit-console-assistant-actions.html[Audit Console assistant actions].
-
-.What data protection capabilities are available from NetApp Console local deployment?
-
-NetApp Console local deployment gives you access to NetApp Backup and Recovery to back up and restore data, and to NetApp Disaster Recovery to recover your VMware and Kubernetes applications after an outage, failure, or planned maintenance. You use both from the same interface, which keeps governance consistent and reduces the number of tools your teams operate. link:concept-data-services.html[Learn about data services].
-
-.How does NetApp Console local deployment support auditing and audit log export?
-
-Every administrative action generates an audit record that you can review and filter from the Audit page. You can download audit logs as a CSV file or export them through webhooks to external applications configured to send notifications or start automated workflows. link:task-audit-console-activity.html[Audit NetApp Console local deployment activity].
-
-== Migration from Active IQ Unified Manager
-
-.What can I migrate from Active IQ Unified Manager to NetApp Console local deployment?
-
-You can use a guided migration wizard to import your Unified Manager clusters, local and remote users, directory server and email server settings, and custom performance service levels into Console local deployment. After the migration succeeds, you can also import 90 days of historical capacity and performance data for the migrated clusters. Console local deployment doesn't import every resource, such as system-defined performance service levels, performance service levels that set peak IOPS by allocated space, or OpenLDAP directory servers. link:concept-aiqum-migration.html[Plan your migration from Active IQ Unified Manager].
+The migration imports clusters, users, the directory server, the email server, and performance service levels into NetApp Console local deployment. It does not import other Unified Manager settings, such as alerts, thresholds, and labels, and it does not import OpenLDAP directory servers. link:concept-aiqum-migration.html#resources-not-imported[Plan your migration from Active IQ Unified Manager].
 
 .Which role do I need to migrate from Active IQ Unified Manager?
 
-You need the Super admin or Console operations admin role. On a new installation of release 5.1.0, the first user to sign in receives the Organization admin and Console operations admin roles automatically, so that user can migrate without adding a role. After you upgrade to release 5.1.0, add the Console operations admin role to a user who already has the Organization admin role, and then migrate. That user can then grant access to other users and create additional fleets. link:task-aiqum-migrate-console.html#before-you-begin[Learn about the roles that you need to migrate].
+You need the Super admin or Console operations admin role in NetApp Console local deployment. link:task-aiqum-migrate-console.html#before-you-begin[Learn about the roles that you need to migrate].

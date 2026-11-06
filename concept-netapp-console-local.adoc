@@ -43,7 +43,7 @@ Give each team access to only the resources it manages, and keep a record of eve
 Prevent inconsistent configurations by keeping every provisioning request, including plans from your LLM, within the storage classes and access controls that you approve.
 
 * Define storage classes that bundle performance, capacity, and tiering policies, and use them for all provisioning. link:concept-manage-storage.html[Learn about managing storage].
-* Describe a workload in plain language to get a provisioning plan from your large language model (LLM). The plan stays within your storage classes and access controls, and you confirm sensitive operations before they run. link:concept-llm-integration.html[Learn about LLM integration].
+* Describe a workload in plain language to get a provisioning plan from your large language model (LLM). The plan stays within your storage classes and access controls. When *Manage storage* is set to *Allow*, the assistant can run the change without asking for approval. link:concept-llm-integration.html[Learn about LLM integration].
 
 == Monitor storage health and remediate issues
 
