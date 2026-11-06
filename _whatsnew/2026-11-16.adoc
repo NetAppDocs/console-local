@@ -114,11 +114,11 @@ You can now choose which capabilities the Console assistant uses in NetApp Conso
 
 === Data services features
 
-Data services features bring NetApp services that analyze, govern, and protect your data into Console local deployment, with roles that control who can use each service.
+Data services features bring NetApp services that protect and recover your data into Console local deployment, with roles that control who can use each service.
 
 Console local deployment 5.1.0 includes the following data service versions.
 
-// SME review: Confirm the version and release date of each data service included with Console local deployment 5.1.0. The latest public releases are: NetApp Disaster Recovery 4.3.8 (12 October 2026), AI Data Engine 1.3 (26 October 2026), and a NetApp Backup and Recovery release dated 26 October 2026, which has no version number on its what's new page.
+// SME review: Confirm the version and release date of each data service included with Console local deployment 5.1.0. The latest public releases are: NetApp Disaster Recovery 4.3.8 (12 October 2026) and a NetApp Backup and Recovery release dated 26 October 2026, which has no version number on its what's new page.
 [cols="2,1,3",options="header"]
 |===
 | Product name | Version | Changes since the previous release
@@ -130,15 +130,7 @@ Console local deployment 5.1.0 includes the following data service versions.
 | NetApp Disaster Recovery
 | TBD
 | First release in Console local deployment. Go to the https://docs.netapp.com/us-en/data-services-disaster-recovery/release-notes/dr-whats-new.html[What's new in NetApp Disaster Recovery page^].
-
-| AI Data Engine
-| 1.3 (16 November 2026)
-| First release in Console local deployment. Go to the https://docs.netapp.com/us-en/ai-data-engine/whats-new.html[What's new in AI Data Engine page^].
 |===
-
-==== Use AI Data Engine in NetApp Console local deployment
-
-You can now use AI Data Engine in NetApp Console local deployment to investigate and govern your data: review dashboards, search metadata, export reports, and apply business tags and policies. Assign the AI Data Engine administrator role for full access, or the AI Data Engine viewer role for members who investigate data without changing settings. https://docs.netapp.com/us-en/console-local/reference-iam-ai-data-engine-roles.html[Learn about AI Data Engine roles^] and https://docs.netapp.com/us-en/console-local/concept-data-services.html[Learn about data services^].
 
 ==== Use NetApp Disaster Recovery in NetApp Console local deployment
 
