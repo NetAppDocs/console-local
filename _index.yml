@@ -60,7 +60,7 @@ indexpage:
           url: /concept-ontap-fleet-upgrades.html
         - title: Monitor ONTAP fleet upgrade readiness and status
           url: /task-fleet-upgrades-monitor.html
-    - title: Provision and standardize storage
+    - title: Standardize and provision storage
       links:
         - title: Learn about storage classes and policies
           url: /concept-storage-classes.html

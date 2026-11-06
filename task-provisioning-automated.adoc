@@ -27,6 +27,6 @@ Automated provisioning typically selects best-fit placement from available syste
 == Before you begin
 
 - Ensure at least one ONTAP cluster is discovered in the target fleet.
-- If you want class-driven outcomes, ensure the storage class exists and is associated with the fleet.
+- If you want class-driven outcomes, ensure the storage class exists.
 
 .Steps

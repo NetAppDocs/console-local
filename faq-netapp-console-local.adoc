@@ -39,7 +39,7 @@ When a workload no longer matches its storage class, NetApp Console local deploy
 
 .What is the difference between folders and fleets?
 
-In NetApp Console local deployment, folders group fleets and cannot hold storage systems directly. Fleets group the storage systems. When you associate a storage class with a fleet, provisioning in that fleet uses that class. link:concept-folders-fleets-overview.html[Learn about folders and fleets].
+In NetApp Console local deployment, folders group fleets and cannot hold storage systems directly. Fleets group the storage systems. When you provision a volume or LUN, you select the fleet and you can select a storage class. Console local deployment applies that class's policies to the workload and ranks systems in the fleet by how well they match the class. link:concept-folders-fleets-overview.html[Learn about folders and fleets].
 
 == Provision storage
 
