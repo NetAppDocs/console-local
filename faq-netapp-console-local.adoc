@@ -29,7 +29,7 @@ No. You do not need a license to start using NetApp Console local deployment. Ne
 
 .What is a storage class?
 
-A storage class is a reusable template for how storage should behave. When you provision with a storage class, NetApp Console local deployment applies the standards in that class. link:concept-storage-classes.html[Learn about storage classes].
+A storage class is a reusable template for how storage should behave in NetApp Console local deployment. When you provision a volume or LUN in a fleet, you can select a storage class. Console local deployment ranks systems in the fleet by how well they match the class and applies the class policies to the workload. link:concept-storage-classes.html[Learn about storage classes].
 
 .What happens when a workload drifts from its storage class?
 
@@ -39,19 +39,19 @@ When a workload no longer matches its storage class, NetApp Console local deploy
 
 .What is the difference between folders and fleets?
 
-In NetApp Console local deployment, folders group fleets and cannot hold storage systems directly. Fleets group the storage systems. When you provision a volume or LUN, you select the fleet and you can select a storage class. Console local deployment applies that class's policies to the workload and ranks systems in the fleet by how well they match the class. link:concept-folders-fleets-overview.html[Learn about folders and fleets].
+In NetApp Console local deployment, folders group fleets and cannot hold storage systems directly. Fleets group the storage systems. link:concept-folders-fleets-overview.html[Learn about folders and fleets].
 
 == Provision storage
 
 .What provisioning methods does NetApp Console local deployment support?
 
-NetApp Console local deployment supports manual, automated, and AI-assisted provisioning. Each method follows your storage classes and access roles. When *Manage storage* is set to *Allow*, AI-assisted provisioning can run without asking for approval. link:concept-manage-storage.html[Learn about managing storage].
+NetApp Console local deployment supports manual, automated, and AI-assisted provisioning. Each method follows your storage classes and access roles. For AI-assisted provisioning, you choose whether to review the change before it runs or to let it run without asking. link:concept-manage-storage.html[Learn about managing storage].
 
 == Monitor storage
 
 .How do I monitor storage health in NetApp Console local deployment?
 
-Use the fleet-wide health and performance dashboards, alerts, and the Workload Analyzer in NetApp Console local deployment. link:concept-monitor-storage.html[Learn about storage monitoring].
+Use dashboards, alerts, and the Workload Analyzer in NetApp Console local deployment so you can find a storage issue and resolve it before it affects a workload. link:concept-monitor-storage.html[Learn about storage monitoring].
 
 == Control access
 
@@ -65,7 +65,7 @@ Permissions are additive in NetApp Console local deployment. An additional role 
 
 .Can directory users sign in with Active Directory and enable multi-factor authentication?
 
-Directory users can sign in to NetApp Console local deployment with their Active Directory credentials. They cannot enable multi-factor authentication (MFA) in Console local deployment. Local users can enable MFA. link:concept-secure-access.html[Learn about secure access]. link:task-manage-member-security.html[Manage member security in NetApp Console local deployment].
+Directory users can sign in to NetApp Console local deployment with their Active Directory credentials. They cannot enable multi-factor authentication (MFA) in Console local deployment. Local users can enable MFA. link:task-manage-member-security.html[Manage member security in NetApp Console local deployment].
 
 == Use the Console assistant
 
@@ -79,13 +79,13 @@ NetApp Console local deployment sends prompts and related context only to the LL
 
 .How do I control whether the Console assistant changes my storage?
 
-In *Read-only* mode, the Console assistant in NetApp Console local deployment does not make changes. In *Read-write* mode, it can change storage. Set a capability to *Ask* when you want to approve a change, or to *Allow* when the assistant should make the change without asking. If your role can view the Audit page, you can review the storage changes the assistant made. link:task-console-asst-use.html[Use the NetApp Console assistant]. link:task-audit-console-assistant-actions.html[Audit Console assistant actions].
+In NetApp Console local deployment, choose *Read-only* so the Console assistant does not change storage, or *Read-write* so it can. In *Read-write* mode, you choose whether to review a change before it runs or to let it run without asking. link:task-console-asst-use.html[Use the NetApp Console assistant].
 
 == Protect data and review audit records
 
 .What data protection can I use from NetApp Console local deployment?
 
-You can use NetApp Backup and Recovery and NetApp Disaster Recovery from NetApp Console local deployment. link:concept-data-services.html[Learn about data services].
+From NetApp Console local deployment, use NetApp Backup and Recovery to protect ONTAP workloads, and use NetApp Disaster Recovery to recover VMware and Kubernetes applications at another site. link:concept-data-services.html[Learn about data services].
 
 .How can I review and export audit records?
 
