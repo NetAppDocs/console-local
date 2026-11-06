@@ -172,18 +172,16 @@ sidebar:
         url: /reference-fleet-upgrade-status.html
     - title: Remove storage systems
       url: /task-remove-systems.html
-  - title: Provision and standardize storage
+  - title: Standardize and provision storage
     entries:
-    - title: Standardize storage behavior
-      entries:
-      - title: Learn about storage classes
-        url: /concept-storage-classes.html
-      - title: Learn about storage class policies
-        url: /concept-storage-class-policies.html
-      - title: Review predefined storage class policies
-        url: /reference-storage-class-policies.html
-      - title: Create storage classes
-        url: /task-storage-class-manage.html
+    - title: Learn about storage classes
+      url: /concept-storage-classes.html
+    - title: Learn about storage class policies
+      url: /concept-storage-class-policies.html
+    - title: Review predefined storage class policies
+      url: /reference-storage-class-policies.html
+    - title: Create storage classes
+      url: /task-storage-class-manage.html
     - title: Provision storage
       url: /task-provisioning-manual.html
     - title: Provision storage with AI assistance

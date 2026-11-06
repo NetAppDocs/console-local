@@ -31,7 +31,7 @@ No. You don't need a license or subscription to start using NetApp Console local
 
 .What is the recommended setup sequence for storage management in NetApp Console local deployment?
 
-The typical workflow is to discover storage systems into the correct fleets, define storage class policies, create storage classes from those policies, associate classes with the fleets where they apply, provision volumes or LUNs using a class, and then monitor for drift and remediate to keep workloads aligned. link:concept-manage-storage.html[Learn about managing storage].
+The typical workflow is to discover storage systems into the correct fleets, define storage class policies, create storage classes from those policies, provision volumes or LUNs using a class, and then monitor for drift and remediate to keep workloads aligned. link:concept-manage-storage.html[Learn about managing storage].
 
 == Storage classes and policies
 
@@ -76,15 +76,15 @@ After provisioning, the Console local deployment continuously evaluates each wor
 
 .What is a storage fleet and why should I use one?
 
-A storage fleet groups storage systems that you manage together. Instead of configuring policies or access cluster by cluster, you apply them once at the fleet level so every cluster in the fleet operates under the same standards, which reduces repetitive work and keeps behavior consistent. link:concept-storage-fleets.html[Learn about storage fleets].
+A storage fleet groups storage systems that you manage together. You grant access once at the fleet level instead of cluster by cluster. link:concept-storage-fleets.html[Learn about storage fleets].
 
 .What is the difference between folders and fleets?
 
 Folders group related fleets (for example, by region or business unit) and can't have storage systems associated with them directly, while fleets group the storage systems you manage together. Folders are an organizational and access-delegation tool that isn't visible to members without IAM permissions—members access fleets, not folders. link:concept-folders-fleets-overview.html[Learn about folders and fleets].
 
-.How does associating a storage class with a fleet affect provisioning?
+.How does a storage class affect provisioning in a fleet?
 
-When you associate a storage class with a fleet, the Console local deployment applies that class's policies to all provisioning within the fleet. Workloads provisioned in the fleet automatically inherit the performance, capacity, and tiering rules without administrators selecting or verifying settings, making the fleet-to-class association the primary way to enforce consistent standards across clusters. link:concept-storage-fleets.html[Learn about storage fleets].
+When you provision a volume or LUN, you select the fleet and you can select a storage class. Console local deployment applies that class's policies to the workload and ranks systems in the fleet by how well they match the class. link:concept-storage-fleets.html[Learn about storage fleets].
 
 == Provisioning storage
 
