@@ -71,12 +71,14 @@ The following steps describe the process for using storage classes to standardiz
 1. *Create storage class policies* - Policies define the individual dimensions of storage behavior (performance targets, capacity settings, security requirements, data protection schedules). Create policies before building a storage class.
 2. *Create a storage class* - Assemble a storage class by combining one policy from each applicable category. You can use a predefined storage class or create a custom one for your organization's standards.
 3. *Provision storage using the storage class* - When provisioning a volume or LUN, select a storage class instead of configuring individual settings. Console local deployment uses the class to recommend the best-fit cluster placement, then provisions with the settings defined in the class.
-4. *Monitor workloads for drift* - Console local deployment continuously evaluates each workload against the standards encoded in its storage class. If configuration drift or performance non-compliance occurs, it flags the issue and may raise an alert.
-5. *Remediate drift to restore compliance* - When drift or performance non-compliance is detected, you can follow guided steps to correct the issue manually, let Console local deployment resolve common drift conditions automatically, or disassociate a workload from its storage class if you need to change its settings.
+4. *Associate a storage class with an existing volume* - You can associate a storage class with a volume that already exists, and you can remove that association later.
+5. *Monitor workloads for drift* - Console local deployment continuously evaluates each workload against the standards encoded in its storage class. If configuration drift or performance non-compliance occurs, it flags the issue and may raise an alert.
+6. *Remediate drift to restore compliance* - When drift or performance non-compliance is detected, you can follow guided steps to correct the issue manually or let Console local deployment resolve common drift conditions automatically.
+// SME review (BLUEXPDOC-1440): Confirm the menu path for associating a storage class with an existing volume, and for removing that association. Source: NCL-Volumes Figma, Volume Day-2 Use cases (draft, tagged SPSPM-3011): https://www.figma.com/design/Ft710q60tdf6ChuUTQKcBS/NCL-Volumes?node-id=1469-17
 
 == How storage classes work with fleets
 
-You provision a volume or LUN in a fleet, and you can select a storage class for that workload. Console local deployment uses the class to rank systems in the fleet and applies the class policies to the volume or LUN. The storage class stays with that workload.
+You provision a volume or LUN in a fleet, and you can select a storage class for that workload. Console local deployment uses the class to rank systems in the fleet and applies the class policies to the volume or LUN. You can also associate a storage class with a volume that already exists, and you can remove that association later. The storage class stays with that workload.
 
 link:concept-manage-storage.html[Learn about fleet management in NetApp Console local deployment].
 

@@ -45,6 +45,9 @@ The *Alerts > Overview* page opens with filters applied.
 For configuration drift findings, compare the intended and actual settings to determine what changed.
 
 . Select the recommended remediation action, such as *Fix It*.
++
+For a LUN, the alert does not include *Fix It*.
+// SME review (BLUEXPDOC-1440): Confirm on a LUN drift alert that Fix It is absent. Source: E2E-05 expected outcome, "LUN drift is shown as non-remediable (no Fix-It)."
 
 . Review the proposed changes and apply the remediation.
 

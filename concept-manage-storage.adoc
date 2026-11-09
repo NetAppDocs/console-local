@@ -61,7 +61,7 @@ Console local deployment provides fleet-level health and performance monitoring 
 
 == How storage management works
 
-Storage management is the practice of defining storage standards, applying them consistently, and operating workloads so they stay aligned over time. In Console local deployment, those standards are expressed as storage class policies and storage classes, and you apply them when you provision a volume or LUN. Provisioning stays within the fleets you can access and is governed by RBAC and audit logging.
+Storage management is the practice of defining storage standards, applying them consistently, and operating workloads so they stay aligned over time. In Console local deployment, those standards are expressed as storage class policies and storage classes, and you apply them when you provision a volume or LUN, or when you associate a class with a volume that already exists. Provisioning stays within the fleets you can access and is governed by RBAC and audit logging.
 
 Console local deployment connects four concepts into one workflow:
 
