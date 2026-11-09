@@ -22,7 +22,7 @@ Super admin or Organization admin. link:reference-iam-predefined-roles.html[Lear
 After setup, users open the Console assistant from the dashboard and choose a mode:
 
 * In *Read-only* mode, the assistant answers questions and provides guidance without making changes.
-* In *Read-write* mode, the assistant can act on storage infrastructure. Whether it asks for approval before a change depends on the autonomy level selected for each capability. For asynchronous operations, such as volume creation, it creates a job that users can check from the assistant. link:task-console-asst-use.html#console-assistant-capabilities[Learn how to choose the capabilities and autonomy of the Console assistant].
+* In *Read-write* mode, the assistant can act on storage infrastructure. Whether it asks for approval before a change depends on the autonomy level selected for each capability. For asynchronous operations, such as volume creation, it creates a job that users can check from the assistant. link:task-console-asst-use.html#console-assistant-capabilities[Learn how to choose when the Console assistant asks before it acts].
 
 To connect your LLM, select a provider path, enter endpoint details and API key, and then select a model in *Administration > AI Tools*. Assistant actions stay within your storage policies and role-based access controls.
 

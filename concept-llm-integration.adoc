@@ -24,9 +24,9 @@ Console local deployment sends LLM requests only to the endpoint you configure.
 
 When you enable LLM integration, Console local deployment provides these capabilities through the Console assistant:
 
-* *Storage provisioning* Describe workload requirements in plain language. Console local deployment recommends and runs a provisioning plan based on your storage classes.
+* *Storage provisioning* Describe workload requirements in plain language. Console local deployment recommends a plan from your storage classes. You choose whether to review the volume before it is created or to let the change run.
 * *Metrics and analytics* Ask questions about storage capacity, performance, and other supported metrics in your current fleet state. This capability is read-only.
-* *Alert response* Ask Console local deployment to investigate an active alert. It analyzes the issue and suggests or runs a supported action based on assigned permissions.
+* *Alert response* Ask Console local deployment to investigate an active alert. It analyzes the issue and can suggest or run a remediation. A change follows your role and the review level you set.
 * *ONTAP management* Ask the assistant to view or perform supported management operations on registered ONTAP systems.
 * *Search and guidance* Ask questions about your storage environment or ONTAP administration. Console local deployment returns contextual answers from documentation and current fleet state.
 
@@ -44,7 +44,7 @@ Console local deployment controls Console assistant actions through the same gov
 * Role-based access controls limit what each user can see and do.
 * Storage policies constrain provisioning and related actions.
 * The assistant uses the scope of the signed-in user when it accesses fleets, systems, and storage resources.
-* The autonomy level for each capability controls whether the assistant asks for approval before a storage change. When *Manage storage* is set to *Allow*, a write proceeds without approval. link:task-console-asst-use.html#console-assistant-capabilities[Learn how to choose the capabilities and autonomy of the Console assistant].
+* The autonomy level for each capability controls whether the assistant asks for approval before a storage change. When *Manage storage* is set to *Allow*, a write proceeds without approval. link:task-console-asst-use.html#console-assistant-capabilities[Learn how to choose when the Console assistant asks before it acts].
 
 == Choose an LLM provider path
 

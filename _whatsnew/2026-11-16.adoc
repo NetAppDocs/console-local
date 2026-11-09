@@ -110,7 +110,7 @@ You can now monitor E-Series and StorageGRID alerts in NetApp Console local depl
 
 ==== Control how much the Console assistant does without asking
 
-You can now choose which capabilities the Console assistant uses in NetApp Console local deployment and how much autonomy each one has, so that storage changes get the review your team requires. For Analyze storage and Manage storage, select Off, Ask to approve each new request, or Allow to let the assistant proceed without approval. https://docs.netapp.com/us-en/console-local/task-console-asst-use.html#console-assistant-capabilities[Learn how to choose the capabilities and autonomy of the Console assistant^].
+You can now choose which capabilities the Console assistant uses in NetApp Console local deployment and how much autonomy each one has, so that storage changes get the review your team requires. For Analyze storage and Manage storage, select Off, Ask to approve each new request, or Allow to let the assistant proceed without approval. https://docs.netapp.com/us-en/console-local/task-console-asst-use.html#console-assistant-capabilities[Learn how to choose when the Console assistant asks before it acts^].
 
 === Data services features
 

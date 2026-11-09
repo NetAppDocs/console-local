@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: reference-console-assistant-operations.html
 keywords: Console assistant, AI-assisted management, agentic operations, metrics, storage provisioning, ONTAP management, netapp console local
-summary: "Review the customer-facing operation categories supported by the Console assistant in NetApp Console local deployment."
+summary: "Review the storage, metrics, alert, and ONTAP operations the Console assistant supports in NetApp Console local deployment."
 ---
 = Supported Console assistant operations in NetApp Console local deployment
 :hardbreaks:
@@ -16,7 +16,7 @@ summary: "Review the customer-facing operation categories supported by the Conso
 Use the Console assistant in NetApp Console local deployment to ask natural-language questions and perform selected storage operations. Available operations depend on your assigned access role.
 include::_include/ai-preview.adoc[]
 
-Use the Console assistant in *Read-only* mode for questions and analysis without infrastructure changes. Use *Read-write* mode for supported operations that can change storage or ONTAP systems. The autonomy level that you select for each capability determines whether the assistant asks for your approval before it acts. link:task-console-asst-use.html#console-assistant-capabilities[Learn how to choose the capabilities and autonomy of the Console assistant].
+Use the Console assistant in *Read-only* mode for questions and analysis without infrastructure changes. Use *Read-write* mode for supported operations that can change storage or ONTAP systems. The autonomy level that you select for each capability determines whether the assistant asks for your approval before it acts. link:task-console-asst-use.html#console-assistant-capabilities[Learn how to choose when the Console assistant asks before it acts].
 
 // SME review (BLUEXPDOC-1435): Confirm which capability each operation needs. The 2026-11-05 comment says Analyze storage and Manage storage are the only capabilities, and that Allow on Manage storage writes without approval. It does not map each operation to a capability. This topic treats provisioning, remediation, and ONTAP writes as Manage storage.
 
@@ -51,8 +51,9 @@ The Console assistant supports the following operation categories. Available ope
 | View or perform supported management operations on Console-associated systems.
 |===
 
-Use your assigned roles and organization, folder, or fleet scope to determine which systems and workloads the assistant can access. The assistant does not bypass Console local deployment access controls.
+Use your assigned roles and organization, folder, or fleet scope to determine which systems and workloads the assistant can access. The assistant does not bypass Console local deployment access controls. link:reference-iam-predefined-roles.html[Learn about NetApp Console local deployment access roles].
 
+[#metrics-and-analytics]
 == Metrics and analytics
 
 Ask read-only questions about supported storage capacity, performance, and other metrics for resources in your permitted scope. Include the resource, metric, and time period when those details are relevant to your question.
@@ -62,6 +63,7 @@ The assistant returns an analysis and does not change storage in *Read-only* mod
 include::_include/console-assistant-vs-workload-analyzer.adoc[]
 link:concept-workload-analyzer.html[Learn about Workload Analyzer.]
 
+[#storage-provisioning]
 == Storage provisioning
 
 Describe the workload and its storage requirements in natural language. The assistant can recommend a storage class and placement and identify missing details.
@@ -69,6 +71,7 @@ Describe the workload and its storage requirements in natural language. The assi
 When *Manage storage* is set to *Ask*, approve the plan before the assistant provisions the volume or LUN. When *Manage storage* is set to *Allow*, the assistant provisions it without asking for approval. The operation stays within your role permissions and storage-class policies.
 link:task-provisioning-agentic.html[Learn how to provision storage with AI-assisted workflows].
 
+[#alert-investigation-and-remediation]
 == Alert investigation and remediation
 
 Ask the assistant to investigate an active alert. It analyzes the alert and may suggest a remediation action. When the remediation changes storage and *Manage storage* is set to *Ask*, the assistant asks you to approve it. When *Manage storage* is set to *Allow*, the assistant makes the change without asking.
@@ -77,6 +80,7 @@ When the assistant asks for approval, review the proposed remediation before you
 
 link:reference-alert-remediation.html[Learn about alert remediation actions.]
 
+[#ontap-management]
 == ONTAP management
 
 Request a supported management operation for a registered ONTAP system in natural language. Identify the target cluster, storage virtual machine (SVM), or resource when you know it so the assistant can use the correct context.
@@ -84,16 +88,6 @@ Request a supported management operation for a registered ONTAP system in natura
 Review whether your request only reads information or changes an ONTAP system. When *Manage storage* is set to *Ask*, confirm a proposed write before the assistant changes the system. When *Manage storage* is set to *Allow*, the assistant makes the change without asking. The available operation set depends on the Console local deployment release and the permissions assigned to your account.
 
 link:task-console-asst-use.html[Learn about using the Console assistant.]
-
-== Permissions and scope
-
-The assistant uses the permissions and resource scope of the signed-in user. Your assigned organization, folder, or fleet scope determines which systems and workloads the assistant can access.
-
-* Your role determines which resources and operations you can view or change.
-* Storage-class policies constrain AI-assisted provisioning.
-* The assistant does not bypass Console local deployment access controls.
-
-link:reference-iam-predefined-roles.html[Learn about NetApp Console local deployment access roles].
 
 == Asynchronous operations
 
