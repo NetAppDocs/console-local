@@ -20,6 +20,15 @@ When the same remediation action applies to multiple objects, NetApp Console loc
 
 You can also dismiss a remediation suggestion instead of running it.
 
+== What to expect when you run an action
+
+* *Fix It* appears only when an action applies to the affected object. Two alerts of the same type can differ. For example, an action might not be offered for a data protection volume or a FlexCache volume.
+* The confirmation dialog shows current values from the system at the time you open it.
+* When the action succeeds, the alert closes.
+* When the action fails, the alert stays open and the error message from ONTAP is shown.
+* You can't undo an action after it runs.
+// SME review (BLUEXPDOC-1260): Confirm these five points for 5.1.0. Source: "NCL - Remediation Functional Specification (2026-09 Draft Rewrite)", sections 6, 10, 11, and DR-1. That page is marked draft and was read from a feature branch on 17 September 2026.
+
 The following table describes each individual remediation action.
 
 == Remediation actions

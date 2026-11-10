@@ -70,8 +70,6 @@ indexpage:
           url: /task-provisioning-manual.html
         - title: Provision storage with AI assistance
           url: /task-provisioning-agentic.html
-        - title: Remediate storage class drift
-          url: /task-storage-class-drift-remediate.html
     - title: Monitor storage health
       links:
         - title: Learn about monitoring storage health in NetApp Console
@@ -92,6 +90,10 @@ indexpage:
           url: /concept-console-alerts.html
         - title: View and manage alerts
           url: /task-alerts-monitor.html
+        - title: Review storage class compliance
+          url: /task-storage-class-compliance-review.html
+        - title: Remediate storage class drift
+          url: /task-storage-class-drift-remediate.html
         - title: Alert remediation actions
           url: /reference-alert-remediation.html
         - title: Investigate a volume with the Workload Analyzer

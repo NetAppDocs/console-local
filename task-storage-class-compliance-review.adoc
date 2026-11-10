@@ -1,0 +1,89 @@
+---
+sidebar: sidebar
+permalink: task-storage-class-compliance-review.html
+keywords: storage class compliance, storage class drift, storage class policies, storage class monitors, associated resources, volumes, LUNs, netapp console local
+summary: "Review storage class compliance in NetApp Console local deployment so you can find drifted workloads and the policies they should meet."
+---
+= Review storage class compliance in NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+// Jira: BLUEXPDOC-1440
+Review storage class compliance in NetApp Console local deployment so you can see which workloads no longer match your standards.
+
+[#before-you-begin]
+== Before you begin
+
+Confirm that you can view the fleets that hold the workloads, so the review covers the ones you manage.
+
+* You can review storage classes only for fleets where you have permission.
+// SME review (BLUEXPDOC-1440): Confirm which roles can open Storage classes and review compliance without running a remediation. The remediate task names Storage admin.
+
+== Review compliance across storage classes
+
+Find the classes with the most drift so you can focus on workloads that no longer meet your standards.
+
+.Steps
+
+. Select *Storage classes > Overview*.
+. In *Storage class compliance*, review *Associated resources* and *Not associated resources*.
+. In *Storage classes with most drifts*, review the classes with the most drift.
+. In the storage classes table, compare *Recommended apps*, *Performance*, *Capacity*, *Security*, and *Data protection*.
+// SME review (BLUEXPDOC-1440): Labels confirmed on Full GA storage class Figma, screen 09 (frame 434:119661): https://www.figma.com/design/NpPafzy3J4gwTZWAwXv7tt/Full-GA---Storage-class?node-id=434-119661 The sidebar shows Storage classes and Overview, not Storage > Storage classes. Confirm that path in the product.
+
+== Review the policies in a storage class
+
+Compare a class's performance, capacity, protection, and security standards so you know what an associated workload should meet.
+
+Console local deployment includes system-defined classes. A user-defined class is one you create for your own standards. link:concept-storage-class-policies.html[Learn about storage class policies] and link:task-storage-class-manage.html[Learn how to create a storage class].
+
+.Steps
+
+. Select *Storage classes > Overview*.
+. Select the storage class name.
+. Select *Policies and monitors*.
+. Expand *Performance*, *Capacity*, *Data protection*, or *Security*.
+. Review the policy and the configuration it expects.
+// SME review (BLUEXPDOC-1440): The tab name *Policies and monitors* is on the class page in the Full GA storage class Figma. Screen 27 (frame 906:48549) shows the four accordions while *Autofix conditions* is selected, and a note says those accordions are post-GA. Confirm they are on *Policies and monitors* for 5.1.0. https://www.figma.com/design/NpPafzy3J4gwTZWAwXv7tt/Full-GA---Storage-class?node-id=906-48549
+
+== Review autofix conditions for a storage class
+
+Choose which drift corrections to enable so an associated volume is returned to the class standard.
+
+For this release, the corrections are autogrow and the Snapshot policy. link:concept-storage-classes.html#storage-class-drift-and-compliance[Learn about storage class drift and compliance].
+
+.Steps
+
+. Select *Storage classes > Overview*.
+. Select the storage class name.
+. Select *Autofix conditions*.
+. Review the alert name, severity, and notification rule for *Enable Autogrow* and *Recover Snapshot policy*.
+. Choose one of the following:
++
+* To review a rule, select the notification rule link.
+* To add a rule, select *Create new rule*.
++
+Finish the rule in notification settings. link:task-alert-rules-manage.html[Learn how to configure notification rules].
+. Turn on *Active* for the correction you want Console local deployment to apply.
+// SME review (BLUEXPDOC-1440): Screen 24 (frame 516:151202) shows *Enable Autogrow* and *Recover Snapshot policy*, with *Active*, *Alert name*, *Severity*, *Notification rule*, and *Create new rule*. A note on that frame says full GA supports only these two autofixes. The activation confirmation was not in the frames reviewed. *Open all rules* and *Edit notification rules* were not on this screen. https://www.figma.com/design/NpPafzy3J4gwTZWAwXv7tt/Full-GA---Storage-class?node-id=516-151202
+
+== Find resources for a storage class
+
+Locate a drifted volume or LUN so you can open its analysis and start remediation.
+
+.Steps
+
+. Select *Storage classes > Overview*.
+. Select the storage class name.
+. Select *Resources*.
+. Review *Alerts by drift*, *Drifts in Volumes*, and *Drifts in LUNs*.
+. Under *Display resources type*, select *Volumes* or *LUNs*.
+. Find the resource by *Name*, *Fleets*, and *System*.
+. Select *Analyze*.
++
+Continue in Workload analyzer. link:task-storage-class-drift-remediate.html[Learn how to remediate storage class drift].
+// SME review (BLUEXPDOC-1440): Labels confirmed on Full GA storage class Figma, screen 22 (frame 434:120491): https://www.figma.com/design/NpPafzy3J4gwTZWAwXv7tt/Full-GA---Storage-class?node-id=434-120491 Confirm that *Analyze* opens Workload analyzer.

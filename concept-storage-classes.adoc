@@ -72,7 +72,7 @@ The following steps describe the process for using storage classes to standardiz
 2. *Create a storage class* - Assemble a storage class by combining one policy from each applicable category. You can use a predefined storage class or create a custom one for your organization's standards.
 3. *Provision storage using the storage class* - When provisioning a volume or LUN, select a storage class instead of configuring individual settings. Console local deployment uses the class to recommend the best-fit cluster placement, then provisions with the settings defined in the class.
 4. *Associate a storage class with an existing volume* - You can associate a storage class with a volume that already exists, and you can remove that association later.
-5. *Monitor workloads for drift* - Console local deployment continuously evaluates each workload against the standards encoded in its storage class. If configuration drift or performance non-compliance occurs, it flags the issue and may raise an alert.
+5. *Monitor workloads for drift* - Console local deployment continuously evaluates each workload against the standards encoded in its storage class. If configuration drift or performance non-compliance occurs, it flags the issue and may raise an alert. link:task-storage-class-compliance-review.html[Review storage class compliance].
 6. *Remediate drift to restore compliance* - When drift or performance non-compliance is detected, you can follow guided steps to correct the issue manually or let Console local deployment resolve common drift conditions automatically.
 // SME review (BLUEXPDOC-1440): Confirm the menu path for associating a storage class with an existing volume, and for removing that association. Source: NCL-Volumes Figma, Volume Day-2 Use cases (draft, tagged SPSPM-3011): https://www.figma.com/design/Ft710q60tdf6ChuUTQKcBS/NCL-Volumes?node-id=1469-17
 
@@ -86,6 +86,7 @@ link:concept-manage-storage.html[Learn about fleet management in NetApp Console 
 
 * link:concept-manage-storage.html[Learn about fleet management in NetApp Console local deployment].
 * link:task-storage-class-manage.html[Manage storage classes and policies].
+* link:task-storage-class-compliance-review.html[Review storage class compliance].
 * link:task-provisioning-manual.html[Provision storage manually]
 * link:task-provisioning-automated.html[Provision storage automatically]
 * link:task-provisioning-agentic.html[Provision storage with AI assistance]
