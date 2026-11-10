@@ -33,7 +33,7 @@ link:task-manage-licenses.html[Manage licenses in NetApp Console local deploymen
 
 Maintain the VM that hosts Console local deployment, review network and system settings, access diagnostic tools, and troubleshoot issues when the Console local deployment does not behave as expected.
 
-* link:task-console-local-vm-config.html[Maintain the NetApp Console local deployment VM]
+* link:task-console-local-vm-config.html[Maintain NetApp Console local deployment VM]
 * link:task-console-local-increase-vm-size.html[Increase the size of the NetApp Console local deployment VM]
 
 

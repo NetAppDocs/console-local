@@ -246,7 +246,7 @@ sidebar:
       url: /concept-administer-netapp-console-local.html
     - title: Upgrade NetApp Console local deployment
       url: /task-upgrade-console-local.html
-    - title: Maintain the NetApp Console local deployment VM
+    - title: Maintain NetApp Console local deployment VM
       url: /task-console-local-vm-config.html
     - title: Increase the size of the NetApp Console local deployment VM
       url: /task-console-local-increase-vm-size.html
