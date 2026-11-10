@@ -40,7 +40,7 @@ NOTE: You set the maintenance password when you deployed the OVA. link:task-inst
 
 * If you plan to migrate from Active IQ Unified Manager (Unified Manager) after you upgrade to release 5.1.0, plan to add the Console operations admin role to a user who already has the Organization admin role. link:#assign-console-operations-admin-before-migration[Learn what to do after you upgrade].
 
-// SME review (BLUEXPDOC-1533): Confirm that the minimum deployment size after an upgrade is Medium. The SML ADR-004 page (Confluence, Sep 18, provisional) says that an upgrade from the MVP GA size (16 vCPUs, 64 GB) lands on Large, and that you resize manually to 20 vCPUs and 72 GB. Confirm which is correct. The answer also changes the sentence in the section "Check the VM size and disk requirements before you upgrade", which names 16 vCPUs, 64 GB, and Medium. Confirm whether the upgrade checks the VM vCPUs and memory or resizes the VM, and what happens to a VM that has fewer than 16 vCPUs and 64 GB. Confirm whether deployments installed before release 5.1.0 count as Medium.
+// SME review (BLUEXPDOC-1533): Confirm that the minimum deployment size after an upgrade is Medium. The TDS (Confluence page 732695147, version 8, Oct 19) says that an older appliance defaults to Medium. The SML ADR-004 page (page 706287626, version 5, Sep 18, provisional) says that an upgrade from the MVP GA size (16 vCPUs, 64 GB) lands on Large. The answer also changes the step in the section "Check the VM size and disk requirements before you upgrade", which names 16 vCPUs, 64 GB, and Medium. The TDS says that the upgrade doesn't check the VM vCPUs and memory. Confirm that, and what happens to a VM that has fewer than 16 vCPUs and 64 GB.
 
 == Download the NetApp Console local deployment upgrade ISO
 
@@ -52,7 +52,7 @@ Download the upgrade ISO so the maintenance console can verify and apply the new
 
 == Check the VM size and disk requirements before you upgrade
 
-Confirm that the VM meets the minimum size and disk requirements so that the upgrade can start.
+Confirm the VM size and increase the provisioner disk so that the upgrade doesn't stop.
 
 .Steps
 
@@ -60,25 +60,25 @@ Confirm that the VM meets the minimum size and disk requirements so that the upg
 
 . Confirm that the VM has at least 16 vCPUs and 64 GB of reserved memory, which is the Medium deployment size. If it doesn't, link:task-console-local-increase-vm-size.html[increase the VM size].
 
-. Confirm that each VM disk is at least the minimum size:
+. Delete any snapshots on the VM.
+
+. Power off the VM.
+
+. Right-click the VM and select *Edit Settings*.
+
+. Set *Hard disk 4* to `555` GB, and then select *OK*. Don't add a disk, and don't change the other disks.
 +
-.Minimum disk sizes
-[cols="2,1",options="header"]
-|===
-| Disk | Minimum size
+The upgrade stops if the provisioner disk is smaller than about 554 GiB. You can't increase the disk from the upgrade menu.
 
-| Root (`/`) | 20 GiB
-| `/opt` | 45 GiB
-| `/var` | 160 GiB
-| TopoLVM provisioning disk | 400 GiB
-| Swap | 15 GiB
-|===
+. Power on the VM.
 
-. If a disk is smaller than its minimum, power off the VM, increase the disk in vSphere, and then power on the VM.
+. In the vSphere Client, select *Launch Web Console*, and then log in with the `maint` user name and maintenance password.
 
-// SME review (BLUEXPDOC-1533): Confirm the minimum disk sizes in the table. They come from the Confluence page "Full GA ISO upgrade disk-size pre-check" (version 3, Oct 15), which describes an upgrade from MVP GA to Full GA with an ISO. Confirm that they apply to the 5.1.0 upgrade and are final. Their total (640 GiB) is higher than the 596 GB disk requirement in the public installation topic. The Confluence page "SML Disk Sizing Recommendation for Connector OVA" (Oct 13, proposed) lists the current OVA disks as about 40, 40, 155, 400, and 10 GB (about 645 GB), so /opt, /var, and swap are below the minimums in the table. Confirm whether the install requirement or the OVA disks are changing, or whether the check applies only to some appliances. The same page says that the Medium and Large disk targets are not yet defined. Confirm whether Medium and Large get larger disks, what the minimums are for each size, and whether the table needs a column for each size. Confirm how customers identify each disk in vSphere (for example, by hard disk number), and whether a larger disk always passes the check.
+. Enter `1` to open the *System Configuration* menu, and then enter `2` to select *Increase disk size*.
 
-// SME review (BLUEXPDOC-1533): Confirm that the disk check and any disk increase must happen before you create the VM snapshot. In VMware, you generally can't extend a virtual disk while the VM has a snapshot. This is general VMware behavior, not from a checked source. Confirm the order for this upgrade, and whether the snapshot section must move after this section.
+. Confirm that the provisioner volume is about 555 GB.
+
+// SME review (BLUEXPDOC-1533): The steps follow the Confluence page "MVP GA to Full GA: increase Hard disk 4 before upgrade" (page 738693742, version 4, Oct 28). It replaces the older disk table from "Full GA ISO upgrade disk-size pre-check" (page 730964925, version 3, Oct 15), which listed minimums for all five disks. Confirm that the new page applies to the 5.1.0 upgrade and that 555 GB is final. The page says to confirm that the provisioner volume grew, but not where. Confirm where customers see the volume size. The page lists the disks of a Full GA appliance as 40, 40, 155, 555, and 10 GB (800 GB total). The installation topic lists 596 GB. Confirm whether the installation requirement changes.
 
 == Create a snapshot of the NetApp Console local deployment VM
 

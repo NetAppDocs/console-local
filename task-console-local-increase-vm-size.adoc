@@ -24,7 +24,7 @@ Choose a size based on how many ONTAP, StorageGRID, and E-Series systems you pla
 
 include::_include/deployment-sizes.adoc[]
 
-// SME review (BLUEXPDOC-1533): Confirm the Large requirements (20 vCPUs and 72 GB) for release 5.1.0. The Small and Medium values and the storage system limits match the maintenance console in the Milestone demo recording (Oct 29): Small to Medium requires 16 vCPUs and 64 GB, and the console lists Medium as up to 40 storage systems and Large as up to 80. The Large values come from the TDS "SML Deployment Size Change (HA OVA)" (Confluence page 732695147). "NCL Resource Templates - Sizing Math and Justification" (page 740039646) lists Medium as 60 GB and Large as 32 vCPUs and 128 GB. The system ranges (about 10, 10 to 40, and 40 to 80) and the sentence about actual capacity come from an email that the writer has (sender and date not recorded here). The inclusion of StorageGRID and E-Series systems and the memory reservation requirement come from the writer (Oct 30). None of these comes from a checked source. Confirm them.
+// SME review (BLUEXPDOC-1533): Confirm that Small (10 vCPUs, 44 GB), Medium (16 vCPUs, 64 GB), and Large (20 vCPUs, 72 GB), with about 10, 10 to 40, and 40 to 80 systems, are final for release 5.1.0. They match the TDS "SML Deployment Size Change (HA OVA)" (Confluence page 732695147, version 8, Oct 19) and the maintenance console in the Milestone demo recording (Oct 29). Other pages disagree: "NCL Resource Templates - Sizing Math and Justification" (page 740039646, version 2, Oct 28) lists Medium as 60 GB and Large as 32 vCPUs and 128 GB, and the SML ADR (page 706287626, Sep 18) lists Small as 12 vCPUs and Medium as 60 GB. The inclusion of StorageGRID and E-Series systems comes from the writer (Oct 30), not a checked source. Confirm it.
 
 [#before-you-begin]
 == Before you begin
@@ -40,7 +40,7 @@ Confirm that your environment is ready so that the size change finishes once it 
 NOTE: You set the maintenance password when you deployed the OVA. link:task-install-console-local-ova.html[Learn about NetApp Console local deployment in VMware vCenter].
 
 * Schedule the change for a time when users don't need Console local deployment. The change can take up to an hour, and you can't reboot or power off the VM while the change is in progress.
-// SME review (BLUEXPDOC-1533): Confirm how long the change takes. The Small to Medium change in the Milestone demo recording took 30 minutes 50 seconds, and the TDS says up to an hour. Confirm whether the web interface or any service is unavailable for the full change or only during the refresh, and whether users should pause Backup and Recovery operations or take a VM snapshot first.
+// SME review (BLUEXPDOC-1533): The TDS (page 732695147) says that the change can take up to an hour and that the refresh briefly interrupts management services. The Small to Medium change in the Milestone demo recording took 30 minutes 50 seconds. Confirm whether the web interface or any other service is unavailable during the rest of the change. The statement that you can't reboot or power off the VM during the change is not from a checked source. Confirm it.
 
 == Increase the VM CPU and memory in vSphere
 
@@ -56,8 +56,8 @@ Add the vCPUs and memory that the larger size requires so that the VM check pass
 
 . Select *OK*.
 +
-The VM web console might disconnect. If it does, close the web console window and launch it again.
-// SME review (BLUEXPDOC-1533): The Milestone demo recording shows the VM powered on when the CPU and memory were changed, and the VM web console disconnected after OK. Confirm whether the VM can be hot-added while powered on or must be powered off, whether the console disconnect is expected, whether the memory reservation must match the new size, and whether disk space must also increase. The step above says to reserve the memory, and the topic does not require a CPU reservation for now. None of the Confluence pages checked (TDS 732695147, NCL Resource Templates 740039646, QA TDS 715585993) mentions a vSphere reservation, and the current public installation topic says that the CPU is also reserved. Confirm that the memory reservation is required, and for which sizes. Follow up: does the CPU also need a reservation, and for which sizes?
+You don't need to power off or restart the VM. The VM web console disconnects briefly. Close the web console window and launch it again.
+// SME review (BLUEXPDOC-1533): Kavin Kumar confirmed on Nov 4 that the VM stays powered on and that the console disconnect is expected. Still open: confirm whether the memory reservation is required for each size, and whether the CPU also needs a reservation. The step above says to reserve the memory, and the topic does not require a CPU reservation. "NCL MVP GA - PREREQUISITES" (page 666423825, version 9, Aug 17) and the installation topic say that the MVP OVA reserves CPU and memory. The TDS (page 732695147) says that the VM check covers only vCPUs and memory. Also confirm that disk space doesn't need to increase for a resize. "SML Disk Sizing Recommendation for Connector OVA" (page 727609404, Oct 13, proposed) suggests that it doesn't.
 
 == Select a larger deployment size in the maintenance console
 
@@ -83,13 +83,12 @@ The maintenance console checks the VM configuration. If the VM doesn't have the 
 
 . If the maintenance console reports that the appliance hasn't picked up the new vCPU and memory settings, enter `y` at the *Refresh now?* prompt.
 +
-The refresh takes a few minutes. Management services are briefly unavailable during the refresh.
-// SME review (BLUEXPDOC-1533): Confirm when the refresh prompt appears. In the Milestone demo recording it appeared after a successful VM check and the refresh took 25 seconds. The TDS says it appears when the VM still reports the old CPU and memory after a hot-add.
+The refresh takes a few minutes. Management services are briefly unavailable during the refresh. If you restarted the VM after you changed the CPU and memory, the prompt doesn't appear and the change continues.
 
 . Wait for the maintenance console to report that the change is complete.
 +
 The maintenance console shows the status of each service category, such as platform, fleet management, and Backup and Recovery. When the change finishes, it displays a message such as *Migration from Small to Medium is complete* and the path to a log file in `/var/log/netapp`.
-// SME review (BLUEXPDOC-1533): Confirm what the maintenance console reports if the change fails or is interrupted, what users should do, and whether the log file path is customer-facing.
+// SME review (BLUEXPDOC-1533): Confirm what customers should do if the change fails or is interrupted. The TDS (page 732695147) says that you can't cancel the change, that the job can be marked failed at the one-hour limit while the platform still finishes, and that the maintenance console keeps reporting the old size if it can't record the new size. It doesn't say what the customer should do.
 
 . Press Enter to return to the menu.
 

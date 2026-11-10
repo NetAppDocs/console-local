@@ -30,7 +30,7 @@ The host must have the vCPUs and reserved memory of the size that you choose. Yo
 .Deployment sizes
 include::_include/deployment-sizes.adoc[]
 
-// SME review (BLUEXPDOC-1533): Confirm the Small, Medium, and Large values for a new installation. The values come from the resize topic. The public installation topic lists only 16 vCPUs and 64 GB, which equal Medium. Confirm whether the disk space of 596 GB changes with the deployment size. The Confluence page "SML Disk Sizing Recommendation for Connector OVA" (Oct 13, proposed) says that the Medium and Large disk targets are not yet defined and that the current OVA disks total about 645 GB. Confirm the disk requirement for each size, and whether the CPU is reserved. The public installation topic says that the CPU is reserved, and the resize topic leaves it unreserved for now.
+// SME review (BLUEXPDOC-1533): Confirm the disk requirement for each deployment size. The public installation topic lists 596 GB, which matches the MVP OVA disks. "SML Disk Sizing Recommendation for Connector OVA" (Confluence page 727609404, Oct 13, proposed) says that the Medium and Large disk targets are not yet defined. Also confirm whether the Small, Medium, and Large presets reserve CPU. The installation topic says that the CPU is reserved, and the resize topic doesn't require a CPU reservation. The sizes table is confirmed in the resize topic.
 
 === Review VMware host requirements for NetApp Console local deployment
 
@@ -113,7 +113,7 @@ The vSphere task bar displays the deployment progress.
 
 . Power on the VM.
 
-// SME review (BLUEXPDOC-1533): Confirm where the OVA deployment wizard offers the deployment size, the name of the field or step, which size is the default, and whether the wizard shows the vCPUs and memory for each size. The new step after the license agreement is a placeholder for the position.
+// SME review (BLUEXPDOC-1533): The TDS "SML Deployment Size Change (HA OVA)" (Confluence page 732695147, version 8, Oct 19) says that the OVA deployment wizard offers Small, Medium, and Large and that Small is the default. Confirm the name of the field or step and its position. The new step after the license agreement is a placeholder for the position.
 
 == Replace the self-signed certificate with a CA-signed HTTPS certificate
 

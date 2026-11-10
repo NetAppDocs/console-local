@@ -51,7 +51,6 @@ You can now connect NetApp Backup and Recovery to your cloud backup targets with
 
 You can now move your Active IQ Unified Manager clusters, users, and settings to NetApp Console local deployment in one guided migration, and then import 90 days of historical data to keep your trends. To migrate, you need the Super admin or Console operations admin role. After an upgrade, add the Console operations admin role first. https://docs.netapp.com/us-en/console-local/concept-aiqum-migration.html[Learn about migration planning^] and https://docs.netapp.com/us-en/console-local/task-aiqum-migrate-console.html[Learn about migrating from Unified Manager^].
 
-// SME review (BLUEXPDOC-1533): Confirm that the OVA deployment wizard offers the deployment size before you publish this entry.
 ==== Choose a deployment size and increase it later
 
 You can now choose a Small, Medium, or Large deployment size when you install NetApp Console local deployment, based on the number of storage systems that you plan to manage. As your environment grows, increase the size so that Console local deployment can manage more storage systems: add the CPU and memory in vSphere, and then select the larger size in the maintenance console. After the change, you can't move back to a smaller size. https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html[Learn about installing from an OVA^] and https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html[Learn about increasing the VM size^].
