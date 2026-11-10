@@ -66,6 +66,8 @@ indexpage:
           url: /concept-storage-classes.html
         - title: Create a storage class
           url: /task-storage-class-manage.html
+        - title: Review storage class compliance
+          url: /task-storage-class-compliance-review.html
         - title: Provision storage manually
           url: /task-provisioning-manual.html
         - title: Provision storage with AI assistance
