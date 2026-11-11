@@ -39,7 +39,7 @@ Find the classes with the most drift so you can focus on workloads that no longe
 
 Compare a class's performance, capacity, protection, and security standards so you know what an associated workload should meet.
 
-Console local deployment includes system-defined classes. A user-defined class is one you create for your own standards. link:concept-storage-class-policies.html[Learn about storage class policies] and link:task-storage-class-manage.html[Learn how to create a storage class].
+Console local deployment includes system-defined classes. Monitors and autofix conditions are available on those classes. A user-defined class is one you create for your own standards, and it does not include monitors or autofix conditions. link:concept-storage-class-policies.html[Learn about storage class policies] and link:task-storage-class-manage.html[Learn how to create a storage class].
 
 .Steps
 
@@ -47,14 +47,20 @@ Console local deployment includes system-defined classes. A user-defined class i
 . Select the storage class name.
 . Select *Policies and monitors*.
 . Expand *Performance*, *Capacity*, *Data protection*, or *Security*.
-. Review the policy and the configuration it expects.
-// SME review (BLUEXPDOC-1440): The tab name *Policies and monitors* is on the class page in the Full GA storage class Figma. Screen 27 (frame 906:48549) shows the four accordions while *Autofix conditions* is selected, and a note says those accordions are post-GA. Confirm they are on *Policies and monitors* for 5.1.0. https://www.figma.com/design/NpPafzy3J4gwTZWAwXv7tt/Full-GA---Storage-class?node-id=906-48549
+. Review the configuration the policy expects, and the monitors and notification rules for that area. Each monitor shows a severity of *Critical*, *Warning*, or *Informational*.
+. Choose one of the following:
++
+* To edit a rule, select the notification rule.
+* To add a rule, select *Create new rule*.
++
+Finish the rule in notification settings. link:task-alert-rules-manage.html[Learn how to configure notification rules].
+// SME review (BLUEXPDOC-1440): Milestone demo of the storage class workflow. The demo shows these four areas on Policies and monitors, with monitor severity and notification rules. Screen 27 (frame 906:48549) shows the same four areas under Autofix conditions and marks them post-GA, so this procedure lists them only on Policies and monitors. The demo also opens every notification rule attached to a monitor, but it does not name that control.
 
 == Review autofix conditions for a storage class
 
 Choose which drift corrections to enable so an associated volume is returned to the class standard.
 
-For this release, the corrections are autogrow and the Snapshot policy. link:concept-storage-classes.html#storage-class-drift-and-compliance[Learn about storage class drift and compliance].
+The corrections are autogrow and the Snapshot policy. *Enable Autogrow* sets the volume autosize mode to grow when a volume used percentage alert fires, so the volume matches the class. *Recover Snapshot policy* reapplies the class Snapshot policy when that policy is disabled or changed. link:concept-storage-classes.html#storage-class-drift-and-compliance[Learn about storage class drift and compliance].
 
 .Steps
 
@@ -64,12 +70,12 @@ For this release, the corrections are autogrow and the Snapshot policy. link:con
 . Review the alert name, severity, and notification rule for *Enable Autogrow* and *Recover Snapshot policy*.
 . Choose one of the following:
 +
-* To review a rule, select the notification rule link.
+* To edit a rule, select the notification rule.
 * To add a rule, select *Create new rule*.
 +
 Finish the rule in notification settings. link:task-alert-rules-manage.html[Learn how to configure notification rules].
 . Turn on *Active* for the correction you want Console local deployment to apply.
-// SME review (BLUEXPDOC-1440): Screen 24 (frame 516:151202) shows *Enable Autogrow* and *Recover Snapshot policy*, with *Active*, *Alert name*, *Severity*, *Notification rule*, and *Create new rule*. A note on that frame says full GA supports only these two autofixes. The activation confirmation was not in the frames reviewed. *Open all rules* and *Edit notification rules* were not on this screen. https://www.figma.com/design/NpPafzy3J4gwTZWAwXv7tt/Full-GA---Storage-class?node-id=516-151202
+// SME review (BLUEXPDOC-1440): Milestone demo of the storage class workflow. The demo is the source for these two corrections and their triggers. reference-alert-remediation.adoc names the alerts Volume autosize mode drift and Volume snapshot policy drift. The demo also opens every notification rule attached to a correction, but it does not name that control. The activation confirmation was not in the demo. https://www.figma.com/design/NpPafzy3J4gwTZWAwXv7tt/Full-GA---Storage-class?node-id=516-151202
 
 == Find resources for a storage class
 
