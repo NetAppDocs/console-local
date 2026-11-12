@@ -19,15 +19,15 @@ Use the Home page dashboard in NetApp Console local deployment as your default s
 
 The Home page dashboard is automatically scoped to only the fleets and systems you are authorized to view. You can also add a custom dashboard to the Home page for role-specific monitoring.
 
-Use the cards as a layered triage workflow. Start with *Fleet health* and *Alerts* to find risk hotspots. Use *System health status* and *Recommended remediations* to identify impacted resources. Use *Capacity usage*, *Latency*, *Throughput*, and *IOPS* to investigate root causes.
+Use the cards as a layered triage workflow. Start with *Fleet health* and *Alerts* to find risk hotspots. Use *Remediable alert groups* to identify impacted resources. Use *Capacity usage*, *Latency*, *Throughput*, and *IOPS* to investigate root causes.
 
 == Fleet health
 
 The *Fleet health* card shows a high-level status summary for the top five fleets, including system counts, used capacity, security compliance, and critical alerts. Use this card to identify which fleets need immediate attention. Select the fleet name to view a fleet-only dashboard for the selected fleet.
 
-== Recommended remediations
+== Remediable alert groups
 
-The *Recommended remediations* card lists active issues and suggested actions. The card prioritizes remediations based on capacity pressure, offline resources, and protection-related risks.
+The *Remediable alert groups* list shows alert groups you can remediate. Expand a group to read its description and select *Review and fix*. Select *View* to open the full list on *Remediable alerts*.
 
 == Alerts
 
@@ -57,10 +57,12 @@ The *IOPS* card shows input/output operation rates over time. Use this card to c
 
 The lower *Dashboard* area can contain a user-selected custom dashboard such as average latency for a selected production scope. Use these cards for focused monitoring by team, workload, or goal.
 
+// SME review (PSPM-3769): The Home page does not show a card titled System health status. Confirm whether this card was renamed or removed, and where it appears.
+////
 == System health status
 
 The *System health status* card lists individual systems with their current health state. Use this card to quickly identify unhealthy systems and correlate status changes with alerts and performance signals.
-
+////
 
 == Related information
 

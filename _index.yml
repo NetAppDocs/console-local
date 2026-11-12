@@ -92,8 +92,6 @@ indexpage:
           url: /concept-console-alerts.html
         - title: View and manage alerts
           url: /task-alerts-monitor.html
-        - title: Review storage class compliance
-          url: /task-storage-class-compliance-review.html
         - title: Remediate storage class drift
           url: /task-storage-class-drift-remediate.html
         - title: Alert remediation actions

@@ -12,17 +12,17 @@ summary: "Reference for remediation actions available in NetApp Console local de
 :imagesdir: ./media/
 
 [.lead]
-Use this reference to understand the remediation actions available from *Fix It* in NetApp Console local deployment. For each action, the table describes what the action does and the related alert. Review the action details in the confirmation dialog before you run it. This reference describes actions in the Alerts workflow; it does not identify which actions the Console assistant can suggest.
+Use this reference to understand the remediation actions available from *Review and fix* in NetApp Console local deployment. For each action, the table describes what the action does and the related alert. Review the action details in the confirmation dialog before you run it. This reference describes actions in the Alerts workflow; it does not identify which actions the Console assistant can suggest.
 
 == Grouping and bulk remediation
 
-When the same remediation action applies to multiple objects, NetApp Console local deployment groups those alerts together so you can review and apply the action to some or all of them in a single operation (Fix All) instead of one at a time. This grouped, bulk-capable workflow changes how you apply an action across multiple objects — it doesn't change what the action itself does. link:task-alerts-monitor.html#apply-bulk-remediation-to-grouped-alerts[Learn how to apply bulk remediation to grouped alerts].
+When the same remediation action applies to multiple objects, NetApp Console local deployment groups those alerts together so you can review and apply the action to some or all of them from *Review and fix* instead of one at a time. This grouped, bulk-capable workflow changes how you apply an action across multiple objects — it doesn't change what the action itself does. link:task-alerts-monitor.html#apply-bulk-remediation-to-grouped-alerts[Learn how to apply bulk remediation to grouped alerts].
 
 You can also dismiss a remediation suggestion instead of running it.
 
 == What to expect when you run an action
 
-* *Fix It* appears only when an action applies to the affected object. Two alerts of the same type can differ. For example, an action might not be offered for a data protection volume or a FlexCache volume.
+* *Review and fix* appears only when an action applies to the affected object. Two alerts of the same type can differ. For example, an action might not be offered for a data protection volume or a FlexCache volume.
 * The confirmation dialog shows current values from the system at the time you open it.
 * When the action succeeds, the alert closes.
 * When the action fails, the alert stays open and the error message from ONTAP is shown.
@@ -41,17 +41,17 @@ The following table describes each individual remediation action.
 | Impact area
 | Remediation summary
 
-| *Enable automatic volume growth*
-| Volume full
-| The volume is running low on space and is nearing full capacity.
+| *Enable automatic increase*
+| Volume nearing autosize maximum capacity
+| The volume is nearing capacity and automatic increase is off.
 | Capacity
-| Automatically increases a volume's size (up to a configured limit) to reduce the risk of running out of space.
+| Increases the volume automatically as it nears capacity, up to 120% of its current size. With a space guarantee of volume, each increase reserves space on the local tier. With a space guarantee of none, the local tier is used only as data is written.
 
 | *Resize volume*
-| Volume full
-| The volume is running low on space and is nearing full capacity.
+| Volume Used Percentage Breach
+| Volume capacity utilization exceeds 90% threshold; risk of write failures.
 | Capacity
-| Increases a volume's size to provide more space immediately.
+| Increases the volume size to resolve the capacity breach.
 
 | *Bring volume online*
 | Volume offline
@@ -113,14 +113,14 @@ The following table describes each individual remediation action.
 | System health
 | Frees space on the node root volume by deleting the largest snapshot or the largest core dump file. Deletions are permanent.
 
-| *Restore autosize mode*
-| Volume autosize mode drift
-| The volume's autosize mode no longer matches the setting required by its predefined storage class.
+| *Enable automatic increase*
+| storage class drift: autogrow disabled
+| The volume's autosize mode no longer matches the setting required by its storage class.
 | Capacity
-| Restores the volume's autosize mode to *grow*, aligning it with its storage class policy. Applies only to volumes carrying a predefined storage class marker.
+| Restores the volume's autosize mode to grow so the volume matches the class. A LUN autosize drift group offers the same action.
 
 | *Restore snapshot policy*
-| Volume snapshot policy drift
+| Snapshot policy drift
 | The volume's snapshot policy no longer matches the binding required by its predefined storage class.
 | Data protection
 | Restores the volume's previous snapshot policy binding based on alert evidence, aligning it with its storage class policy. Applies only to volumes carrying a predefined storage class marker.

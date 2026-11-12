@@ -218,8 +218,6 @@ sidebar:
         url: /task-console-events-monitor.html
       - title: Configure notification rules for alerts
         url: /task-alert-rules-manage.html
-      - title: Review storage class compliance
-        url: /task-storage-class-compliance-review.html
       - title: Remediate storage class drift
         url: /task-storage-class-drift-remediate.html
       - title: Alert remediation actions

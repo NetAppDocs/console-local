@@ -17,18 +17,21 @@ Associate a storage class with an existing volume so the volume is monitored aga
 
 == Associate a storage class
 
-Compare the volume's current settings with the class before you apply it, so you know which values change.
+Add a storage class to a volume that has none so the class governs that volume.
 
 .Steps
 
-. Open the volume that has no storage class.
-// SME review (BLUEXPDOC-1440): Milestone demo of the storage class workflow. The demo starts from the inventory and opens a list of eligible storage classes. It does not name the page or the control.
+. Select *Storage > Fleets*.
+. Select *Inventory*.
+. Select the *Volumes* tab.
+. Select the actions menu image:icon-action.png[An icon with three dots] for the volume, and select *Associate storage class*.
+. Expand a storage class to review the settings it applies.
++
+A custom storage class shows the note *Custom policy monitors aren't supported yet.*
 . Select a storage class.
-. Review the settings the class will apply.
 . Select *Associate*.
-. Review the volume's current settings and the settings the class will apply.
-. Apply the class.
-// SME review (BLUEXPDOC-1440): The demo applies the class after the comparison. It does not name that control. In the demo, expected IOPS changed from none to the class value.
+. In the *Associate storage class* dialog, review the *Current* and *New* values for each setting.
+. Select *Apply*.
 
 == Change the storage class for a volume
 
@@ -36,13 +39,19 @@ Move a volume to a different storage class when its requirements change, so the 
 
 .Steps
 
-. Open the volume.
-. Select the volume menu, then *Update storage class*.
-// SME review (BLUEXPDOC-1440): The milestone demo uses a three-dot menu on the volume for *Update storage class*. Confirm the menu control.
-. Select a storage class.
+. Select *Storage > Fleets*.
+. Select *Inventory*.
+. Select the *Volumes* tab.
+. Select the actions menu image:icon-action.png[An icon with three dots] for the volume, and select *Update storage class*.
+. Expand a storage class to review the settings it applies.
++
+A custom storage class shows the note *Custom policy monitors aren't supported yet.*
+. Select a different storage class.
++
+The volume's current class is already selected, and *Associate* stays unavailable until you select another class.
 . Select *Associate*.
-. Review the volume's current settings and the settings the class will apply.
-. Apply the class.
+. In the *Associate storage class* dialog, review the *Current* and *New* values for each setting.
+. Select *Apply*.
 
 == Remove a storage class from a volume
 
@@ -50,7 +59,10 @@ Remove a storage class from a volume when you no longer want that class to gover
 
 .Steps
 
-. Open the volume.
-. Select the volume menu, then *Disassociate storage class*.
+. Select *Storage > Fleets*.
+. Select *Inventory*.
+. Select the *Volumes* tab.
+. Select the actions menu image:icon-action.png[An icon with three dots] for the volume, and select *Disassociate storage class*.
+. In the *Disassociate storage class?* dialog, select *Disassociate storage class*.
 +
-The volume is no longer associated with that class.
+The volume keeps its current settings, but it no longer inherits performance, capacity, data protection, or security policies from its storage class.
