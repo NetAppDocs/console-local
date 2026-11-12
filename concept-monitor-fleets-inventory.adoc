@@ -34,19 +34,19 @@ Depending on where you enter *Inventory*, the displayed scope can be at the orga
 Capacity::
 View capacity utilization and identify systems, volumes, and other storage objects that consume storage resources.
 
+Protection::
+Review protection coverage and relationship health across managed storage resources.
+
+Health::
+Review hardware faults and operational health across managed storage resources.
+
 Security::
 Review security-related information and compliance status across managed storage resources.
 
 Performance::
 Analyze performance-related metrics and identify resources that might require further investigation.
 
-Protection::
-Review fleet-wide SnapMirror protection posture, including protection coverage, SnapMirror relationship health (Healthy, Lagging, or Broken), and lag and RPO SLA compliance, with rollups at the volume, cluster, and SVM level. Protection is available for the Systems, SVMs, and Volumes object tabs only.
-
-Health::
-Review fleet-wide hardware fault and operational health information, such as failed disks, broken shelves, ports that are down, HA pairs in a non-healthy state, nodes that have stopped reporting, and aggregates that are reconstructing. Health is available for all object tabs except Qtrees and NVMe Namespaces.
-
-The information displayed varies depending on the selected view and object type.
+The information displayed varies depending on the selected dimension and object tab.
 
 == Investigate storage resources
 
@@ -57,7 +57,7 @@ Use *Inventory* to:
 * Track managed storage systems
 * Identify volumes and other objects that consume capacity
 * Investigate potential security or performance issues
-* Review data protection coverage and SnapMirror relationship health
+* Review protection coverage and relationship health
 * Identify hardware faults and other operational health issues
 * Locate resources that require administrative attention
 

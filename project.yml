@@ -268,8 +268,6 @@ sidebar:
       url: /reference-e-series-alerts.html
     - title: StorageGRID alerts reference
       url: /reference-storagegrid-alerts.html
-    - title: Health and Protection inventory columns
-      url: /reference-inventory-health-protection-columns.html
     - title: Cluster security compliance categories
       url: /reference-cluster-compliance-categories.html
     - title: Storage VM security compliance categories

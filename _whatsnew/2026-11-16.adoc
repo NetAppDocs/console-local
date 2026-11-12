@@ -77,7 +77,7 @@ You can now create notification rules that match on alerts, events, or both, wit
 
 ==== Monitor protection and health across your fleet inventory
 
-You can now review fleet-wide SnapMirror protection coverage and replication health, and monitor hardware and operational health across systems, SVMs, volumes, and more. The new Protection and Health views join the Capacity, Performance, and Security views in the NetApp Console local deployment fleet inventory. https://docs.netapp.com/us-en/console-local/concept-monitor-fleets-inventory.html[Learn about monitoring fleets using inventory^].
+You can now review fleet-wide protection coverage and relationship health, and monitor hardware and operational health across systems, SVMs, volumes, and more. The new Protection and Health views join the Capacity, Performance, and Security views in the NetApp Console local deployment fleet inventory. https://docs.netapp.com/us-en/console-local/concept-monitor-fleets-inventory.html[Learn about monitoring fleets using inventory^].
 
 ==== Tag and organize storage with labels
 
