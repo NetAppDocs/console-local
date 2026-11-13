@@ -23,7 +23,7 @@ The same EMS alert can appear as Critical, Warning, or Info, depending on the ON
 * *Info*: Maps from ONTAP severities `notice`, `informational`
 * *Other*: Passed through as-is
 
-Dynamic mapping lets a single alert rule emit different severities depending on the runtime context of the EMS event.
+Dynamic mapping lets a single alert monitor emit different severities depending on the runtime context of the EMS event.
 
 The sections below group alerts by impact category and sort each table alphabetically by alert name.
 

@@ -33,7 +33,7 @@ Console local deployment distinguishes between two kinds of signals:
 * *Alerts* are stateful conditions with an open-to-resolved lifecycle, such as a volume approaching a capacity threshold. An alert remains active until the underlying condition clears or you resolve it. Resolving an alert closes that alert instance—it does not move the alert to the events feed.
 * *Events* are discrete, point-in-time occurrences with no open or resolved state, such as a backup job starting, completing, or failing. An event may still require follow-up, but there is nothing to close or resolve on the Events page.
 
-link:concept-alert-event-rules.html[Learn about the Alert & Event Rules catalog] and link:task-console-events-monitor.html[Learn about the Events page].
+link:concept-alert-event-rules.html[Learn about alert and event monitors] and link:task-console-events-monitor.html[Learn about the Events page].
 
 == Alert severity and impact areas
 
@@ -46,7 +46,7 @@ Each alert includes a severity and an impact area:
 
 * *ONTAP alerts* originate from the ONTAP Event Management System (EMS) on the on-premises clusters that Console local deployment has discovered, as well as from monitoring metrics collected from ONTAP. link:https://docs.netapp.com/us-en/ontap-ems/acp-auto-events.html[Learn more about the ONTAP EMS and available alerts.^]
 * *NetApp Backup and Recovery alerts* originate from Backup and Recovery actions. link:https://docs.netapp.com/us-en/data-services-backup-recovery/reference-audit-actions.html[Learn more about NetApp Backup and Recovery alerts.^]
-* Your permissions determine which fleets you can view. Scope the view to the entire organization, a specific fleet, or an individual system. The *Systems health* tab shows per-system status and the *Alerts* tab shows the current alert list for the selected scope.
+* Your permissions determine which fleets you can view. From the scope selector, choose *All* or a specific fleet. The scope applies to the *Alerts*, *Events*, and *Systems health* tabs.
 * The CSV export reflects the current scope, search text, and filters.
 
 == Notification rules
@@ -60,7 +60,7 @@ Storage admins can view, create, modify, and delete alert notification rules. St
 * It applies to all systems in the organization.
 * It can be muted during a planned maintenance window to suppress expected alerts.
 
-Console local deployment includes a default notification rule that is active immediately after installation. The default rule monitors all services and systems for Critical-severity alerts and delivers notifications to the Console Notification Center only—no email or webhook delivery is configured until you set it up. You can view and adjust this rule, and create custom rules to match your environment.
+Console local deployment includes a default notification rule that is active immediately after installation. The default rule monitors all services for Critical-severity alerts and delivers notifications to the Console Notification Center only—no email or webhook delivery is configured until you set it up. You can view and adjust this rule, and create custom rules to match your environment.
 
 Info-level alerts are visible in the Alerts page but are not delivered by notification unless you explicitly create a rule that includes the Info severity level.
 
@@ -69,7 +69,7 @@ Info-level alerts are visible in the Alerts page but are not delivered by notifi
 
 * link:task-alerts-monitor.html[Monitor and investigate alerts]
 * link:task-console-events-monitor.html[View events]
-* link:concept-alert-event-rules.html[Learn about the Alert & Event Rules catalog]
+* link:concept-alert-event-rules.html[Learn about alert and event monitors]
 * link:task-alert-rules-manage.html[Create and manage notification rules]
 * link:reference-ontap-alerts.html[Learn about ONTAP alerts in NetApp Console local deployment]
 * link:reference-e-series-alerts.html[Learn about E-Series alerts in NetApp Console local deployment]

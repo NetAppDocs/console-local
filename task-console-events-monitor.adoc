@@ -36,6 +36,6 @@ Check recent events, such as automatic volume resizes, to understand what change
 == Related information
 
 * link:concept-console-alerts.html[Learn about alerts and events]
-* link:concept-alert-event-rules.html[Learn about the Alert & Event Rules catalog]
+* link:concept-alert-event-rules.html[Learn about alert and event monitors]
 * link:task-alerts-monitor.html[Monitor and investigate alerts]
 * link:task-alert-rules-manage.html[Create and manage notification rules]

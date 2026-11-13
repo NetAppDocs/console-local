@@ -210,7 +210,7 @@ sidebar:
       entries:
       - title: Learn about alerts
         url: /concept-console-alerts.html
-      - title: Learn about the Alert & Event Rules catalog
+      - title: Learn about alert and event monitors
         url: /concept-alert-event-rules.html
       - title: View alerts
         url: /task-alerts-monitor.html
