@@ -12,7 +12,7 @@ summary: "Learn how HTTPS certificates, Active Directory integration, and multi-
 :imagesdir: ./media/
 
 [.lead]
-NetApp Console local deployment provides multiple layers of security to protect your storage management environment and control who can access it.
+Use the security layers in NetApp Console local deployment to protect your storage management environment and control who can access it.
 
 == Use a CA-signed HTTPS certificate for Console access
 
@@ -54,4 +54,4 @@ Use webhooks to deliver audit records to external applications configured to not
 
 link:task-audit-console-activity.html[View audit logs for NetApp Console local deployment].
 
-If your role allows you to view the Audit page, trace storage changes initiated through the Console assistant to their initiators and review resource-level outcomes. link:task-audit-console-assistant-actions.html[Audit Console assistant actions].
+If your role allows you to view the Audit page, find Console assistant workflows and review their system recommendations. link:task-audit-console-activity.html#review-console-assistant-workflows[Review Console assistant workflows].

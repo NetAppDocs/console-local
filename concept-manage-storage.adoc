@@ -14,7 +14,7 @@ summary: "Learn how fleet management and storage management work in NetApp Conso
 [.lead]
 // Jira: SPSPM-3309
 
-Fleet management in NetApp Console local deployment is the practice of organizing storage systems into logical groups so you can apply consistent policies, control access, and monitor health across related clusters. Instead of managing each cluster independently, fleet management lets you treat your fleet as a common pool of resources to support your data storage goals.
+Organize storage systems into fleets in NetApp Console local deployment so that you can apply consistent policies, control access, and monitor health across related clusters, instead of managing each cluster independently.
 
 As your storage environment grows, managing individual clusters becomes impractical. Fleet management solves this by giving you a structured way to group related systems, delegate responsibilities, and ensure every cluster operates under the same standards.
 
@@ -79,7 +79,7 @@ Console local deployment supports three provisioning approaches, all governed by
 // SME review: Is automated provisioning supported in Console local deployment? The topic task-provisioning-automated is no longer linked from the home page tiles or the sidebar. Confirm whether to keep this approach in the list or remove it.
 * *Automated provisioning* - You provide workload inputs and optionally select a storage class. Console local deployment recommends best-fit placement and applies class-driven settings to reduce manual decisions.
 
-* *AI-assisted (agentic) provisioning* - You describe what you need in natural language. Console local deployment proposes a plan constrained by RBAC and storage classes, then provisions only after you review and approve.
+* *AI-assisted (agentic) provisioning* - You describe what you need in natural language. Console local deployment proposes a plan constrained by RBAC and storage classes, then provisions it. You choose whether to approve the plan first or let the assistant proceed without asking.
 
 == Where to go next
 

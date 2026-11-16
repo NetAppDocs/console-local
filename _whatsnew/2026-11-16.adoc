@@ -26,9 +26,9 @@ You can now route outbound traffic from NetApp Console local deployment through 
 
 You can now install a CA-signed HTTPS certificate for NetApp Console local deployment so that connections meet your organization's security policies. https://docs.netapp.com/us-en/console-local/task-install-ca-cert.html[Learn about CA-signed HTTPS certificates^].
 
-==== Review Console assistant actions in the Audit page
+==== Review Console assistant workflows in the Audit page
 
-You can now audit storage-changing requests that members start through the Console assistant. From the Audit page, identify who started each request, review its status and resource-level results, and download the records as a CSV file. You need a role that can view the Audit page. https://docs.netapp.com/us-en/console-local/task-audit-console-assistant-actions.html[Learn about Console assistant audits^].
+You can now find Console assistant workflows in the Audit page alongside other audited actions, and expand a workflow to review its details, including system recommendations. You need a role that can view the Audit page. https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html#review-console-assistant-workflows[Learn about reviewing Console assistant workflows^].
 
 // SME review (BLUEXPDOC-1267): Confirm the Audit page behavior before publishing this entry.
 ==== Trace actions to ONTAP changes with correlation IDs
@@ -109,7 +109,7 @@ You can now monitor E-Series and StorageGRID alerts in NetApp Console local depl
 
 ==== Control how much the Console assistant does without asking
 
-You can now choose which capabilities the Console assistant uses in NetApp Console local deployment and how much autonomy each one has, so that storage changes get the review your team requires. For Analyze storage and Manage storage, select Off, Ask to approve each new request, or Allow to let the assistant proceed without approval. https://docs.netapp.com/us-en/console-local/task-console-asst-use.html#console-assistant-capabilities[Learn how to choose when the Console assistant asks before it acts^].
+You can now choose which capabilities the Console assistant uses in NetApp Console local deployment and how much autonomy each one has, so that storage changes get the review your team requires. For Analyze storage and Manage storage, select Off, Ask to approve each new request, or Allow to let the assistant proceed without approval. Your levels apply to the current session. Analyze storage defaults to Allow, and Manage storage defaults to Ask. https://docs.netapp.com/us-en/console-local/task-console-asst-use.html#console-assistant-capabilities[Learn how to choose when the Console assistant asks before it acts^].
 
 === Data services features
 

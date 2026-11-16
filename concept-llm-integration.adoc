@@ -12,7 +12,7 @@ summary: "Learn how NetApp Console local deployment integrates with LLM provider
 :imagesdir: ./media/
 
 [.lead]
-NetApp Console local deployment connects to a large language model (LLM) for AI-assisted storage management. After setup, users can use natural language for storage guidance, analytics, provisioning, and supported operations.
+Decide whether to connect a large language model (LLM) to NetApp Console local deployment so that users can ask for storage guidance, analytics, provisioning, and supported operations in plain language.
 
 include::_include/ai-preview.adoc[]
 
@@ -26,7 +26,6 @@ When you enable LLM integration, Console local deployment provides these capabil
 
 * *Storage provisioning* Describe workload requirements in plain language. Console local deployment recommends a plan from your storage classes. You choose whether to review the volume before it is created or to let the change run.
 * *Metrics and analytics* Ask questions about storage capacity, performance, and other supported metrics in your current fleet state. This capability is read-only.
-* *Alert response* Ask Console local deployment to investigate an active alert. It analyzes the issue and can suggest or run a remediation. A change follows your role and the review level you set.
 * *ONTAP management* Ask the assistant to view or perform supported management operations on registered ONTAP systems.
 * *Search and guidance* Ask questions about your storage environment or ONTAP administration. Console local deployment returns contextual answers from documentation and current fleet state.
 

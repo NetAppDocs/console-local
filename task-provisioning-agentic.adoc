@@ -38,9 +38,9 @@ Choose whether to review the plan before the assistant creates the volume or LUN
 . Describe what you need in plain language (for example, protocol, size, environment, performance intent, and target fleet if applicable).
 . When the assistant shows a plan, review it, including:
 +
-The selected fleet and target system placement, if applicable.
-The selected or recommended storage class.
-The key settings that will be applied, such as capacity behavior, protection schedule, security requirements, and QoS-related intent, if shown.
+* The selected fleet and target system placement, if applicable.
+* The selected or recommended storage class.
+* The key settings that will be applied, such as capacity behavior, protection schedule, security requirements, and QoS-related intent, if shown.
 . If the plan selects an unexpected class or placement, specify the desired class, fleet, or constraints and regenerate the plan.
 . If the assistant asks for approval, approve the plan.
 . Verify the created resource in the storage inventory and confirm it is associated with the intended storage class for ongoing drift monitoring.

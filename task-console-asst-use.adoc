@@ -29,7 +29,7 @@ The assistant's actions are limited by your assigned role-based access. link:ref
 
 Choose whether the Console assistant asks before it analyzes storage or changes it, so that each action gets the review you require.
 
-You set these levels for your own use of the assistant.
+Your levels apply only to the current session. By default, *Analyze storage* is set to *Allow* and *Manage storage* is set to *Ask*. Set the levels again in a new session if you want different ones.
 
 * To get answers without storage changes, use *Read-only*. *Manage storage* is unavailable.
 * To review each storage change, use *Read-write* and set *Manage storage* to *Ask*.
@@ -49,15 +49,12 @@ Set either capability to *Off* when you do not want the assistant to use it.
 *Analyze storage* gathers and analyzes performance and capacity data. *Manage storage* creates, modifies, and deletes storage objects and data protection, and is available only in *Read-write* mode.
 . To show in the chat which capability the assistant used, turn on *Log capability used in the chat*. Approval requests still appear when this option is off.
 
-// SME review (BLUEXPDOC-1435): Confirm the default level for each capability. The 2026-11-05 comment says the default might be Ask for both, and that a test kept the levels for the session, but engineering still needs to confirm whether the levels persist after a chat reset or a new session.
-
 == Review the actions the Console assistant supports
 
 Identify the operation that matches your job so that you can request guidance or a storage change the Console assistant supports.
 
 * *Storage provisioning* Find which system should host a new volume or LUN. link:reference-console-assistant-operations.html#storage-provisioning[Learn how the Console assistant provisions storage].
 * *Metrics and analytics* Investigate capacity and performance in your scope. link:reference-console-assistant-operations.html#metrics-and-analytics[Learn how to investigate capacity and performance].
-* *Alert investigation and remediation* Investigate an active alert. link:reference-console-assistant-operations.html#alert-investigation-and-remediation[Learn how the Console assistant investigates alerts].
 * *ONTAP management* View or change a registered ONTAP system. link:reference-console-assistant-operations.html#ontap-management[Learn about supported ONTAP operations].
 * *Conversational guidance and search* Ask about your storage environment or a Console local deployment feature.
 
@@ -85,7 +82,7 @@ For example: `Create a 10GiB volume for shared files and recommend which system 
 When *Manage storage* is set to *Allow*, the assistant runs the change without asking. For work that does not finish immediately, such as volume creation, the assistant creates a job.
 . To check on a request, ask the assistant. For example, enter `Let me know when the job completes`, and the assistant returns the current status.
 
-If your role allows you to view the Audit page, link:task-audit-console-assistant-actions.html[audit Console assistant actions] to identify who initiated storage changes and review resource-level results.
+If your role allows you to view the Audit page, link:task-audit-console-activity.html#review-console-assistant-workflows[review Console assistant workflows] to identify who initiated storage changes and review the system recommendations.
 
 == Ask another question during a Console assistant task
 

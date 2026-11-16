@@ -12,7 +12,7 @@ summary: "Learn about NetApp Console local deployment, a self-hosted storage man
 :imagesdir: ./media/
 
 [.lead]
-NetApp Console local deployment lets you host and run the NetApp Console autonomous control plane in your own infrastructure.
+Run the NetApp Console autonomous control plane in your own infrastructure with NetApp Console local deployment so that you control deployment, connectivity, and operational boundaries.
 
 // SME review: This sentence replaces "No data, metadata, or management traffic leaves your environment." That claim conflicts with LLM requests to the endpoint that administrators configure, Backup and Recovery backups to Amazon S3 or Azure Blob Storage, and the outbound internet access that installation requires. Confirm the approved wording for what stays in the customer environment.
 You get unified storage management, policy enforcement, fleet-scale automation, and AI-assisted operations, and your management data stays inside your environment.
@@ -53,7 +53,6 @@ Find performance problems and configuration drift across every cluster, and get 
 * Send alerts to the right teams by email or webhook. link:task-console-configure-notifications-delivery.html[Set up notification delivery].
 * Find workloads that drifted from their storage class, and fix them with guided or automated remediation. link:task-storage-class-drift-remediate.html[Remediate storage class drift].
 * Correlate latency, throughput, resource utilization, and configuration changes over time to find the root cause of performance issues. link:concept-workload-analyzer.html[Learn about the Workload Analyzer].
-* Ask the Console assistant to investigate an active alert. link:task-console-asst-use.html[Use the NetApp Console assistant].
 
 == Protect and recover data with data services
 

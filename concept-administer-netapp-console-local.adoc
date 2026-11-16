@@ -20,7 +20,7 @@ Review user and API activity, download audit logs, and use webhooks to deliver a
 
 * link:task-audit-console-activity.html[Audit NetApp Console local deployment activity]
 * link:task-audit-console-activity.html#export-audit-logs-to-external-applications[Export audit logs to external applications]
-* link:task-audit-console-assistant-actions.html[Audit Console assistant actions]
+* link:task-audit-console-activity.html#review-console-assistant-workflows[Review Console assistant workflows]
 * link:task-console-configure-notifications-delivery.html[Set up notifications delivery channels in NetApp Console local deployment]
 
 == Licenses

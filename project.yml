@@ -254,8 +254,6 @@ sidebar:
       url: /task-manage-licenses.html
     - title: Audit NetApp Console local deployment activity
       url: /task-audit-console-activity.html
-    - title: Audit Console assistant actions
-      url: /task-audit-console-assistant-actions.html
   - title: Reference
     entries:
     - title: Console local deployment API reference

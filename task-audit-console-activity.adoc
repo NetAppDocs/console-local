@@ -22,9 +22,7 @@ Trace changes and identify who performed them in NetApp Console local deployment
 Super admin, Organization admin, Folder and fleet admin, Operations support analyst, Super viewer, Organization viewer, or Folder and fleet viewer. link:reference-iam-predefined-roles.html[Learn about access roles].
 
 
-On the Audit page, you can search and filter activity, review event details, trace Console actions to ONTAP changes, download audit logs as a CSV file, and export them to external applications through webhooks.
-
-To review storage changes that users requested through the Console assistant, use the *Console assistant actions* view in the Audit page. link:task-audit-console-assistant-actions.html[Audit Console assistant actions].
+On the Audit page, you can search and filter activity, review event details, review Console assistant workflows, trace Console actions to ONTAP changes, download audit logs as a CSV file, and export them to external applications through webhooks.
 
 == What the audit logs record
 
@@ -83,6 +81,19 @@ The event details panel opens on the right.
 . To review another event, select a different row.
 +
 The panel stays open as you move between events.
+
+[#review-console-assistant-workflows]
+== Review Console assistant workflows
+
+Find a Console assistant request in the audit table and review its details, including the system recommendations, so that you can see what the assistant proposed.
+
+// SME review (BLUEXPDOC-1435): Confirm the filter or event type that finds Console assistant workflows, and whether read-only questions appear. Confirm what else the expanded row shows besides system recommendations, such as status or resource changes.
+.Steps
+. Select *Administration > Audit*.
+. In the table, find the *Console assistant workflows* row.
++
+Console assistant actions appear in the same table as other audited actions.
+. Expand the row to review its details, including the system recommendations.
 
 == Trace a Console action to ONTAP with a correlation ID
 
