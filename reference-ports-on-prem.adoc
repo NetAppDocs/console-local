@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: reference-ports-on-prem.html
-keywords: networking, network requirements, ports, on-premises, TCP, UDP, firewall, connectivity requirements, Console local, Console local connectivity, netapp console local, inbound ports, OVA
-summary: Review the inbound ports that NetApp Console local deployment allows or blocks and the outbound port required for NTP.
+keywords: networking, network requirements, ports, on-premises, TCP, UDP, firewall, connectivity requirements, Console local, Console local connectivity, netapp console local, inbound ports, outbound domains, allow domains, AWS credentials, Azure credentials, OVA
+summary: Review the inbound ports that NetApp Console local deployment allows or blocks, the outbound port required for NTP, and the outbound domains required for AWS and Azure credentials.
 ---
 
 = Network ports for NetApp Console local deployment
@@ -87,3 +87,33 @@ Review link:reference-local-known-limitations.html[known limitations for Console
 == Required outbound port for NTP
 
 Allow the Console local deployment VM to reach your Network Time Protocol (NTP) servers over UDP port 123 for time synchronization.
+
+[#required-outbound-domains-for-cloud-credentials]
+== Required outbound domains for cloud credentials
+
+Allow the Console local deployment VM to reach the following domains over HTTPS so that you can add AWS or Azure credentials. These outbound rules are separate from the inbound ports that Console local deployment allows.
+
+// SME review (BLUEXPDOC-1523): Confirm whether a proxy that you configure for Console local deployment must also allow these domains. Confirm what error customers see when a domain is blocked.
+[cols="30,10,20,40",width=100%,options="header"]
+|===
+| Domain
+| Port
+| Needed when you
+| Used for
+
+| `sts.us-east-1.amazonaws.com`
+| 443 (HTTPS)
+| Add AWS credentials
+| Checking the access key and reading its AWS account ID
+
+| `login.microsoftonline.com`
+| 443 (HTTPS)
+| Add Azure credentials
+| Signing the service principal in to Microsoft Entra ID
+
+| `management.azure.com`
+| 443 (HTTPS)
+| Add Azure credentials
+| Listing the Azure subscriptions that the service principal can reach
+
+|===

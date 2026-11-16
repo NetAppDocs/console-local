@@ -44,6 +44,12 @@ New AWS credentials can take a few minutes to become available.
 
 Store AWS credentials in Console local deployment so Backup and Recovery can discover and manage authorized Amazon S3 backup targets.
 
+.Before you begin
+
+* Allow the Console local deployment VM to reach `sts.us-east-1.amazonaws.com` over HTTPS (TCP 443). Console local deployment uses it to check the access key. link:reference-ports-on-prem.html#required-outbound-domains-for-cloud-credentials[Learn about required outbound domains].
+
+// SME review (BLUEXPDOC-1523): Confirm whether other domains are supported for AWS credentials, such as the endpoints for the GovCloud, Secret, and Top Secret regions, and the Amazon S3 endpoints that Backup and Recovery uses to discover buckets.
+
 include::_include/provide-permissions-access-key.adoc[]
 
 [#use-aws-credentials-with-an-amazon-s3-backup-target]
