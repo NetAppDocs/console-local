@@ -30,7 +30,7 @@ An upgrade to release 5.1.0 or later automatically blocks inbound ports outside 
 Review link:reference-ports-on-prem.html[network ports for NetApp Console local deployment].
 ====
 
-* Plan for a minimum deployment size of Medium after the upgrade. Small is available only for new installations.
+* Plan for a deployment size of Medium after the upgrade from MVP GA. Small is available only for new installations.
 * Review link:reference-local-known-limitations.html[known limitations for Console local deployment].
 * Confirm that no NetApp Backup and Recovery operations are in progress.
 * Ensure that you have vCenter permissions to upload an ISO, create a VM snapshot, edit VM settings, and access the VM web console.
@@ -40,7 +40,7 @@ NOTE: You set the maintenance password when you deployed the OVA. link:task-inst
 
 * If you plan to migrate from Active IQ Unified Manager (Unified Manager) after you upgrade to release 5.1.0, plan to add the Console operations admin role to a user who already has the Organization admin role. link:#assign-console-operations-admin-before-migration[Learn what to do after you upgrade].
 
-// SME review (BLUEXPDOC-1533): Confirm that the minimum deployment size after an upgrade is Medium. The TDS (Confluence page 732695147, version 8, Oct 19) says that an older appliance defaults to Medium. The SML ADR-004 page (page 706287626, version 5, Sep 18, provisional) says that an upgrade from the MVP GA size (16 vCPUs, 64 GB) lands on Large. The answer also changes the step in the section "Check the VM size and disk requirements before you upgrade", which names 16 vCPUs, 64 GB, and Medium. The TDS says that the upgrade doesn't check the VM vCPUs and memory. Confirm that, and what happens to a VM that has fewer than 16 vCPUs and 64 GB.
+// SME review (BLUEXPDOC-1533): Kavin Kumar said on Nov 11 that an upgrade from MVP GA to full GA becomes Medium, because the MVP GA CPU and RAM equal full GA Medium. The SML ADR-004 page (Confluence page 706287626, Sep 18, provisional) says that it lands on Large. Kavin's answer doesn't say that Small is available only for new installations. Confirm that sentence.
 
 == Download the NetApp Console local deployment upgrade ISO
 
@@ -76,9 +76,9 @@ The upgrade stops if the provisioner disk is smaller than about 554 GiB. You can
 
 . Enter `1` to open the *System Configuration* menu, and then enter `2` to select *Increase disk size*.
 
-. Confirm that the provisioner volume is about 555 GB.
+. Confirm that the provisioner volume is about 555 GB. You can see the size in *Edit Settings*, under the hard disks list.
 
-// SME review (BLUEXPDOC-1533): The steps follow the Confluence page "MVP GA to Full GA: increase Hard disk 4 before upgrade" (page 738693742, version 4, Oct 28). It replaces the older disk table from "Full GA ISO upgrade disk-size pre-check" (page 730964925, version 3, Oct 15), which listed minimums for all five disks. Confirm that the new page applies to the 5.1.0 upgrade and that 555 GB is final. The page says to confirm that the provisioner volume grew, but not where. Confirm where customers see the volume size. The page lists the disks of a Full GA appliance as 40, 40, 155, 555, and 10 GB (800 GB total). The installation topic lists 596 GB. Confirm whether the installation requirement changes.
+// SME review (BLUEXPDOC-1533): The steps follow the Confluence page "MVP GA to Full GA: increase Hard disk 4 before upgrade" (page 738693742, version 4, Oct 28). It replaces the older disk table from "Full GA ISO upgrade disk-size pre-check" (page 730964925, version 3, Oct 15), which listed minimums for all five disks. Confirm that the new page applies to the 5.1.0 upgrade and that 555 GB is final. The page lists the disks of a Full GA appliance as 40, 40, 155, 555, and 10 GB (800 GB total). The installation topic lists 596 GB. Confirm whether the installation requirement changes.
 
 == Create a snapshot of the NetApp Console local deployment VM
 

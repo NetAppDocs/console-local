@@ -86,7 +86,7 @@ a| . Go to your content library and select the Console OVA.
 . Select a compute resource, and then select *Next*.
 . Review the template details, and then select *Next*.
 . Accept the license agreement, and then select *Next*.
-. Select the deployment size for your environment, and then select *Next*.
+. In *Configuration*, select the deployment size for your environment, and then select *Next*.
 . Choose an explicit proxy, transparent proxy, or no proxy.
 . Select a datastore that meets the host requirements, and then select *Next*.
 . Select an IPv4 network with outbound access to the required endpoints, and then select *Next*.
@@ -112,8 +112,6 @@ a| . Go to your content library and select the Console OVA.
 The vSphere task bar displays the deployment progress.
 
 . Power on the VM.
-
-// SME review (BLUEXPDOC-1533): The TDS "SML Deployment Size Change (HA OVA)" (Confluence page 732695147, version 8, Oct 19) says that the OVA deployment wizard offers Small, Medium, and Large and that Small is the default. Confirm the name of the field or step and its position. The new step after the license agreement is a placeholder for the position.
 
 == Replace the self-signed certificate with a CA-signed HTTPS certificate
 

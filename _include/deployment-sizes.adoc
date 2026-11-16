@@ -6,8 +6,8 @@
 | Systems you can manage
 
 | Small
-| 10
-| 44 GB
+| 12
+| 48 GB
 | Up to about 10 systems
 
 | Medium
@@ -16,8 +16,8 @@
 | About 10 to 40 systems
 
 | Large
-| 20
-| 72 GB
+| 24
+| 80 GB
 | About 40 to 80 systems
 |===
 
