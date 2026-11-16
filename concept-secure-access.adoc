@@ -55,3 +55,5 @@ Use webhooks to deliver audit records to external applications configured to not
 link:task-audit-console-activity.html[View audit logs for NetApp Console local deployment].
 
 If your role allows you to view the Audit page, find Console assistant workflows and review their system recommendations. link:task-audit-console-activity.html#review-console-assistant-workflows[Review Console assistant workflows].
+
+link:reference-audit-actions-services.html[Learn about the services, actions, and columns in the Audit page].

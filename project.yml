@@ -260,6 +260,8 @@ sidebar:
       url: https://docs.netapp.com/us-en/console-local-automation/index.html
     - title: Supported LLM providers and models
       url: /reference-llm-supported-models.html
+    - title: Audit actions, services, and columns
+      url: /reference-audit-actions-services.html
     - title: ONTAP alerts reference
       url: /reference-ontap-alerts.html
     - title: E-Series alerts reference

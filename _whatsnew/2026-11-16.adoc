@@ -33,7 +33,7 @@ You can now find Console assistant workflows in the Audit page alongside other a
 // SME review (BLUEXPDOC-1267): Confirm the Audit page behavior before publishing this entry.
 ==== Trace actions to ONTAP changes with correlation IDs
 
-You can now follow an action in NetApp Console local deployment to the ONTAP change that it made. Console local deployment adds one correlation ID to the audit event, the ONTAP audit logs, and the comment on the changed ONTAP object, so you can build one timeline in your SIEM tool, such as Splunk. https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html[Learn about auditing activity^].
+You can now follow an action in NetApp Console local deployment to the ONTAP change that it made. Console local deployment adds one correlation ID to the audit event, the ONTAP audit logs, and the comment on the changed ONTAP object, so you can build one timeline in your SIEM tool, such as Splunk. https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html#trace-console-action-to-ontap[Learn about tracing a Console action to ONTAP^].
 
 ==== Configure AutoSupport message delivery
 

@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: task-audit-console-activity.html
-keywords: administer, monitor, audit logs, audit activity, search, filter, event details, correlation ID, ONTAP audit, SIEM, Splunk, CSV, export audit logs, webhook, webhook destination, deactivate destination
-summary: "Search and filter audit activity in NetApp Console local deployment, trace actions to ONTAP with correlation IDs, and export audit logs."
+keywords: administer, monitor, audit logs, view audit logs, audit activity, auditable actions, services, search, filter, API request, Console assistant workflows, correlation ID, ONTAP audit, SIEM, Splunk, CSV, download audit logs, export audit logs, webhook, webhook destination, deactivate destination
+summary: "Filter audit activity, review API requests and Console assistant workflows, trace actions to ONTAP with correlation IDs, download audit logs, and export them through webhooks in NetApp Console local deployment."
 ---
 
 = Audit NetApp Console local deployment activity
@@ -21,15 +21,9 @@ Trace changes and identify who performed them in NetApp Console local deployment
 .Required roles
 Super admin, Organization admin, Folder and fleet admin, Operations support analyst, Super viewer, Organization viewer, or Folder and fleet viewer. link:reference-iam-predefined-roles.html[Learn about access roles].
 
-
-On the Audit page, you can search and filter activity, review event details, review Console assistant workflows, trace Console actions to ONTAP changes, download audit logs as a CSV file, and export them to external applications through webhooks.
-
 == What the audit logs record
 
 Audit logs record activity in your organization, including actions that users, APIs, service accounts, and the Console assistant perform. Use the audit logs to identify who performed an action and to investigate changes to resources, storage, and security settings.
-
-// SME review (BLUEXPDOC-1267): Confirm the event sources shown in the unified table (Console local deployment, ONTAP, and API) and how ONTAP events are labeled.
-The Audit page shows events from three sources in one table: Console local deployment, your ONTAP systems, and API requests. You can trace a change from request to system.
 
 Console local deployment events cover the following types of activity:
 
@@ -37,64 +31,55 @@ Console local deployment events cover the following types of activity:
 * Storage management: managing storage resources, including manual, automated, and AI-assisted (agentic) provisioning.
 * Console administration: managing system settings, configuring integrations, and other administrative tasks.
 
+link:reference-audit-actions-services.html[Learn about the services, actions, and columns in the Audit page].
 
 [#audit-user-activity-from-the-audit-page]
 == Search and filter audit activity
 
 Narrow the Audit page to the events that you need, such as identity and access management changes, to confirm who modified resources and to support security investigations.
 
-For example, use the *Event Type* filter to show identity and access management actions, the *Fleet* filter to show actions for a specific fleet, or the *User* filter to show actions by a specific user account.
+For example, use the *Service* filter to show identity and access management actions, the *Resource* filter to show actions on a specific resource, or the *User* filter to show actions by a specific user account.
 
-// SME review (BLUEXPDOC-1267): Confirm the final filter names and the full filter set. The redesigned page lists Time Range, Fleet, System, Event Type, User, and Outcome. The previous topic listed time range, service, action, resource, user, and status. Also confirm the search bar searches all columns.
-// SME review (BLUEXPDOC-1267): Confirm the filter and value that show identity and access management events. The previous steps used the Service filter with the Tenancy value, and the redesigned page lists Event Type instead of Service.
 .Steps
 
 . Select *Administration > Audit*.
 
-. Use the filters above the table to narrow activity by *Time Range*, *Fleet*, *System*, *Event Type*, *User*, or *Outcome*.
+. Use the filters above the table to narrow activity by *Time*, *Service*, *Action*, *Resource*, *User*, or *Status*.
 +
-To show identity and access management actions, select *Event Type* and then select the identity and access management event types.
-
-. To find a specific event, enter a keyword in the search bar.
+The table updates as you change the filters.
 +
-The table updates as you change the filters or search.
+Some columns are hidden by default. Use the column chooser at the end of the table header to show or hide columns.
 
-== Review event details
+== Review the API request for an action
 
-Review the full details of an event to confirm who performed it, which system it affected, and how the request was made.
+Review the API request behind an action to confirm what a user or service asked Console local deployment to do.
 
-// SME review (BLUEXPDOC-1267): Confirm what each section of the event details panel shows. The descriptions below infer the purpose of Actor, System, and API info from the section names, and the contents of Summary and Attributes are not described.
 .Steps
 
-. In the *Audit* page, select an event in the table.
-+
-The event details panel opens on the right.
+. Select *Administration > Audit*.
 
-. Review the sections of the panel:
-+
-* *Summary*: what happened.
-* *Actor*: who performed the event.
-* *System*: the system that the event affected.
-* *API info*: how the request was made.
-* *Attributes*: additional details about the event.
+. In the table, find the action, such as *AddWorkingEnvironment* or *Update user*.
 
-. To review another event, select a different row.
+. Point to the row, and then select the details icon at the far right of the row.
 +
-The panel stays open as you move between events.
+The row expands to show the API request, including the method, URL, and body.
 
 [#review-console-assistant-workflows]
 == Review Console assistant workflows
 
-Find a Console assistant request in the audit table and review its details, including the system recommendations, so that you can see what the assistant proposed.
+Find a Console assistant workflow in the audit table and review the actions that the assistant took, including the system recommendations, so that you can see what the assistant proposed.
 
-// SME review (BLUEXPDOC-1435): Confirm the filter or event type that finds Console assistant workflows, and whether read-only questions appear. Confirm what else the expanded row shows besides system recommendations, such as status or resource changes.
+// SME review (BLUEXPDOC-1435): Confirm whether read-only questions appear as Console assistant workflows.
 .Steps
 . Select *Administration > Audit*.
-. In the table, find the *Console assistant workflows* row.
+. In the table, find the *Console assistant workflow* row.
 +
-Console assistant actions appear in the same table as other audited actions.
-. Expand the row to review its details, including the system recommendations.
+To narrow the table, set *Service* to *Console Assistant* or *Action* to *Console assistant workflow*.. Select the arrow beside the row.
++
+The workflow expands to show the actions that the assistant took, such as *Executed storage management tool*.
+. To review the details of an action, point to its row and select the details icon at the far right of the row.
 
+[#trace-console-action-to-ontap]
 == Trace a Console action to ONTAP with a correlation ID
 
 Find the Console user and audit event behind a change on an ONTAP system, and match them across Console and ONTAP records.
@@ -103,81 +88,85 @@ Each operation has one correlation ID. The same ID appears in the Console audit 
 
 For example, when you create a volume named `vol_01`, the Console audit event and the `vol_01` comment show the same ID, such as `correlationId:8bcf2f56-a56f-4e24-bd62-55aeed13b74f`.
 
-// SME review (BLUEXPDOC-1267): Confirm where the correlation ID appears in the Console UI (table column, event details, CSV file, or API) and whether you can search or filter by it.
+// SME review (BLUEXPDOC-1267): Confirm whether you can search or filter by the correlation ID, and whether the CSV file and API include it.
 .Steps
 
 . Select *Administration > Audit*.
 
-. Select the event to trace.
+. In the table, find the event to trace.
 
-. In the event details, copy the correlation ID.
+. In the *Correlation ID* column, copy the ID for the event.
++
+Some columns are hidden by default. Use the column chooser to show the *Correlation ID* column.
 
 . In your SIEM tool or the ONTAP audit logs, search for `correlationId:<ID>`, replacing `<ID>` with the copied ID. link:https://docs.netapp.com/us-en/ontap/system-admin/ontap-implements-audit-logging-concept.html[Learn about ONTAP audit logging^].
-
-.Result
-The ONTAP audit logs and the matching ONTAP object comment contain the same correlation ID, and the ONTAP audit logs name the user who ran the operation. You can confirm who made the change and what it affected.
 
 // SME review (BLUEXPDOC-1267): Confirm which operations add the ID to the ONTAP comment (the design says POST and PATCH writes for volumes, LUNs, SVMs, aggregates, and other objects) and what happens when the comment would exceed the ONTAP comment length limit.
 NOTE: Console local deployment keeps existing comment text and adds the correlation ID to it when it creates or updates an object. It does not change the comment when it reads or deletes an object.
 
-== Download audit logs
+[#download-audit-logs-as-a-csv-file]
+== Download audit logs as a CSV file
 
 Preserve an independent record of organizational actions for compliance reviews and incident investigations.
 
-// SME review (BLUEXPDOC-1267): Confirm what the CSV file contains. The ticket says the export matches the currently visible table data. The previous topic said the file includes all audit log columns even when you apply filters or change the displayed columns, and used a download icon instead of an Export CSV button.
+// SME review (BLUEXPDOC-1267): Confirm what the CSV file contains. The ticket says the export matches the currently visible table data. The previous topic said the file includes all audit log columns even when you apply filters or change the displayed columns.
 .Steps
 . Select *Administration > Audit*.
 . Apply filters for the events to download.
-. Select *Export CSV*.
+. Select the download icon above the table.
 +
 The CSV file contains the events that the table currently shows.
 
+[#export-audit-logs-to-external-applications]
 == Export audit logs to external applications
 
 Export audit logs to applications that notify your team or start review workflows when configuration changes or other recorded actions need attention.
 
-Create, select, or deactivate webhook destinations to control which applications receive your audit logs.
-
 // TODO: Add syslog destinations when they are supported (BLUEXPDOC-1267).
 
-=== Create your first webhook destination
+=== Create a webhook destination
 
-Let an external application respond to recorded activity by creating your first webhook destination.
+Create the first webhook destination so that an external application can respond to recorded activity.
 
-// SME review (BLUEXPDOC-1267): Confirm the log forwarding destination form has a Send test event button, and confirm the label. Also confirm the JSON and OTEL formats described in the webhook task apply to audit log delivery.
 .Steps
-. Select *Administration > Audit > Export audit logs*.
+. Select *Administration > Audit > Webhooks*.
 . Select *Configure webhook*.
-. Configure the webhook for the receiving application. link:task-console-configure-notifications-delivery.html#configure-a-webhook[Learn how to create a webhook].
-. Select *Send test event* to confirm that the receiving application gets the message.
-. Save the webhook.
++
+This button appears only when no webhooks exist. If webhooks exist, select them as destinations instead.
+. Enter the details for the receiving application, test the webhook, and save it. link:task-console-configure-notifications-delivery.html#configure-a-webhook[Learn how to configure a webhook].
 
 .Result
-You return to the Audit page. The new webhook appears in the destination list and is active by default.
+You return to the *Webhooks* page, and the new webhook appears in the table as enabled.
 
 === Select existing webhook destinations
 
 Export audit logs to applications that already have webhooks so their workflows can act on recorded activity.
 
+// SME review (BLUEXPDOC-1267): Confirm what the Select destinations dialog shows and how you confirm your selection.
 .Steps
-. Select *Administration > Audit > Export audit logs*.
-. Select *Select destination* to open the list of available webhooks.
-+
-The destination list shows the name, endpoint, and status of each webhook.
+. Select *Administration > Audit > Webhooks*.
+. Select *Select destinations*.
 . Select the checkbox next to each webhook destination that you want to use.
-. Select *Select destination* again to confirm your choices.
+. Confirm your selection.
 
 .Result
-The selected webhooks appear in the destination list as active.
+The selected webhooks appear in the table of webhook destinations.
 
-=== Deactivate an audit log destination
+=== Deactivate a webhook destination
 
 Stop exporting audit logs to an application when its workflow no longer needs them.
 
-// SME review (BLUEXPDOC-1267): The ticket describes an enable and disable toggle on each destination card. Confirm the control name and update these steps if deactivating uses a toggle.
 .Steps
-. Select *Administration > Audit > Export audit logs*.
-. Deactivate the webhook destination that you no longer want to use.
+. Select *Administration > Audit > Webhooks*.
+. In the row for the destination, turn off the *Enabled* toggle.
 
 .Result
-Console local deployment stops exporting audit logs to the destination, which shows as inactive.
+Console local deployment stops exporting audit logs to the destination.
+
+=== Edit, refresh, or remove a webhook destination
+
+Change a webhook destination, check its delivery status, or stop sending audit logs to it.
+
+* link:task-console-configure-notifications-delivery.html#edit-a-webhook[Edit a webhook destination]
+* link:task-console-configure-notifications-delivery.html#refresh-a-webhook-destination[Refresh a webhook destination]
+* link:task-console-configure-notifications-delivery.html#remove-a-webhook-destination-from-audit-log-export[Remove a webhook destination from audit log export]

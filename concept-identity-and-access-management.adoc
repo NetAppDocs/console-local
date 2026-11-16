@@ -81,6 +81,8 @@ Auditability is an important IAM principle because it lets you verify who change
 
 link:task-audit-console-activity.html[Learn how to audit NetApp Console local deployment activity].
 
+link:reference-audit-actions-services.html[Learn about the services and actions in the Audit page].
+
 
 
 == Next steps with IAM in NetApp Console
