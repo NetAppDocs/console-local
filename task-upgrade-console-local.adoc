@@ -27,7 +27,7 @@ Review the minimum deployment size, known limitations, and access requirements s
 ====
 An upgrade to release 5.1.0 or later automatically blocks inbound ports outside the approved allowlist, including TCP port 9083. Before you upgrade, identify integrations and management processes that use blocked ports. Move web access to HTTPS on TCP port 443 and move other dependencies to supported ports. NetApp does not support exceptions to the allowlist.
 
-Review link:reference-ports-on-prem.html[network ports for NetApp Console local deployment].
+Review link:reference-ports-on-prem.html#blocked-inbound-ports[blocked inbound ports for NetApp Console local deployment].
 ====
 
 * Plan for a deployment size of Medium after the upgrade from MVP GA. Small is available only for new installations.

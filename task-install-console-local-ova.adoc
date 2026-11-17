@@ -46,7 +46,7 @@ Confirm that your network does not use the default address ranges for internal c
 
 include::_include/os-reqs.adoc[tag=ip-range-conflict]
 
-If your environment enforces an external firewall policy on the VM, review link:reference-ports-on-prem.html[network ports for NetApp Console local deployment].
+If your environment enforces an external firewall policy on the VM, review link:reference-ports-on-prem.html#allowed-inbound-ports[allowed inbound ports for NetApp Console local deployment].
 
 == Install NetApp Console local deployment in VMware vCenter
 
@@ -96,7 +96,7 @@ a| . Go to your content library and select the Console OVA.
 * *Virtual Machine Configuration*
 +
 ** *Maintenance password*: Set the password for the `maint` user who can access the NetApp Console local deployment maintenance console.
-** *NTP servers*: Specify one or more NTP servers for time synchronization.
+** *NTP servers*: Specify one or more NTP servers for time synchronization. link:reference-ports-on-prem.html#required-outbound-ntp-port[Learn about the required outbound NTP port].
 ** *Hostname*: Enter the VM hostname without the search domain. For example, enter `console10` for the FQDN `console10.searchdomain.company.com`.
 ** *Primary DNS*: Specify the primary DNS server for name resolution.
 ** *Secondary DNS*: Specify the secondary DNS server for name resolution.

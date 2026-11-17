@@ -42,7 +42,7 @@ sidebar:
       entries:
       - title: Install NetApp Console
         url: /task-install-console-local-ova.html
-      - title: Network ports for NetApp Console local deployment
+      - title: Network requirements for NetApp Console local deployment
         url: /reference-ports-on-prem.html
     - title: Configure integrations
       entries:

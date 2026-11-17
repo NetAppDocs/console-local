@@ -16,7 +16,7 @@ indexpage:
           url: /concept-netapp-console-local.html
         - title: Compare NetApp Console local deployment and NetApp Console
           url: /console-differences.html
-        - title: Network ports for NetApp Console local deployment
+        - title: Network requirements for NetApp Console local deployment
           url: /reference-ports-on-prem.html
     - title: Manage access for your organization
       links:

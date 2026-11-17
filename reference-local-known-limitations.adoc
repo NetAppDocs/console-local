@@ -28,7 +28,7 @@ Beginning with release 5.1.0, fresh installations and upgrades of Console local 
 
 Before you upgrade, move dependencies to approved secure ports. Use HTTPS on TCP port 443 to access the web interface.
 
-Review link:reference-ports-on-prem.html[network ports for Console local deployment] for the allowed and blocked ports.
+Review the link:reference-ports-on-prem.html#allowed-inbound-ports[allowed inbound ports] and the link:reference-ports-on-prem.html#blocked-inbound-ports[blocked inbound ports] for Console local deployment.
 
 === Shared Linux hosts are not supported
 NetApp Console local deployment isn't supported on a VM that is shared with other applications. The VM must be dedicated to the NetApp Console local deployment.

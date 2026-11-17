@@ -48,9 +48,8 @@ Store Azure credentials in Console local deployment so Backup and Recovery can d
 
 .Before you begin
 
-* Allow the Console local deployment VM to reach `login.microsoftonline.com` and `management.azure.com` over HTTPS (TCP 443). Console local deployment uses them to sign in the service principal and to list the subscriptions that it can reach. link:reference-ports-on-prem.html#required-outbound-domains-for-cloud-credentials[Learn about required outbound domains].
-
-// SME review (BLUEXPDOC-1523): Confirm whether other domains are supported for Azure credentials, such as the domains for Azure government or other sovereign clouds, and the Azure Blob Storage endpoints that Backup and Recovery uses to discover storage accounts.
+* Allow the Console local deployment VM to reach `login.microsoftonline.com` and `management.azure.com` over HTTPS (TCP 443). Console local deployment uses them to sign in the service principal and to list the subscriptions that it can reach. link:reference-ports-on-prem.html#required-outbound-domains-for-cloud-credentials[Learn about required outbound domains for AWS and Azure credentials].
+* Use credentials for the public Azure cloud. Console local deployment doesn't support government clouds, such as Azure Government.
 
 include::_include/azure-provide-permissions-service-principal.adoc[]
 
