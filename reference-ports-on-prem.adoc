@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: reference-ports-on-prem.html
-keywords: networking, network requirements, ports, on-premises, TCP, UDP, firewall, connectivity requirements, Console local, Console local connectivity, netapp console local, inbound ports, outbound domains, allow domains, AWS credentials, Azure credentials, OVA
-summary: Review the inbound ports that NetApp Console local deployment allows or blocks, the outbound port required for NTP, and the outbound domains required for AWS and Azure credentials.
+keywords: networking, network requirements, ports, on-premises, TCP, UDP, firewall, connectivity requirements, Console local, Console local connectivity, netapp console local, inbound ports, outbound domains, allow domains, AWS credentials, Azure credentials, AutoSupport, ASUP, support.netapp.com, OVA
+summary: Review the inbound ports that NetApp Console local deployment allows or blocks, the outbound port required for NTP, the outbound domains required for AWS and Azure credentials, and the outbound URL required for AutoSupport.
 ---
 
 = Network ports for NetApp Console local deployment
@@ -117,3 +117,8 @@ Allow the Console local deployment VM to reach the following domains over HTTPS 
 | Listing the Azure subscriptions that the service principal can reach
 
 |===
+
+[#required-outbound-url-for-autosupport]
+== Required outbound URL for AutoSupport
+
+Allow the Console local deployment VM to reach `https://support.netapp.com/put/AsupPut` over HTTPS (TCP 443) so that AutoSupport messages reach NetApp support. If you configure a proxy server for Console local deployment, allow the URL on the proxy as well.

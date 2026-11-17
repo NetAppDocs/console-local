@@ -21,6 +21,10 @@ NOTE: Console local deployment enables AutoSupport automatically. Use this task 
 .Required roles
 Super admin or Console operations admin. link:reference-iam-console-operations-roles.html[Learn about Console operations roles].
 
+.Before you begin
+
+* Allow the Console local deployment VM to reach `https://support.netapp.com/put/AsupPut` over HTTPS (TCP 443). link:reference-ports-on-prem.html#required-outbound-url-for-autosupport[Learn about the required outbound URL for AutoSupport].
+
 
 
 
