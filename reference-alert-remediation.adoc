@@ -21,12 +21,12 @@ You can also dismiss a remediation suggestion instead of running it.
 
 == What to expect when you run an action
 
-* *Review and fix* appears only when an action applies to the affected object. Two alerts of the same type can differ. For example, an action might not be offered for a data protection volume or a FlexCache volume.
+* *Review and fix* appears only when an action applies to the affected object. Two alerts of the same type can differ. For example, an action might not be offered for a data protection volume, a load-sharing volume, a FlexCache volume, or an ASA r2 system.
 * The confirmation dialog shows current values from the system at the time you open it.
 * When the action succeeds, the alert closes.
-* When the action fails, the alert stays open and the error message from ONTAP is shown.
+* When the action fails, the alert stays open and the error message from ONTAP is shown. A multi-step action stops at the first failed step, and steps that already ran are not reversed.
 * You can't undo an action after it runs.
-// SME review (BLUEXPDOC-1260): Confirm these five points for 5.1.0. Source: "NCL - Remediation Functional Specification (2026-09 Draft Rewrite)", sections 6, 10, 11, and DR-1. That page is marked draft and was read from a feature branch on 17 September 2026.
+// SME review (BLUEXPDOC-1260): Behavior bullets are from "ONTAP Alert Remediations — Delivered and Planned (November 2026)" (UMF page 770740090, 18 Nov 2026). That page counts a remediation as delivered when it is in ontap-alert-rules.yaml on sdpmain at commit 488baa5a637. Confirm the bullets and the new action labels in 5.1.0. Confirmed on Remediable alerts: *Resize volume* on Volume Used Percentage Breach; *Enable automatic increase* on the volume storage class drift groups (seen for Data Platforms) and on the LUN Autosize Drift Detected groups (seen for Archival, Enterprise Apps, and High Performance). *Enable automatic increase* was not seen on the Volume Used Percentage Breach group, so confirm whether *Enable autogrow* is offered there. *Recover Snapshot policy* is the label on Storage classes > Autofix conditions; it is not confirmed on Remediable alerts. These labels are not confirmed in the console: *Resize volume by percentage*, *Increase autosize maximum*, *Delete oldest snapshot*, *Delete core dump*, *Enable SVM audit logging*, *Increase inode count*, *Enable storage failover*, *Enable secure AutoSupport*, *Disable Telnet*, *Disable insecure SSH ciphers*, *Disable RSH*, *Set login banner*. The 18 Nov page says LUN snapshot policy drift and the remaining storage-class drift rules have no executable remediation. An earlier build screenshot (BLUEXPDOC-1440) showed Review and fix on a LUN autosize drift group, so that claim was removed from the autogrow drift row.
 
 The following table describes each individual remediation action.
 
@@ -41,16 +41,40 @@ The following table describes each individual remediation action.
 | Remediation summary
 
 | *Enable automatic increase*
-| Volume nearing autosize maximum capacity
-| The volume is nearing capacity and automatic increase is off.
+| Volume Used Percentage Breach
+| Volume capacity utilization exceeds 90% threshold; risk of write failures.
 | Capacity
-| Increases the volume automatically as it nears capacity, up to 120% of its current size. With a space guarantee of volume, each increase reserves space on the local tier. With a space guarantee of none, the local tier is used only as data is written.
+| Turns on automatic growth, up to 120% of the current size.
 
 | *Resize volume*
 | Volume Used Percentage Breach
 | Volume capacity utilization exceeds 90% threshold; risk of write failures.
 | Capacity
-| Increases the volume size to resolve the capacity breach.
+| Increases the volume to a new size that you enter.
+
+| *Resize volume by percentage*
+| Volume Used Percentage Breach
+| Volume capacity utilization exceeds 90% threshold; risk of write failures.
+| Capacity
+| Grows each selected volume by a percentage that you enter.
+
+| *Increase autosize maximum*
+| Volume nearing autosize maximum capacity
+| The volume is nearing its maximum automatic size.
+| Capacity
+| Raises the maximum size used for automatic growth. You enter the new maximum.
+
+| *Increase inode count*
+| Volume inode count nearly exhausted
+| The volume is approaching its maximum number of files.
+| Capacity
+| Raises the maximum file count by about 2% of the current count.
+
+| *Increase inode count*
+| Volume inode count critical
+| The volume has almost reached its maximum number of files.
+| Capacity
+| Raises the maximum file count by about 2% of the current count.
 
 | *Bring volume online*
 | Volume offline
@@ -82,11 +106,17 @@ The following table describes each individual remediation action.
 | Availability
 | Brings an offline NVMe namespace online to restore host access.
 
+| *Enable storage failover*
+| Storage failover disabled
+| Storage failover is disabled on the node.
+| Availability
+| Enables storage failover on the node.
+
 | *Bring intercluster LIF up*
-| Intercluster LIF down
-| An intercluster LIF is down and cluster-to-cluster communication may be impacted.
+| Object store intercluster LIF down
+| The object-store client cannot find an operational LIF to communicate with the object store server.
 | Connectivity
-| Brings an intercluster LIF up to restore cluster-to-cluster connectivity used for replication.
+| Brings an intercluster LIF up so the object store client can reach the object store server.
 
 | *Re-enable MetroCluster AUSO*
 | MetroCluster automatic unplanned switchover disabled
@@ -95,10 +125,16 @@ The following table describes each individual remediation action.
 | Re-enables automatic unplanned switchover (AUSO) so MetroCluster protection works as intended.
 
 | *Configure Service Processor network*
-| Service Processor is not configured
+| Service Processor not configured
 | The Service Processor (SP) network is not configured.
 | Manageability
-| Configures the Service Processor (SP) network settings to enable out-of-band management access.
+| Configures the Service Processor (SP) network so you can manage the node out of band. You enter the IP address, netmask, and gateway.
+
+| *Enable SVM audit logging*
+| SVM audit logging disabled
+| Audit logging is disabled on the SVM.
+| Manageability
+| Enables audit logging on the SVM.
 
 | *Assign unassigned disks*
 | Unassigned disks detected
@@ -106,23 +142,65 @@ The following table describes each individual remediation action.
 | Availability
 | Assigns currently unassigned disks to a node so they can be used for storage.
 
-| *Root volume space recovery*
+| *Delete oldest snapshot*
 | Node root volume space low
 | Available space on the node root volume is low and may affect normal system operation.
 | System health
-| Frees space on the node root volume by deleting the largest snapshot or the largest core dump file. Deletions are permanent.
+| Deletes the oldest snapshot on the node root volume. The deletion is permanent.
+
+| *Delete core dump*
+| Node root volume space low
+| Available space on the node root volume is low and may affect normal system operation.
+| System health
+| Deletes the largest core dump on the node. The deletion is permanent.
+
+| *Enable secure AutoSupport*
+| Insecure AutoSupport transport
+| AutoSupport is not using HTTPS.
+| Security
+| Sets the AutoSupport transport to HTTPS.
+
+| *Disable Telnet*
+| Telnet enabled
+| Telnet is enabled.
+| Security
+| Disables Telnet.
+
+| *Disable insecure SSH ciphers*
+| Insecure SSH settings
+| The SVM allows insecure SSH ciphers.
+| Security
+| Removes the CBC ciphers `aes256-cbc`, `aes192-cbc`, `aes128-cbc`, and `3des-cbc` from the SVM SSH configuration.
+
+| *Disable RSH*
+| RSH enabled
+| RSH is enabled.
+| Security
+| Disables RSH.
+
+| *Set login banner*
+| Login banner not set
+| The cluster or an SVM has no login banner.
+| Security
+| Sets the login banner to a message you enter. The message can be up to 512 characters.
 
 | *Enable automatic increase*
-| storage class drift: autogrow disabled
-| The volume's autosize mode no longer matches the setting required by its storage class.
+| '<class>' storage class drift: autogrow disabled
+| This alert is raised when a volume created from the '<class>' storage class has a growth configuration that differs from the policy recommendation.
 | Capacity
-| Restores the volume's autosize mode to grow so the volume matches the class. A LUN autosize drift group offers the same action.
+| Restores autosize grow mode so the volume matches its storage class.
 
-| *Restore snapshot policy*
+| *Enable automatic increase*
+| <class> LUN Autosize Drift Detected
+| The underlying volume hosting this LUN has autosize_mode changed from the expected value 'grow'.
+| Capacity
+| Restores autosize grow mode on the volume that hosts the LUN, so the volume matches its storage class.
+
+| *Recover Snapshot policy*
 | Snapshot policy drift
 | The volume's snapshot policy no longer matches the binding required by its predefined storage class.
 | Data protection
-| Restores the volume's previous snapshot policy binding based on alert evidence, aligning it with its storage class policy. Applies only to volumes carrying a predefined storage class marker.
+| Reattaches the snapshot policy that was in effect before the change, when that policy is known. Applies to a system-defined storage class.
 |===
 
 ////
@@ -178,9 +256,11 @@ tied to alerts, matching this page's existing "Remediation actions" table.
 Once confirmed, merge these rows directly into that table above.
 =====================================================================
 
-== Candidate remediation actions - MVP_FULL batch (SPSPM-3762, Committed to
-Project / Unresolved as of 2026-10-09 - NOT yet shipped; none of these alert
-names appear in reference-ontap-alerts.adoc as of 2026-10-20)
+== Candidate remediation actions - committed, not delivered (UMF page
+770740090, 18 Nov 2026). Do not add these to the published table until they
+ship. Login banner, inode count, RSH, SVM audit logging, storage failover,
+secure AutoSupport, insecure SSH ciphers, and Telnet were added to the
+published table on 19 Nov 2026 from that page.
 
 [cols="20,17,28,12,23",options="header"]
 |===
@@ -194,68 +274,19 @@ names appear in reference-ontap-alerts.adoc as of 2026-10-20)
 | Volume Snapshot Reserve Near Full
 | The volume's snapshot reserve is nearly exhausted.
 | Capacity
-| PM TO CONFIRM: reclaims or adjusts snapshot reserve space. (UMF-34131)
+| PM TO CONFIRM: reclaims or adjusts snapshot reserve space. (UMF-34131). The 18 Nov page says the alert exists and the remediation does not.
 
 | *Retry Snapshot Creation*
 | Snapshot Creation Failed
 | The last scheduled Snapshot copy failed to create.
 | Data protection
-| PM TO CONFIRM: retries the failed Snapshot copy. (UMF-34132)
-
-| *Set SVM Login Banner*
-| SVM login banner not set
-| The SVM does not have a configured login banner.
-| Security
-| PM TO CONFIRM: applies the organization's standard login banner text. (UMF-32833)
-
-| *Increase Volume Inode Count*
-| Volume inode count nearly exhausted
-| The volume is approaching its maximum inode count.
-| Capacity
-| PM TO CONFIRM: increases the volume's maximum inode count. (UMF-32831)
-
-| *Disable RSH Protocol*
-| RSH protocol enabled
-| The insecure RSH protocol is enabled on this SVM.
-| Security
-| PM TO CONFIRM: disables RSH on the affected SVM. (UMF-32829)
+| PM TO CONFIRM: retries the failed Snapshot copy. (UMF-34132). The 18 Nov page says neither the alert nor the remediation exists yet.
 
 | *Enable HA Takeover on Panic*
 | HA takeover on panic disabled
 | Automatic HA takeover on node panic is disabled.
 | Availability
-| PM TO CONFIRM: re-enables automatic takeover on panic. (UMF-32828)
-
-| *Enable Storage VM Audit Logging*
-| SVM audit logging disabled
-| Audit logging is disabled for this SVM.
-| Manageability
-| PM TO CONFIRM: enables SVM audit logging. (UMF-32074 - implemented in
-sdpmain, pending merge to staging as of 2026-05-28)
-
-| *Enable Storage Failover*
-| Storage failover disabled
-| Storage failover (SFO) is disabled on this cluster.
-| Availability
-| PM TO CONFIRM: re-enables storage failover. (UMF-31838)
-
-| *Enable Secure AutoSupport (HTTPS)*
-| AutoSupport not using HTTPS transport
-| AutoSupport is configured to use a non-HTTPS transport.
-| Security
-| PM TO CONFIRM: switches AutoSupport transport to HTTPS. (UMF-31828)
-
-| *Disable Insecure SSH Ciphers*
-| SVM SSH insecure ciphers enabled
-| The SVM allows insecure (CBC) SSH ciphers.
-| Security
-| PM TO CONFIRM: disables CBC ciphers, allowing only secure ciphers. (UMF-31826)
-
-| *Disable Telnet*
-| Telnet protocol enabled
-| The insecure Telnet protocol is enabled on this SVM.
-| Security
-| PM TO CONFIRM: disables Telnet on the affected SVM. (UMF-31825)
+| PM TO CONFIRM: re-enables automatic takeover on panic. (UMF-32828). The 18 Nov page says no alert detects this setting yet.
 |===
 
 == Candidate remediation action - anti-ransomware (Deferred per Kahlke
@@ -289,14 +320,14 @@ here only so it's not re-researched; do not bring forward without a scope change
 | The volume's snapshot policy no longer matches its storage class policy.
 | Data protection
 | PM TO CONFIRM: re-applies the storage class's data protection policy in place.
-(CFG-SNAP-001) - may overlap/reconcile with existing "Restore snapshot policy" row.
+(CFG-SNAP-001) - may overlap/reconcile with the published "Recover Snapshot policy" row.
 
 | *Re-apply Capacity policy*
 | Auto-grow changed to fixed capacity (storage-class drift)
 | The volume's autosize mode no longer matches its storage class policy.
 | Capacity
 | PM TO CONFIRM: re-applies the storage class's capacity policy in place.
-(CFG-AUTOGROW-001) - may overlap/reconcile with existing "Restore autosize mode" row.
+(CFG-AUTOGROW-001) - may overlap/reconcile with the published "Enable automatic increase" drift row.
 
 | *Re-apply Security policy*
 | Encryption at-rest disabled (storage-class drift)
