@@ -1,11 +1,11 @@
 ---
 sidebar: sidebar
 permalink: task-iam-activate-local-admin-account.html
-keywords: break-glass account, emergency access, directory outage, NetApp Console local deployment, local admin account
-summary: "Activate the local admin account to maintain access to NetApp Console local deployment during Active Directory outages."
+keywords: break-glass account, break glass, emergency access, directory outage, organization continuity, local admin user, local admin account, localadmin, enable local admin, activate local admin, change local admin password, NetApp Console local deployment
+summary: "Enable the local admin user to keep emergency access to NetApp Console local deployment when Active Directory is unavailable or no Organization admin is available."
 ---
 
-= Activate the local admin account for NetApp Console local deployment
+= Enable the local admin user for NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -13,44 +13,51 @@ summary: "Activate the local admin account to maintain access to NetApp Console 
 :imagesdir: ./media/
 
 [.lead]
-Activate the local admin account to retain access to NetApp Console local deployment when Active Directory is unavailable.
+Enable the local admin user to keep emergency access to NetApp Console local deployment when Active Directory is unavailable or no Organization admin remains.
 
-Use the local admin account for emergency administration during directory outages or maintenance. Continue using directory accounts for routine access.
+The local admin user is a built-in account that is off by default. Anyone who has its password can manage your organization when Active Directory is unavailable, so store the password securely and use directory accounts for routine access.
 
-NOTE: You cannot use multi-factor authentication with the local admin account or provide it any additional roles beyond the default super admin privileges.
+NOTE: You can't use multi-factor authentication with the local admin user or give it additional roles.
 
-== What the local admin user can do
+[#permissions-of-the-local-admin-user]
+== Permissions of the local admin user
 
-The local admin account has limited permissions. They can add and manage users, including adding or deleting roles for users.
+The local admin user has limited permissions. It can add and manage users, including adding or deleting roles for users.
 
-== Activate the local admin account
+[#enable-the-local-admin-user]
+== Enable the local admin user
 
-.Required access role
-Super admin or org admin.
+Set a password for the local admin user to make the built-in account available for emergency access.
 
-If the local admin account has not been activated, a user with the required role can activate it by selecting the account and following the prompts.
+.Required access roles
+Super admin or Organization admin.
+// SME review (BLUEXPDOC-1438): The PM slides say any Organization admin can enable the local admin user. Confirm whether Super admin is also required or allowed.
 
 .Steps
 
-. From the left navigation, select *Administration > Identity and access*.
+. Select *Administration > Identity and access*.
 . Select *Members*.
-. Within the banner "Local admin user has not been enabled", select *Enable*,
-. Enter a password for the local admin account and confirm it.
-. Select *Enable* to activate the local admin account.
-
+. In the banner that says *Local admin user isn't enabled*, select *Enable*.
+. In the *Enable local admin user* dialog box, enter a password for the user `localadmin` and confirm it.
+. Select *Enable*.
 +
-The local admin account displays in the list of users.
+The local admin user appears in the list of users with the user type *Local*.
 
-== Update the local admin account password
+.After you finish
+* link:task-iam-manage-members-permissions.html[Learn how to add members and assign roles].
+* link:task-iam-active-directory-integrate.html[Learn how to integrate with Active Directory].
 
-For security reasons, it is recommended to update the local admin account password regularly.
+[#update-the-local-admin-user-password]
+== Update the local admin user password
 
-.Required access role
-Super admin or Organization admin. In addition, you can update the local admin account password if you are logged in with the account itself.
+Change the local admin user password so that only the people who currently need emergency access can use the account.
+
+.Required access roles
+Super admin or Organization admin. In addition, you can update the local admin user password if you are logged in with the account itself.
 
 .Steps
-. From the left navigation, select *Administration > Identity and access*.
+. Select *Administration > Identity and access*.
 . Select *Members*.
-. Within the list of users, locate the local admin account and select *Change password*.
-. Enter a new password for the local admin account and confirm it.
-. Select *Save* to update the local admin account password.
+. In the list of users, locate the local admin user, select the actions menu image:icon-action.png["An icon that is three side-by-side dots"], and then select *Change password*.
+. Enter a new password for the local admin user and confirm it.
+. Select *Save*.

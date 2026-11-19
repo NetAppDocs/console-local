@@ -19,7 +19,7 @@ summary: "Filter audit activity, review API requests and Console assistant workf
 Trace changes and identify who performed them in NetApp Console local deployment to support incident investigations and compliance reviews.
 
 .Required roles
-Super admin, Organization admin, Folder and fleet admin, Operations support analyst, Super viewer, Organization viewer, or Folder and fleet viewer. link:reference-iam-predefined-roles.html[Learn about access roles].
+Super admin, Organization admin, Folder or fleet admin, Operations support analyst, Super viewer, or Organization viewer. link:reference-iam-predefined-roles.html[Learn about access roles].
 
 == What the audit logs record
 

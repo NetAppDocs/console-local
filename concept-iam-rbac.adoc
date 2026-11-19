@@ -21,31 +21,26 @@ After you organize resources into folders and fleets, assign roles that match ea
 
 link:concept-iam-choose-roles.html[Learn how to choose access roles].
 
-== Console organization member types
-NetApp Console local deployment supports the following types of members:
+== Member types in NetApp Console local deployment
+Console local deployment supports the following types of members:
 
-* _Users_: Individual users can either be local users you add to NetApp Console local deployment who use local credentials or directory users who authenticate through your integrated Active Directory or LDAP service. Both types of users can be assigned roles in NetApp Console local deployment to access resources.
-* _Directory groups_: Groups from your integrated Active Directory. Assign a role to a group to give all its members the same access.
-* _Service accounts_: Non-human accounts that applications or services use to interact with NetApp Console local deployment through APIs. You can add service accounts directly to your Console local deployment organization. 
+* _Local users_: Individual users that you add to Console local deployment. They use local credentials.
+* _Directory users_: Individual users who authenticate through your integrated Active Directory.
+* _Federated groups_: Groups from your integrated Active Directory. Assign a role to a group to give all its members the same access.
+* _Service accounts_: Non-human accounts that applications or services use to interact with Console local deployment through APIs. You can add service accounts directly to your Console local deployment organization.
 
 link:task-iam-manage-members-permissions.html#add-members[Learn how to add members to your organization.]
 
 
-== Role categories and scope
-NetApp Console local deployment includes predefined roles that you can assign to organization members. Each role includes permissions that specify what actions a member can do within their assigned scope (organization, folder, or fleet). 
+== Roles and scope
+Console local deployment includes predefined roles that you can assign to organization members. Each role includes permissions that specify what actions a member can do within their assigned scope (organization, folder, or fleet).
 
-NetApp Console local deployment roles use least-privilege principles that ensure members have only the permissions needed for their tasks, and categorizes roles by the type of access they provide:
+You can assign roles at the organization, folder, or fleet scope unless a role has a documented scope restriction. Assign multiple roles when a member's responsibilities span several areas, such as storage and data protection. Permissions from every role assignment are additive.
 
-* Platform roles: Administer Console local deployment, such as organizations, access, and configuration.
-* Application roles: Do work in Console local deployment itself, such as managing storage, monitoring alerts and audit activity, and applying labels.
-* Data service roles: Use a data service that you access through Console local deployment, such as Backup and Recovery.
-
-You can assign roles at the organization, folder, or fleet scope unless a role has a documented scope restriction. Assign multiple roles when a member's responsibilities span role categories. Permissions from every role assignment are additive.
-
-To choose access for a member, match the role category to the member's responsibilities, then assign the role at the scope (organization, folder, or fleet) that matches how broadly the member should have that access. link:concept-folders-fleets-overview.html#organization-design-examples[Learn about how different organizations structure roles and scope in NetApp Console local deployment].
+To choose access for a member, match the roles to the member's responsibilities, then assign each role at the scope (organization, folder, or fleet) that matches how broadly the member should have that access. link:concept-folders-fleets-overview.html#organization-design-examples[Learn about how different organizations structure roles and scope in Console local deployment].
 
 link:concept-iam-choose-roles.html[Learn how to choose access roles].
-link:reference-iam-predefined-roles.html[Learn about the predefined roles that you can assign to members in NetApp Console local deployment].
+link:reference-iam-predefined-roles.html[Learn about the predefined roles that you can assign to members in Console local deployment].
 
 [#role-inheritance]
 == Role inheritance
@@ -56,7 +51,7 @@ Use the scope that matches the access you want the member to keep. For example, 
 
 You can't override inherited access at a lower scope. Additional role assignments add permissions; they do not remove permissions inherited from a higher scope. To remove inherited access, change the assignment at the higher scope where you originally granted it.
 
-link:concept-folders-fleets-overview.html[Learn about folders and fleets in NetApp Console local deployment].
+link:concept-folders-fleets-overview.html[Learn about folders and fleets in Console local deployment].
 link:task-iam-manage-roles.html[Manage member access].
 link:task-iam-users-fleets-assign.html[Manage fleet access assignments].
 

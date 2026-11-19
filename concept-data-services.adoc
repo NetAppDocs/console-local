@@ -14,7 +14,7 @@ summary: "Learn about the data services in NetApp Console local deployment that 
 [.lead]
 Use data services in NetApp Console local deployment to protect and recover your data from the interface you use to manage your storage.
 
-Members need a data service role or a platform role to use a data service. link:concept-iam-choose-roles.html#data-service-role-examples[Learn how to choose data service roles].
+Members need the role for a data service, or a role with broader permissions such as Super admin, to use that data service. link:concept-iam-choose-roles.html#data-service-role-examples[Learn how to choose roles for data services].
 
 == Back up and restore workloads with NetApp Backup and Recovery
 

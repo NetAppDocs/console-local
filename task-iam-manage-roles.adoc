@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: task-iam-manage-roles.html
 keywords: access governance, least privilege, access review, role maintenance, responsibility changes, member offboarding, member roles, additive permissions, role inheritance, role assignment scope, access role assignment, NetApp Console local deployment
-summary: Manage member access in your Console organization. Assign roles to set permissions. Remove members when they leave.
+summary: Manage member access in NetApp Console local deployment. Assign roles to set permissions, change or remove roles, and delete members when they leave.
 ---
 
 = Manage member access in NetApp Console local deployment
@@ -13,56 +13,41 @@ summary: Manage member access in your Console organization. Assign roles to set 
 :imagesdir: ./media/
 
 [.lead]
-Manage roles in NetApp Console local deployment when a member's responsibilities or resource scope changes.
-
+Keep each member's access aligned with their current responsibilities by reviewing, changing, or removing roles and removing members who leave.
 
 .Required access roles
 Super admin, Organization admin, or Folder or fleet admin (for folders and fleets that they are administering). link:reference-iam-predefined-roles.html[Learn about access roles].
 
-You can view and manage access in two ways depending on your needs. If you want to view the roles that a particular user has across all the fleet in your organization, use the *Members* page.
-
-If you want to confirm who can access a specific fleet, review the members assigned to that fleet instead. link:task-iam-users-fleets-assign.html[Manage fleet access assignments].
-
-To add a new member, service account, or directory user and assign their first role, use the onboarding task instead. link:task-iam-manage-members-permissions.html[Add members and assign roles].
-
-== Understand role scope
-NetApp Console uses role-based access control (RBAC) to manage member permissions. You can assign predefined roles at the organization, folder, or fleet level, depending on the scope of access that a member needs.
+To see who can access one fleet instead of one member, link:task-iam-users-fleets-assign.html[manage fleet access assignments]. To add a new member and assign the first role, link:task-iam-manage-members-permissions.html[add members and assign roles].
 
 [#role-inheritance]
-=== Role inheritance
-A role that you assign at the organization or folder level is inherited by the child scopes beneath it, so change an inherited assignment at the higher scope where you originally granted it.
+== Role scope and inheritance for member access
 
-link:concept-iam-rbac.html#role-inheritance[Learn about role inheritance in NetApp Console local deployment].
-
-
+A role that you assign at the organization or folder level is inherited by the child scopes beneath it, so change an inherited assignment at the higher scope where you originally granted it. link:concept-iam-rbac.html#role-inheritance[Learn about role inheritance in NetApp Console local deployment].
 
 [#manage-permissions]
 == View roles assigned to a member
 
-Confirm exactly which roles a member holds and at which scope before you make a change. For example, check whether a teammate already has the Storage admin role on the `Production-EU-West` fleet.
+Confirm which roles a member holds and at which scope so that you change or remove the correct assignment.
 
-If you have the _Folder or fleet admin_ role, the page displays all members in the organization. However, you can view and manage permissions only for the folders and fleets that you administer. link:reference-iam-predefined-roles.html[Learn about Folder or fleet admin actions in NetApp Console local deployment].
+If you have the _Folder or fleet admin_ role, the page displays all members in the organization. However, you can view and manage permissions only for the folders and fleets that you administer.
+
+.Steps
+
+. Select *Administration > Identity and access*.
+
+. Select *Members*.
+
+. Select one of the member tabs: *Users*, *Service accounts*, or *Federated groups*.
 
 include::_include/tasks-role.adoc[tag=view-role]
 
-== Assign or modify member access
-
-You can adjust a member's access whenever responsibilities change. For example, when a teammate takes on backup duties for a second region, add the Backup and recovery backup admin role on that region's fleet without changing their existing storage roles.
-
-link:task-iam-manage-members-permissions.html#add-members[Learn how to add members and assign roles].
-
-
 [#add-an-access-role-to-an-existing-member]
-=== Add an access role to an existing member
+== Add an access role to an existing member
 
-Grant a member an additional role at the organization, folder, or fleet level when their responsibilities expand. For example, give a Storage admin the Backup and recovery backup admin role at the organization level so they can manage protection tasks across every fleet without losing their existing storage permissions.
+Grant a member an additional role when their responsibilities expand so that they can work in the new scope without losing their existing permissions.
 
-You can assign a member an access role for your organization, folder, or fleet.
-
-Members can have multiple roles within the same fleet and in different fleets. For example, smaller organizations may assign broad access to a few members, while larger organizations may distribute responsibilities among specialists.
-
-Your access role strategy should align with the way you have organized your NetApp resources. 
-
+Members can have multiple roles within the same fleet and in different fleets.
 
 .Steps
 
@@ -70,15 +55,19 @@ Your access role strategy should align with the way you have organized your NetA
 
 . Select *Members*.
 
-. Select one of the member tabs: *Users*, *Directory users*, or *Service accounts*.
+. Select one of the member tabs: *Users*, *Service accounts*, or *Federated groups*.
 
-include::_include/tasks-role.adoc[tag=add-role]
+. Select the actions menu image:icon-action.png[an icon with three vertical dots] next to the member that you want to assign a role to, and then select *Manage roles*.
 
-=== Change a member's assigned role
+include::_include/tasks-role.adoc[tag=choose-resources-roles]
 
-Replace a member's existing role with a different one when their responsibilities shift. For example, when a Storage viewer on the `Production-US-East` fleet needs the Storage admin role instead.
+. Select *Save*.
 
-NOTE: Each user must have at least one role. You can't remove all roles from a user. If you need to remove all roles, delete the user from your organization.
+== Change or remove a member's role
+
+Replace or remove a member's role when their responsibilities shift so that the member keeps only the access that they need.
+
+NOTE: A member must keep at least one role. To remove all of a member's access, delete the member from your organization.
 
 .Steps
 
@@ -86,21 +75,16 @@ NOTE: Each user must have at least one role. You can't remove all roles from a u
 
 . Select *Members*.
 
-. Select one of the member tabs: *Users*, *Directory users*, or *Service accounts*.
+. Select one of the member tabs: *Users*, *Service accounts*, or *Federated groups*.
 
 include::_include/tasks-role.adoc[tag=remove-role]
 
+[#remove-a-member-from-your-organization]
+== Delete a member from your organization
 
-=== Remove a member from your organization
+Delete a member who no longer needs access so that their roles are removed and the member list stays accurate.
 
-Remove a member when they leave the organization or change roles in a way that ends their need for Console access. For example, when a contractor's engagement ends or an employee transfers to a team outside your Console organization. 
-
-[NOTE] 
-====
-.Directory users
-Removing a user from your directory prevents that user from authenticating. You should also remove the user from your Console organization to keep the member list accurate and to remove any roles that were assigned in Console local deployment.
-
-====
+NOTE: Delete a directory user from Console local deployment first, and then remove the user from your directory. If you remove the user from your directory first, the user can't sign in, but the member and their roles remain in Console local deployment.
 
 .Steps
 
@@ -108,11 +92,8 @@ Removing a user from your directory prevents that user from authenticating. You 
 
 . Select *Members*.
 
-. Select one of the member tabs: *Users*, *Directory users*, or *Service accounts*.
+. Select one of the member tabs: *Users*, *Service accounts*, or *Federated groups*.
 
-. From the *Members* page, navigate to a member in the table, select image:icon-action.png["An icon that is three side-by-side dots"] then select *Delete user*.
+. Select the actions menu image:icon-action.png["An icon that is three side-by-side dots"] next to the member, and then select *Delete user*. For a federated group, select *Delete federated group*.
 
-. Confirm that you want to remove the member from your organization.
-
-
-
+. Confirm the deletion.

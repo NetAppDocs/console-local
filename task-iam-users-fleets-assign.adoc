@@ -57,6 +57,6 @@ To add a new member and assign their first role, use the onboarding task instead
 * *Change a member's role*: For any member with a role other than Organization admin, select their existing role and choose a new role. The change applies only at this scope; roles inherited from a higher scope don't appear here.
 * *Remove member access at this scope*: For a member who has a role defined directly at this folder or fleet, remove the role to revoke their access at this scope. This doesn't remove the member from your organization or affect roles they have at other scopes.
 +
-link:task-iam-manage-roles.html#remove-a-member-from-your-organization[Remove a member from your organization].
+link:task-iam-manage-roles.html#remove-a-member-from-your-organization[Delete a member from your organization].
 
 . Select *Apply*.

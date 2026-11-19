@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: reference-iam-labels-roles.html
 keywords: label governance, consistent metadata, storage organization, policy compliance, controlled label use, delegated labeling, Label admin, Label user, label catalog, labeling rules, label application, role assignment scope, application roles
-summary: Assign Label admin and Label user roles to separate label governance from applying approved labels to storage resources. Label admin and Label user are application roles.
+summary: Assign Label admin and Label user roles to separate label governance from applying approved labels to storage resources.
 ---
 
 = Label roles for NetApp Console local deployment
@@ -15,9 +15,9 @@ summary: Assign Label admin and Label user roles to separate label governance fr
 // TODO: Revisit whether Label admin/Label user warrant their own page, or whether they should be folded into an existing roles reference page, once the Labels feature set and its documentation footprint are more settled.
 
 [.lead]
-Assign label roles in NetApp Console local deployment to control who manages label governance and who applies approved labels to storage resources. Label admin and Label user are link:reference-iam-predefined-roles.html#application-roles[application roles].
+Assign label roles in NetApp Console local deployment to control who manages label governance and who applies approved labels to storage resources.
 
-link:concept-iam-choose-roles.html#application-role-examples[Learn how to choose application roles].
+link:concept-iam-choose-roles.html#application-role-examples[Learn how to choose roles for storage management and monitoring].
 
 == Label role responsibilities
 

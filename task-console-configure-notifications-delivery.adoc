@@ -32,6 +32,7 @@ After you set up notification delivery channels, you can configure notification 
 
 
 
+[#configure-an-email-server]
 == Configure an email server
 
 When you configure an email server, Console local deployment sends notifications, alerts, and user invitations through it. Console local deployment supports SMTP email servers, which can be your existing corporate email server or a third-party email service.

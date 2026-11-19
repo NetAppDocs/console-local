@@ -6,17 +6,21 @@ Administration features help you set up, secure, and maintain NetApp Console loc
 
 You can now control who configures and who only views the settings on the Console > System configurations page in NetApp Console local deployment. Console operations admins configure settings such as notification delivery, proxy, and migration. Console operations viewers review those settings and related alerts without changing them. https://docs.netapp.com/us-en/console-local/reference-iam-console-operations-roles.html[Learn about Console operations roles^].
 
+==== Add members and assign roles on one page
+
+You can now add a member and assign roles in one step in NetApp Console local deployment, so that new users get access faster. Select the member type, select the resources, search one list of roles, and select Add. You no longer choose a role category. To change a member's access later, select Manage roles. https://docs.netapp.com/us-en/console-local/task-iam-manage-members-permissions.html[Learn about adding members and assigning roles^] and https://docs.netapp.com/us-en/console-local/task-iam-manage-roles.html[Learn about managing member access^].
+
 ==== Assign roles to Active Directory groups
 
-You can now onboard directory-backed teams faster by searching for an Active Directory group when you add members to NetApp Console local deployment and assigning it access roles at the organization, folder, or fleet level. Add more roles when the group needs broader access. https://docs.netapp.com/us-en/console-local/task-iam-manage-members-permissions.html[Learn about Active Directory group roles^] and https://docs.netapp.com/us-en/console-local/task-iam-active-directory-integrate.html[Learn about Active Directory integration^].
+You can now onboard directory-backed teams faster by adding an Active Directory group as a federated group in NetApp Console local deployment and assigning it access roles at the organization, folder, or fleet level. Add more roles when the group needs broader access. https://docs.netapp.com/us-en/console-local/task-iam-manage-members-permissions.html[Learn about Active Directory group roles^] and https://docs.netapp.com/us-en/console-local/task-iam-active-directory-integrate.html[Learn about Active Directory integration^].
 
 ==== Keep authentication available with multiple domain controllers
 
-You can now add multiple domain controllers to keep directory authentication available if one fails, and specify multiple user search bases (OUs) to scope directory searches. https://docs.netapp.com/us-en/console-local/task-iam-active-directory-integrate.html[Learn about Active Directory integration^].
+You can now add backup domain controllers to keep directory authentication available if the primary domain controller fails. You can also connect to your directory with a UPN or Bind DN, limit directory searches to specific OUs with search bases, and update an Active Directory integration without deleting it. https://docs.netapp.com/us-en/console-local/task-iam-active-directory-integrate.html[Learn about Active Directory integration^].
 
 ==== Maintain access during Active Directory outages
 
-You can now activate a local admin account to keep emergency access to NetApp Console local deployment when Active Directory is unavailable. Use it to manage users and update roles during an outage or maintenance. https://docs.netapp.com/us-en/console-local/task-iam-activate-local-admin-account.html[Learn about local administrator access^].
+You can now enable a local admin user to keep emergency access to NetApp Console local deployment when Active Directory is unavailable or no Organization admin is available. Use it to manage users and update roles during an outage or maintenance. https://docs.netapp.com/us-en/console-local/task-iam-activate-local-admin-account.html[Learn about the local admin user^].
 
 ==== Route outbound traffic through a proxy
 

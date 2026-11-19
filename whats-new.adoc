@@ -14,9 +14,9 @@ summary: "Learn about the new features and enhancements in the latest release of
 [.lead]
 Learn about the new features and enhancements in the latest release of the NetApp Console local deployment.
 
-== 16 November 2026
+== 30 November 2026
 
-include::_whatsnew/2026-11-16.adoc[]
+include::_whatsnew/2026-11-30.adoc[]
 
 == 10 August 2026
 

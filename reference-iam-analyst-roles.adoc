@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: reference-iam-analyst-roles.html
 keywords: operational awareness, incident investigation, alert response, audit readiness, support efficiency, risk monitoring, Operations support analyst, alert monitoring, notification monitoring, audit activity, storage system visibility, role permissions, application roles
-summary: Assign the Operations support analyst role to members who monitor alerts, notifications, audit activity, and support cases. The Operations support analyst role is an application role.
+summary: Assign the Operations support analyst role to members who monitor alerts, notifications, audit activity, and support cases.
 ---
 
 = Operations support analyst role for NetApp Console local deployment
@@ -13,9 +13,9 @@ summary: Assign the Operations support analyst role to members who monitor alert
 :imagesdir: ./media/
 
 [.lead]
-Assign the Operations support analyst role in NetApp Console local deployment to members who monitor alerts, notifications, and audit activity. The Operations support analyst role is an link:reference-iam-predefined-roles.html#application-roles[application role].
+Assign the Operations support analyst role in NetApp Console local deployment to members who monitor alerts, notifications, and audit activity.
 
-link:concept-iam-choose-roles.html#application-role-examples[Learn how to choose application roles].
+link:concept-iam-choose-roles.html#application-role-examples[Learn how to choose roles for storage management and monitoring].
 
 [[operations-support-analyst]]
 == Operations support analyst permissions

@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: reference-iam-backup-rec-roles.html
 keywords: data protection, workload recovery, recovery readiness, business continuity, backup governance, separation of duties, Backup and recovery super admin, Backup and recovery backup admin, Backup and recovery restore admin, Backup and recovery clone admin, Backup and recovery backup viewer, NetApp Backup and Recovery, data service roles
-summary: Assign Backup and Recovery roles to separate protection, recovery, cloning, and viewing responsibilities in NetApp Console local deployment. Backup and Recovery roles are data service roles.
+summary: Assign Backup and Recovery roles to separate protection, recovery, cloning, and viewing responsibilities in NetApp Console local deployment.
 ---
 
 = Backup and Recovery roles for NetApp Console local deployment
@@ -15,9 +15,9 @@ summary: Assign Backup and Recovery roles to separate protection, recovery, clon
 // Jira: SPSPM-3327
 
 [.lead]
-Assign Backup and Recovery roles in NetApp Console local deployment to separate protection, recovery, cloning, and viewing responsibilities. Backup and Recovery roles are link:reference-iam-predefined-roles.html#data-service-roles[data service roles].
+Assign Backup and Recovery roles in NetApp Console local deployment to separate protection, recovery, cloning, and viewing responsibilities.
 
-link:concept-iam-choose-roles.html#data-service-role-examples[Learn how to choose data service roles].
+link:concept-iam-choose-roles.html#data-service-role-examples[Learn how to choose roles for data services].
 
 The service uses the following roles that are specific to NetApp Backup and Recovery. 
 

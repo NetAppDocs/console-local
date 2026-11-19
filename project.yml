@@ -116,7 +116,7 @@ sidebar:
         url: /task-iam-users-fleets-assign.html
       - title: Manage member security
         url: /task-manage-member-security.html
-      - title: Activate the local admin account
+      - title: Enable the local admin user
         url: /task-iam-activate-local-admin-account.html
       - title: Organization and fleet IDs
         url: /task-iam-rename-organization.html
@@ -124,26 +124,20 @@ sidebar:
       entries:
       - title: NetApp Console access roles
         url: /reference-iam-predefined-roles.html
-      - title: Platform roles
-        entries:
-        - title: Platform role permissions
-          url: /reference-iam-platform-roles.html
-        - title: Console operations roles
-          url: /reference-iam-console-operations-roles.html
-      - title: Application roles
-        entries:
-        - title: Operations support analyst role
-          url: /reference-iam-analyst-roles.html
-        - title: Storage roles
-          url: /reference-iam-storage-roles.html
-        - title: Label roles
-          url: /reference-iam-labels-roles.html
-      - title: Data service roles
-        entries:
-        - title: Backup and Recovery roles
-          url: /reference-iam-backup-rec-roles.html
-        - title: Disaster Recovery roles
-          url: /reference-iam-disaster-rec-roles.html
+      - title: Administration role permissions
+        url: /reference-iam-platform-roles.html
+      - title: Console operations roles
+        url: /reference-iam-console-operations-roles.html
+      - title: Operations support analyst role
+        url: /reference-iam-analyst-roles.html
+      - title: Storage roles
+        url: /reference-iam-storage-roles.html
+      - title: Label roles
+        url: /reference-iam-labels-roles.html
+      - title: Backup and Recovery roles
+        url: /reference-iam-backup-rec-roles.html
+      - title: Disaster Recovery roles
+        url: /reference-iam-disaster-rec-roles.html
   - title: Manage storage systems
     entries:
     - title: Add storage systems to NetApp Console

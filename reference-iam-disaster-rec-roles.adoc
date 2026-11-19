@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: reference-iam-disaster-rec-roles.html
 keywords: disaster recovery, failover, failback, replication plans, business continuity, recovery readiness, separation of duties, Disaster recovery admin, Disaster recovery failover admin, Disaster recovery application admin, Disaster recovery viewer, NetApp Disaster Recovery, data service roles
-summary: Assign Disaster Recovery roles to separate recovery administration, failover, replication planning, and viewing responsibilities in NetApp Console local deployment. Disaster Recovery roles are data service roles.
+summary: Assign Disaster Recovery roles to separate recovery administration, failover, replication planning, and viewing responsibilities in NetApp Console local deployment.
 ---
 
 = Disaster Recovery roles for NetApp Console local deployment
@@ -13,9 +13,9 @@ summary: Assign Disaster Recovery roles to separate recovery administration, fai
 :imagesdir: ./media/
 
 [.lead]
-Assign Disaster Recovery roles in NetApp Console local deployment to separate recovery administration, failovers, replication planning, and viewing responsibilities. Disaster Recovery roles are link:reference-iam-predefined-roles.html#data-service-roles[data service roles].
+Assign Disaster Recovery roles in NetApp Console local deployment to separate recovery administration, failovers, replication planning, and viewing responsibilities.
 
-link:concept-iam-choose-roles.html#data-service-role-examples[Learn how to choose data service roles].
+link:concept-iam-choose-roles.html#data-service-role-examples[Learn how to choose roles for data services].
 
 // SME review: Confirm that the Disaster Recovery role permissions in this topic, which come from the NetApp Console (SaaS) documentation, apply to Console local deployment.
 

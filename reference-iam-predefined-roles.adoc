@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: reference-iam-predefined-roles.html
 keywords: access governance, least privilege, separation of duties, delegated administration, operational oversight, data protection accountability, predefined roles, platform roles, application roles, data service roles, role assignment scope, role permissions
-summary: Compare documented platform, application, and data service roles before you assign access in NetApp Console local deployment.
+summary: Compare documented roles before you assign access in NetApp Console local deployment.
 ---
 
 = Access roles for NetApp Console local deployment
@@ -15,91 +15,48 @@ summary: Compare documented platform, application, and data service roles before
 [.lead]
 Compare predefined roles in NetApp Console local deployment before you assign access at the organization, folder, or fleet scope.
 
+A member needs the role for a data service, such as Backup and Recovery, or a role with broader permissions, such as Super admin, to access that data service.
 
-[[platform-roles]]
-== Platform roles
-Platform roles administer Console local deployment, such as organizations, access, and configuration, including role assignment and user management. The Console local deployment has several platform roles.
+link:concept-iam-choose-roles.html[Learn how to choose access roles].
 
-link:concept-iam-choose-roles.html#platform-role-examples[Learn how to choose platform roles].
+// SME review (BLUEXPDOC-1526): Confirm the Organization viewer description below. The NetApp Console setup and administration page lists Organization viewer as a role that Super viewer includes, and describes Super viewer as read-only, but it does not describe the permissions of Organization viewer itself.
 
 [cols="1,2",options="header"]
 |===
 
-| Platform role
+| Role
 | Responsibilities
 
-
-| link:reference-iam-platform-roles.html#organization-admin-roles[Organization admin] | Manage all folders, fleets, members, and resources in the organization. Configure LLM integrations, notification delivery, and services without an explicit access role.
-
-| link:reference-iam-platform-roles.html#organization-admin-roles[Folder or fleet admin]| Manage assigned folders and fleets, including their members and resources, without receiving access across the organization.
-
-| link:reference-iam-platform-roles.html#federation-roles[Federation admin]|	Create and manage directory service integrations.
-| link:reference-iam-platform-roles.html#federation-roles[Federation viewer]|	View directory service integrations without changing them.
+| link:reference-iam-backup-rec-roles.html[Backup and recovery backup admin] | Perform backups to local snapshots, replicate to secondary storage, and back up to object storage.
+| link:reference-iam-backup-rec-roles.html[Backup and recovery backup viewer] | View information in NetApp Backup and Recovery without performing actions.
+| link:reference-iam-backup-rec-roles.html[Backup and recovery clone admin] | Clone applications and data with NetApp Backup and Recovery.
+| link:reference-iam-backup-rec-roles.html[Backup and recovery restore admin] | Restore workloads with NetApp Backup and Recovery.
+| link:reference-iam-backup-rec-roles.html[Backup and recovery super admin] | Perform any actions in NetApp Backup and Recovery.
 | link:reference-iam-console-operations-roles.html[Console operations admin]| Configure the settings on the Console > System configurations page, such as notification delivery, proxy, and migration, and view Console configuration and migration alerts.
 | link:reference-iam-console-operations-roles.html[Console operations viewer]| View the settings on the Console > System configurations page, such as email, proxy, and migration, and Console migration alerts.
-| link:reference-iam-platform-roles.html#super-admin-roles[Super admin]| Grant all administrator role permissions. Use this role when a small organization does not distribute Console responsibilities across specialists.
-| link:reference-iam-platform-roles.html#super-admin-roles[Super viewer]|	Grant all viewer role permissions. Use this role when a member needs broad visibility without change permissions.
-
-
-
-|===
-
-
-[[application-roles]]
-== Application roles
-Application roles cover the work you do in Console local deployment itself, such as managing storage, monitoring alerts and audit activity, and applying labels. Each role grants specific permissions within its designated scope.
-
-link:concept-iam-choose-roles.html#application-role-examples[Learn how to choose application roles].
-
-[cols="1,2",options="header"]
-|===
-| Application role | Responsibilities
-
-|link:reference-iam-analyst-roles.html[Operations support analyst] | Monitor alerts, notifications, and audit activity.
-| link:reference-iam-storage-roles.html[Storage admin] | Manage storage health and governance, discover storage resources, and modify existing systems.
-| link:reference-iam-storage-roles.html[Storage viewer] | View storage health and governance functions, as well as view previously discovered storage resources. Cannot discover, modify, or delete existing storage systems.
-| link:reference-iam-storage-roles.html[System health specialist] | Manage storage health and governance and discover systems without modifying or deleting systems.
+| link:reference-iam-disaster-rec-roles.html#disaster-recovery-admin[Disaster recovery admin] | Perform any actions in NetApp Disaster Recovery.
+| link:reference-iam-disaster-rec-roles.html#disaster-recovery-application-admin[Disaster recovery application admin] | Create and modify replication plans and initiate test failovers in NetApp Disaster Recovery.
+| link:reference-iam-disaster-rec-roles.html#disaster-recovery-failover-admin[Disaster recovery failover admin] | Perform failovers and migrations in NetApp Disaster Recovery.
+| link:reference-iam-disaster-rec-roles.html#disaster-recovery-viewer[Disaster recovery viewer] | View NetApp Disaster Recovery information without performing actions.
+| link:reference-iam-platform-roles.html#federation-roles[Federation admin]| Create and manage directory service integrations.
+| link:reference-iam-platform-roles.html#federation-roles[Federation viewer]| View directory service integrations without changing them.
+| link:reference-iam-platform-roles.html#organization-admin-roles[Folder or fleet admin]| Manage assigned folders and fleets, including their members and resources, without receiving access across the organization.
 | link:reference-iam-labels-roles.html[Label admin] | Create and manage the label catalog and labeling rules, and apply labels to storage resources. Assigned only at the organization level.
 | link:reference-iam-labels-roles.html[Label user] | Apply existing labels during system discovery, during provisioning, or from inventory. Cannot create or manage labels or labeling rules.
-|===
-
-
-
-
-[[data-service-roles]]
-== Data service roles
-Data service roles cover the use of a data service that you access through Console local deployment, such as Backup and Recovery. Each role grants specific permissions within its designated scope. Users who do not have the required data service role or a platform role will be unable to access the data service.
-
-link:concept-iam-choose-roles.html#data-service-role-examples[Learn how to choose data service roles].
-
-[cols="1,2",options="header"]
-|===
-
-| Data service role
-| Responsibilities
-
-| link:reference-iam-backup-rec-roles.html[Backup and recovery super admin] | Perform any actions in NetApp Backup and Recovery.
-| link:reference-iam-backup-rec-roles.html[Backup and recovery backup admin] | Perform backups to local snapshots, replicate to secondary storage, and back up to object storage.
-| link:reference-iam-backup-rec-roles.html[Backup and recovery restore admin] | Restore workloads with NetApp Backup and Recovery.
-| link:reference-iam-backup-rec-roles.html[Backup and recovery clone admin] | Clone applications and data in the Backup and Recovery.
-| link:reference-iam-backup-rec-roles.html[Backup and recovery backup viewer] | View Backup and Recovery information.
-| link:reference-iam-disaster-rec-roles.html#disaster-recovery-admin[Disaster recovery admin] | Perform any actions in NetApp Disaster Recovery.
-| link:reference-iam-disaster-rec-roles.html#disaster-recovery-failover-admin[Disaster recovery failover admin] | Perform failovers and migrations in NetApp Disaster Recovery.
-| link:reference-iam-disaster-rec-roles.html#disaster-recovery-application-admin[Disaster recovery application admin] | Create and modify replication plans and initiate test failovers in NetApp Disaster Recovery.
-| link:reference-iam-disaster-rec-roles.html#disaster-recovery-viewer[Disaster recovery viewer] | View NetApp Disaster Recovery information without performing actions.
+| link:reference-iam-analyst-roles.html[Operations support analyst] | Monitor alerts, notifications, and audit activity.
+| link:reference-iam-platform-roles.html#organization-admin-roles[Organization admin] | Manage all folders, fleets, members, and resources in the organization. Configure LLM integrations, notification delivery, and services without an explicit access role.
+| Organization viewer | Read-only access to the organization and its resources without the ability to make changes. The Super viewer role includes this role.
+| link:reference-iam-storage-roles.html[Storage admin] | Manage storage health and governance, discover storage resources, and modify existing systems.
+| link:reference-iam-storage-roles.html[Storage viewer] | View storage health and governance functions, as well as view previously discovered storage resources. Cannot discover, modify, or delete existing storage systems.
+| link:reference-iam-platform-roles.html#super-admin-roles[Super admin]| Grant all administrator role permissions. Use this role when a small organization does not distribute Console local deployment responsibilities across specialists.
+| link:reference-iam-platform-roles.html#super-admin-roles[Super viewer]| Grant all viewer role permissions. Use this role when a member needs broad visibility without change permissions.
+| link:reference-iam-storage-roles.html[System health specialist] | Manage storage health and governance and discover systems without modifying or deleting systems.
 
 |===
-
-
-
-
-
-
-
 
 == Related links
 
-* link:concept-identity-and-access-management.html[Learn about NetApp Console identity and access management]
-* link:task-iam-fleet-mgmt-get-started.html[Get started with identity and access in NetApp Console]
-* link:task-iam-manage-members-permissions.html[Add members and assign roles in a NetApp Console organization]
+* link:concept-identity-and-access-management.html[Learn about identity and access management in NetApp Console local deployment]
+* link:task-iam-fleet-mgmt-get-started.html[Get started with identity and access in NetApp Console local deployment]
+* link:task-iam-manage-members-permissions.html[Add members and assign roles in NetApp Console local deployment]
 * https://docs.netapp.com/us-en/console-automation/tenancyv4/overview.html[Learn about the API for NetApp Console IAM^]

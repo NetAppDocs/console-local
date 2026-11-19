@@ -49,7 +49,7 @@ link:task-iam-manage-resources.html[Learn how to associate resources with fleets
 
 == Members and roles
 
-Members are the users, directory groups, and service accounts in your organization. You must explicitly add each member and grant at least one role before that member can access Console local deployment. You assign roles at the organization, folder, or fleet level, and the scopes beneath that level inherit them, so your folder and fleet design determines how broadly each assignment applies.
+Members are the users, federated groups, and service accounts in your organization. You must explicitly add each member and grant at least one role before that member can access Console local deployment. You assign roles at the organization, folder, or fleet level, and the scopes beneath that level inherit them, so your folder and fleet design determines how broadly each assignment applies.
 
 * link:concept-iam-rbac.html[Learn about role-based access control in NetApp Console local deployment].
 * link:task-iam-manage-members-permissions.html[Learn how to add members to your organization].
@@ -78,7 +78,7 @@ For large organizations with regional operations and specialized teams, implemen
 *Example: XYZ Corporation (multinational company)*
 
 * *Structure*: Organization > Regional folders (North America, Europe, Asia-Pacific) > Fleets per region
-* *Platform roles*:
+* *Administration roles*:
 ** 1 Organization admin: Global oversight and policy management
 ** 3 Folder or fleet admins: Regional control (one per region)
 ** 1 Federation admin: Corporate directory service integration

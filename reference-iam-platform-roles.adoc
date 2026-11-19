@@ -1,11 +1,11 @@
 ---
 sidebar: sidebar
 permalink: reference-iam-platform-roles.html
-keywords: resource organization, delegated administration, centralized governance, regional autonomy, secure user access, least privilege, Organization admin, Folder or fleet admin, Federation admin, Federation viewer, Super admin, Super viewer, platform roles
-summary: Assign platform roles to delegate Console administration, member access, and directory service management.
+keywords: resource organization, delegated administration, centralized governance, regional autonomy, secure user access, least privilege, Organization admin, Folder or fleet admin, Federation admin, Federation viewer, Super admin, Super viewer, administration roles, platform roles
+summary: Assign Organization admin, Folder or fleet admin, Federation, and Super roles to delegate Console administration, member access, and directory service management.
 ---
 
-= Platform roles for NetApp Console local deployment
+= Administration role permissions for NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -13,11 +13,11 @@ summary: Assign platform roles to delegate Console administration, member access
 :imagesdir: ./media/
 
 [.lead]
-Assign platform roles in NetApp Console local deployment to delegate resource organization, member access, and directory service management.
+Assign Organization admin, Folder or fleet admin, Federation, and Super roles in NetApp Console local deployment to delegate resource organization, member access, and directory service management.
 
-link:concept-iam-choose-roles.html#platform-role-examples[Learn how to choose platform roles].
+link:concept-iam-choose-roles.html#platform-role-examples[Learn how to choose administration roles].
 
-The following tables indicate the actions that each Console local deployment platform role can perform.
+The following tables indicate the actions that each of these roles can perform.
 
 
 
