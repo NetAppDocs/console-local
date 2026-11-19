@@ -13,6 +13,7 @@ summary: "Reference for remediation actions available in NetApp Console local de
 
 [.lead]
 Check what each remediation action in *Review and fix* does and which alert it addresses so that you run the right fix in NetApp Console local deployment. Review the action details in the confirmation dialog before you run it.
+
 == Grouping and bulk remediation
 
 When the same remediation action applies to multiple objects, NetApp Console local deployment groups those alerts together so you can review and apply the action to some or all of them from *Review and fix* instead of one at a time. This grouped, bulk-capable workflow changes how you apply an action across multiple objects — it doesn't change what the action itself does. link:task-alerts-monitor.html#apply-bulk-remediation-to-grouped-alerts[Learn how to apply bulk remediation to grouped alerts].
