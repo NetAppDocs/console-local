@@ -1,11 +1,11 @@
 ---
 sidebar: sidebar
 permalink: task-console-configure-notifications-delivery.html
-keywords: console local, SMTP, email server, webhook, audit logs, edit webhook, remove webhook destination,  notifications delivery, alert routing, incident response, operational awareness, third-party integration, SIEM
-summary: "Configure email and webhook channels for alert notifications and audit logs in NetApp Console local deployment."
+keywords: console local, SMTP, email server, webhook, webhook destination, audit logs, export audit logs, edit webhook, refresh webhook destination, remove webhook destination, notifications delivery, alert routing, incident response, operational awareness, third-party integration, SIEM
+summary: "Configure email and webhooks for alert notifications and audit log export, and edit, refresh, or remove webhook destinations in NetApp Console local deployment."
 ---
 
-= Set up notification delivery channels in NetApp Console local deployment
+= Set up email and webhook delivery for notifications and audit logs in NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -15,7 +15,7 @@ summary: "Configure email and webhook channels for alert notifications and audit
 [.lead]
 // Jira: SPSPM-3316, SPSPM-3496
 
-In NetApp Console local deployment, you can set up multiple channels for alert notifications, including email and webhooks.
+Set up email and webhook channels in NetApp Console local deployment so that alert notifications and audit logs reach the people and tools that act on them.
 
 .Required access roles
 Super admin, Organization admin, or Console operations admin. link:reference-iam-console-operations-roles.html[Learn about Console operations roles].
@@ -113,14 +113,13 @@ Each configured webhook shows its last successful delivery time, its last failur
 
 Update the endpoint, certificate, headers, or format of a webhook so that the receiving application keeps getting audit logs.
 
-// SME review (BLUEXPDOC-1267): Confirm whether you must test the webhook before you can save changes.
 .Steps
 . Select *Administration > Audit > Webhooks*.
 . At the end of the row for the webhook, select the *...* menu, and then select *Edit destination*.
 . Change the endpoint URL, certificate, headers, or format.
 +
 You can't change the name or the HTTP method.
-. Select *Test webhook* to confirm that Console local deployment can send messages to the receiving application.
+. To check that the receiving application is reachable, select *Test webhook*.
 . Select *Save*.
 
 .Result
@@ -141,15 +140,14 @@ Console local deployment shows the message *Refreshed the webhook destination.* 
 [#remove-a-webhook-destination-from-audit-log-export]
 === Remove a webhook destination from audit log export
 
-Stop sending audit logs to a webhook destination.
+Stop sending audit logs to a webhook destination that you no longer use, without deleting the webhook.
 
 CAUTION: Audit logs stop being sent to the destination immediately. Events that occur while the destination is removed are not delivered, even if you add it back later.
 
-// SME review (BLUEXPDOC-1267): The Remove destination dialog says you can select the webhook again from Administration > Console > System configuration > Webhook integration. Confirm how, because the Webhooks page has a Select destinations button.
 .Steps
 . Select *Administration > Audit > Webhooks*.
 . At the end of the row for the webhook, select the *...* menu, and then select *Remove destination*.
 . In the *Remove destination* dialog, select *Remove*.
 
 .Result
-The destination no longer receives audit logs. The webhook is not deleted.
+The destination no longer receives audit logs. The webhook is not deleted, and you can link:task-audit-console-activity.html#select-existing-webhook-destinations[select it as a destination again].

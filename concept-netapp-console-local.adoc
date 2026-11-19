@@ -36,7 +36,7 @@ Give each team access to only the resources it manages, and keep a record of eve
 * Let users sign in with their Active Directory credentials, and add multi-factor authentication (MFA) for local users. link:concept-secure-access.html[Learn about secure access].
 * Organize clusters into folders and fleets that match your environments, business units, or regions, and delegate administration at each level. link:concept-folders-fleets-overview.html[Learn about folders and fleets].
 * Automate storage operations through APIs with service accounts that have assigned roles. https://docs.netapp.com/us-en/console-local-automation/index.html[Review the Console local deployment API reference^].
-* Review and export the audit record that every administrative action creates. link:task-audit-console-activity.html[Audit NetApp Console local deployment activity].
+* Review and export the audit record that every administrative action creates. link:task-audit-console-activity.html[Search, trace, and export audit logs in NetApp Console local deployment].
 
 == Provision storage that meets your standards
 

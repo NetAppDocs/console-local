@@ -89,7 +89,7 @@ From NetApp Console local deployment, use NetApp Backup and Recovery to protect 
 
 .How can I review and export audit records?
 
-NetApp Console local deployment records administrative actions. You can review the records and export them. link:task-audit-console-activity.html[Audit NetApp Console local deployment activity].
+NetApp Console local deployment records administrative actions. You can review the records and export them. link:task-audit-console-activity.html[Search, trace, and export audit logs in NetApp Console local deployment].
 
 == Migrate from Active IQ Unified Manager
 

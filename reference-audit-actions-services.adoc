@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: reference-audit-actions-services.html
-keywords: audit, audit page, auditable actions, services, actions, columns, Service filter, Action filter, Correlation ID, Request ID, Resource, Status, Tenancy, storage-management, Console Assistant, AP Config Manager, Webhook, NetApp Console local deployment
-summary: "Look up the services, actions, and columns that the Audit page shows in NetApp Console local deployment."
+keywords: audit, audit log, activity log, audit page, auditable actions, hidden columns, column chooser, services, actions, columns, Service filter, Action filter, Correlation ID, Request ID, Resource, Status, Tenancy, storage-management, Console, Console Assistant, AP Config Manager, Webhook, AutoSupport, AutoSupport Enabled By Default, AddWorkingEnvironment, Console assistant workflow, Create new Organization, CreateWebhook, Delete LLM configuration, DeleteWebhook, Executed storage management tool, LLM configuration, Test LLM configuration, TestWebhook, Update LLM configuration, Update user, UpdateWebhook, NetApp Console local deployment
+summary: "Look up the services, actions, and columns, including Request ID and Correlation ID, to filter audit logs in NetApp Console local deployment."
 ---
 = Audit page actions, services, and columns in NetApp Console local deployment
 :hardbreaks:
@@ -30,8 +30,11 @@ Use the *Service* filter to show the activity of one service.
 | *AP Config Manager*
 | LLM configuration actions, such as updating the configuration.
 
+| *Console*
+| Console actions, such as enabling AutoSupport by default.
+
 | *Console Assistant*
-| Console assistant workflows and the actions that the assistant took.
+| Console assistant workflows and the actions that the assistant took. link:task-audit-console-activity.html#review-console-assistant-workflows[Learn how to review Console assistant workflows].
 
 | *storage-management*
 | Storage management actions, such as adding a working environment.
@@ -40,17 +43,13 @@ Use the *Service* filter to show the activity of one service.
 | Identity and access management actions.
 
 | *Webhook*
-| Webhook actions, such as creating, updating, testing, and deleting a webhook.
+| Webhook actions, such as creating, updating, testing, and deleting a webhook. link:task-audit-console-activity.html#export-audit-logs-to-external-applications[Learn how to export audit logs to a webhook].
 |===
-
-The *Service* filter also lists *Console*.
-
-// SME review (BLUEXPDOC-1267): Confirm what the Console service records, so that it can be added to the table.
 
 [#audit-actions]
 == Actions in the Audit page
 
-Use the *Action* filter to show one action. The table shows the service that records each action.
+Use the *Action* filter to show one action. Find the service that records an action so that you can also set the *Service* filter.
 
 [cols="2*",options="header"]
 |===
@@ -60,17 +59,29 @@ Use the *Action* filter to show one action. The table shows the service that rec
 | *AddWorkingEnvironment*
 | storage-management
 
+| *AutoSupport Enabled By Default*
+| Console
+
 | *Console assistant workflow*
 | Console Assistant
 
+| *Create new Organization*
+| Tenancy
+
 | *CreateWebhook*
 | Webhook
+
+| *Delete LLM configuration*
+| AP Config Manager
 
 | *DeleteWebhook*
 | Webhook
 
 | *Executed storage management tool*
 | Console Assistant
+
+| *Test LLM configuration*
+| AP Config Manager
 
 | *TestWebhook*
 | Webhook
@@ -85,12 +96,8 @@ Use the *Action* filter to show one action. The table shows the service that rec
 | Webhook
 |===
 
-The *Action* filter also lists *AutoSupport Enabled*, *Create new Organization*, *Delete LLM configuration*, and *Test LLM configuration*.
-
-// SME review (BLUEXPDOC-1267): Confirm which service each of the last four actions belongs to, so that they can be added to the table.
-
 [#audit-columns]
-== Columns in the Audit table
+== Columns in the Audit page
 
 Use the column chooser at the end of the table header to show or hide columns. link:task-audit-console-activity.html#download-audit-logs-as-a-csv-file[Learn how to download audit logs].
 
@@ -109,13 +116,13 @@ Use the column chooser at the end of the table header to show or hide columns. l
 | The service that recorded the action.
 
 | *Resource*
-| The resource that the action affected.
+| The resource that the action affected. The column shows the resource name, or the resource ID when the resource has no name.
 
 | *Request ID*
-| The ID of the request.
+| A unique ID for each audit event.
 
 | *Correlation ID*
-| The ID that matches the event to the ONTAP audit logs. link:task-audit-console-activity.html#trace-console-action-to-ontap[Learn how to trace a Console action to ONTAP].
+| The ID that matches the event to the ONTAP audit logs. Hidden by default. link:task-audit-console-activity.html#trace-console-action-to-ontap[Learn how to trace an action to ONTAP].
 
 | *User*
 | The user who performed the action.
@@ -123,5 +130,3 @@ Use the column chooser at the end of the table header to show or hide columns. l
 | *Status*
 | The outcome of the action.
 |===
-
-// SME review (BLUEXPDOC-1267): Confirm what the Request ID column identifies and whether the Resource column shows the resource name or its ID.
