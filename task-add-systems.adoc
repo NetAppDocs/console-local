@@ -24,15 +24,13 @@ NOTE: You can also start this task from the *Console Assistant* panel. On the da
 
 . Select *Storage > Fleets*.
 
-. Select the fleet to which you want to add a storage system, and then select *Add system*.
-
-. Select *Add new system*.
+. For the fleet to which you want to add a storage system, select *Add system*.
 
 . From the menu, select the type of storage system you want to add: *On-premises ONTAP*, *StorageGRID*, or *E-Series*.
 
 . Enter the required connection details for the system type you selected:
 +
-* *On-premises ONTAP*: Cluster management IP address, user name, and password.
+* *On-premises ONTAP*: Cluster management FQDN or IP address, user name, and password.
 * *StorageGRID*: Admin node FQDN or IP address, user name, and password.
 * *E-Series*: Controller management IP address, user name, and password.
 
