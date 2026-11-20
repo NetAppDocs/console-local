@@ -41,7 +41,6 @@ include::_include/add-members-prerequisites.adoc[]
 
 Directory users and federated groups authenticate through your integrated directory service, but you must still add each one individually and assign roles in Console local deployment.
 
-image:screenshot-iam-add-role.png[The Select resources panel on the left with a fleet selected, the Select roles panel on the right with a list of Backup and recovery roles, and the Selected roles table below.]
 
 [#add-a-local-user]
 === Add a local user
