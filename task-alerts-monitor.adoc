@@ -35,6 +35,7 @@ NetApp Console local deployment supports alerts for ONTAP, E-Series, StorageGRID
 * link:reference-ontap-alerts.html[Learn about ONTAP alerts in NetApp Console local deployment]
 * link:reference-e-series-alerts.html[Learn about E-Series alerts in NetApp Console local deployment]
 * link:reference-storagegrid-alerts.html[Learn about StorageGRID alerts in NetApp Console local deployment]
+* link:reference-vm-alerts.html[Learn about Console local deployment VM alerts]
 * link:https://docs.netapp.com/us-en/data-services-backup-recovery/reference-audit-actions.html[Learn more about NetApp Backup and Recovery alerts.^]
 
 

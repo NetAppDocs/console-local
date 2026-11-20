@@ -21,7 +21,7 @@ Backup and Recovery also requires S3 permissions for the ONTAP cluster. For the 
 
 == AWS IAM policies for NetApp Console local deployment
 
-Attach the policies to the IAM user whose credentials you add to Console local deployment. The Console local deployment VM uses the same AWS permissions as a Console agent to make API calls for supported cloud operations.
+Attach the policies to the IAM user whose credentials you add to Console local deployment.
 
 Keep these policies current. NetApp can add or remove permissions as service requirements change; review release notes before you update Console local deployment.
 

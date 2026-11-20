@@ -19,7 +19,7 @@ Assign the permissions to the Microsoft Entra service principal whose credential
 
 == Azure custom role for NetApp Console local deployment
 
-Create and assign the following custom role to the Microsoft Entra service principal whose credentials you add to Console local deployment. The Console local deployment VM uses the same Azure permissions as a manually deployed Console agent to make API calls for supported cloud operations.
+Create and assign the following custom role to the Microsoft Entra service principal whose credentials you add to Console local deployment.
 
 Before you create the role, add each applicable Azure subscription ID to `AssignableScopes`. Assign the role at the narrowest scope that includes the resources that Console local deployment manages.
 

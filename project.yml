@@ -262,6 +262,8 @@ sidebar:
       url: /reference-e-series-alerts.html
     - title: StorageGRID alerts reference
       url: /reference-storagegrid-alerts.html
+    - title: Console local deployment VM alerts reference
+      url: /reference-vm-alerts.html
     - title: Cluster security compliance categories
       url: /reference-cluster-compliance-categories.html
     - title: Storage VM security compliance categories

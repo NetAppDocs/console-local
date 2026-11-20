@@ -17,7 +17,7 @@ Deploy NetApp Console local deployment in VMware vCenter to manage ONTAP resourc
 
 == Install NetApp Console local deployment in VMware vCenter
 
-Deploy NetApp Console local deployment as a virtual appliance in your VMware vCenter environment using a pre-configured OVA image.
+Deploy NetApp Console local deployment as a VM in your VMware vCenter environment using a pre-configured OVA image.
 
 link:task-install-console-local-ova.html[Install NetApp Console local deployment in your vCenter environment].
 

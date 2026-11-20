@@ -78,7 +78,7 @@ The upgrade stops if the provisioner disk is smaller than about 554 GiB. You can
 
 . Confirm that the provisioner volume is about 555 GB. You can see the size in *Edit Settings*, under the hard disks list.
 
-// SME review (BLUEXPDOC-1533): The steps follow the Confluence page "MVP GA to Full GA: increase Hard disk 4 before upgrade" (page 738693742, version 4, Oct 28). It replaces the older disk table from "Full GA ISO upgrade disk-size pre-check" (page 730964925, version 3, Oct 15), which listed minimums for all five disks. Confirm that the new page applies to the 5.1.0 upgrade and that 555 GB is final. The page lists the disks of a Full GA appliance as 40, 40, 155, 555, and 10 GB (800 GB total). The installation topic lists 596 GB. Confirm whether the installation requirement changes.
+// SME review (BLUEXPDOC-1533): The steps follow the Confluence page "MVP GA to Full GA: increase Hard disk 4 before upgrade" (page 738693742, version 4, Oct 28). It replaces the older disk table from "Full GA ISO upgrade disk-size pre-check" (page 730964925, version 3, Oct 15), which listed minimums for all five disks. Confirm that the new page applies to the 5.1.0 upgrade and that 555 GB is final. The page lists the disks of a Full GA VM as 40, 40, 155, 555, and 10 GB (800 GB total). The installation topic lists 596 GB. Confirm whether the installation requirement changes.
 
 == Create a snapshot of the NetApp Console local deployment VM
 

@@ -16,7 +16,7 @@ summary: Increase the CPU and memory of the NetApp Console local deployment VM b
 // Jira: BLUEXPDOC-1533
 Increase the VM size so that NetApp Console local deployment can manage more storage systems as your environment grows.
 
-A deployment size sets the CPU and memory that Console local deployment uses and the approximate number of storage systems that it manages.
+A deployment size, which some alerts call a resource profile, sets the CPU and memory that Console local deployment uses and the approximate number of storage systems that it manages.
 
 == Choose a deployment size
 
@@ -81,7 +81,7 @@ The maintenance console shows the current deployment size and the changes that y
 +
 The maintenance console checks the VM configuration. If the VM doesn't have the required vCPUs and memory, the maintenance console shows the available and required amounts and stops. Correct the CPU and memory in vSphere, and then repeat this step.
 
-. If the maintenance console reports that the appliance hasn't picked up the new vCPU and memory settings, enter `y` at the *Refresh now?* prompt.
+. If the maintenance console reports that the VM hasn't picked up the new vCPU and memory settings, enter `y` at the *Refresh now?* prompt.
 +
 The refresh takes a few minutes. Management services are briefly unavailable during the refresh. If you restarted the VM after you changed the CPU and memory, the prompt doesn't appear and the change continues.
 
@@ -89,7 +89,7 @@ The refresh takes a few minutes. Management services are briefly unavailable dur
 +
 The maintenance console shows the status of each service category, such as platform, fleet management, and Backup and Recovery. When the change finishes, it displays a message such as *Migration from Small to Medium is complete* and the path to a log file in `/var/log/netapp`.
 +
-If the change fails, it retries for up to an hour. If it still fails after an hour, the change is marked as failed. Contact NetApp Support.
+If the change fails, it retries for up to an hour. If it still fails after an hour, the change is marked as failed. The Alerts page also raises the *Resource Profile Configuration Failed* alert. Contact NetApp Support. link:reference-vm-alerts.html#configuration-and-certificate-alerts[Learn about Console local deployment VM alerts].
 // SME review (BLUEXPDOC-1533): The failure wording comes from Abdun Nabi Shaikh (Nov 11). Confirm what the maintenance console shows when the change is marked as failed. The TDS (page 732695147) says that you can't cancel the change and that the maintenance console keeps reporting the old size if it can't record the new size.
 
 . Press Enter to return to the menu.

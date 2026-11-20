@@ -40,7 +40,7 @@ Change the maint password so that it meets your company's security standards, wh
 . Select *Launch Web Console*.
 . Log in to the VM instance using the user name and password that you specified when you created the VM instance. The username is `maint` and the password is the one that you specified when you created the VM instance.
 . Enter `1` to view the `System Configuration` menu.
-. Enter `1` to change the maintenance user password and follow the on-screen prompts.
+. Enter `1` to select *Update maintenance password*, and follow the on-screen prompts.
 
 == Restart Console local deployment
 
@@ -107,8 +107,8 @@ CAUTION: Changing the ranges reinstalls the internal platform and restarts the V
 . Select *Launch Web Console*.
 . Log in to the VM instance using the user name and password that you specified when you created the VM instance. The username is `maint` and the password is the one that you specified when you created the VM instance.
 . Enter `1` to view the `System Configuration` menu.
-. Enter `4` to update the pod and service network CIDRs.
-// SME review (BLUEXPDOC-1540): The demo recording shows option 4 in the System Configuration menu for this change, but the deployment size topic (BLUEXPDOC-1533) uses option 4 for Change deployment size. Confirm the option number for each in release 5.1.0.
+. Enter `5` to select *Update Pod/Service Network CIDR*.
+// SME review (BLUEXPDOC-1540): The Milestone demo recording (Oct 29) shows this as option 5 in the System Configuration menu, after Change deployment size (option 4). The earlier CIDR demo (Sep 16 build) shows it as option 4, before Change deployment size was added. Confirm that option 5 is final for release 5.1.0.
 . At the prompts, enter the new pod network CIDR and the new service network CIDR.
 // SME review (BLUEXPDOC-1540): What are the rules for valid ranges, such as the required prefix size, overlap between the two ranges, and private address space?
 . Confirm that the precheck reports `No reachability detected to configured ranges.`

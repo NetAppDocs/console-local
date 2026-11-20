@@ -74,5 +74,6 @@ Info-level alerts are visible in the Alerts page but are not delivered by notifi
 * link:reference-ontap-alerts.html[Learn about ONTAP alerts in NetApp Console local deployment]
 * link:reference-e-series-alerts.html[Learn about E-Series alerts in NetApp Console local deployment]
 * link:reference-storagegrid-alerts.html[Learn about StorageGRID alerts in NetApp Console local deployment]
+* link:reference-vm-alerts.html[Learn about Console local deployment VM alerts]
 
 
