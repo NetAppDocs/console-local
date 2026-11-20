@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: task-iam-users-fleets-assign.html
 keywords: assign members, fleet, folder, access control, roles, storage management, netapp console
-summary: "Audit or change member access assignments for folders and storage fleets in NetApp Console local deployment."
+summary: "Review or change which members have access to a folder or fleet in NetApp Console local deployment."
 ---
 = View or change fleet access assignments in NetApp Console local deployment
 :hardbreaks:
@@ -12,7 +12,9 @@ summary: "Audit or change member access assignments for folders and storage flee
 :imagesdir: ./media/
 
 [.lead]
-Audit or change member access assignments for folders and storage fleets in NetApp Console local deployment. Folder and fleet admins typically work from this view because it shows only the scopes that they administer.
+Review or change which members have access to a folder or fleet in NetApp Console local deployment.
+
+Folder and fleet admins typically work from this view because it shows only the scopes that they administer.
 
 .Required access roles
 Super admin, Organization admin, or Folder or fleet admin. link:reference-iam-predefined-roles.html[Learn about access roles].

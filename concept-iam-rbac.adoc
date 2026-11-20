@@ -13,7 +13,7 @@ summary: Manage user access to NetApp Console local deployment with role-based a
 :imagesdir: ./media/
 
 [.lead]
-Use role based access control in NetApp Console local deployment to match each member's permissions to their responsibilities and resource scope.
+Role-based access control (RBAC) in NetApp Console local deployment matches each member's permissions to their responsibilities and resource scope.
 
 NetApp designs Console local deployment roles according to least privilege principles, so each role includes only the permissions needed for its tasks.
 

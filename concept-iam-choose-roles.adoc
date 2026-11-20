@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: concept-iam-choose-roles.html
 keywords: choose roles, user access, access strategy, access planning, roles, permissions, least privilege, separation of duties, delegated administration, regional administration, role combinations, role assignment, scope, inheritance, organization admin, folder or fleet admin, federation admin, console operations admin, super admin, storage admin, system health specialist, storage viewer, operations support analyst, label admin, label user, backup and recovery roles, disaster recovery admin, disaster recovery failover admin, disaster recovery application admin, disaster recovery viewer, NetApp Console local deployment
-summary: Plan which NetApp Console local deployment roles each user needs for administration, storage management, and data services.
+summary: Match each user's NetApp Console local deployment roles to their administration, storage management, and data service duties.
 ---
 
 = Choose access roles for NetApp Console local deployment users
@@ -13,7 +13,7 @@ summary: Plan which NetApp Console local deployment roles each user needs for ad
 :imagesdir: ./media/
 
 [.lead]
-Plan NetApp Console local deployment user access so each person's roles match their administration, storage, and data service duties.
+In NetApp Console local deployment, matching each person's roles to their administration, storage, and data service duties gives them only the access that they need.
 
 Decide who administers Console local deployment, who works with storage, and who protects or investigates data. Then give each user the narrowest role that covers their job, at the folder or fleet that holds the resources they need.
 

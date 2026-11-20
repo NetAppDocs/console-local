@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: task-iam-switch-fleets.html
 keywords: switch fleets, fleets, navigate between fleets, fleet navigation, iam, identity and access management, netapp console local
-summary: If your organization includes multiple fleets and you have access to those fleets, you can switch between them at any time.
+summary: Switch between the fleets that you have access to in NetApp Console local deployment to work with the resources in each one.
 ---
 
 = Switch between fleets in NetApp Console local deployment
@@ -13,7 +13,7 @@ summary: If your organization includes multiple fleets and you have access to th
 :imagesdir: ./media/
 
 [.lead]
-In NetApp Console local deployment, if you have access to multiple fleets, you can switch between them at any time.
+Switch to another fleet in NetApp Console local deployment to work with the resources that belong to it.
 
 
 NOTE: You can't switch to another fleet while you are viewing any of the *Identity and access* pages.
