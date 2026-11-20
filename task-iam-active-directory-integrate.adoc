@@ -79,10 +79,11 @@ Update your Active Directory integration when your directory changes so that dir
 . Select *Directory services*.
 . In the integrations list, locate the integration and select the actions menu image:icon-action.png["An icon that is three side-by-side dots"] for that row.
 . Select *Edit*.
-. Change the settings that you need, such as the domain controllers, credentials, SSL/TLS setting, timeout, or search bases. You can't change the primary domain controller.
-// SME review (BLUEXPDOC-1437): The demo showed the primary domain controller as read-only in edit mode. Confirm whether you must delete and recreate the integration to change it.
+. Change the settings that you need, such as the backup domain controllers, credentials, SSL/TLS setting, timeout, or search bases. You can't change the primary domain controller.
 . Select *Test connection*, and then select *Authenticate*. You must test and authenticate again after every edit.
 . Save your changes.
+
+NOTE: To use a different primary domain controller, delete the integration and then add a new one. link:task-iam-active-directory-integrate.html#delete-an-active-directory-integration[Learn how to delete an Active Directory integration].
 
 == Disable or enable an Active Directory integration
 
@@ -94,6 +95,7 @@ Disable an integration to temporarily pause directory-backed sign-in without del
 . In the integrations list, locate the integration and select the actions menu image:icon-action.png["An icon that is three side-by-side dots"] for that row.
 . Select *Disable* to suspend the integration, or *Enable* to restore it.
 
+[#delete-an-active-directory-integration]
 == Delete an Active Directory integration
 
 Delete an integration to permanently remove the directory service configuration.
