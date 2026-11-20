@@ -62,7 +62,7 @@ link:task-console-local-increase-vm-size.html[Learn how to increase the VM size]
 
 |===
 
-// SME review: Confirm that the CPU, memory, and disk alert names, thresholds, and recommended actions match the 5.1.0 build. Source: feature brief "NetApp Console Health Alerts for CPU, Memory, and Disk Usage" (Confluence page 757349673, version 1, 2026-11-11, personal space). The older page "NCL Appliance alerts/events" (page 723358662) uses names such as "Node memory usage is high". A draft test plan says that alerts are evaluated every 5 minutes, and the feature brief says every 30 seconds.
+// SME review: Confirm that the CPU, memory, and disk alert names, thresholds, and recommended actions match the 5.1.0 build. Source: feature brief "NetApp Console Health Alerts for CPU, Memory, and Disk Usage" (Confluence page 757349673, version 1, 2026-11-11, personal space). A draft test plan says that alerts are evaluated every 5 minutes, and the feature brief says every 30 seconds.
 
 == How resource usage alerts open and close
 
@@ -108,7 +108,7 @@ Find a VM configuration change that failed, or a TLS certificate that is about t
 
 |===
 
-// SME review: Confirm that the Alerts page shows these five alerts, and confirm the recommended action for each. Source: "NCL Appliance Configuration alerts/events" (Confluence page 723884299, version 1, 2026-10-16). The page lists no customer action for any of them. It also lists Prechecks Failed alerts and four AutoSupport alerts that this topic leaves out.
+// SME review: Confirm that the Alerts page shows these five alerts. Source: "NCL Appliance Configuration alerts/events" (Confluence page 723884299, version 1, 2026-10-16). The page also lists Prechecks Failed alerts and four AutoSupport alerts that this topic leaves out.
 
 .Related information
 
