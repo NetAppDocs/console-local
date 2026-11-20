@@ -40,13 +40,13 @@ link:task-console-local-increase-vm-size.html[Learn how to increase the VM size]
 | Warning
 | Capacity
 | A file system is over 80% and at most 90% full for 24 hours.
-| Free up space by removing files that you no longer need. If usage keeps rising, add disk space to the VM, and then expand the file system.
+| Plan to add disk space to the VM, and then increase the deployment size.
 
 | Console is critically low on disk space
 | Critical
 | Capacity
 | A file system is over 90% full for 24 hours.
-| Free up space by removing files that you no longer need. Add disk space to the VM, and then expand the file system. If the problem continues, contact NetApp Support.
+| Add disk space to the VM, and then increase the deployment size, for example from Small to Medium, so that Console local deployment uses the added capacity. If the problem continues, contact NetApp Support.
 
 | Console memory usage is high
 | Warning
@@ -62,13 +62,13 @@ link:task-console-local-increase-vm-size.html[Learn how to increase the VM size]
 
 |===
 
-// SME review: Confirm that the CPU, memory, and disk alert names, thresholds, and recommended actions match the 5.1.0 build. Source: feature brief "NetApp Console Health Alerts for CPU, Memory, and Disk Usage" (Confluence page 757349673, version 1, 2026-11-11, personal space). A draft test plan says that alerts are evaluated every 5 minutes, and the feature brief says every 30 seconds.
+// SME review: Confirm that the CPU, memory, and disk alert names, thresholds, and recommended actions match the 5.1.0 build. Source: feature brief "NetApp Console Health Alerts for CPU, Memory, and Disk Usage" (Confluence page 757349673, version 1, 2026-11-11, personal space). The demo recording demo27oct 1.mov (build 5.1.0.1792711655, built 2026-10-22) shows the names "Node memory usage is high", "Node CPU usage is high", and "Node disk space is critically low", while this topic uses "Console". The recording shows the critical disk alert as above 90% for at least 5 minutes, while this topic says 24 hours. The disk actions follow the recording of the critical alert. The warning disk action is inferred from the CPU and memory warning pattern. A draft test plan says that alerts are evaluated every 5 minutes, and the feature brief says every 30 seconds.
 
 == How resource usage alerts open and close
 
 Tell whether your fix worked by knowing when a resource usage alert closes.
 
-* Each file system raises its own disk alert, and the alert names the mount point.
+* Each file system raises its own disk alert, and the alert details name the mount point.
 * You see only one severity for each resource at a time. When usage rises over 90%, the critical alert replaces the warning.
 * An alert closes on its own when usage drops back under the threshold. A warning closes after usage stays under 80% for the same period that raised it: 5 minutes for memory, 10 minutes for CPU, and 24 hours for disk.
 
