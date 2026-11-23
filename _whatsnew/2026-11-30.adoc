@@ -63,6 +63,11 @@ You can now choose a Small, Medium, or Large deployment size when you install Ne
 
 You can now change the internal pod and service network ranges of NetApp Console local deployment from the maintenance console when the default ranges, 10.42.0.0/16 and 10.43.0.0/16, conflict with your network. The change restarts the VM, so plan for downtime. https://docs.netapp.com/us-en/console-local/task-console-local-vm-config.html#change-pod-service-network-cidrs[Learn how to change the pod and service network CIDRs^].
 
+// SME review (BLUEXPDOC-1445): Confirm that the Alerts page shows the CPU, memory, disk, certificate, and configuration alerts in 5.1.0 before publishing this entry.
+==== Get alerts when the VM runs low on resources
+
+You can now find out when the NetApp Console local deployment VM runs low on CPU, memory, or disk space, so that you can add resources before services slow down or fail. The Alerts page also alerts you when the TLS certificate nears expiry and when a configuration change, such as a proxy or deployment size change, fails. https://docs.netapp.com/us-en/console-local/reference-vm-alerts.html[Learn about Console local deployment VM alerts^].
+
 === Storage management features
 
 Storage management features help you add, provision, monitor, and protect the storage systems that Console local deployment manages, and respond to their alerts and events.
