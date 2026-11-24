@@ -56,10 +56,10 @@ indexpage:
           url: /concept-manage-storage.html
         - title: Learn about labels
           url: /concept-labels.html
-        - title: Learn about ONTAP fleet upgrades
-          url: /concept-ontap-fleet-upgrades.html
-        - title: Monitor ONTAP fleet upgrade readiness and status
-          url: /task-fleet-upgrades-monitor.html
+        - title: Learn about ONTAP upgrades
+          url: /concept-ontap-upgrades.html
+        - title: Monitor ONTAP upgrade readiness and status
+          url: /task-ontap-upgrades-monitor.html
     - title: Standardize and provision storage
       links:
         - title: Learn about storage classes and policies

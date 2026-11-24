@@ -154,12 +154,12 @@ sidebar:
         url: /task-labels-manage.html
     - title: Upgrade ONTAP systems
       entries:
-      - title: Learn about ONTAP fleet upgrades
-        url: /concept-ontap-fleet-upgrades.html
-      - title: Monitor ONTAP fleet upgrade readiness and status
-        url: /task-fleet-upgrades-monitor.html
+      - title: Learn about ONTAP upgrades
+        url: /concept-ontap-upgrades.html
+      - title: Monitor ONTAP upgrade readiness and status
+        url: /task-ontap-upgrades-monitor.html
       - title: ONTAP upgrade status values reference
-        url: /reference-fleet-upgrade-status.html
+        url: /reference-ontap-upgrade-status.html
     - title: Remove storage systems
       url: /task-remove-systems.html
   - title: Standardize and provision storage

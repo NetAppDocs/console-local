@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar
-permalink: concept-ontap-fleet-upgrades.html
+permalink: concept-ontap-upgrades.html
 keywords: ontap upgrade, fleet upgrade, upgrade orchestration, CVE, vulnerability, upgrade readiness, ontap version, netapp console local
 summary: "Learn how NetApp Console local deployment helps you track ONTAP version compliance, vulnerability exposure, and upgrade readiness and progress across your ONTAP fleet."
 ---
-= Learn about ONTAP fleet upgrades in NetApp Console local deployment
+= Learn about ONTAP upgrades in NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -13,6 +13,8 @@ summary: "Learn how NetApp Console local deployment helps you track ONTAP versio
 
 [.lead]
 NetApp Console local deployment gives you a single view of ONTAP version compliance, vulnerability exposure, and upgrade readiness across your fleet, so you can plan and track ONTAP upgrades without manually cross-referencing security advisories against a spreadsheet of systems.
+
+include::_include/ontap-upgrade-preview.adoc[]
 
 Without a fleet-wide view, identifying which systems are exposed to a given vulnerability means checking security advisories against each system's current version one at a time, and there's no consolidated view of which systems are ready to upgrade or what might block an upgrade from completing successfully.
 
@@ -48,5 +50,5 @@ The ONTAP upgrades page is where you review upgrade readiness, monitor upgrades 
 
 .Related information
 
-* link:task-fleet-upgrades-monitor.html[Monitor ONTAP fleet upgrade readiness and status]
-* link:reference-fleet-upgrade-status.html[Learn about ONTAP upgrade status values]
+* link:task-ontap-upgrades-monitor.html[Monitor ONTAP upgrade readiness and status]
+* link:reference-ontap-upgrade-status.html[Learn about ONTAP upgrade status values]

@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar
-permalink: task-fleet-upgrades-monitor.html
+permalink: task-ontap-upgrades-monitor.html
 keywords: ontap upgrade, fleet upgrade, upgrade readiness, upgrade status, upgrade history, vulnerabilities, cve, netapp console local
 summary: "Monitor ONTAP version compliance, vulnerability exposure, upgrade readiness, and upgrade progress across your fleet in NetApp Console local deployment."
 ---
-= Monitor ONTAP fleet upgrade readiness and status in NetApp Console local deployment
+= Monitor ONTAP upgrade readiness and status in NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -13,6 +13,8 @@ summary: "Monitor ONTAP version compliance, vulnerability exposure, upgrade read
 
 [.lead]
 Monitor ONTAP version compliance, vulnerability exposure, and upgrade readiness and progress across your fleet in NetApp Console local deployment.
+
+include::_include/ontap-upgrade-preview.adoc[]
 
 // TODO: confirm required access role(s) for Upgrades pages before publishing.
 
@@ -118,5 +120,5 @@ Use the Upgrade history tab to review the outcome of completed and failed upgrad
 
 .Related information
 
-* link:concept-ontap-fleet-upgrades.html[Learn about ONTAP fleet upgrades]
-* link:reference-fleet-upgrade-status.html[Learn about ONTAP upgrade status values]
+* link:concept-ontap-upgrades.html[Learn about ONTAP upgrades]
+* link:reference-ontap-upgrade-status.html[Learn about ONTAP upgrade status values]

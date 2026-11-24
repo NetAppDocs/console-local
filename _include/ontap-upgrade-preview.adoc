@@ -1,0 +1,1 @@
+NOTE: This documentation regarding ONTAP upgrades in NetApp Console local deployment is provided as a technology preview. With this preview offering, NetApp reserves the right to modify offering details, contents, and timeline before General Availability.
