@@ -406,18 +406,4 @@ Grant these additional permissions when you use DataLock:
 * s3:GetBucketLocation
 * s3:GetObjectVersion
 
-== AWS permissions for legacy Backup and Recovery indexes
-
-Grant these permissions only if you enabled legacy indexing before indexing v2:
-
-* kms:List*
-* kms:Describe*
-* athena:StartQueryExecution
-* athena:GetQueryResults
-* athena:GetQueryExecution
-* athena:StopQueryExecution
-* glue:CreateDatabase
-* glue:CreateTable
-* glue:BatchDeletePartition
-
 After you configure the policy, link:task-adding-aws-accounts.html[add the AWS credentials to Console local deployment].

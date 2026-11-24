@@ -237,21 +237,6 @@ Grant these additional permissions for advanced Backup and Recovery operations a
 * Microsoft.Network/virtualNetworks/join/action
 * Microsoft.Resources/deployments/delete
 
-== Azure permissions for legacy Backup and Recovery indexes
-
-Grant these permissions only if you enabled legacy indexing before indexing v2 in February 2025:
-
-* Microsoft.Synapse/workspaces/write
-* Microsoft.Synapse/workspaces/read
-* Microsoft.Synapse/workspaces/delete
-* Microsoft.Synapse/register/action
-* Microsoft.Synapse/checkNameAvailability/action
-* Microsoft.Synapse/workspaces/operationStatuses/read
-* Microsoft.Synapse/workspaces/firewallRules/read
-* Microsoft.Synapse/workspaces/replaceAllIpFirewallRules/action
-* Microsoft.Synapse/workspaces/operationResults/read
-* Microsoft.Synapse/workspaces/privateEndpointConnectionsApproval/action
-
 For current destination requirements, refer to https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html[Set up backup destinations for NetApp Backup and Recovery^].
 
 After you configure the role, link:task-adding-azure-accounts.html[add the Azure credentials to Console local deployment].
