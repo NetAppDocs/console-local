@@ -14,8 +14,8 @@ summary: "Learn about NetApp Console local deployment, a self-hosted storage man
 [.lead]
 Run the NetApp Console autonomous control plane in your own infrastructure with NetApp Console local deployment so that you control deployment, connectivity, and operational boundaries.
 
-// SME review: This sentence replaces "No data, metadata, or management traffic leaves your environment." That claim conflicts with LLM requests to the endpoint that administrators configure, Backup and Recovery backups to Amazon S3 or Azure Blob Storage, and the outbound internet access that installation requires. Confirm the approved wording for what stays in the customer environment.
-You get unified storage management, policy enforcement, fleet-scale automation, and AI-assisted operations, and your management data stays inside your environment.
+// SME review: Confirm that management traffic stays in the customer environment except for AutoSupport messages, Backup and Recovery backups to Amazon S3 or Azure Blob Storage, and requests to the large language model endpoint, and that no other traffic leaves it.
+You get unified storage management, policy enforcement, fleet-scale automation, and AI-assisted operations, and your management traffic stays in your environment, except for AutoSupport messages, Backup and Recovery backups to Amazon S3 or Azure Blob Storage, and requests to the large language model endpoint that you configure.
 
 link:console-differences.html[Learn the differences between NetApp Console local deployment and NetApp Console SaaS and private mode].
 
