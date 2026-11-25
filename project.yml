@@ -66,6 +66,8 @@ sidebar:
         entries:
         - title: Set up Backup and Recovery
           url: /task-backup-rec-setup.html
+        - title: Learn about credentials and permissions
+          url: /concept-credentials-backup-recovery.html
         - title: AWS credentials
           entries:
           - title: Add, update, and delete credentials

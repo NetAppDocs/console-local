@@ -31,7 +31,6 @@ Set a password for the local admin user to make the built-in account available f
 
 .Required access roles
 Super admin or Organization admin.
-// SME review (BLUEXPDOC-1438): The PM slides say any Organization admin can enable the local admin user. Confirm whether Super admin is also required or allowed.
 
 .Steps
 
