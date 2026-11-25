@@ -70,6 +70,7 @@ Confirm that the Grid Manager user has Root access or Metrics query permission, 
 . Use the *Approve certificate* dialog box to approve the system certificate:
 +
 * If the certificate is invalid or expired, you can select *Cancel*, install a valid certificate in Grid Manager, and add the system again. Or, if you accept the risk, select *Continue without certificate*. For production, use a valid certificate.
+// SME review: confirm how users reach Grid Manager for a StorageGRID system that isn't added yet (cancel path).
 
 . (Optional) Apply one or more labels to the system to record business context, such as site or environment. The label stays on the system. The *Labels* section appears only if you have the Label user or Label admin role. You can assign only labels that already exist. If none exist, a Label admin must create them first. For more information, see link:task-labels-manage.html[Manage labels] and link:reference-iam-labels-roles.html[Learn about label roles].
 
@@ -84,6 +85,7 @@ Install a valid certificate on a StorageGRID system that you added without one, 
 If you continue without a certificate, the right panel shows a warning. The *Enter system* button isn't shown while the system is Pending, and it's unavailable when the system is Degraded.
 
 Users with the Super admin, Organization admin, or Storage admin role can open Grid Manager from Console local deployment.
+// SME review: confirm which roles can open Grid Manager from Console local deployment. The SaaS page lists Super admin, Storage admin, and System health specialist.
 
 .Steps
 . Select the StorageGRID system on the *Systems* page, and then select *Enter system* in the right panel.
