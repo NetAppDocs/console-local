@@ -108,6 +108,8 @@ Find a VM configuration change that failed, or a TLS certificate that is about t
 
 |===
 
+// SME review (BLUEXPDOC-1445): The Alerts page also shows the Prechecks Failed alerts and four AutoSupport alerts, which this topic leaves out. Provide the alert names and severities so that the topic can list them. Sources: confirmed by Tonia on 2026-11-25 (not UI-verified here); design page "NCL Appliance Configuration alerts/events" (Confluence page 723884299, version 1, 2026-10-16).
+
 .Related information
 
 * link:concept-console-alerts.html[Learn about alerts in NetApp Console local deployment]
