@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar
 permalink: task-upgrade-console-local.html
-keywords: NetApp Console local deployment upgrade, ISO upgrade, vCenter, vSphere, VM maintenance console, quiesced snapshot, deployment size, minimum disk size, disk requirements
+keywords: NetApp Console local deployment upgrade, ISO upgrade, vCenter, vSphere, VM maintenance console, quiesced snapshot, deployment size, minimum disk size, disk requirements, etcd disk, Hard disk 6, 10 GiB disk
 summary: Upgrade NetApp Console local deployment by mounting an ISO to the VM and using the maintenance console.
 ---
 
@@ -50,9 +50,9 @@ Download the upgrade ISO so the maintenance console can verify and apply the new
 
 . Download the Console local deployment ISO from the https://mysupport.netapp.com/site/products/all/details/cloud-manager/downloads-tab[NetApp Support Site^].
 
-== Check the VM size and disk requirements before you upgrade
+== Check the VM size and add the disks before you upgrade
 
-Confirm the VM size and increase the provisioner disk so that the upgrade doesn't stop.
+Confirm the VM size, increase the provisioner disk, and add the new disk so that the upgrade doesn't stop.
 
 .Steps
 
@@ -66,9 +66,9 @@ Confirm the VM size and increase the provisioner disk so that the upgrade doesn'
 
 . Right-click the VM and select *Edit Settings*.
 
-. Set *Hard disk 4* to `555` GB, and then select *OK*. Don't add a disk, and don't change the other disks.
+. Set *Hard disk 4* to `645` GB, and then select *OK*. Don't change the other disks.
 +
-The upgrade stops if the provisioner disk is smaller than about 554 GiB. You can't increase the disk from the upgrade menu.
+The upgrade stops if the provisioner disk is smaller than 645 GB. You can't increase the disk from the upgrade menu.
 
 . Power on the VM.
 
@@ -76,13 +76,21 @@ The upgrade stops if the provisioner disk is smaller than about 554 GiB. You can
 
 . Enter `1` to open the *System Configuration* menu, and then enter `2` to select *Increase disk size*.
 
-. Confirm that the provisioner volume is about 555 GB. You can see the size in *Edit Settings*, under the hard disks list.
+. Confirm that the provisioner volume is about 645 GB. You can see the size in *Edit Settings*, under the hard disks list.
 
-// SME review (BLUEXPDOC-1533): The steps follow the Confluence page "MVP GA to Full GA: increase Hard disk 4 before upgrade" (page 738693742, version 4, Oct 28). It replaces the older disk table from "Full GA ISO upgrade disk-size pre-check" (page 730964925, version 3, Oct 15), which listed minimums for all five disks. Confirm that the new page applies to the 5.1.0 upgrade and that 555 GB is final. The page lists the disks of a Full GA VM as 40, 40, 155, 555, and 10 GB (800 GB total). The installation topic lists 596 GB. Confirm whether the installation requirement changes.
+. In *Edit Settings*, add a new 10 GiB hard disk on the same controller as the existing disks, and then select *OK*.
++
+Don't format the disk, and don't rescan it from the guest. Add only one 10 GiB disk. The appliance can't see the disk until the upgrade runs.
+
+// SME review (BLUEXPDOC-1525): The disk steps follow the Confluence page "MVP GA to Full GA: add the 10 GiB etcd disk before upgrade" (page 767043396, version 7, Nov 25), which the writer confirmed as the source of truth. Confirm whether the VM must be powered off to grow Hard disk 4 and add the 10 GiB disk. The page does not say to power off the VM, and the steps here still do.
+// SME review (BLUEXPDOC-1525): Confirm that the maintenance console reports exit code 3 and exit code 4 when the upgrade stops, and what text it shows. The page describes the codes, and no recording shows them.
+// SME review (BLUEXPDOC-1525): The page lists a Full GA VM at 900 GB (596 GB for MVP GA). The installation topic lists 596 GB. Confirm what a new Full GA installation requires.
 
 == Create a snapshot of the NetApp Console local deployment VM
 
 Create a quiesced VM snapshot so you have a known recovery point if the upgrade fails.
+
+The upgrade moves the etcd database to a new disk, and the maintenance console can't move it back. Take the snapshot before you start the upgrade.
 
 .Steps
 
@@ -126,6 +134,8 @@ Apply the verified ISO from the VM maintenance console so Console local deployme
 . Confirm that you mounted the correct ISO, and follow the on-screen prompts to start the upgrade.
 +
 The maintenance console verifies the ISO before it applies the upgrade. If verification fails, confirm that the virtual CD/DVD drive contains a valid upgrade ISO.
++
+The upgrade first looks for the new 10 GiB disk and moves the etcd database onto it. Leave the upgrade running.
 
 . Wait for the maintenance console to report a successful upgrade.
 
@@ -147,6 +157,13 @@ The maintenance console verifies the ISO before it applies the upgrade. If verif
 .Result
 
 NetApp Console local deployment upgrades to the new release. Keep the pre-upgrade snapshot until you confirm that Console local deployment operates correctly. Then remove the snapshot according to your organization's retention policy.
+
+== Fix an upgrade that stops
+
+Fix the disk problem that stopped the upgrade, and then run the upgrade again with the same ISO.
+
+* If the maintenance console reports exit code 4, the new 10 GiB disk is missing. Add the disk in the vSphere Client if it isn't there, and don't rescan it. Run *Upgrade* again.
+* If the maintenance console reports exit code 3, *Hard disk 4* is smaller than 645 GB. Grow *Hard disk 4*, run *Increase disk size*, and then run *Upgrade* again.
 
 [#assign-console-operations-admin-before-migration]
 == Assign the Console operations admin role before you migrate from Unified Manager
