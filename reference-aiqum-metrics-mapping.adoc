@@ -16,7 +16,7 @@ summary: "Review which charts show imported Active IQ Unified Manager history an
 
 After you migrate from Active IQ Unified Manager (Unified Manager), you can import 90 days of performance and capacity history into NetApp Console local deployment. Review which charts and dashboard cards show that history and what history does not carry over.
 
-// SME review (BLUEXPDOC-1430): The imported metrics come from the UMF Confluence metrics mapping design page (page ID 680379300, version 7), not from the UI. The page describes metrics as "migratable". Confirm that the history import covers the objects and metrics that this page describes.
+// SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): The imported metrics come from the UMF Confluence metrics mapping design page (page ID 680379300, version 7), not from the UI. The page describes metrics as "migratable". Confirm that the history import covers the objects and metrics that this page describes.
 
 * link:concept-aiqum-migration.html#historical-data-you-can-import[Learn about the historical data that you can import]
 * link:task-aiqum-migrate-console.html#import-historical-data[Learn how to import Unified Manager history]
@@ -32,7 +32,7 @@ Keep these points in mind:
 * Aggregate, cluster, and LUN performance history requires ONTAP 9.15.0 or later. FC, NVMe/FC, and Flash Cache history exists only for clusters that have that hardware.
 * Capacity forecasts need historical capacity data. The imported capacity history gives forecasts data from before the migration.
 
-// SME review (BLUEXPDOC-1430): Confirm that the imported capacity history counts toward the forecast minimum-data requirement. The Workload Analyzer metrics topic says that capacity forecasting requires at least 10 days of history, but that value is marked for engineering review.
+// SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): Confirm that the imported capacity history counts toward the forecast minimum-data requirement. The Workload Analyzer metrics topic says that capacity forecasting requires at least 10 days of history, but that value is marked for engineering review.
 
 == Where imported history appears in Console local deployment
 
@@ -93,7 +93,7 @@ These views in Console local deployment show imported history.
 | QoS policy ceiling and floor settings, IOPS/TB, and cache miss ratio.
 |===
 
-// SME review (BLUEXPDOC-1430): The design page maps metrics, not views. The assignment of metrics to each view in this table is inferred from the Workload Analyzer and dashboard topics and the Unified Manager counter charts documentation. Confirm with engineering which metrics each Console local deployment chart and card reads, and confirm the "None identified" entries.
+// SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): The design page maps metrics, not views. The assignment of metrics to each view in this table is inferred from the Workload Analyzer and dashboard topics and the Unified Manager counter charts documentation. Confirm with engineering which metrics each Console local deployment chart and card reads, and confirm the "None identified" entries.
 
 == Metrics and data that Console local deployment does not import
 
@@ -200,7 +200,7 @@ Console local deployment has no equivalent for the following Unified Manager met
 
 |===
 
-// SME review (BLUEXPDOC-1430): Confirm the wording "has no equivalent" for each item, and confirm the storage VM and QoS rows. The "Where you might notice the gap" column is inferred from the Workload Analyzer and dashboard topics. Confirm the "None identified" entries in that column. For each such row, confirm whether Console local deployment collects the metric at all, and whether any chart or card reads it. If none does, confirm that we can say "No chart or card is affected" instead. The design page groups the QoS policy settings and the ratios (cache miss rate, logical size, operations per TB, storage efficiency) together as having no match.
+// SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): Confirm the wording "has no equivalent" for each item, and confirm the storage VM and QoS rows. The "Where you might notice the gap" column is inferred from the Workload Analyzer and dashboard topics. Confirm the "None identified" entries in that column. For each such row, confirm whether Console local deployment collects the metric at all, and whether any chart or card reads it. If none does, confirm that we can say "No chart or card is affected" instead. The design page groups the QoS policy settings and the ratios (cache miss rate, logical size, operations per TB, storage efficiency) together as having no match.
 
 // HOLD (BLUEXPDOC-1430): The table of imported metrics by object, the detailed metric-by-metric mapping, and the label tables are commented out. Two label notes were also removed from the table of data that is not imported: the qtree label is always empty for imported QoS data, and Console local deployment has no separate label metrics for CIFS, NFS, WAFL, and external cache. The Unified Manager public APIs and documentation do not expose the internal metric names, and the Console local deployment metric names do not appear in the UI or in public documentation. Publish the commented-out content only if an SME confirms that customers can see these names and that an audience needs the mapping. Before publishing, confirm the metric names, the label names, and the NFS metric names ("{version}Ops" and so on, with the version in each name).
 
@@ -258,7 +258,7 @@ The following table summarizes the performance and capacity history that Console
 | Not imported.
 |===
 
-// SME review (BLUEXPDOC-1430): This summary comes from the metrics mapping design page (page ID 680379300, version 7), not from the UI. Confirm that the history import imports every item listed here.
+// SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): This summary comes from the metrics mapping design page (page ID 680379300, version 7), not from the UI. Confirm that the history import imports every item listed here.
 
 == Metric mappings
 
@@ -272,7 +272,7 @@ Console local deployment matches metrics by what they measure, not by name. Unif
 * Unified Manager stores capacity values in kilobytes. Console local deployment stores them in bytes.
 * Some metrics require ONTAP 9.15.0 or later, or specific hardware. The notes before each table identify them.
 
-// SME review (BLUEXPDOC-1430): Confirm that the kilobyte-to-byte conversion applies to every capacity metric.
+// SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): Confirm that the kilobyte-to-byte conversion applies to every capacity metric.
 
 === Performance metrics imported from Unified Manager
 
@@ -907,7 +907,7 @@ These metrics describe inactive (cold) data in the volume's performance tier. Un
 | `svm_vol_size_used`
 |===
 
-// SME review (BLUEXPDOC-1430): Confirm that "storage VM capacity" is the right customer-facing name for the Unified Manager vserver capacity object.
+// SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): Confirm that "storage VM capacity" is the right customer-facing name for the Unified Manager vserver capacity object.
 
 === Labels that Console local deployment imports with the metrics
 
@@ -971,7 +971,7 @@ For QoS workloads, the labels are on the `qos_*` metrics themselves.
 | `svm`, `uuid`
 |===
 
-// SME review (BLUEXPDOC-1430): The label lists come from the design page. Confirm that users see these labels in Console local deployment. The design page says that every labels metric also carries other labels, such as the organization ID and the data center. Confirm whether to document them.
+// SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): The label lists come from the design page. Confirm that users see these labels in Console local deployment. The design page says that every labels metric also carries other labels, such as the organization ID and the data center. Confirm whether to document them.
 ////
 
 == Related information
