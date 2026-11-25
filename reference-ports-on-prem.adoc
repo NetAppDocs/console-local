@@ -49,27 +49,6 @@ If your network uses an external firewall in front of the VM, allow the followin
 
 |===
 
-// Hidden from publication. Remove the block comment markers to restore this section.
-////
-=== Ports reserved for NetApp Console local deployment operations
-
-You do not need to allow external access to ports 10250, 9091, or 9100. These ports support internal Console local deployment operations. Do not expose them through an external firewall unless NetApp directs you to.
-
-[cols="10,10,80",width=100%,options="header"]
-|===
-
-| Port
-| Protocol
-| Purpose
-
-| 10250 | TCP | Platform node management
-| 9091 | TCP | Platform network health monitoring
-| 9100 | TCP | Platform host health monitoring
-
-|===
-
-////
-
 [#blocked-inbound-ports]
 == Blocked inbound ports for NetApp Console local deployment
 
