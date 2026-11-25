@@ -12,7 +12,7 @@ summary: "Reference for the status values shown for ONTAP upgrades in progress a
 :imagesdir: ./media/
 
 [.lead]
-Use this reference to understand the status values shown for ONTAP upgrades on the Upgrade in progress and Upgrade history tabs.
+Review the status values shown for ONTAP upgrades on the Upgrade in progress and Upgrade history tabs.
 
 == Upgrade in progress status values
 

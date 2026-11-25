@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: concept-ontap-upgrades.html
 keywords: ontap upgrade, fleet upgrade, upgrade orchestration, CVE, vulnerability, upgrade readiness, ontap version, netapp console local
-summary: "Learn how NetApp Console local deployment helps you track ONTAP version compliance, vulnerability exposure, and upgrade readiness and progress across your ONTAP fleet."
+summary: "Track ONTAP version compliance, vulnerability exposure, and upgrade readiness and progress across your fleet in NetApp Console local deployment."
 ---
 = Learn about ONTAP upgrades in NetApp Console local deployment
 :hardbreaks:
