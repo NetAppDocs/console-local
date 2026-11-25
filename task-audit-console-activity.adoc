@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: task-audit-console-activity.html
 keywords: administer, monitor, audit log, audit logs, activity log, audit trail, who changed, compliance, request ID, CSV export, view audit logs, audit activity, auditable actions, services, search, filter, API request, Console assistant workflows, correlation ID, ONTAP audit, SIEM, Splunk, CSV, download audit logs, export audit logs, webhook, webhook destination, select destinations, deactivate destination
-summary: "Find who changed resources by searching and filtering audit logs, reviewing API requests and Console assistant workflows, tracing actions to ONTAP with correlation IDs, and exporting logs in NetApp Console local deployment."
+summary: "Search audit logs, review API requests and Console assistant workflows, trace actions to ONTAP, and export logs in NetApp Console local deployment."
 ---
 
 = Search, trace, and export audit logs in NetApp Console local deployment

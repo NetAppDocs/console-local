@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: task-console-local-vm-config.html
 keywords: Console local VM, vcenter, esxi, vm maintenance, Console local maintenance, Console local operating system, Console local host, maintenance console, static routes, search domains, CIDR, pod CIDR, service CIDR, pod network, service network, IP range conflict, 10.42.0.0, 10.43.0.0, maint password
-summary: Maintain the NetApp Console local deployment VM from the maintenance console, including the maint password, static routes, search domains, pod and service network CIDRs, and diagnostic tools.
+summary: Maintain the NetApp Console local deployment VM from the maintenance console, including the maint password, routes, search domains, CIDRs, and diagnostic tools.
 ---
 
 = Maintain NetApp Console local deployment VM

@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: reference-iam-predefined-roles.html
 keywords: access governance, least privilege, separation of duties, delegated administration, operational oversight, data protection accountability, predefined roles, platform roles, application roles, data service roles, role assignment scope, role permissions
-summary: Predefined roles in NetApp Console local deployment grant permissions for administration, storage, and data services at the organization, folder, or fleet scope.
+summary: Predefined roles in NetApp Console local deployment grant permissions for administration, storage, and data services at organization, folder, or fleet scope.
 ---
 
 = Access roles for NetApp Console local deployment

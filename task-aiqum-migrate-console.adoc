@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: task-aiqum-migrate-console.html
 keywords: Active IQ Unified Manager, AIQUM, migration, NetApp Console local deployment, cluster migration, users, directory server, email server, performance service levels, validate, fleet, historical data, import history, exporter
-summary: "Migrate clusters, users, directory server and email server settings, and performance service levels from Active IQ Unified Manager to NetApp Console local deployment, and then import 90 days of historical data."
+summary: "Migrate clusters, users, server settings, and service levels from Active IQ Unified Manager to NetApp Console local deployment, then import 90 days of history."
 ---
 
 = Migrate Active IQ Unified Manager to NetApp Console local deployment

@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: reference-iam-console-operations-roles.html
 keywords: operational continuity, configuration oversight, controlled administration, migration readiness, network compliance, notification delivery, Console operations admin, Console operations viewer, proxy configuration, email configuration, migration configuration, Console alerts, platform roles
-summary: Console operations roles separate configuration access from read-only access for email, proxy, notification delivery, and migration settings in NetApp Console local deployment.
+summary: Console operations roles separate configuration from read-only access to email, proxy, notification, and migration settings in NetApp Console local deployment.
 ---
 
 = Console operations roles for NetApp Console local deployment

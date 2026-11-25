@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: reference-iam-platform-roles.html
 keywords: resource organization, delegated administration, centralized governance, regional autonomy, secure user access, least privilege, Organization admin, Folder or fleet admin, Federation admin, Federation viewer, Super admin, Super viewer, administration roles, platform roles
-summary: The Organization admin, Folder or fleet admin, Federation, and Super roles delegate Console administration, member access, and directory service management in NetApp Console local deployment.
+summary: Administration roles in NetApp Console local deployment delegate resource organization, member access, and directory service management.
 ---
 
 = Administration role permissions for NetApp Console local deployment

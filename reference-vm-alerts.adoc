@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: reference-vm-alerts.html
 keywords: VM alerts, CPU usage alert, memory usage alert, disk space alert, low disk space, certificate expiry, certificate expired, proxy configuration failed, resource profile configuration failed, NFS persistent volume configuration failed, health alerts, alert severity, alert thresholds, warning, critical, troubleshoot, Alerts page, deployment size, resource profile, impact area, netapp console local
-summary: "Reference for the CPU, memory, disk space, certificate, and configuration alerts that NetApp Console local deployment raises for its VM, including severity, thresholds, and when each alert is raised."
+summary: "Review the CPU, memory, disk space, certificate, and configuration alerts that NetApp Console local deployment raises for its VM, with severity and thresholds."
 ---
 = NetApp Console local deployment VM alerts reference
 :hardbreaks:

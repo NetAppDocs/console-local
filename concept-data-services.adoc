@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: concept-data-services.html
 keywords: data services, data protection, disaster recovery, backup, restore, failover, replication, data service roles, netapp console
-summary: "Learn about the data services in NetApp Console local deployment that protect and recover your data, including NetApp Backup and Recovery and NetApp Disaster Recovery."
+summary: "Data services in NetApp Console local deployment protect and recover your data, including NetApp Backup and Recovery and NetApp Disaster Recovery."
 ---
 = Learn about data services in NetApp Console local deployment
 :hardbreaks:

@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: task-iam-activate-local-admin-account.html
 keywords: break-glass account, break glass, emergency access, directory outage, organization continuity, local admin user, local admin account, localadmin, enable local admin, activate local admin, change local admin password, NetApp Console local deployment
-summary: "Enable the local admin user to keep emergency access to NetApp Console local deployment when Active Directory is unavailable or no Organization admin is available."
+summary: "Enable the local admin user for emergency access to NetApp Console local deployment when Active Directory is unavailable or no Organization admin is available."
 ---
 
 = Enable the local admin user for NetApp Console local deployment

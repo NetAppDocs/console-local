@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: task-quick-start-console-setup.html
 keywords: quick start, setup, set up, console local, admin setup, getting started, folders, fleets, rbac, members, data services, netapp console
-summary: "Set up NetApp Console local deployment by installing the software, planning and creating your organization, configuring integrations, and setting up data services."
+summary: "Set up NetApp Console local deployment by installing the software, creating your organization, configuring integrations, and setting up data services."
 ---
 
 = Quick start for NetApp Console local deployment setup
@@ -13,7 +13,7 @@ summary: "Set up NetApp Console local deployment by installing the software, pla
 :imagesdir: ./media/
 
 [.lead]
-After you install NetApp Console local deployment, set up your organization so that the right teams can securely manage the right storage resources. Use this checklist to plan your structure, organize resources, add members, configure integrations, and enable data services.
+After you install NetApp Console local deployment, set up your organization so that the right teams can securely manage the right storage resources. Plan your structure, organize resources, add members, configure integrations, and enable data services.
 
 .Required access roles
 Super admin or Organization admin. link:reference-iam-predefined-roles.html[Learn about access roles].

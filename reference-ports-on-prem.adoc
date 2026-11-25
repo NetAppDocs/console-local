@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: reference-ports-on-prem.html
 keywords: networking, network requirements, ports, inbound ports, outbound ports, allowed ports, blocked ports, on-premises, TCP, UDP, firewall, SSH, HTTPS, NTP, proxy, connectivity requirements, Console local, netapp console local, outbound domains, allow domains, AWS credentials, Azure credentials, AutoSupport, ASUP, support.netapp.com, 5.1.0, 9083
-summary: Review the inbound ports that NetApp Console local deployment allows or blocks, and the outbound port, domains, and URL that it needs for NTP, AWS and Azure credentials, and AutoSupport.
+summary: Inbound ports that NetApp Console local deployment allows or blocks, and the outbound port, domains, and URL it needs for NTP, credentials, and AutoSupport.
 ---
 
 = Network requirements for NetApp Console local deployment

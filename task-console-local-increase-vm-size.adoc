@@ -5,7 +5,7 @@ keywords: increase VM size, resize VM, change deployment size, deployment size, 
 summary: Increase the CPU and memory of the NetApp Console local deployment VM by moving to a larger deployment size in the maintenance console.
 ---
 
-= Increase the size of the NetApp Console local deployment VM
+= Increase the VM size for NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
