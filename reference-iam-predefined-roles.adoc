@@ -19,8 +19,6 @@ A member needs the role for a data service, such as Backup and Recovery, or a ro
 
 link:concept-iam-choose-roles.html[Learn how to choose access roles].
 
-// SME review (BLUEXPDOC-1526): Confirm the Organization viewer description below. The NetApp Console setup and administration page lists Organization viewer as a role that Super viewer includes, and describes Super viewer as read-only, but it does not describe the permissions of Organization viewer itself.
-
 [cols="1,2",options="header"]
 |===
 

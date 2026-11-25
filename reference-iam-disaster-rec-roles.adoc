@@ -17,8 +17,6 @@ Disaster Recovery roles in NetApp Console local deployment separate recovery adm
 
 link:concept-iam-choose-roles.html#data-service-role-examples[Learn how to choose roles for data services].
 
-// SME review: Confirm that the Disaster Recovery role permissions in this topic, which come from the NetApp Console (SaaS) documentation, apply to Console local deployment.
-
 NetApp Disaster Recovery has the following roles:
 
 * [[disaster-recovery-admin]]*Disaster recovery admin*: Perform any action.

@@ -30,7 +30,7 @@ An upgrade to release 5.1.0 or later automatically blocks inbound ports outside 
 Review link:reference-ports-on-prem.html#blocked-inbound-ports[blocked inbound ports for NetApp Console local deployment].
 ====
 
-* Plan for a deployment size of Medium after the upgrade from MVP GA. Small is available only for new installations.
+* Plan for a deployment size of Medium after the upgrade from MVP GA. An upgrade doesn't change the VM's vCPUs or memory.
 * Review link:reference-local-known-limitations.html[known limitations for Console local deployment].
 * Confirm that no NetApp Backup and Recovery operations are in progress.
 * Ensure that you have vCenter permissions to upload an ISO, create a VM snapshot, edit VM settings, and access the VM web console.
@@ -39,8 +39,6 @@ Review link:reference-ports-on-prem.html#blocked-inbound-ports[blocked inbound p
 NOTE: You set the maintenance password when you deployed the OVA. link:task-install-console-local-ova.html[Learn about NetApp Console local deployment in VMware vCenter].
 
 * If you plan to migrate from Active IQ Unified Manager (Unified Manager) after you upgrade to release 5.1.0, plan to add the Console operations admin role to a user who already has the Organization admin role. link:#assign-console-operations-admin-before-migration[Learn what to do after you upgrade].
-
-// SME review (BLUEXPDOC-1533): Kavin Kumar said on Nov 11 that an upgrade from MVP GA to full GA becomes Medium, because the MVP GA CPU and RAM equal full GA Medium. The SML ADR-004 page (Confluence page 706287626, Sep 18, provisional) says that it lands on Large. Kavin's answer doesn't say that Small is available only for new installations. Confirm that sentence.
 
 == Download the NetApp Console local deployment upgrade ISO
 
@@ -62,15 +60,11 @@ Confirm the VM size, increase the provisioner disk, and add the new disk so that
 
 . Delete any snapshots on the VM.
 
-. Power off the VM.
-
 . Right-click the VM and select *Edit Settings*.
 
 . Set *Hard disk 4* to `645` GB, and then select *OK*. Don't change the other disks.
 +
 The upgrade stops if the provisioner disk is smaller than 645 GB. You can't increase the disk from the upgrade menu.
-
-. Power on the VM.
 
 . In the vSphere Client, select *Launch Web Console*, and then log in with the `maint` user name and maintenance password.
 
@@ -82,9 +76,6 @@ The upgrade stops if the provisioner disk is smaller than 645 GB. You can't incr
 +
 Don't format the disk, and don't rescan it from the guest. Add only one 10 GiB disk. The appliance can't see the disk until the upgrade runs.
 
-// SME review (BLUEXPDOC-1525): The disk steps follow the Confluence page "MVP GA to Full GA: add the 10 GiB etcd disk before upgrade" (page 767043396, version 7, Nov 25), which the writer confirmed as the source of truth. Confirm whether the VM must be powered off to grow Hard disk 4 and add the 10 GiB disk. The page does not say to power off the VM, and the steps here still do.
-// SME review (BLUEXPDOC-1525): Confirm that the maintenance console reports exit code 3 and exit code 4 when the upgrade stops, and what text it shows. The page describes the codes, and no recording shows them.
-// SME review (BLUEXPDOC-1525): The page lists a Full GA VM at 900 GB (596 GB for MVP GA). The installation topic lists 596 GB. Confirm what a new Full GA installation requires.
 
 == Create a snapshot of the NetApp Console local deployment VM
 
@@ -152,7 +143,7 @@ The upgrade first looks for the new 10 GiB disk and moves the etcd database onto
 .. Select the CD/DVD drive and disconnect the ISO or select *Client Device*.
 .. Select *OK*.
 
-// SME REVIEW: Confirm where customers can verify the installed Console local deployment version after the upgrade.
+// SME review (BLUEXPDOC-1525, deferred: ships without an answer, to be answered in the next version): Confirm where customers can verify the installed Console local deployment version after the upgrade.
 
 .Result
 
@@ -162,8 +153,8 @@ NetApp Console local deployment upgrades to the new release. Keep the pre-upgrad
 
 Fix the disk problem that stopped the upgrade, and then run the upgrade again with the same ISO.
 
-* If the maintenance console reports exit code 4, the new 10 GiB disk is missing. Add the disk in the vSphere Client if it isn't there, and don't rescan it. Run *Upgrade* again.
-* If the maintenance console reports exit code 3, *Hard disk 4* is smaller than 645 GB. Grow *Hard disk 4*, run *Increase disk size*, and then run *Upgrade* again.
+* If the maintenance console reports exit code 4 and shows "Upgrade Failed: control plane disk is missing.", the new 10 GiB disk is missing. Add *Hard disk 6* (10 GiB) in the vSphere Client, and don't rescan it. Run *Upgrade* again with the same ISO.
+* If the maintenance console reports exit code 3 and shows "Upgrade Failed: provisioner disk is smaller than 645 GB.", *Hard disk 4* is smaller than 645 GB. Grow *Hard disk 4*, run *Increase disk size*, and then run *Upgrade* again with the same ISO.
 
 [#assign-console-operations-admin-before-migration]
 == Assign the Console operations admin role before you migrate from Unified Manager

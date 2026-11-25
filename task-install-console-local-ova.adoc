@@ -30,7 +30,7 @@ The host must have the vCPUs and reserved memory of the size that you choose. Yo
 .Deployment sizes
 include::_include/deployment-sizes.adoc[]
 
-// SME review (BLUEXPDOC-1533): Confirm the disk requirement for each deployment size. The public installation topic lists 596 GB, which matches the MVP OVA disks. "SML Disk Sizing Recommendation for Connector OVA" (Confluence page 727609404, Oct 13, proposed) says that the Medium and Large disk targets are not yet defined. Also confirm whether the Small, Medium, and Large presets reserve CPU. The installation topic says that the CPU is reserved, and the resize topic doesn't require a CPU reservation. The sizes table is confirmed in the resize topic.
+// SME review (BLUEXPDOC-1533): Balaji Swaroop Chappati confirmed on Nov 25 that the disks are the same for every size and that a new Full GA installation uses 900 GB. Still open: which CPU and memory reservation to set. Balaji said that the product enforces no reservation and that NetApp will share the reservation to set. The installation topic says that the CPU and memory are reserved.
 
 === Review VMware host requirements for NetApp Console local deployment
 

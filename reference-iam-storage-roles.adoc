@@ -30,7 +30,6 @@ Console services and features:
 == Storage role permissions
 
 Compare Storage admin, System health specialist, and Storage viewer permissions to decide who manages systems, who handles discovery and health, and who can only view storage.
-// SME review: Confirm the complete System health specialist permission boundary beyond the actions listed in this table.
 
 [cols=4*,options="header",cols="40,20a,20a,20a", width="100%"]
 |===

@@ -126,7 +126,6 @@ In an organization that groups storage systems by region, divide administration 
 === Keep administration with a small team
 
 Use *Super admin* sparingly. Assign more specific roles to users who don't need full administrative access.
-// SME review: Confirm whether to recommend a number of Organization admin and Super admin users.
 
 * link:reference-iam-platform-roles.html[Review Organization admin, Folder or fleet admin, Federation, and Super role permissions].
 * link:reference-iam-console-operations-roles.html[Review Console operations role permissions].

@@ -32,7 +32,6 @@ Keep these points in mind:
 * Aggregate, cluster, and LUN performance history requires ONTAP 9.15.0 or later. FC, NVMe/FC, and Flash Cache history exists only for clusters that have that hardware.
 * Capacity forecasts need historical capacity data. The imported capacity history gives forecasts data from before the migration.
 
-// SME review (BLUEXPDOC-1430): Confirm the ONTAP 9.15.0 requirement for the aggregate, cluster, and LUN performance metrics, and the hardware conditions for the FC, NVMe/FC, and Flash Cache metrics. The design page states them but does not explain them.
 // SME review (BLUEXPDOC-1430): Confirm that the imported capacity history counts toward the forecast minimum-data requirement. The Workload Analyzer metrics topic says that capacity forecasting requires at least 10 days of history, but that value is marked for engineering review.
 
 == Where imported history appears in Console local deployment
@@ -201,7 +200,7 @@ Console local deployment has no equivalent for the following Unified Manager met
 
 |===
 
-// SME review (BLUEXPDOC-1430): Confirm that this table matches the design page, which lists these items as having no match. Confirm the wording "has no equivalent" for each item, and confirm the storage VM and QoS rows. The "Where you might notice the gap" column is inferred from the Workload Analyzer and dashboard topics. Confirm the "None identified" entries in that column. For each such row, confirm whether Console local deployment collects the metric at all, and whether any chart or card reads it. If none does, confirm that we can say "No chart or card is affected" instead. The design page groups the QoS policy settings and the ratios (cache miss rate, logical size, operations per TB, storage efficiency) together as having no match.
+// SME review (BLUEXPDOC-1430): Confirm the wording "has no equivalent" for each item, and confirm the storage VM and QoS rows. The "Where you might notice the gap" column is inferred from the Workload Analyzer and dashboard topics. Confirm the "None identified" entries in that column. For each such row, confirm whether Console local deployment collects the metric at all, and whether any chart or card reads it. If none does, confirm that we can say "No chart or card is affected" instead. The design page groups the QoS policy settings and the ratios (cache miss rate, logical size, operations per TB, storage efficiency) together as having no match.
 
 // HOLD (BLUEXPDOC-1430): The table of imported metrics by object, the detailed metric-by-metric mapping, and the label tables are commented out. Two label notes were also removed from the table of data that is not imported: the qtree label is always empty for imported QoS data, and Console local deployment has no separate label metrics for CIFS, NFS, WAFL, and external cache. The Unified Manager public APIs and documentation do not expose the internal metric names, and the Console local deployment metric names do not appear in the UI or in public documentation. Publish the commented-out content only if an SME confirms that customers can see these names and that an audience needs the mapping. Before publishing, confirm the metric names, the label names, and the NFS metric names ("{version}Ops" and so on, with the version in each name).
 
@@ -259,7 +258,7 @@ The following table summarizes the performance and capacity history that Console
 | Not imported.
 |===
 
-// SME review (BLUEXPDOC-1430): This summary comes from the metrics mapping design page (page ID 680379300, version 7), not from the UI. Confirm that the history import imports every item listed here, the ONTAP 9.15.0 requirement for the aggregate, cluster, and LUN performance metrics, and the hardware conditions for the FC, NVMe/FC, and external cache metrics. Also confirm that capacity values are shown in bytes.
+// SME review (BLUEXPDOC-1430): This summary comes from the metrics mapping design page (page ID 680379300, version 7), not from the UI. Confirm that the history import imports every item listed here.
 
 == Metric mappings
 
@@ -270,10 +269,10 @@ Console local deployment matches metrics by what they measure, not by name. Unif
 
 * Each table lists a Unified Manager metric and the Console local deployment metric that receives its data.
 * Where a Console local deployment metric combines two Unified Manager metrics, the table shows them with a plus sign (+).
-* Unified Manager stores capacity values in kilobytes. Console local deployment shows them in bytes.
+* Unified Manager stores capacity values in kilobytes. Console local deployment stores them in bytes.
 * Some metrics require ONTAP 9.15.0 or later, or specific hardware. The notes before each table identify them.
 
-// SME review (BLUEXPDOC-1430): Confirm the ONTAP 9.15.0 requirement for the aggregate, cluster, and LUN performance metrics. The design page says only that these metrics require ONTAP 9.15.0 or later. Also confirm that the kilobyte-to-byte conversion applies to every capacity metric.
+// SME review (BLUEXPDOC-1430): Confirm that the kilobyte-to-byte conversion applies to every capacity metric.
 
 === Performance metrics imported from Unified Manager
 
@@ -733,7 +732,6 @@ In the following table, `\{version}` stands for the protocol version in the Unif
 | `svm_nfs_write_throughput`
 |===
 
-// SME review (BLUEXPDOC-1430): Confirm the Unified Manager NFS metric names. The design page describes them as "{version}Ops", "{version}ReadOps", and so on, with the version in each name, and lists "latency" without a version prefix.
 
 ==== WAFL performance
 

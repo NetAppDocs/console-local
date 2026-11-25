@@ -15,10 +15,12 @@
 | 64 GB
 | About 10 to 40 systems
 
-| Large
+| Large (Preview)
 | 24
 | 80 GB
 | About 40 to 80 systems
 |===
 
 Actual capacity depends on system size and workload. Reach out to your NetApp account representative for sizing guidance.
+
+NOTE: Large is provided as a technology preview. With this preview offering, NetApp reserves the right to modify offering details, contents, and timeline before General Availability.

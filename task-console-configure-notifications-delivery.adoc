@@ -19,7 +19,7 @@ Set up email and webhook channels in NetApp Console local deployment so that ale
 
 .Required access roles
 Super admin, Organization admin, or Console operations admin. link:reference-iam-console-operations-roles.html[Learn about Console operations roles].
-// SME review: Confirm Console operations admin access for notification delivery configuration.
+// SME review (BLUEXPDOC-1516): Confirm Console operations admin access for notification delivery configuration.
 
 By default, Console local deployment displays notifications through its built-in notification system. Configuring additional delivery channels lets you receive notifications in the way that best fits your workflow.
 

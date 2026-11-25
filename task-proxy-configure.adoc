@@ -17,7 +17,7 @@ Configure an explicit or transparent proxy server for NetApp Console local deplo
 
 .Required access roles
 Super admin, Organization admin, or Console operations admin. link:reference-iam-console-operations-roles.html[Learn about Console operations roles].
-// SME review: Confirm Console operations admin access for proxy configuration.
+// SME review (BLUEXPDOC-1516): Confirm Console operations admin access for proxy configuration.
 
 == Supported proxy configurations
 

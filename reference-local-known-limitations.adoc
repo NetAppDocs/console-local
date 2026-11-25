@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar
 permalink: reference-local-known-limitations.html
-keywords: console local deployment, known limitations, unsupported platforms, unsupported devices, unsupported functions, IP range, blocked ports, firewall
+keywords: console local deployment, known limitations, unsupported platforms, unsupported devices, unsupported functions, blocked ports, firewall
 summary: "Reference for known limitations in NetApp Console local deployment."
 ---
 = Known limitations in NetApp Console local deployment
@@ -17,10 +17,6 @@ Known limitations identify platforms, devices, or functions that are not support
 
 
 == Console VM limitations
-
-=== Possible conflict with IP addresses in the 10.42.0.0/16 and 10.43.0.0/16 ranges
-
-include::_include/os-reqs.adoc[tag=ip-range-conflict]
 
 === Inbound access is limited to approved ports
 
