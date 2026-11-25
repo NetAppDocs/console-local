@@ -87,7 +87,6 @@ If neither Console local deployment nor Unified Manager has an email server, Con
 * *None*: Do not migrate a directory server.
 +
 Console local deployment migrates only an enabled Active Directory server. You can't migrate a directory server if Console local deployment already has one or if Unified Manager has none.
-// SME review (BLUEXPDOC-1430): Confirm that the migration supports only an enabled Active Directory server, and that remote users import only if the Active Directory settings in Console local deployment are complete and match Unified Manager (stated by Tonia Sharp on Nov 25, not yet confirmed by an SME). This comes from an engineering design page, not the UI.
 
 .. In *Local users*, select the users to import.
 +
@@ -99,7 +98,7 @@ Console local deployment does not ask for local user passwords. After the migrat
 
 .. In *Remote users*, select the users to import.
 +
-Console local deployment imports remote users only if a directory server is available after the migration. If Console local deployment already has one, its Active Directory settings must be complete and match Unified Manager. link:concept-aiqum-migration.html#resource-dependencies[Learn the directory server rules].
+Console local deployment imports remote users only if a directory server is available after the migration. If Console local deployment already has one, its settings must match the Unified Manager directory server. link:concept-aiqum-migration.html#resource-dependencies[Learn the directory server rules].
 
 .. In *Performance service levels*, select the custom performance service levels to import.
 +
@@ -203,6 +202,6 @@ The status is *n/a* until you upload the file. After you upload it, the status c
 
 If an import fails, the run shows *Partially Migrated* in the *Migration status* column and *Failed* in the *History status* column. Select *Import history* again for that run to retry. Console local deployment keeps the data that it already imported and skips it. You can retry up to three times or for up to three days, whichever comes first. After that, Console local deployment deletes the uploaded archive and the pending action shows *n/a*.
 
-// SME review (BLUEXPDOC-1430): The Import history steps match the UI screenshots that Bidhan Thapa added to this ticket and the exporter README (Confluence page 709601294, version 8). Bidhan confirmed on Nov 1 that the pending action to start an import and the pending action to retry a failed import use the same button text. The topic calls that button *Import history* for both, which is inferred from the existing step. Confirm the button name and the full list of History status values.
+// SME review (BLUEXPDOC-1430): The Import history steps match the UI screenshots that Bidhan Thapa added to this ticket and the exporter README (Confluence page 709601294, version 8). The Oct 27 demo recording (GMT20261027-100506_Recording_1728x1118.mp4, 10:56) shows an *Import history* button in the *Pending action* column for a run with *Migrated* status and an n/a History status. Bidhan confirmed on Nov 1 that the retry for a failed import uses the same button text. Confirm the full list of History status values.
 // SME review (BLUEXPDOC-1430): Confirm that the README is included in the downloaded bundle. The README page implies it but does not say so. This topic defers to the README for the Windows JDK path and for the users and folders on the OVA, Linux, and Windows hosts.
 // SME review (BLUEXPDOC-1430): Confirm the import limits. Does Console local deployment block or queue a second history import while one is in progress, even for a different migration run? Must the single archive for a migration run include every cluster that the user wants history for, since the user cannot upload a second file?
