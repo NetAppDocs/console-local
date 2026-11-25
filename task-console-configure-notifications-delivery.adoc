@@ -94,6 +94,7 @@ Confirm that Console local deployment can reach the receiving application over t
 . Enter the required details for the webhook:
 +
 * A descriptive name for the webhook.
+* *Description*: What the webhook is for, such as notification routing or audit log routing.
 * The Endpoint URL provided by the receiving application.
 * HTTP method
 * Optional: A self-signed certificate in PEM format.
