@@ -27,10 +27,10 @@ Before you upgrade, move dependencies to approved secure ports. Use HTTPS on TCP
 Review the link:reference-ports-on-prem.html#allowed-inbound-ports[allowed inbound ports] and the link:reference-ports-on-prem.html#blocked-inbound-ports[blocked inbound ports] for Console local deployment.
 
 === Shared Linux hosts are not supported
-NetApp Console local deployment isn't supported on a VM that is shared with other applications. The VM must be dedicated to the NetApp Console local deployment.
+Console local deployment isn't supported on a VM that is shared with other applications. The VM must be dedicated to the Console local deployment.
 
 === Third-party agents and extensions
-Third-party agents or VM extensions are not supported on the NetApp Console local deployment VM.
+Third-party agents or VM extensions are not supported on the Console local deployment VM.
 
 == Identity and access limitations
 
@@ -45,3 +45,49 @@ Third-party agents or VM extensions are not supported on the NetApp Console loca
 | Active Directory integration
 | Duplicate email addresses are not supported across local users and Active Directory users. For example, if the initial local organization admin later adds themselves as an Active Directory user, they must use a different email address.
 |===
+
+== StorageGRID limitations
+
+Console local deployment supports StorageGRID 11.9, 12.0, and 12.1.0. Where a limitation applies to only some of these versions, the version is listed.
+
+=== Grid Manager operations not available
+
+The following Grid Manager operations aren't available from Console local deployment. To perform these operations, sign in directly to Grid Manager.
+
+[cols="1,3",options="header"]
+|===
+| Grid Manager menu | Operations not available
+
+| User
+| Sign out link, API documentation link, Change password
+
+| Nodes
+| Accessing SANtricity System Manager from the Nodes > SANtricity System Manager tab. Selecting some links in recommended actions when you view alerts. Links to unsupported Grid Manager pages don't work.
+
+| Tenants
+| Signing in to a tenant account from the Create a tenant wizard or the Tenants page. Using Tenant Manager. You can create tenant accounts in Console local deployment, but tenant users can't sign in there.
+
+| ILM
+| Storage grades link (11.9 and 12.0)
+
+| Configuration
+| Grid passwords, Security settings > Browser inactivity timeout, Single sign-on, SNMP agent > MIB file for BMC interface
+
+| Maintenance
+| Recovery Package, Software update
+
+| Support
+| Grid topology (11.9). Log collection (11.9). In 12.0 and 12.1.0, log collection is supported, but download logs isn't available. All links to Prometheus metrics and Grafana dashboards. All options for legacy alarms (11.9). Link cost (11.9 and 12.0). NMS entities (11.9).
+|===
+
+=== Updated display names don't appear in Console local deployment
+
+If you use the rename procedure to define a new display name for a site or grid, the new display name isn't reflected in Console local deployment. The system continues to show the system name instead of the new display name.
+
+=== Error when filtering alerts
+
+When you use the advanced view, filtering the contents of the Alerts page results in an error.
+
+=== Error when editing grid federation connection
+
+When you use the advanced view, you might get a gateway timeout error when you edit a grid federation connection.
