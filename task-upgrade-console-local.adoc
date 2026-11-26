@@ -17,7 +17,7 @@ Apply a new NetApp Console local deployment release with an ISO and preserve a V
 
 The upgrade ISO updates the VM operating system and Console local deployment software together.
 
-You can't access the Console local deployment web interface during the upgrade. The VM might restart automatically.
+You can't access the Console local deployment web interface during the upgrade. The VM restarts automatically after the upgrade finishes. Don't power off the VM.
 
 == Prepare to upgrade NetApp Console local deployment
 
@@ -58,7 +58,7 @@ Confirm the VM size, increase the provisioner disk, and add the new disk so that
 
 . Confirm that the VM has at least 16 vCPUs and 64 GB of reserved memory, which is the Medium deployment size. If it doesn't, link:task-console-local-increase-vm-size.html[increase the VM size].
 
-. Delete any snapshots on the VM.
+. Delete any snapshots on the VM. VMware doesn't allow you to expand a disk while a snapshot exists.
 
 . Right-click the VM and select *Edit Settings*.
 
@@ -103,7 +103,7 @@ Apply the verified ISO from the VM maintenance console so Console local deployme
 
 . Upload the upgrade ISO to a vCenter content library or datastore that the Console local deployment VM can access.
 
-. Confirm that the VM web console displays *NetApp Console Local is Ready*.
+. Confirm that the VM web console displays *Welcome to NetApp Console Local* in the application status.
 
 . In the vSphere Client, select the Console local deployment VM.
 
@@ -122,18 +122,17 @@ Apply the verified ISO from the VM maintenance console so Console local deployme
 
 . Enter `3` to select *Upgrade*.
 
-. Confirm that you mounted the correct ISO, and follow the on-screen prompts to start the upgrade.
+. Confirm that you mounted the correct ISO and backed up the VM, and then enter `y` at each prompt to start the upgrade.
 +
 The maintenance console verifies the ISO before it applies the upgrade. If verification fails, confirm that the virtual CD/DVD drive contains a valid upgrade ISO.
 +
 The upgrade first looks for the new 10 GiB disk and moves the etcd database onto it. Leave the upgrade running.
 
-. Wait for the maintenance console to report a successful upgrade.
+. Wait for the maintenance console to report a successful upgrade, and then wait for the VM to restart automatically. Don't power off the VM.
 
 . Verify the upgrade:
 +
 .. In the vSphere Client, confirm that the VM power state is *On*.
-.. Open the VM web console and confirm that it displays *NetApp Console Local is Ready*.
 .. Confirm that you can access the Console local deployment web interface.
 .. Confirm that your integrations and management processes work through approved ports.
 
