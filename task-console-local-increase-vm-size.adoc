@@ -33,7 +33,7 @@ Confirm that your environment is ready so that the size change finishes once it 
 
 * You can only move to a larger size. After the change is applied, you can't move back to a smaller size.
 * Small can move to Medium or Large. Medium can move to Large.
-* Confirm that the ESXi host has enough CPU and enough unreserved memory for the larger size. link:task-install-console-local-ova.html[Review the VMware host requirements].
+* Confirm that the ESXi host has enough unreserved CPU and memory for the larger size. link:task-install-console-local-ova.html[Review the VMware host requirements].
 * Ensure that you have vCenter permissions to edit VM settings and access the VM web console.
 * Obtain the `maint` user password.
 +
@@ -52,12 +52,12 @@ Add the vCPUs and memory that the larger size requires so that the VM check pass
 
 . Right-click the VM and select *Edit Settings*.
 
-. Increase the *CPU* and *Memory* values to at least the values for the deployment size that you want. For example, set *CPU* to `16` and *Memory* to `64` GB for Medium. Reserve the memory.
+. Increase the *CPU* and *Memory* values to at least the values for the deployment size that you want. For example, set *CPU* to `16` and *Memory* to `64` GB for Medium. Reserve all of the CPU and memory that you set.
 
 . Select *OK*.
 +
 You don't need to power off or restart the VM. The VM web console disconnects briefly. Close the web console window and launch it again.
-// SME review (BLUEXPDOC-1533): Still open: which memory and CPU reservation to set for each size. Balaji Swaroop Chappati said on Nov 25 that the product enforces no reservation and that NetApp will share the reservation to set. The step above says to reserve the memory, and the topic does not require a CPU reservation. "NCL MVP GA - PREREQUISITES" (page 666423825, version 9, Aug 17) and the installation topic say that the MVP OVA reserves CPU and memory. Balaji also confirmed that sizes change only CPU and memory, so disk space doesn't increase for a resize.
+// SME review (BLUEXPDOC-1533, deferred: ships without an answer, to be answered in the next version): Confirm that the reservation is the full CPU and memory of each size. Tonia Sharp confirmed on Nov 26 that the CPU must be reserved as well as the memory and that the full size is correct, so the step above says to reserve all of it. Balaji Swaroop Chappati said on Nov 25 that the product enforces no reservation and that NetApp will share the reservation to set. "NCL MVP GA - PREREQUISITES" (page 666423825, version 9, Aug 17) and the installation topic say that the MVP OVA reserves CPU and memory. Balaji also confirmed that sizes change only CPU and memory, so disk space doesn't increase for a resize.
 
 == Select a larger deployment size in the maintenance console
 

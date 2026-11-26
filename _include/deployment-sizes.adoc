@@ -1,7 +1,7 @@
 [cols="1,1,1,2",options="header"]
 |===
 | Deployment size
-| vCPUs
+| Reserved vCPUs
 | Reserved memory
 | Systems you can manage
 
