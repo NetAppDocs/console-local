@@ -17,7 +17,7 @@ The Console agent requires this space in `/var` because Docker or Podman are arc
 
 * CPU: the vCPUs for your deployment size (reserved)
 * RAM: the memory for your deployment size (reserved)
-* Disk space: 596 GB (thick provisioning recommended)
+* Disk space: 900 GB (thick provisioning recommended)
 * vSphere 7.0u3 or higher, with virtual hardware version 19 or higher
 
 [NOTE]

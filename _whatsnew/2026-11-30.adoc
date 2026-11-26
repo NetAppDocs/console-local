@@ -34,7 +34,6 @@ You can now install a CA-signed HTTPS certificate for NetApp Console local deplo
 
 You can now find Console assistant workflows in the Audit page of NetApp Console local deployment alongside other audited actions. Expand a workflow to review its details, including system recommendations. https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html#review-console-assistant-workflows[Learn about reviewing Console assistant workflows^].
 
-// SME review (BLUEXPDOC-1267): Confirm the Audit page behavior before publishing this entry.
 ==== Trace actions to ONTAP changes with correlation IDs
 
 You can now follow an action in NetApp Console local deployment to the ONTAP change that it made. Console local deployment adds one correlation ID to the audit event, the ONTAP audit logs, and the comment on the changed ONTAP object, so you can build one timeline in your SIEM tool. https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html#trace-console-action-to-ontap[Learn about tracing a Console action to ONTAP^].
@@ -63,7 +62,6 @@ You can now choose a Small, Medium, or Large deployment size when you install Ne
 
 You can now change the internal pod and service network ranges of NetApp Console local deployment from the maintenance console when the default ranges conflict with your network. The change restarts the VM, so plan for downtime. https://docs.netapp.com/us-en/console-local/task-console-local-vm-config.html#change-pod-service-network-cidrs[Learn how to change the pod and service network CIDRs^].
 
-// SME review (BLUEXPDOC-1445): Confirm that the Alerts page shows the CPU, memory, disk, certificate, and configuration alerts in 5.1.0 before publishing this entry.
 ==== Get alerts for VM resources, certificate expiry, and failed configuration changes
 
 You can now find out when the NetApp Console local deployment VM runs low on CPU, memory, or disk space, so that you can add resources before services slow down or fail. The Alerts page also shows when the TLS certificate nears expiry or a configuration change, such as a proxy or deployment size change, fails. https://docs.netapp.com/us-en/console-local/reference-vm-alerts.html[Learn about Console local deployment VM alerts^].
@@ -134,7 +132,7 @@ You can now monitor E-Series and StorageGRID alerts in NetApp Console local depl
 
 ==== Use the Console assistant for metrics, provisioning, and ONTAP management
 
-You can now use the Console assistant in NetApp Console local deployment to analyze capacity and performance metrics, get provisioning recommendations or provision volumes and LUNs, and perform supported ONTAP management operations. Available operations depend on your role. The Console assistant is a technology preview. https://docs.netapp.com/us-en/console-local/reference-console-assistant-operations.html[Learn about supported Console assistant operations^].
+You can now use the Console assistant in NetApp Console local deployment to analyze capacity and performance metrics, get provisioning recommendations or provision volumes, LUNs, and CIFS/SMB shares, and perform supported ONTAP management operations. Available operations depend on your role. The Console assistant is a technology preview. https://docs.netapp.com/us-en/console-local/reference-console-assistant-operations.html[Learn about supported Console assistant operations^].
 
 ==== Control how much the Console assistant does without asking
 
@@ -142,11 +140,13 @@ You can now choose which capabilities the Console assistant uses in NetApp Conso
 
 === Data services features
 
-Data services features bring NetApp services that protect and recover your data into Console local deployment, with roles that control who can use each service.
+Data services features bring NetApp services that analyze, govern, and protect your data into Console local deployment, with roles that control who can use each service.
 
+// Hidden until BLUEXPDOC-1558 is answered. Restore the table when the versions are confirmed.
+////
 Console local deployment 5.1.0 includes the following data service versions.
 
-// SME review: Confirm the version and release date of each data service included with Console local deployment 5.1.0. The latest public releases are: NetApp Disaster Recovery 4.3.8 (12 October 2026) and a NetApp Backup and Recovery release dated 26 October 2026, which has no version number on its what's new page.
+// SME review: Confirm the version and release date of each data service included with Console local deployment 5.1.0. The latest public releases are: NetApp Disaster Recovery 4.3.8 (12 October 2026), AI Data Engine 1.3 (26 October 2026), and a NetApp Backup and Recovery release dated 26 October 2026, which has no version number on its what's new page.
 [cols="2,1,3",options="header"]
 |===
 | Product name | Version | Changes since the previous release
@@ -158,13 +158,21 @@ Console local deployment 5.1.0 includes the following data service versions.
 | NetApp Disaster Recovery
 | TBD
 | First release in Console local deployment. Go to the https://docs.netapp.com/us-en/data-services-disaster-recovery/release-notes/dr-whats-new.html[What's new in NetApp Disaster Recovery page^].
+
+| AI Data Engine
+| TBD
+| First release in Console local deployment. Go to the https://docs.netapp.com/us-en/ai-data-engine/whats-new.html[What's new in AI Data Engine page^].
 |===
+////
+
+==== Investigate and govern your data with AI Data Engine
+
+You can now use AI Data Engine in NetApp Console local deployment to investigate and govern your data: review dashboards, search metadata, export reports, and apply business tags and policies. AI Data Engine roles control who can use the service. https://docs.netapp.com/us-en/console-local/reference-iam-ai-data-engine-roles.html[Learn about AI Data Engine roles^] and https://docs.netapp.com/us-en/console-local/concept-data-services.html[Learn about data services^].
 
 ==== Protect and recover VMware and Kubernetes applications with NetApp Disaster Recovery
 
 You can now use NetApp Disaster Recovery in NetApp Console local deployment to protect your VMware and Kubernetes applications and recover them after an outage, failure, or planned maintenance. Disaster Recovery roles control who can use the service. https://docs.netapp.com/us-en/console-local/reference-iam-disaster-rec-roles.html[Learn about Disaster Recovery roles^] and https://docs.netapp.com/us-en/console-local/concept-data-services.html[Learn about data services^].
 
-// SME review: concept-data-services.adoc no longer says that NetApp Backup and Recovery is in preview mode for Console local deployment. Confirm that Backup and Recovery is generally available in 5.1.0 before you add an entry for it.
 ==== Manage AWS and Azure credentials for NetApp Backup and Recovery
 
 You can now connect NetApp Backup and Recovery to your cloud backup targets with AWS or Azure credentials stored in NetApp Console local deployment, and manage separate credential sets for different accounts or access scopes. https://docs.netapp.com/us-en/console-local/task-adding-aws-accounts.html[Learn about AWS credentials^] or https://docs.netapp.com/us-en/console-local/task-adding-azure-accounts.html[Learn about Azure credentials^].

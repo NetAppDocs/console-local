@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: task-audit-console-activity.html
 keywords: administer, monitor, audit log, audit logs, activity log, audit trail, who changed, compliance, request ID, CSV export, view audit logs, audit activity, auditable actions, services, search, filter, API request, Console assistant workflows, correlation ID, ONTAP audit, SIEM, Splunk, CSV, download audit logs, export audit logs, webhook, webhook destination, select destinations, deactivate destination
-summary: "Find who changed resources by searching and filtering audit logs, reviewing API requests and Console assistant workflows, tracing actions to ONTAP with correlation IDs, and exporting logs in NetApp Console local deployment."
+summary: "Search audit logs, review API requests and Console assistant workflows, trace actions to ONTAP, and export logs in NetApp Console local deployment."
 ---
 
 = Search, trace, and export audit logs in NetApp Console local deployment
@@ -102,7 +102,7 @@ The *Correlation ID* column is hidden by default. You can't filter the table by 
 
 . In your SIEM tool or the ONTAP audit logs, search for `correlationId:<ID>`, replacing `<ID>` with the copied ID. link:https://docs.netapp.com/us-en/ontap/system-admin/ontap-implements-audit-logging-concept.html[Learn about ONTAP audit logging^].
 
-// SME review (BLUEXPDOC-1267): Confirm which operations add the ID to the ONTAP comment (the design says POST and PATCH writes for volumes, LUNs, SVMs, aggregates, and other objects) and what happens when the comment would exceed the ONTAP comment length limit.
+// SME review (BLUEXPDOC-1267, deferred: ships without an answer, to be answered in the next version): Confirm which operations add the ID to the ONTAP comment (the design says POST and PATCH writes for volumes, LUNs, SVMs, aggregates, and other objects) and what happens when the comment would exceed the ONTAP comment length limit.
 NOTE: Console local deployment keeps existing comment text and adds the correlation ID to it when it creates or updates an object. It does not change the comment when it reads or deletes an object.
 
 [#download-audit-logs-as-a-csv-file]

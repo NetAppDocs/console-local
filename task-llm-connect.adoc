@@ -4,7 +4,7 @@ permalink: task-llm-connect.html
 keywords: LLM, AI, connect, large language model, console assistant, openai, openai-compatible proxy, netapp console
 summary: "Connect a supported LLM endpoint to enable the Console assistant and AI-assisted management in NetApp Console local deployment."
 ---
-= Connect your LLM and enable the NetApp Console assistant in NetApp Console local deployment
+= Connect your LLM and enable the Console assistant in NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font

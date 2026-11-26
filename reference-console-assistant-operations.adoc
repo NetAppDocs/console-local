@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: reference-console-assistant-operations.html
 keywords: Console assistant, AI-assisted management, agentic operations, metrics, storage provisioning, ONTAP management, netapp console local
-summary: "Review the storage, metrics, and ONTAP operations the Console assistant supports in NetApp Console local deployment."
+summary: "Review the storage, metrics, alert, and ONTAP operations the Console assistant supports in NetApp Console local deployment."
 ---
 = Supported Console assistant operations in NetApp Console local deployment
 :hardbreaks:
@@ -11,14 +11,11 @@ summary: "Review the storage, metrics, and ONTAP operations the Console assistan
 :linkattrs:
 :imagesdir: ./media/
 
-// TODO: We still need to determine how to document the Console assistant. Related Jira tickets: BLUEXPDOC-1427 (AI search and chat experience) and BLUEXPDOC-1435 (Agentic Platform Enablement, Full GA).
 [.lead]
 Use the Console assistant in NetApp Console local deployment to ask natural-language questions and perform selected storage operations. Available operations depend on your assigned access role.
 include::_include/ai-preview.adoc[]
 
 Use the Console assistant in *Read-only* mode for questions and analysis without infrastructure changes. Use *Read-write* mode for supported operations that can change storage or ONTAP systems. The autonomy level that you select for each capability determines whether the assistant asks for your approval before it acts. link:task-console-asst-use.html#console-assistant-capabilities[Learn how to choose when the Console assistant asks before it acts].
-
-// SME review (BLUEXPDOC-1435): Confirm which capability each operation needs. The 2026-11-05 comment says Analyze storage and Manage storage are the only capabilities, and that Allow on Manage storage writes without approval. It does not map each operation to a capability. This topic treats provisioning and ONTAP writes as Manage storage.
 
 == Console assistant capabilities
 
@@ -38,9 +35,13 @@ The Console assistant supports the following operation categories. Available ope
 | Read-only
 | Analyze supported capacity, performance, and other metrics within your permitted scope.
 
+| Alert investigation
+| Read-only
+| Investigate active alerts and identify which need attention within your permitted scope.
+
 | Storage provisioning
 | Read-only or Read-write
-| Get a placement recommendation in *Read-only* mode. Provision supported volumes or LUNs in *Read-write* mode. Approval depends on the Manage storage level.
+| Get a placement recommendation in *Read-only* mode. Provision supported volumes, LUNs, or CIFS/SMB shares in *Read-write* mode. Approval depends on the Manage storage level.
 
 | ONTAP management
 | Read-only or Read-write
@@ -59,12 +60,17 @@ The assistant returns an analysis and does not change storage in *Read-only* mod
 include::_include/console-assistant-vs-workload-analyzer.adoc[]
 link:concept-workload-analyzer.html[Learn about Workload Analyzer.]
 
+[#alert-investigation]
+== Alert investigation
+
+Ask the assistant to investigate active alerts for resources in your permitted scope. The assistant returns an analysis and does not change storage in *Read-only* mode.
+
 [#storage-provisioning]
 == Storage provisioning
 
 Describe the workload and its storage requirements in natural language. The assistant can recommend a fleet and system placement.
 
-When *Manage storage* is set to *Ask*, approve the plan before the assistant provisions the volume or LUN. When *Manage storage* is set to *Allow*, the assistant provisions it without asking for approval. The operation stays within your role permissions and storage-class policies.
+When *Manage storage* is set to *Ask*, approve the plan before the assistant provisions the volume, LUN, or share. When *Manage storage* is set to *Allow*, the assistant provisions it without asking for approval. The operation stays within your role permissions and storage-class policies.
 link:task-provisioning-agentic.html[Learn how to provision storage with AI-assisted workflows].
 
 [#ontap-management]

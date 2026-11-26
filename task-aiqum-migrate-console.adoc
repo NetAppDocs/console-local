@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: task-aiqum-migrate-console.html
 keywords: Active IQ Unified Manager, AIQUM, migration, NetApp Console local deployment, cluster migration, users, directory server, email server, performance service levels, validate, fleet, historical data, import history, exporter
-summary: "Migrate clusters, users, directory server and email server settings, and performance service levels from Active IQ Unified Manager to NetApp Console local deployment, and then import 90 days of historical data."
+summary: "Migrate clusters, users, server settings, and service levels from Active IQ Unified Manager to NetApp Console local deployment, then import 90 days of history."
 ---
 
 = Migrate Active IQ Unified Manager to NetApp Console local deployment
@@ -87,7 +87,6 @@ If neither Console local deployment nor Unified Manager has an email server, Con
 * *None*: Do not migrate a directory server.
 +
 Console local deployment migrates only an enabled Active Directory server. You can't migrate a directory server if Console local deployment already has one or if Unified Manager has none.
-// SME review (BLUEXPDOC-1430): Confirm that the migration supports only an enabled Active Directory server. This comes from an engineering design page, not the UI.
 
 .. In *Local users*, select the users to import.
 +
@@ -99,7 +98,7 @@ Console local deployment does not ask for local user passwords. After the migrat
 
 .. In *Remote users*, select the users to import.
 +
-Console local deployment imports remote users only if a directory server is available after the migration. link:concept-aiqum-migration.html#resource-dependencies[Learn the directory server rules].
+Console local deployment imports remote users only if a directory server is available after the migration. If Console local deployment already has one, its settings must match the Unified Manager directory server. link:concept-aiqum-migration.html#resource-dependencies[Learn the directory server rules].
 
 .. In *Performance service levels*, select the custom performance service levels to import.
 +
@@ -181,13 +180,13 @@ Import 90 days of capacity and performance history for the clusters that you mig
 
 . Select *Download* to get the exporter bundle (a `.tar` file).
 +
-The bundle contains a JAR file, a README, and a manifest file. Each bundle works for one migration only. For another migration, download a new bundle and use the JAR and manifest from the same download.
+The bundle contains a JAR file, a README, and a manifest file. Each bundle works for one migration only. For another migration, download a new bundle and use the JAR and manifest from the same download. Clusters that you added on different days can have different export windows.
 
 . Copy the bundle to the Unified Manager host and extract it. Use the commands on the page, and follow the README for your host type (VMware vSphere OVA, Linux, or Windows).
 
 . Run the exporter with your MySQL user name, and enter the MySQL password when prompted.
 +
-The exporter creates a signed `.zst` archive of the historical data, named `data.ndjson.zst` by default.
+The exporter creates a `.zst` archive of the historical data, named `data.ndjson.zst` by default.
 +
 If the exporter warns that it skipped some groups, the file still exists, but it lacks data for those metric groups on the clusters that the warning lists. Save the output in case you contact support.
 +
@@ -201,9 +200,8 @@ Console local deployment validates the file and imports the data in the backgrou
 +
 The status is *n/a* until you upload the file. After you upload it, the status changes to *Importing*, and then to *Completed*, *Partially completed*, or *Failed*.
 
-If an import fails or only partly succeeds, select *Import again* on the *Import historical data* page. Console local deployment keeps the data that it already imported and skips it. You can import again up to three times within three days of the first attempt. After that, Console local deployment deletes the uploaded archive, and you must start a new migration and import the history from it.
+If an import fails, the run shows *Partially Migrated* in the *Migration status* column and *Failed* in the *History status* column. Select *Import history* again for that run to retry. Console local deployment keeps the data that it already imported and skips it. You can retry up to three times or for up to three days, whichever comes first. After that, Console local deployment deletes the uploaded archive and the pending action shows *n/a*.
 
-// SME review (BLUEXPDOC-1430): The Import history steps now match the UI screenshots that Bidhan Thapa added to this ticket (Oct 29) and the exporter README (Confluence page 709601294, version 8). The screenshots do not show the Migration table, so confirm how users reach the Import historical data page from the pending action and from the Import again button. Confirm the History status values.
-// SME review (BLUEXPDOC-1430): Confirm the exporter prerequisites (Java 11 or later, and read access to the four Unified Manager databases) and that the README is included in the downloaded bundle. The README says that the Windows host might need the full path to the Unified Manager JDK, and that the OVA, Linux, and Windows hosts use different users and folders. This topic defers to the README for those details.
-// SME review (BLUEXPDOC-1430): Confirm the import limits. Does Console local deployment block or queue a second history import while one is in progress, even for a different migration run? Must the single archive for a migration run include every cluster that the user wants history for, since the user cannot upload a second file?
-// SME review (BLUEXPDOC-1430): Confirm whether the export window can differ for each cluster. The README says that each cluster's export window comes from the manifest and that clusters can have different windows.
+// SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): The Import history steps match the UI screenshots that Bidhan Thapa added to this ticket and the exporter README (Confluence page 709601294, version 8). The Oct 27 demo recording (GMT20261027-100506_Recording_1728x1118.mp4, 10:56) shows an *Import history* button in the *Pending action* column for a run with *Migrated* status and an n/a History status. Bidhan confirmed on Nov 1 that the retry for a failed import uses the same button text. Confirm the full list of History status values.
+// SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): Confirm that the README is included in the downloaded bundle. The README page implies it but does not say so. This topic defers to the README for the Windows JDK path and for the users and folders on the OVA, Linux, and Windows hosts.
+// SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): Confirm the import limits. Does Console local deployment block or queue a second history import while one is in progress, even for a different migration run? Must the single archive for a migration run include every cluster that the user wants history for, since the user cannot upload a second file?

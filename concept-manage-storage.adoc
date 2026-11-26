@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: concept-manage-storage.html
 keywords: fleet management, folders, fleets, storage management, storage classes, provisioning, netapp console local
-summary: "Learn how fleet management and storage management work in NetApp Console local deployment, including hierarchy, access control, standards, and provisioning methods."
+summary: "Learn how fleet management and storage management work in NetApp Console local deployment, including hierarchy, access control, standards, and provisioning."
 ---
 = Learn about fleet management in NetApp Console local deployment
 :hardbreaks:

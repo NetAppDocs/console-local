@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: faq-netapp-console-local.html
 keywords: faq, frequently asked questions, netapp console local, license, storage classes, drift, folders, fleets, provisioning, rbac, active directory, mfa, alerts, llm, console assistant, backup and recovery, disaster recovery, audit, migration, active iq unified manager, aiqum
-summary: "Answers about NetApp Console local deployment, including access, storage classes, monitoring, the Console assistant, data protection, and migration from Active IQ Unified Manager."
+summary: "Answers about NetApp Console local deployment, including storage classes, the Console assistant, data protection, and Active IQ Unified Manager migration."
 ---
 
 = FAQ for NetApp Console local deployment

@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: reference-iam-console-operations-roles.html
 keywords: operational continuity, configuration oversight, controlled administration, migration readiness, network compliance, notification delivery, Console operations admin, Console operations viewer, proxy configuration, email configuration, migration configuration, Console alerts, platform roles
-summary: Console operations roles separate configuration access from read-only access for email, proxy, notification delivery, and migration settings in NetApp Console local deployment.
+summary: Console operations roles separate configuration from read-only access to email, proxy, notification, and migration settings in NetApp Console local deployment.
 ---
 
 = Console operations roles for NetApp Console local deployment
@@ -56,5 +56,5 @@ Compare Console operations admin and Console operations viewer permissions to de
 
 |===
 
-// SME review (BLUEXPDOC-1528): Proxy configuration by Console operations admin is confirmed. Confirm the rest of the permissions for Console operations admin and Console operations viewer on the Console > System configurations page, including AutoSupport and webhook destinations. Also confirm whether Organization admin permissions changed, and whether Organization admin can configure proxy settings without Console operations admin.
+// SME review (BLUEXPDOC-1516): Proxy configuration by Console operations admin is confirmed. Confirm the rest of the permissions for Console operations admin and Console operations viewer on the Console > System configurations page, including AutoSupport and webhook destinations. Also confirm whether Organization admin permissions changed, and whether Organization admin can configure proxy settings without Console operations admin.
 

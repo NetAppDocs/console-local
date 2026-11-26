@@ -66,6 +66,8 @@ sidebar:
         entries:
         - title: Set up Backup and Recovery
           url: /task-backup-rec-setup.html
+        - title: Learn about credentials and permissions
+          url: /concept-credentials-backup-recovery.html
         - title: AWS credentials
           entries:
           - title: Add, update, and delete credentials
@@ -80,6 +82,8 @@ sidebar:
             url: /reference-permissions-azure.html
       - title: Set up Disaster Recovery
         url: /task-disaster-rec-setup.html
+      - title: Set up AI Data Engine
+        url: /task-ai-data-engine-setup.html
     - title: Migrate from Active IQ Unified Manager
       entries:
       - title: Plan your migration
@@ -134,6 +138,8 @@ sidebar:
         url: /reference-iam-storage-roles.html
       - title: Label roles
         url: /reference-iam-labels-roles.html
+      - title: AI Data Engine roles
+        url: /reference-iam-ai-data-engine-roles.html
       - title: Backup and Recovery roles
         url: /reference-iam-backup-rec-roles.html
       - title: Disaster Recovery roles

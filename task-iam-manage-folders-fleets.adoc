@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: task-iam-manage-folders-fleets.html
 keywords: folders, fleets, resource hierarchy, create folders, create fleets, iam, identity and access management, fleet id, initial iam setup, fleet hierarchy design, folder hierarchy configuration, rbac setup, tenancy setup, organizational onboarding, team structure alignment, delegated administration model, access governance planning, operational readiness
-summary: Add folders and fleets to match your business structure. After you create folders and fleets, you can associate resources with them and manage member access to those fleets.
+summary: Add folders and fleets to match your business structure, then associate resources with them and manage member access to those fleets.
 ---
 
 = Add folders and fleets to your NetApp Console local deployment organization

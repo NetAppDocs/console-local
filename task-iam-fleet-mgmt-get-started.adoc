@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: task-iam-fleet-mgmt-get-started.html
 keywords: iam, quick start, get started, get started with iam, identity and access management
-summary: "Set up identity and access in NetApp Console local deployment by creating folders and fleets, adding resources to the right fleets, and adding members with the roles they need."
+summary: "Set up identity and access in NetApp Console local deployment by creating folders and fleets, adding resources, and adding members with the roles they need."
 ---
 
 = Get started with identity and access in NetApp Console local deployment

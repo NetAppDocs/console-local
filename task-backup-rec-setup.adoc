@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: task-backup-rec-setup.html
 keywords: backup and recovery, set up, get started, license, roles, credentials, AWS credentials, Azure credentials, Amazon S3, Azure Blob Storage, access key, service principal, data services, netapp console local
-summary: "Set up NetApp Backup and Recovery in NetApp Console local deployment by adding the license, assigning roles, adding credentials for cloud backup targets, and preparing the service."
+summary: "Set up NetApp Backup and Recovery in NetApp Console local deployment by adding the license, assigning roles, and adding credentials for cloud backup targets."
 ---
 
 = Set up NetApp Backup and Recovery in NetApp Console local deployment
@@ -15,7 +15,6 @@ summary: "Set up NetApp Backup and Recovery in NetApp Console local deployment b
 [.lead]
 Protect your ONTAP workloads with NetApp Backup and Recovery by preparing NetApp Console local deployment and then setting up protection in the service.
 
-// SME review (BLUEXPDOC-1536): Can a Folder or fleet admin add the Backup and Recovery license, or does adding a license still require Super admin or Organization admin? The licenses topic says Super admin or Organization admin.
 .Required access roles
 Super admin, Organization admin, or Folder or fleet admin. Adding a license requires Super admin or Organization admin. link:reference-iam-predefined-roles.html[Learn about access roles].
 

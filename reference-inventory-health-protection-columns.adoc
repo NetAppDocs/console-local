@@ -12,7 +12,7 @@ summary: "Reference for the object tabs and columns available in the Health and 
 :imagesdir: ./media/
 
 [.lead]
-Use this reference to review which object tabs are available in the *Health* and *Protection* inventory views, and which columns appear by default or are available through the column picker.
+Review which object tabs are available in the *Health* and *Protection* inventory views, and which columns appear by default or are available through the column picker.
 
 Each tab's *Name* column (or *Mount path* on NFS Shares) is locked and always displayed. Other columns can be turned on or off using the column picker. Default columns appear out of the box; available columns are off by default but can be enabled.
 

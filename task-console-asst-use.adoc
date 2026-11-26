@@ -4,14 +4,13 @@ permalink: task-console-asst-use.html
 keywords: console assistant, ai assistant, ask questions, provision storage, natural language, netapp console local deployment, read-only, read-write, ask, allow, stop a task, performance, capacity
 summary: "Use the Console assistant for storage guidance, capacity and performance questions, provisioning, and supported operations in NetApp Console local deployment."
 ---
-= Use the NetApp Console assistant in NetApp Console local deployment
+= Use the Console assistant in NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
 :linkattrs:
 :imagesdir: ./media/
 
-// TODO: We still need to determine how to document the Console assistant. Related Jira tickets: BLUEXPDOC-1427 (AI search and chat experience) and BLUEXPDOC-1435 (Agentic Platform Enablement, Full GA).
 [.lead]
 Ask the Console assistant in NetApp Console local deployment for answers or storage changes in plain language, within your policies and access roles.
 
@@ -29,7 +28,7 @@ The assistant's actions are limited by your assigned role-based access. link:ref
 
 Choose whether the Console assistant asks before it analyzes storage or changes it, so that each action gets the review you require.
 
-Your levels apply only to the current session. By default, *Analyze storage* is set to *Allow* and *Manage storage* is set to *Ask*. Set the levels again in a new session if you want different ones.
+Your levels apply only to the current session. By default, both capabilities are set to *Ask*. Set the levels again in a new session if you want different ones.
 
 * To get answers without storage changes, use *Read-only*. *Manage storage* is unavailable.
 * To review each storage change, use *Read-write* and set *Manage storage* to *Ask*.

@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: reference-ports-on-prem.html
 keywords: networking, network requirements, ports, inbound ports, outbound ports, allowed ports, blocked ports, on-premises, TCP, UDP, firewall, SSH, HTTPS, NTP, proxy, connectivity requirements, Console local, netapp console local, outbound domains, allow domains, AWS credentials, Azure credentials, AutoSupport, ASUP, support.netapp.com, 5.1.0, 9083
-summary: Review the inbound ports that NetApp Console local deployment allows or blocks, and the outbound port, domains, and URL that it needs for NTP, AWS and Azure credentials, and AutoSupport.
+summary: Inbound ports that NetApp Console local deployment allows or blocks, and the outbound port, domains, and URL it needs for NTP, credentials, and AutoSupport.
 ---
 
 = Network requirements for NetApp Console local deployment
@@ -23,14 +23,10 @@ Starting with release 5.1.0, Console local deployment permits inbound TCP traffi
 // Sources:
 // https://netapp.atlassian.net/wiki/spaces/UMF/pages/688325617/Ports+to+be+blocked+for+NetApp+Console+Local+-+November+2026+GA
 // https://netapp.atlassian.net/browse/BLUEXPDOC-1508
-//
-// SME REVIEW: Confirm the remaining customer-impact details:
-// 1. Does an upgrade warn customers about connections that the new policy will block?
-// 2. For customers currently using port 9083, is changing the URL to HTTPS on port 443 the only required migration step?
 
 [IMPORTANT]
 ====
-Before you upgrade to release 5.1.0, identify integrations or management processes that use blocked ports and move them to an allowed port, such as HTTPS on port 443. Integrations that use blocked ports stop working after the upgrade. For example, if you access the web interface on TCP port 9083, change the URL to use HTTPS on TCP port 443.
+Before you upgrade to release 5.1.0, identify integrations or management processes that use blocked ports and move them to an allowed port, such as HTTPS on port 443. Integrations that use blocked ports stop working after the upgrade, and the upgrade doesn't warn you about them. For example, if you access the web interface on TCP port 9083, change the URL to use HTTPS on TCP port 443.
 ====
 
 If your network uses an external firewall in front of the VM, allow the following inbound ports through it. Limit ports 22 and 6443 to the sources and conditions shown.
@@ -48,27 +44,6 @@ If your network uses an external firewall in front of the VM, allow the followin
 | 6443 | TCP | Platform API access | From authorized management hosts only, and only when NetApp directs you to use the platform API
 
 |===
-
-// Hidden from publication. Remove the block comment markers to restore this section.
-////
-=== Ports reserved for NetApp Console local deployment operations
-
-You do not need to allow external access to ports 10250, 9091, or 9100. These ports support internal Console local deployment operations. Do not expose them through an external firewall unless NetApp directs you to.
-
-[cols="10,10,80",width=100%,options="header"]
-|===
-
-| Port
-| Protocol
-| Purpose
-
-| 10250 | TCP | Platform node management
-| 9091 | TCP | Platform network health monitoring
-| 9100 | TCP | Platform host health monitoring
-
-|===
-
-////
 
 [#blocked-inbound-ports]
 == Blocked inbound ports for NetApp Console local deployment

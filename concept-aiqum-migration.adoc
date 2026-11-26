@@ -60,10 +60,8 @@ Some resources depend on other resources:
 * *Local users*: Console local deployment imports them only if Unified Manager or Console local deployment has an email server.
 * *Remote users*: Console local deployment imports them only in these cases:
 ** Console local deployment has no directory server, and you migrate the Unified Manager directory server.
-** Console local deployment already has a directory server with the same settings as the Unified Manager directory server.
+** Console local deployment already has an Active Directory server with the same settings as the Unified Manager directory server.
 * *Directory server*: If Console local deployment already has a directory server, the wizard disables the option to migrate the Unified Manager directory server.
-
-// SME review (BLUEXPDOC-1430): Confirm which directory server settings must match for Console local deployment to import remote users, and whether the migration supports only an enabled Active Directory server. The case rules come from an SME comment on this ticket (Oct 29, Mayank Keshari) and the Unified Manager state-flow design page.
 
 [#resources-not-imported]
 == Resources that Console local deployment does not import from Unified Manager
@@ -125,6 +123,9 @@ The *Migration* table shows the status of each run and the next action that you 
 
 | *Migrated*
 | Optionally select *Import history* to import 90 days of historical data.
+
+| *Partially Migrated*, with a History status of *Failed*
+| Select *Import history* to retry the import.
 
 | *Failed*
 | Select the pending action, *Migrate*, to retry only the failed resources.

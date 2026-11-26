@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: reference-vm-alerts.html
 keywords: VM alerts, CPU usage alert, memory usage alert, disk space alert, low disk space, certificate expiry, certificate expired, proxy configuration failed, resource profile configuration failed, NFS persistent volume configuration failed, health alerts, alert severity, alert thresholds, warning, critical, troubleshoot, Alerts page, deployment size, resource profile, impact area, netapp console local
-summary: "Reference for the CPU, memory, disk space, certificate, and configuration alerts that NetApp Console local deployment raises for its VM, including severity, thresholds, and when each alert is raised."
+summary: "Review the CPU, memory, disk space, certificate, and configuration alerts that NetApp Console local deployment raises for its VM, with severity and thresholds."
 ---
 = NetApp Console local deployment VM alerts reference
 :hardbreaks:
@@ -108,7 +108,7 @@ Find a VM configuration change that failed, or a TLS certificate that is about t
 
 |===
 
-// SME review: Confirm that the Alerts page shows these five alerts. Source: "NCL Appliance Configuration alerts/events" (Confluence page 723884299, version 1, 2026-10-16). The page also lists Prechecks Failed alerts and four AutoSupport alerts that this topic leaves out.
+// SME review (BLUEXPDOC-1445): The Alerts page also shows the Prechecks Failed alerts and four AutoSupport alerts, which this topic leaves out. Provide the alert names and severities so that the topic can list them. Sources: confirmed by Tonia on 2026-11-25 (not UI-verified here); design page "NCL Appliance Configuration alerts/events" (Confluence page 723884299, version 1, 2026-10-16).
 
 .Related information
 

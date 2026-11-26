@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: task-console-local-vm-config.html
 keywords: Console local VM, vcenter, esxi, vm maintenance, Console local maintenance, Console local operating system, Console local host, maintenance console, static routes, search domains, CIDR, pod CIDR, service CIDR, pod network, service network, IP range conflict, 10.42.0.0, 10.43.0.0, maint password
-summary: Maintain the NetApp Console local deployment VM from the maintenance console, including the maint password, static routes, search domains, pod and service network CIDRs, and diagnostic tools.
+summary: Maintain the NetApp Console local deployment VM from the maintenance console, including the maint password, routes, search domains, CIDRs, and diagnostic tools.
 ---
 
 = Maintain NetApp Console local deployment VM
@@ -69,6 +69,7 @@ Add, update, or remove a static route so that the VM uses the path you specify.
 
 . Open the vSphere client and log in to your vCenter.
 . Select the VM instance that hosts the Console local deployment.
+. Take a snapshot of the VM so that you have a recovery point if the change causes a problem. Enable guest file-system quiescing if VMware Tools and your environment support it.
 . Select *Launch Web Console*.
 . Log in to the VM instance using the user name and password that you specified when you created the VM instance. The username is `maint` and the password is the one that you specified when you created the VM instance.
 . Enter `2` to view the `Network Configuration` menu.
@@ -85,6 +86,7 @@ Update the search domains so that the VM resolves names in the domains you speci
 
 . Open the vSphere client and log in to your vCenter.
 . Select the VM instance that hosts the Console local deployment.
+. Take a snapshot of the VM so that you have a recovery point if the change causes a problem. Enable guest file-system quiescing if VMware Tools and your environment support it.
 . Select *Launch Web Console*.
 . Log in to the VM instance using the user name and password that you specified when you created the VM instance. The username is `maint` and the password is the one that you specified when you created the VM instance.
 . Enter `2` to view the `Network Configuration` menu.
@@ -99,22 +101,22 @@ Update the search domains so that the VM resolves names in the domains you speci
 Move the pod and service networks off the default 10.42.0.0/16 and 10.43.0.0/16 ranges when they conflict with addresses on your network.
 
 CAUTION: Changing the ranges reinstalls the internal platform and restarts the VM. Console local deployment is unavailable until the restart completes.
-// SME review (BLUEXPDOC-1540): Confirm that data, settings, users, and managed systems are preserved. The demo log shows "Skipping Kubernetes PV/PVC deletion as requested." Also confirm the typical outage length, whether customers should take a VM snapshot first, and whether this option is supported for every deployment size and for HA deployments.
+// SME review (BLUEXPDOC-1540, deferred: ships without an answer, to be answered in the next version): Confirm that data, settings, users, and managed systems are preserved. The demo log shows "Skipping Kubernetes PV/PVC deletion as requested." Also confirm the typical outage length and whether this option is supported for every deployment size and for HA deployments.
 
 .Steps
 . Open the vSphere client and log in to your vCenter.
 . Select the VM instance that hosts the Console local deployment.
+. Take a snapshot of the VM so that you have a recovery point if the change causes a problem. Enable guest file-system quiescing if VMware Tools and your environment support it.
 . Select *Launch Web Console*.
 . Log in to the VM instance using the user name and password that you specified when you created the VM instance. The username is `maint` and the password is the one that you specified when you created the VM instance.
 . Enter `1` to view the `System Configuration` menu.
 . Enter `5` to select *Update Pod/Service Network CIDR*.
-// SME review (BLUEXPDOC-1540): The Milestone demo recording (Oct 29) shows this as option 5 in the System Configuration menu, after Change deployment size (option 4). The earlier CIDR demo (Sep 16 build) shows it as option 4, before Change deployment size was added. Confirm that option 5 is final for release 5.1.0.
 . At the prompts, enter the new pod network CIDR and the new service network CIDR.
-// SME review (BLUEXPDOC-1540): What are the rules for valid ranges, such as the required prefix size, overlap between the two ranges, and private address space?
+// SME review (BLUEXPDOC-1540, deferred: ships without an answer, to be answered in the next version): What are the rules for valid ranges, such as the required prefix size, overlap between the two ranges, and private address space?
 . Confirm that the precheck reports `No reachability detected to configured ranges.`
-// SME review (BLUEXPDOC-1540): What happens when the precheck finds a conflict? Does the maintenance console stop, or can the user continue?
+// SME review (BLUEXPDOC-1540, deferred: ships without an answer, to be answered in the next version): What happens when the precheck finds a conflict? Does the maintenance console stop, or can the user continue?
 . Enter `yes` to confirm the change.
-// SME review (BLUEXPDOC-1540): The demo prompt reads "Proceed with EAP cleanup now? (yes/no)". Confirm the final prompt wording and what happens if the user enters `no`.
+// SME review (BLUEXPDOC-1540, deferred: ships without an answer, to be answered in the next version): The demo prompt reads "Proceed with EAP cleanup now? (yes/no)". Confirm the final prompt wording and what happens if the user enters `no`.
 . Wait for the VM to restart.
 
 [[connect-vcenter-host]]

@@ -25,18 +25,18 @@ Before installation, confirm that the VM host meets the requirements and that Ne
 
 Choose a deployment size based on how many ONTAP, StorageGRID, and E-Series systems you plan to manage.
 
-The host must have the vCPUs and reserved memory of the size that you choose. You can move to a larger size later, but you can't move to a smaller size. link:task-console-local-increase-vm-size.html[Learn how to increase the VM size].
+The host must have the reserved vCPUs and memory of the size that you choose. You can move to a larger size later, but you can't move to a smaller size. link:task-console-local-increase-vm-size.html[Learn how to increase the VM size].
 
 .Deployment sizes
 include::_include/deployment-sizes.adoc[]
 
-// SME review (BLUEXPDOC-1533): Confirm the disk requirement for each deployment size. The public installation topic lists 596 GB, which matches the MVP OVA disks. "SML Disk Sizing Recommendation for Connector OVA" (Confluence page 727609404, Oct 13, proposed) says that the Medium and Large disk targets are not yet defined. Also confirm whether the Small, Medium, and Large presets reserve CPU. The installation topic says that the CPU is reserved, and the resize topic doesn't require a CPU reservation. The sizes table is confirmed in the resize topic.
+// SME review (BLUEXPDOC-1533, deferred: ships without an answer, to be answered in the next version): Balaji Swaroop Chappati confirmed on Nov 25 that the disks are the same for every size and that a new Full GA installation uses 900 GB. Confirm that the reservation is the full CPU and memory of each size. Tonia Sharp confirmed on Nov 26 that the CPU must be reserved as well as the memory and that the full size is correct. Balaji said that the product enforces no reservation and that NetApp will share the reservation to set. The installation topic says that the CPU and memory are reserved.
 
 === Review VMware host requirements for NetApp Console local deployment
 
 Confirm that the host meets the requirements before you deploy NetApp Console local deployment.
 
-In addition to the vCPUs and reserved memory for your deployment size, the host must meet these requirements:
+In addition to the reserved vCPUs and memory for your deployment size, the host must meet these requirements:
 
 include::_include/os-reqs.adoc[tag=vmhost]
 

@@ -31,9 +31,9 @@ Narrow a fleet's scope without affecting the storage system itself or its member
 
 . Use the *Fleet* filter to select the fleet that contains the system you want to remove.
 
-. Select the system, and then from the action menu image:icon-action.png["An icon that is three side-by-side dots"], select *Remove from fleet*.
+. Select the system, and then from the action menu image:icon-action.png["An icon that is three side-by-side dots"], select *Remove system*.
 
-. Select *Remove system*.
+. Select *Remove from fleet*.
 +
 The system is removed from the selected fleet. If the system belongs to other fleets, it remains visible in those fleets, and the underlying storage system itself isn't affected. You can add the system back to the fleet later.
 
@@ -51,12 +51,16 @@ NOTE: This option is available only when the system belongs to a single fleet an
 
 . Use the *Fleet* filter to select the fleet that contains the system you want to remove.
 
-. Select the system, and then from the action menu image:icon-action.png["An icon that is three side-by-side dots"], select *Remove from fleet*.
+. Select the system, and then from the action menu image:icon-action.png["An icon that is three side-by-side dots"], select *Remove system*.
 
-. Select *Confirm permanent delete from org*.
+. Select the checkbox *Remove this system from the fleet and organization. Data will be deleted when the retention period expires.*
 
-. Select *Delete from organization*.
+. Select *Remove from organization*.
 +
-The system is permanently removed from the fleet, the organization, and NetApp Console local deployment. This action can't be undone. To manage the system again, you must add it as a new system.
+The system is removed from the fleet and the organization. NetApp Console local deployment deletes the system data when the retention period expires. If you add the system back before then, its data and history are restored.
+// SME review: What is the retention period length before the system data is deleted?
+// SME review: Should "Permanently delete" stay in the heading and intro, now that the data and history are restored if the system is added back before the retention period expires?
+// SME review: Does the checkbox to remove the system from the organization appear for a system that belongs to more than one fleet? The NOTE says the option is available only for a single-fleet system.
+// SME review: Can a Super admin remove a system from the organization?
 
 * link:task-add-systems.html[Learn how to add storage systems]

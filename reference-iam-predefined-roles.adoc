@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: reference-iam-predefined-roles.html
 keywords: access governance, least privilege, separation of duties, delegated administration, operational oversight, data protection accountability, predefined roles, platform roles, application roles, data service roles, role assignment scope, role permissions
-summary: Predefined roles in NetApp Console local deployment grant permissions for administration, storage, and data services at the organization, folder, or fleet scope.
+summary: Predefined roles in NetApp Console local deployment grant permissions for administration, storage, and data services at organization, folder, or fleet scope.
 ---
 
 = Access roles for NetApp Console local deployment
@@ -19,14 +19,14 @@ A member needs the role for a data service, such as Backup and Recovery, or a ro
 
 link:concept-iam-choose-roles.html[Learn how to choose access roles].
 
-// SME review (BLUEXPDOC-1526): Confirm the Organization viewer description below. The NetApp Console setup and administration page lists Organization viewer as a role that Super viewer includes, and describes Super viewer as read-only, but it does not describe the permissions of Organization viewer itself.
-
 [cols="1,2",options="header"]
 |===
 
 | Role
 | Responsibilities
 
+| link:reference-iam-ai-data-engine-roles.html[AI Data Engine administrator] | Manage all AI Data Engine capabilities, including users, resources, configuration, policies, and file actions.
+| link:reference-iam-ai-data-engine-roles.html[AI Data Engine viewer] | View dashboards, search metadata, export reports, tag files, manage business tags, and create monitor only policies.
 | link:reference-iam-backup-rec-roles.html[Backup and recovery backup admin] | Perform backups to local snapshots, replicate to secondary storage, and back up to object storage.
 | link:reference-iam-backup-rec-roles.html[Backup and recovery backup viewer] | View information in NetApp Backup and Recovery without performing actions.
 | link:reference-iam-backup-rec-roles.html[Backup and recovery clone admin] | Clone applications and data with NetApp Backup and Recovery.
