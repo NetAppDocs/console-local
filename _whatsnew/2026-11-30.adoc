@@ -132,7 +132,7 @@ You can now monitor E-Series and StorageGRID alerts in NetApp Console local depl
 
 ==== Use the Console assistant for metrics, provisioning, and ONTAP management
 
-You can now use the Console assistant in NetApp Console local deployment to analyze capacity and performance metrics, get provisioning recommendations or provision volumes and LUNs, and perform supported ONTAP management operations. Available operations depend on your role. The Console assistant is a technology preview. https://docs.netapp.com/us-en/console-local/reference-console-assistant-operations.html[Learn about supported Console assistant operations^].
+You can now use the Console assistant in NetApp Console local deployment to analyze capacity and performance metrics, get provisioning recommendations or provision volumes, LUNs, and CIFS/SMB shares, and perform supported ONTAP management operations. Available operations depend on your role. The Console assistant is a technology preview. https://docs.netapp.com/us-en/console-local/reference-console-assistant-operations.html[Learn about supported Console assistant operations^].
 
 ==== Control how much the Console assistant does without asking
 
