@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: concept-data-services.html
-keywords: data services, data protection, disaster recovery, backup, restore, failover, replication, data service roles, netapp console
-summary: "Data services in NetApp Console local deployment protect and recover your data, including NetApp Backup and Recovery and NetApp Disaster Recovery."
+keywords: data services, data protection, disaster recovery, data governance, backup, restore, failover, replication, AI Data Engine, data service roles, netapp console
+summary: "Data services in NetApp Console local deployment protect, recover, and govern your data, including NetApp Backup and Recovery, NetApp Disaster Recovery, and AI Data Engine."
 ---
 = Learn about data services in NetApp Console local deployment
 :hardbreaks:
@@ -12,7 +12,7 @@ summary: "Data services in NetApp Console local deployment protect and recover y
 :imagesdir: ./media/
 
 [.lead]
-Use data services in NetApp Console local deployment to protect and recover your data from the interface you use to manage your storage.
+Use data services in NetApp Console local deployment to protect, recover, and govern your data from the interface you use to manage your storage.
 
 Members need the role for a data service, or a role with broader permissions such as Super admin, to use that data service. link:concept-iam-choose-roles.html#data-service-role-examples[Learn how to choose roles for data services].
 
@@ -29,3 +29,10 @@ NetApp Disaster Recovery protects your VMware and Kubernetes applications agains
 
 * link:task-disaster-rec-setup.html[Set up NetApp Disaster Recovery in Console local deployment].
 * https://docs.netapp.com/us-en/data-services-disaster-recovery/index.html[Learn more about NetApp Disaster Recovery^].
+
+== Investigate and govern data with AI Data Engine
+
+AI Data Engine helps you investigate and govern your data with dashboards, metadata search, reports, business tags, and policies.
+
+* link:task-ai-data-engine-setup.html[Set up AI Data Engine in Console local deployment].
+* https://docs.netapp.com/us-en/ai-data-engine/index.html[Learn more about AI Data Engine^].

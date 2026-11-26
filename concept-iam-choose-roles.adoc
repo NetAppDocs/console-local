@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar
 permalink: concept-iam-choose-roles.html
-keywords: choose roles, user access, access strategy, access planning, roles, permissions, least privilege, separation of duties, delegated administration, regional administration, role combinations, role assignment, scope, inheritance, organization admin, folder or fleet admin, federation admin, console operations admin, super admin, storage admin, system health specialist, storage viewer, operations support analyst, label admin, label user, backup and recovery roles, disaster recovery admin, disaster recovery failover admin, disaster recovery application admin, disaster recovery viewer, NetApp Console local deployment
+keywords: choose roles, user access, access strategy, access planning, roles, permissions, least privilege, separation of duties, delegated administration, regional administration, role combinations, role assignment, scope, inheritance, organization admin, folder or fleet admin, federation admin, console operations admin, super admin, storage admin, system health specialist, storage viewer, operations support analyst, label admin, label user, AI Data Engine administrator, AI Data Engine viewer, backup and recovery roles, disaster recovery admin, disaster recovery failover admin, disaster recovery application admin, disaster recovery viewer, NetApp Console local deployment
 summary: Match each user's NetApp Console local deployment roles to their administration, storage management, and data service duties.
 ---
 
@@ -73,6 +73,9 @@ Find the description that matches the user's job and assign the role beside it. 
 | link:reference-iam-labels-roles.html#label-admin[*Label admin*] at the organization level, or link:reference-iam-labels-roles.html#label-user[*Label user*] to apply labels only
 
 2+| *Works with data services*
+
+| Administers or investigates data with AI Data Engine
+| link:reference-iam-ai-data-engine-roles.html#ai-data-engine-administrator[*AI Data Engine administrator*], or link:reference-iam-ai-data-engine-roles.html#ai-data-engine-viewer[*AI Data Engine viewer*] to investigate data and export reports without changing service settings
 
 | Protects workloads with Backup and Recovery
 | link:reference-iam-backup-rec-roles.html#backup-and-recovery-super-admin[*Backup and recovery super admin*] to set up the service and perform every action. For separate duties, link:reference-iam-backup-rec-roles.html#backup-and-recovery-backup-admin[*Backup and recovery backup admin*], link:reference-iam-backup-rec-roles.html#backup-and-recovery-restore-admin[*Backup and recovery restore admin*], link:reference-iam-backup-rec-roles.html#backup-and-recovery-clone-admin[*Backup and recovery clone admin*], or link:reference-iam-backup-rec-roles.html#backup-and-recovery-backup-viewer[*Backup and recovery backup viewer*]
@@ -152,7 +155,17 @@ Plan around these boundaries when a storage team adds supported storage systems 
 [#data-service-role-examples]
 == Choose roles for data services
 
-Decide who protects, restores, or clones data, and who plans and runs disaster recovery.
+Decide who administers AI Data Engine, who protects, restores, or clones data, and who plans and runs disaster recovery.
+
+[#govern-ai-data-engine-access]
+=== Limit AI Data Engine administration
+
+Limit *AI Data Engine administrator* to two or three users. This role administers users, resources, configuration, policies, and file actions inside AI Data Engine.
+// SME review (BLUEXPDOC-1531): Confirm whether AI Data Engine administrator can add members to Console local deployment, or whether Organization admin is still required for membership.
+
+*AI Data Engine viewer* can still tag files, manage business tags, and create monitor only policies. Archiving, copying, and deleting files stays with the administrator.
+
+* link:reference-iam-ai-data-engine-roles.html[Review AI Data Engine role permissions].
 
 [#separate-protection-responsibilities]
 === Divide backup, restore, and clone work
