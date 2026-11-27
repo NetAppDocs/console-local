@@ -21,7 +21,7 @@ If Active IQ Unified Manager manages the clusters you want to add, you can migra
 NOTE: You can also start this task from the *Console Assistant* panel. On the dashboard, select *Get started*, expand *Add system* under *Recommended actions*, and select *Add*. Because this entry point isn't already scoped to a fleet, the form also includes a *Fleet* field where you select the destination fleet.
 
 .Before you begin
-Before you add any system, confirm that you have permission to add systems to the fleet and that Console local deployment can reach the system over HTTPS.
+Before you add any system, confirm that you have permission to add systems to the fleet and that Console local deployment can reach the system over HTTPS. link:reference-iam-predefined-roles.html[Learn about access roles].
 
 == Add an on-premises ONTAP system
 
@@ -53,7 +53,7 @@ If you continue without a certificate, the right panel shows a warning. To add a
 
 == Add a StorageGRID system
 
-Add a StorageGRID system to a fleet so that you can monitor its capacity and nodes alongside your other storage systems.
+Add a StorageGRID system to a fleet. After you add it, you can monitor grid, node, and tenant information across capacity, performance, security, and health. You can also monitor StorageGRID alerts in Console local deployment.
 
 .Before you begin
 Confirm that the Grid Manager user has Root access or Metrics query permission, and that the StorageGRID version is supported. If the version isn't supported, the error message shows the supported range.
@@ -69,7 +69,7 @@ Confirm that the Grid Manager user has Root access or Metrics query permission, 
 . Enter the admin node FQDN or IP address, user name, and password.
 . Use the *Approve certificate* dialog box to approve the system certificate:
 +
-* If the certificate is invalid or expired, you can select *Cancel*, install a valid certificate in Grid Manager, and add the system again. Or, if you accept the risk, select *Continue without certificate*. For production, use a valid certificate.
+* If the certificate is invalid or expired, you can select *Cancel*, install a valid certificate in Grid Manager, and add the system again. For instructions, see https://docs.netapp.com/us-en/storagegrid/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html#add-a-custom-management-interface-certificate[Add a custom management interface certificate^]. Or, if you accept the risk, select *Continue without certificate*.
 // SME review: confirm how users reach Grid Manager for a StorageGRID system that isn't added yet (cancel path).
 
 . (Optional) Apply one or more labels to the system to record business context, such as site or environment. The label stays on the system. The *Labels* section appears only if you have the Label user or Label admin role. You can assign only labels that already exist. If none exist, a Label admin must create them first. For more information, see link:task-labels-manage.html[Manage labels] and link:reference-iam-labels-roles.html[Learn about label roles].
@@ -80,20 +80,18 @@ The storage system is added to the selected fleet. Console local deployment begi
 
 === Update the certificate for a StorageGRID system
 
-Install a valid certificate on a StorageGRID system that you added without one, so that the connection between Console local deployment and StorageGRID is secured.
+Install a valid certificate on a StorageGRID system that you added without one, or update the certificate on a system that already has one, so that the connection between Console local deployment and StorageGRID is secured.
 
 If you continue without a certificate, the right panel shows a warning. The *Enter system* button isn't shown while the system is Pending, and it's unavailable when the system is Degraded.
 
 Users with the Super admin, Organization admin, or Storage admin role can open Grid Manager from Console local deployment.
-// SME review: confirm which roles can open Grid Manager from Console local deployment. The SaaS page lists Super admin, Storage admin, and System health specialist.
-
 .Steps
 . Select the StorageGRID system on the *Systems* page, and then select *Enter system* in the right panel.
-. Install a valid certificate in Grid Manager.
+. Install a valid certificate in Grid Manager. For instructions, see https://docs.netapp.com/us-en/storagegrid/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html#add-a-custom-management-interface-certificate[Add a custom management interface certificate^].
 +
 Select *Configuration*, and then select *Certificates*.
 . Select *Go back* to return to Console local deployment.
-. In the right panel, select the *update the certificate* link in the warning. Then select *Update*.
+. In the right panel, select the *update the certificate* link in the warning, or open the menu (⋮) and select *Update certificate*. Then select *Update*.
 
 == Add an E-Series system
 
@@ -174,3 +172,4 @@ NOTE: Creating or reconfiguring MetroCluster relationships, and switchover or ta
 == Related information
 
 * link:task-remove-systems.html[Learn how to remove storage systems]
+* link:task-update-system-credentials.html[Learn how to update storage system credentials]

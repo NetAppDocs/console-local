@@ -86,8 +86,8 @@ If you use the rename procedure to define a new display name for a site or grid,
 
 === Error when filtering alerts
 
-When you use the advanced view, filtering the contents of the Alerts page results in an error.
+When you use Grid Manager in Console local deployment, filtering the contents of the Alerts page with multiple filters results in an error.
 
 === Error when editing grid federation connection
 
-When you use the advanced view, you might get a gateway timeout error when you edit a grid federation connection.
+When you use Grid Manager in Console local deployment, you might get a gateway timeout error when you edit a grid federation connection.
