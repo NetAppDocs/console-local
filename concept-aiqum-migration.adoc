@@ -21,7 +21,7 @@ Decide which resources to carry from Active IQ Unified Manager (Unified Manager)
 * A user who has the Super admin or Console operations admin role can run a migration. link:task-aiqum-migrate-console.html#before-you-begin[Learn how to get the role that you need].
 * Console local deployment supports migrating from Unified Manager 9.13 or later, and migrating clusters that run ONTAP 9.12 or later.
 
-// SME review (BLUEXPDOC-1430): Confirm whether the Unified Manager Operator role is enough for the migration or whether it needs Storage Administrator, and confirm the network requirements. The versions come from SPSPM-3897.
+// SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): Confirm the network requirements, such as ports and firewall rules between Console local deployment, Unified Manager, and the clusters. Chethan R said on Nov 30 that the credentials of the maintenance user are needed to add the Unified Manager instance. Confirm that this replaces the question of whether the Operator role is enough or whether Storage Administrator is needed. The versions come from SPSPM-3897.
 
 == Resources you can migrate from Active IQ Unified Manager
 
@@ -60,7 +60,7 @@ Some resources depend on other resources:
 * *Local users*: Console local deployment imports them only if Unified Manager or Console local deployment has an email server.
 * *Remote users*: Console local deployment imports them only in these cases:
 ** Console local deployment has no directory server, and you migrate the Unified Manager directory server.
-** Console local deployment already has an Active Directory server with the same settings as the Unified Manager directory server.
+** Console local deployment already has an Active Directory server with the same settings as the Unified Manager directory server. Console local deployment compares the Base DN and IP address to confirm the match.
 * *Directory server*: If Console local deployment already has a directory server, the wizard disables the option to migrate the Unified Manager directory server.
 
 [#resources-not-imported]

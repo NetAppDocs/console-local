@@ -30,7 +30,7 @@ Make sure that you have the required role. How you get it depends on how you dep
 
 Collect the following details so that you can connect Console local deployment to Unified Manager and your clusters without validation errors:
 
-* The address of your Unified Manager instance, and the user name and password of an administrator account.
+* The address of your Unified Manager instance, and the user name and password of the maintenance user.
 * The ONTAP admin password for each cluster that you want to migrate.
 * The password for the Unified Manager email server, if you want to migrate it and the server requires a password.
 * The password for the Unified Manager directory server, if you want to migrate it.
@@ -39,7 +39,7 @@ Make sure that Console local deployment can reach your Unified Manager instance 
 
 Console local deployment supports migrating from Unified Manager 9.13 or later, and migrating clusters that run ONTAP 9.12 or later.
 
-// SME review (BLUEXPDOC-1430): Confirm whether the Unified Manager Operator role is enough for the migration or whether it needs Storage Administrator, and confirm the network requirements. The Unified Manager docs say that Operator, Storage Administrator, and Application Administrator can use the REST API. The versions come from SPSPM-3897.
+// SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): Confirm the network requirements, such as ports and firewall rules between Console local deployment, Unified Manager, and the clusters. Chethan R said on Nov 30 that the credentials of the maintenance user are needed to add the Unified Manager instance. Confirm that this replaces the question of whether the Operator role is enough or whether Storage Administrator is needed. The versions come from SPSPM-3897.
 
 == Time limits and repeat runs for Unified Manager migrations
 
