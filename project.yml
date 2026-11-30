@@ -72,13 +72,13 @@ sidebar:
           entries:
           - title: Add, update, and delete credentials
             url: /task-adding-aws-accounts.html
-          - title: IAM policies and permissions
+          - title: AWS permissions
             url: /reference-permissions-aws.html
         - title: Azure credentials
           entries:
           - title: Add, update, and delete credentials
             url: /task-adding-azure-accounts.html
-          - title: Custom role and permissions
+          - title: Azure permissions
             url: /reference-permissions-azure.html
       - title: Set up Disaster Recovery
         url: /task-disaster-rec-setup.html

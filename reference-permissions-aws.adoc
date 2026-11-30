@@ -1,11 +1,11 @@
 ---
 sidebar: sidebar
 permalink: reference-permissions-aws.html
-keywords: aws, permissions, iam, iam policies, standard regions, amazon s3, backup and recovery, search and restore, datalock
-summary: Review the AWS IAM policies and Backup and Recovery permissions that NetApp Console local deployment requires.
+keywords: aws, permissions, iam, amazon s3, backup and recovery, search and restore, datalock
+summary: Review the AWS permissions that the IAM user needs for NetApp Backup and Recovery in NetApp Console local deployment.
 ---
 
-= AWS IAM policies and Backup and Recovery permissions for NetApp Console local deployment
+= AWS permissions for NetApp Backup and Recovery in NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -13,12 +13,14 @@ summary: Review the AWS IAM policies and Backup and Recovery permissions that Ne
 :imagesdir: ./media/
 
 [.lead]
-Grant the AWS permissions that the NetApp Console local deployment VM needs to manage Backup and Recovery resources in Amazon S3.
+Grant the AWS permissions that NetApp Backup and Recovery needs so that NetApp Console local deployment can manage your Backup and Recovery resources in Amazon S3.
 
 Assign the permissions to the IAM user whose access key ID and secret access key you add to Console local deployment. The Console local deployment VM uses these credentials to make AWS API requests.
 
 Backup and Recovery also requires S3 permissions for the ONTAP cluster. For the ONTAP policy and current destination requirements, refer to https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html#set-up-s3-permissions[Set up S3 permissions for NetApp Backup and Recovery^].
 
+// Hidden on Nov 30, 2026. Remove the block comment markers around the AWS IAM policies section to restore it.
+////
 == AWS IAM policies for NetApp Console local deployment
 
 Attach the policies to the IAM user whose credentials you add to Console local deployment.
@@ -336,6 +338,7 @@ AWS policy size limits require two customer-managed policies for standard region
   ]
 }
 ----
+////
 
 == Required AWS permissions for Backup and Recovery
 
@@ -406,4 +409,4 @@ Grant these additional permissions when you use DataLock:
 * s3:GetBucketLocation
 * s3:GetObjectVersion
 
-After you configure the policy, link:task-adding-aws-accounts.html[add the AWS credentials to Console local deployment].
+After you configure the permissions, link:task-adding-aws-accounts.html[add the AWS credentials to Console local deployment].
