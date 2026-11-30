@@ -142,28 +142,25 @@ You can now choose which capabilities the Console assistant uses in NetApp Conso
 
 Data services features bring NetApp services that analyze, govern, and protect your data into Console local deployment, with roles that control who can use each service.
 
-// Hidden until BLUEXPDOC-1558 is answered. Restore the table when the versions are confirmed.
-////
 Console local deployment 5.1.0 includes the following data service versions.
 
-// SME review: Confirm the version and release date of each data service included with Console local deployment 5.1.0. The latest public releases are: NetApp Disaster Recovery 4.3.8 (12 October 2026), AI Data Engine 1.3 (26 October 2026), and a NetApp Backup and Recovery release dated 26 October 2026, which has no version number on its what's new page.
+// SME review (BLUEXPDOC-1558, deferred: ships without an answer, to be answered in the next version): Confirm the version and release date of AI Data Engine in Console local deployment 5.1.0. The AI Data Engine row has no values until then. The latest public release is AI Data Engine 1.3 (26 October 2026). NetApp Disaster Recovery 4.3.9 and NetApp Backup and Recovery 5.9.0 (both 09 November 2026) are confirmed.
 [cols="2,1,3",options="header"]
 |===
 | Product name | Version | Changes since the previous release
 
 | NetApp Backup and Recovery
-| TBD
-| Go to the https://docs.netapp.com/us-en/data-services-backup-recovery/whats-new.html[What's new in NetApp Backup and Recovery page^].
+| 5.9.0
+| Go to the https://docs.netapp.com/us-en/console-relnotes/whats-new.html#09-november-2026[What's new in NetApp Console page^].
 
 | NetApp Disaster Recovery
-| TBD
-| First release in Console local deployment. Go to the https://docs.netapp.com/us-en/data-services-disaster-recovery/release-notes/dr-whats-new.html[What's new in NetApp Disaster Recovery page^].
+| 4.3.9
+| First release in Console local deployment. Go to the https://docs.netapp.com/us-en/data-services-disaster-recovery/release-notes/dr-whats-new.html#09-november-2026[What's new in NetApp Disaster Recovery page^].
 
 | AI Data Engine
-| TBD
-| First release in Console local deployment. Go to the https://docs.netapp.com/us-en/ai-data-engine/whats-new.html[What's new in AI Data Engine page^].
+|
+|
 |===
-////
 
 ==== Investigate and govern your data with AI Data Engine
 
