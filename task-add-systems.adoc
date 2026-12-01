@@ -85,6 +85,7 @@ Install a valid certificate on a StorageGRID system that you added without one, 
 If you continue without a certificate, the right panel shows a warning. The *Enter system* button isn't shown while the system is Pending, and it's unavailable when the system is Degraded.
 
 Users with the Super admin, Organization admin, or Storage admin role can open Grid Manager from Console local deployment.
+
 .Steps
 . Select the StorageGRID system on the *Systems* page, and then select *Enter system* in the right panel.
 . Install a valid certificate in Grid Manager. For instructions, see https://docs.netapp.com/us-en/storagegrid/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html#add-a-custom-management-interface-certificate[Add a custom management interface certificate^].
