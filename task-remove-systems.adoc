@@ -35,7 +35,7 @@ Narrow a fleet's scope without affecting the storage system itself or its member
 
 . Select *Remove from fleet*.
 +
-The system is removed from the selected fleet. If the system belongs to other fleets, it remains visible in those fleets, and the underlying storage system itself isn't affected. You can add the system back to the fleet later.
+The system is removed from the selected fleet. If the system belongs to other fleets, it remains visible in those fleets, and the underlying storage system itself isn't affected. To add the system back to the fleet later, select *Associate system* on the Systems page.
 
 == Permanently delete a system from the organization
 
