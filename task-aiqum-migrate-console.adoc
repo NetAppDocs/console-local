@@ -37,6 +37,10 @@ Collect the following details so that you can connect Console local deployment t
 
 Make sure that Console local deployment can reach your Unified Manager instance and your clusters.
 
+Make sure that the number of systems in Unified Manager is below the limit for your Console local deployment size. link:task-console-local-increase-vm-size.html[Learn about deployment sizes].
+
+// SME review (BLUEXPDOC-1430): Shreyas Maheshwari said on Dec 1 that a migration is allowed only if the number of systems added to the console is below the limit for the deployment size, for example fewer than 10 for a Small deployment, and that the resource selection page shows an error when the limit is reached. This topic says that the number of systems in Unified Manager must be below the limit, as the writer was told on Dec 1. Confirm that this is the count, whether Small allows fewer than 10 or up to about 10 systems, what users should do after they reach the limit, and which control the error blocks.
+
 Console local deployment supports migrating from Unified Manager 9.13 or later, and migrating clusters that run ONTAP 9.12 or later.
 
 // SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): Confirm the network requirements, such as ports and firewall rules between Console local deployment, Unified Manager, and the clusters. Chethan R said on Nov 30 that the credentials of the maintenance user are needed to add the Unified Manager instance. Confirm that this replaces the question of whether the Operator role is enough or whether Storage Administrator is needed. The versions come from SPSPM-3897.
@@ -66,7 +70,7 @@ Console local deployment connects to Unified Manager and discovers the resources
 +
 If discovery fails and you exit the wizard, select *Rediscover* for the run in the *Migration* table to discover the resources again.
 
-. On the *Review and validate resources* page, review each section and update the selections as needed. By default, Console local deployment selects all eligible resources.
+. On the *Review and validate resources* page, review each section and update the selections as needed. By default, Console local deployment selects all eligible resources. If the number of systems in Unified Manager reaches the limit for your Console local deployment size, the wizard shows an error.
 
 .. In *Clusters*, enter the ONTAP admin password for each cluster that you want to migrate. The user name defaults to `admin`. If the user name is empty, enter it. Clear the check box for any cluster that you do not want to migrate.
 +
