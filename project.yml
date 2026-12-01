@@ -164,6 +164,8 @@ sidebar:
         url: /reference-ontap-upgrade-status.html
     - title: Remove storage systems
       url: /task-remove-systems.html
+    - title: Update storage system credentials
+      url: /task-update-system-credentials.html
   - title: Standardize and provision storage
     entries:
     - title: Learn about storage classes

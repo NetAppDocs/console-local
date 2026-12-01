@@ -64,3 +64,4 @@ The system is removed from the fleet and the organization. NetApp Console local 
 // SME review: Can a Super admin remove a system from the organization?
 
 * link:task-add-systems.html[Learn how to add storage systems]
+* link:task-update-system-credentials.html[Learn how to update storage system credentials]
