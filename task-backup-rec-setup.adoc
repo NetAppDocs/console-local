@@ -1,0 +1,41 @@
+---
+sidebar: sidebar
+permalink: task-backup-rec-setup.html
+keywords: backup and recovery, set up, get started, license, roles, credentials, AWS credentials, Azure credentials, Amazon S3, Azure Blob Storage, access key, service principal, data services, netapp console local
+summary: "Set up NetApp Backup and Recovery in NetApp Console local deployment by adding the license, assigning roles, and adding credentials for cloud backup targets."
+---
+
+= Set up NetApp Backup and Recovery in NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Protect your ONTAP workloads with NetApp Backup and Recovery by preparing NetApp Console local deployment and then setting up protection in the service.
+
+.Required access roles
+Super admin, Organization admin, or Folder or fleet admin. Adding a license requires Super admin or Organization admin. link:reference-iam-predefined-roles.html[Learn about access roles].
+
+== License advanced Backup and Recovery services in Console local deployment
+
+You need a license only if you want advanced Backup and Recovery services.
+
+* Upload the license file to Console local deployment. link:task-manage-licenses.html#add-a-license[Learn how to add a license].
+
+== Control who can use Backup and Recovery in Console local deployment
+
+* Choose the Backup and Recovery role that matches each member's protection duties. link:reference-iam-backup-rec-roles.html[Review Backup and Recovery roles].
+* Assign the role at the organization, folder, or fleet level. link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member[Learn how to add an access role to a member].
+
+== Connect Backup and Recovery to Amazon S3 or Azure Blob Storage
+
+Add AWS or Azure credentials if you back up to Amazon S3 or Azure Blob Storage. Backup and Recovery uses them to reach your backup target. Console local deployment does not support Google Cloud credentials or cloud marketplace subscriptions.
+
+* Create an IAM user access key, and then add it to Console local deployment. link:task-adding-aws-accounts.html[Learn how to add AWS credentials].
+* Create a Microsoft Entra service principal, and then add it to Console local deployment. link:task-adding-azure-accounts.html[Learn how to add Azure credentials].
+
+== Protect your ONTAP workloads with Backup and Recovery
+
+* Enable Backup and Recovery on your ONTAP systems, and start protecting workloads. https://docs.netapp.com/us-en/data-services-backup-recovery/concept-start-prereq.html#prepare-to-use-backup-and-recovery-on-netapp-console-local-deployment[Prepare to use Backup and Recovery on NetApp Console local deployment^].

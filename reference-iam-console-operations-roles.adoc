@@ -1,0 +1,60 @@
+---
+sidebar: sidebar
+permalink: reference-iam-console-operations-roles.html
+keywords: operational continuity, configuration oversight, controlled administration, migration readiness, network compliance, notification delivery, Console operations admin, Console operations viewer, proxy configuration, email configuration, migration configuration, Console alerts, platform roles
+summary: Console operations roles separate configuration from read-only access to email, proxy, notification, and migration settings in NetApp Console local deployment.
+---
+
+= Console operations roles for NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Console operations roles control who can configure and who can only view the email, proxy, notification delivery, and migration settings in NetApp Console local deployment.
+
+The first user to sign in to Console local deployment receives the Organization admin and Console operations admin roles automatically, so that user can configure everything on the Console > System configurations page, including a migration from Active IQ Unified Manager. To give another user these permissions, add the Console operations admin role to that user. link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member[Learn how to add an access role to an existing member].
+
+link:concept-iam-choose-roles.html#platform-role-examples[Learn how to choose roles for administering Console local deployment].
+
+== Console operations role permissions
+
+Compare Console operations admin and Console operations viewer permissions to decide who configures the Console > System configurations page and who can only view it.
+
+[cols="2,1,1",options="header"]
+|===
+
+| Permission
+| [[console-operations-admin]]Console operations admin
+| [[console-operations-viewer]]Console operations viewer
+
+| View email and proxy configuration
+| Yes
+| Yes
+
+| Configure notification delivery and proxy settings
+| Yes
+| No
+
+| View Console configuration alerts
+| Yes
+| No
+
+| View Console migration alerts
+| Yes
+| Yes
+
+| View migration configuration
+| Yes
+| Yes
+
+| Configure migration settings
+| Yes
+| No
+
+|===
+
+// SME review (BLUEXPDOC-1516): Proxy configuration by Console operations admin is confirmed. Confirm the rest of the permissions for Console operations admin and Console operations viewer on the Console > System configurations page, including AutoSupport and webhook destinations. Also confirm whether Organization admin permissions changed, and whether Organization admin can configure proxy settings without Console operations admin.
+

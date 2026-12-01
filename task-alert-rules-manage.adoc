@@ -12,18 +12,27 @@ summary: "Configure notification rules in NetApp Console local deployment to con
 :imagesdir: ./media/
 
 [.lead]
-// Jira: SPSPM-3316, SPSPM-3496
+// Jira: SPSPM-3316, SPSPM-3496, BLUEXPDOC-1445
 
-Configure notification rules in NetApp Console local deployment to control which alerts raise notifications, who receives them, and how they are delivered.
+Configure notification rules in NetApp Console local deployment to control which alerts and events raise notifications, who receives them, and how they are delivered.
 
 .Required access roles
 Super admin, Organization admin, Storage admin, Operations support analyst, or any of the admin roles for NetApp Backup and Recovery. link:reference-iam-predefined-roles.html[Learn about access roles].
 
-Use notification rules to route the right alerts to the right people through the channels that fit your environment, while reducing noise from alerts that aren't relevant to you. Notification rules complement the Alerts page: you investigate or remediate the alert in the Alerts workflow, then use rules to control how similar alerts are delivered in the future.
+Storage viewers can view notifications but cannot create, modify, or delete alert notification rules.
 
-A notification rule matches alerts based on conditions you define—such as service, severity, and impact area—and then delivers a notification through the channels you select. The Console local deployment includes a default notification rule that you can view and adjust, and you can create your own custom rules. You can also mute rules to temporarily suppress notifications during planned events like maintenance windows.
+Use notification rules to route the right alerts and events to the right people through the channels that fit your environment, while reducing noise from signals that aren't relevant to you. Notification rules complement the Alerts and Events pages: you investigate or remediate an alert, or review an event, then use rules to control how similar signals are delivered in the future.
+
+A notification rule matches on *Alerts only*, *Events only*, or *Alerts and events*, plus conditions you define—such as service and severity—and then delivers a notification through the channels you select. Alert-specific conditions, such as impact area, apply only when the rule matches alerts. Event-specific conditions, such as event category, apply only when the rule matches events. Console local deployment includes a default notification rule for Critical alerts. You can view and adjust it, and create custom rules. You can also mute rules to temporarily suppress notifications during planned events like maintenance windows.
+
+Notification rules don't change the monitors on the Monitors page. They only control delivery. link:concept-alert-event-rules.html[Learn about alert and event monitors].
+
+Multiple matching rules can deliver independently for the same alert or event. Rules don't have precedence over each other, so if more than one rule matches, each configured delivery channel receives a notification.
 
 * link:reference-ontap-alerts.html[Learn about ONTAP alerts in NetApp Console local deployment]
+* link:reference-e-series-alerts.html[Learn about E-Series alerts in NetApp Console local deployment]
+* link:reference-storagegrid-alerts.html[Learn about StorageGRID alerts in NetApp Console local deployment]
+* link:reference-vm-alerts.html[Learn about Console local deployment VM alerts]
 
 == Before you begin
 
@@ -39,16 +48,14 @@ The notification rules page is the central place to review and manage every rule
 .Steps
 . From the left navigation, select *Health > Alerts*.
 . Select *Notification rules*.
-. Review the rules in the list. Each rule shows its active status, name, the services and severity levels it monitors, the roles authorized to receive notifications, the enabled delivery channels, when it was last modified, and any scheduled mute period.
-. To find a specific rule, use the filter and search controls to filter by active status, service, severity, role, channel, or mute status.
+. Review the rules in the list. Each rule shows its active status, name, the services and severity levels it monitors, the roles authorized to receive notifications, its impact areas, the enabled delivery channels, when it was last modified, and its mute status.
+. To find a specific rule, use the filter and search controls to filter by active status, service, severity, role, impact area, channel, or mute status.
 
 == Create a notification rule
 
 Create a notification rule to define the conditions that trigger a notification and how that notification is delivered.
 
-NOTE: Notification rules apply to all systems in the organization.
-
-//<mlucey> Adding a comment here for future. This was the previous note: "You can't set notification rules for fleets. You can set them only for specific systems. In large environments with many systems, consider creating broader rules by severity rather than duplicating rules per system—for example, one Critical rule that covers all systems acts as a catch-all, with additional targeted rules for systems that need different routing or recipients." However, that detailed function is not available in the current release, so I am editing the note as follows: "Notification rules apply to all systems in the organization."
+You can scope a notification rule to the entire organization, to one or more fleets, or to specific systems, instead of applying it to every system in the organization.
 
 .Example notification rule for Critical alerts across all systems
 Suppose you want to ensure no critical alert goes unnoticed, regardless of which system it originates from. You can create a broad rule that routes all critical alerts to the Console UI notifications for storage admins.
@@ -78,22 +85,28 @@ With this rule in place, Console local deployment emails all storage admins for 
 .Steps
 . From the left navigation, select *Health > Alerts*.
 . Select *Notification rules*, and then select *Add rule*.
-. Define the conditions that the rule matches:
+. Under *General*, enter a *Rule name* (required) and, optionally, a *Rule description*.
+. Under *Signal type*, select the *Rule type*: *Alerts only*, *Events only*, or *Alerts and events*.
+. Under *Rule conditions*, define the conditions that the rule matches:
 +
-* *Rule name*: enter a concise, descriptive name. This field is required.
-* *Rule description*: optionally, enter additional context about the rule's purpose.
 * *Services*: select one or more ONTAP or platform services that the rule applies to.
-* *Roles*: select the access roles that users must have to receive notifications when the rule is triggered.
-* *Severity levels*: select which severity levels the rule monitors, such as Critical, Warning, Error, or Information.
-* *Impact areas*: select the operational areas to match, such as Capacity or Performance.
-* *Alerts*: indicates that all alerts will be notified as per the policy.
-* *Systems*: indicates that alerts reported on all systems in the organization will be notified as per the policy.
-. Select the delivery channels for the notification:
+* *Severity levels*: select which severity levels the rule monitors, such as Critical, Warning, or Informational.
+* *Fleets*: optionally, select one or more fleets. Defaults to *All fleets*.
+* *Systems*: optionally, select one or more systems. Defaults to *All systems*.
+* *Storage class*: optionally, select a storage class to further narrow the scope. This field is unavailable when the rule type is *Events only*.
+. Under *Alert conditions* (shown when the rule type includes Alerts) or *Event conditions* (shown when the rule type includes Events), narrow the rule further:
++
+* *Impact areas* (alert conditions): select the operational areas to match, such as Capacity or Performance.
+* *Alert names*: optionally, select specific alerts. Defaults to *All alerts*.
+* *Event categories* (event conditions): select the event categories to match.
+* *Event names*: optionally, select specific events. Defaults to *All events*.
+. Under *Who gets notified*, select the *Roles* that users must have to receive notifications when the rule is triggered.
+. Under *Delivery channels*, select how the notification is delivered:
 +
 * *Email notifications*: sends alert emails to users who have the selected roles. Requires a configured email server.
 * *Webhook integrations*: sends alert data to an external system. Requires selecting a configured webhook integration.
 * *Console UI notifications*: displays real-time notifications for users who have the selected roles.
-. Optionally, to suppress notifications from this rule during a planned period, such as a maintenance window, set a *Mute notifications* schedule, and choose a recurrence if you want the mute period to repeat. You can add multiple mute windows per rule, which is useful for recurring maintenance cycles such as weekly patching.
+. Optionally, to suppress notifications from this rule during a planned period, such as a maintenance window, set a *Mute notifications* schedule, and choose a *Recurrence type* if you want the mute period to repeat. You can add multiple mute windows per rule, which is useful for recurring maintenance cycles such as weekly patching.
 . Select *Create*.
 
 == Enable or disable a notification rule
@@ -123,10 +136,10 @@ You can add multiple mute windows to a single rule and configure each one to rec
 . From the left navigation, select *Health > Alerts*.
 . Select *Notification rules*.
 . In the rules list, locate the rule you want to mute and select the action menu for that rule.
-. Select *Edit*.
+. Select *Edit rule*.
 . In the *Mute notifications* section, set the start and end date and time for the mute window.
-. Optionally, select a recurrence to repeat the window on a schedule.
-. To add additional mute windows, select *Add mute window* and repeat the previous steps.
+. Optionally, select a *Recurrence type* to repeat the window on a schedule.
+. To add additional mute windows, select *Add new mute notification* and repeat the previous steps.
 . Select *Save*.
 
 == Delete a notification rule
@@ -137,10 +150,12 @@ Delete a notification rule if you no longer need it. Deleting a rule permanently
 . From the left navigation, select *Health > Alerts*.
 . Select *Notification rules*.
 . In the rules list, locate the rule you want to delete and select the action menu for that rule.
-. Select *Delete* from the action menu.
+. Select *Delete rule* from the action menu.
 
 == Related information
 
 * link:task-console-configure-notifications-delivery.html[Configure notification delivery]
-* link:concept-console-alerts.html[Learn about Console alerts]
+* link:concept-console-alerts.html[Learn about alerts and events]
+* link:concept-alert-event-rules.html[Learn about alert and event monitors]
 * link:task-alerts-monitor.html[View alerts]
+* link:task-console-events-monitor.html[View events]

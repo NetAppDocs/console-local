@@ -1,11 +1,11 @@
 ---
 sidebar: sidebar
 permalink: task-console-configure-notifications-delivery.html
-keywords: console local, SMTP, email server, webhook,  notifications delivery, alert routing, incident response, operational awareness, third-party integration, SIEM
-summary: "Configure the notifications delivery channels for NetApp Console local deployment."
+keywords: console local, SMTP, email server, webhook, webhook destination, audit logs, export audit logs, edit webhook, refresh webhook destination, remove webhook destination, notifications delivery, alert routing, incident response, operational awareness, third-party integration, SIEM
+summary: "Configure email and webhooks for alert notifications and audit log export, and edit, refresh, or remove webhook destinations in NetApp Console local deployment."
 ---
 
-= Set up notification delivery channels in NetApp Console local deployment
+= Set up email and webhook delivery for notifications and audit logs in NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -15,10 +15,11 @@ summary: "Configure the notifications delivery channels for NetApp Console local
 [.lead]
 // Jira: SPSPM-3316, SPSPM-3496
 
-In NetApp Console local deployment, you can set up multiple channels for alert notifications, including email and webhooks.
+Set up email and webhook channels in NetApp Console local deployment so that alert notifications and audit logs reach the people and tools that act on them.
 
 .Required access roles
-Super admin or Organization admin. link:reference-iam-predefined-roles.html[Learn about access roles].
+Super admin, Organization admin, or Console operations admin. link:reference-iam-console-operations-roles.html[Learn about Console operations roles].
+// SME review (BLUEXPDOC-1516): Confirm Console operations admin access for notification delivery configuration.
 
 By default, Console local deployment displays notifications through its built-in notification system. Configuring additional delivery channels lets you receive notifications in the way that best fits your workflow.
 
@@ -31,6 +32,7 @@ After you set up notification delivery channels, you can configure notification 
 
 
 
+[#configure-an-email-server]
 == Configure an email server
 
 When you configure an email server, Console local deployment sends notifications, alerts, and user invitations through it. Console local deployment supports SMTP email servers, which can be your existing corporate email server or a third-party email service.
@@ -68,14 +70,18 @@ You can update an existing email server configuration if you want to use a diffe
 If the test fails, re-verify the settings you entered and double-check that Console local deployment has network access to the email server.
 
 
+[#configure-a-webhook]
 == Configure a webhook
 
 Set up webhooks to send notifications from Console local deployment to other tools or services. You can configure multiple webhooks, each pointing to a different endpoint. For example, one for a SIEM and another for an on-call paging service. 
 
+Webhooks can also receive audit logs. link:task-audit-console-activity.html#export-audit-logs-to-external-applications[Learn how to export audit logs to a webhook].
+
 After you create a webhook, users with the Storage admin role can assign it to specific alert rules. For example, they can send critical alerts to email while sending all alerts to a third-party monitoring tool through a webhook.
 
-NOTE: Console local deployment does not enforce access control on webhook endpoints. Any user or system that can reach the endpoint URL receives the alert data. Ensure that access to the receiving application is restricted to authorized users through that application's own access controls.
+NOTE: Console local deployment does not enforce access control on webhook endpoints. Any user or system that can reach the endpoint URL receives the alert or audit data. Ensure that access to the receiving application is restricted to authorized users through that application's own access controls.
 
+Webhook credentials, such as authentication headers and tokens, are stored in Console local deployment's secrets vault. Only users with the Super admin or Organization admin role can view credential values; other roles see only the webhook name, endpoint, and delivery status. Rotating a webhook credential is a manual, admin-initiated action—Console local deployment doesn't rotate credentials automatically.
 
 .Before you begin
 
@@ -88,6 +94,7 @@ Confirm that Console local deployment can reach the receiving application over t
 . Enter the required details for the webhook:
 +
 * A descriptive name for the webhook.
+* *Description*: What the webhook is for, such as notification routing or audit log routing.
 * The Endpoint URL provided by the receiving application.
 * HTTP method
 * Optional: A self-signed certificate in PEM format.
@@ -99,3 +106,49 @@ Use JSON for general-purpose webhooks and custom REST endpoints. Use OTEL for ob
 . After the test succeeds, select *Save* to create the webhook.
 +
 After you save the webhook, it is available for users to select where webhooks are supported, such as Alert delivery options. link:task-alert-rules-manage.html[Learn how to create alert rules and assign webhooks for alert delivery.]
+
+Each configured webhook shows its last successful delivery time, its last failure with an error summary, and its delivery success rate over the trailing 24 hours, so you can confirm a webhook is working without leaving the Configuration page.
+
+[#edit-a-webhook]
+=== Edit a webhook destination
+
+Update the endpoint, certificate, headers, or format of a webhook so that the receiving application keeps getting audit logs.
+
+.Steps
+. Select *Administration > Audit > Webhooks*.
+. At the end of the row for the webhook, select the *...* menu, and then select *Edit destination*.
+. Change the endpoint URL, certificate, headers, or format.
++
+You can't change the name or the HTTP method.
+. To check that the receiving application is reachable, select *Test webhook*.
+. Select *Save*.
+
+.Result
+You return to the *Webhooks* page, and Console local deployment shows the message *Updated the webhook configuration.*
+
+[#refresh-a-webhook-destination]
+=== Refresh a webhook destination
+
+Check that a webhook destination is receiving audit logs by refreshing its status. The *Webhooks* page shows *Connection status*, *Last queued successfully*, and *Last queue failure* for each destination.
+
+.Steps
+. Select *Administration > Audit > Webhooks*.
+. At the end of the row for the webhook, select the *...* menu, and then select *Refresh destination*.
+
+.Result
+Console local deployment shows the message *Refreshed the webhook destination.* and updates the status of the destination.
+
+[#remove-a-webhook-destination-from-audit-log-export]
+=== Remove a webhook destination from audit log export
+
+Stop sending audit logs to a webhook destination that you no longer use, without deleting the webhook.
+
+CAUTION: Audit logs stop being sent to the destination immediately. Events that occur while the destination is removed are not delivered, even if you add it back later.
+
+.Steps
+. Select *Administration > Audit > Webhooks*.
+. At the end of the row for the webhook, select the *...* menu, and then select *Remove destination*.
+. In the *Remove destination* dialog, select *Remove*.
+
+.Result
+The destination no longer receives audit logs. The webhook is not deleted, and you can link:task-audit-console-activity.html#select-existing-webhook-destinations[select it as a destination again].

@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: task-iam-active-directory-integrate.html
-keywords: AD, Active Directory, LDAP, directory services, directory users, authentication, user management, netapp console
-summary: "Integrate NetApp Console local deployment with Active Directory for directory-backed sign-in and user lookup."
+keywords: AD, Active Directory, LDAP, LDAPS, directory services, directory users, federated groups, domain controller, high availability, search base, UPN, bind DN, authentication, user management, netapp console
+summary: "Connect Active Directory so that directory users sign in to NetApp Console local deployment, with backup domain controllers and search bases scoped to your OUs."
 ---
 = Integrate NetApp Console local deployment with Active Directory
 :hardbreaks:
@@ -12,70 +12,98 @@ summary: "Integrate NetApp Console local deployment with Active Directory for di
 :imagesdir: ./media/
 
 [.lead]
-Integrate NetApp Console local deployment with Active Directory for directory-backed sign-in and user lookup. Use your directory service to authenticate users, then assign access to those users in NetApp Console local deployment.
+Connect Active Directory so that directory users sign in to NetApp Console local deployment with their existing credentials.
 
 .Required access roles
-Super admin or Organization admin. link:reference-iam-predefined-roles.html[Learn about access roles].
-
-When you integrate with Active Directory, Console local deployment authenticates users through your existing directory. After you add a directory user, assign Console access roles to control what that user can access.
-
-Active Directory integration also helps you meet compliance requirements by applying your existing controls, audit trails, and policies to Console local deployment access.
-
-
+Super admin, Organization admin, or Federation admin. link:reference-iam-predefined-roles.html[Learn about access roles].
 
 [NOTE]
 ====
-* Active Directory integration does not create federated groups, does not synchronize directory-group assignments, and does not automatically grant access. Administrators still add directory users to the organization and assign roles in Console local deployment.
-* Only one Active Directory integration is supported at a time. Once an integration is configured, the *Add integration* button is disabled. To switch to a different directory, disable or delete the existing integration first.
+* Console local deployment supports only one Active Directory integration at a time. After you set up an integration, Console local deployment disables the *Connect Active Directory* button.
 * Directory users do not configure or use multi-factor authentication (MFA). Console local deployment supports MFA only for local users. link:task-manage-member-security.html[Learn how to manage member security settings].
 ====
 
 == Before you begin
 
-Before you integrate with Active Directory, confirm that you have:
+Gather your directory details and confirm network access so that the connection test can reach your domain controller.
 
-* An Active Directory domain and credentials that can query the directory
-* The LDAP server address and the base distinguished name (DN) for the directory tree
-* Network access from Console local deployment to your LDAP server on port 389 (LDAP) or 636 (LDAPS)
-* SSL/TLS certificates, if you plan to use LDAPS
+* The hostname, fully qualified domain name (FQDN), or IP address of your primary domain controller, and of any backup domain controller
+* The user principal name (UPN) or Bind DN, and the password, of an account that can query the directory
+* The distinguished names (DNs) of the organizational units (OUs) that contain your users and groups, if you want to limit searches to specific OUs
+* Network access from Console local deployment to your domain controllers on port 636 (LDAPS) or 389 (LDAP)
+* The SSL/TLS certificates that your LDAP server uses, because *Use SSL/TLS* is selected by default
+
+[#connect-active-directory]
+== Connect Active Directory
+
+Connect Console local deployment to your domain controllers and search bases so that it finds the users and groups that you plan to add.
 
 .Steps
 . Select *Administration > Identity and access*.
-. Select *Directory services* to open the Federations page.
-. Select *Add integration*.
-. Enter the connection details for your Active Directory server:
+. Select *Directory services*.
+. Select *Connect Active Directory*.
+. In the *Domain controllers* section, enter the connection details:
 +
-* A descriptive name for the integration.
-* The *LDAP host*: hostname or IP address of your LDAP server. For multiple servers, enter the primary.
-* The port: 389 for LDAP or 636 for LDAPS.
+* A name for the connection.
+* The primary domain controller: the hostname, FQDN, or IP address of your primary domain controller.
+* Optional: A backup domain controller. Select *Add domain controller* and enter its hostname, FQDN, or IP address. Console local deployment tries the next domain controller when the primary domain controller doesn't respond.
+* *Use SSL/TLS*: Selected by default, which uses LDAPS on port 636. Confirm that your LDAP server supports LDAPS and that Console local deployment can access the required certificates. To use LDAP on port 389 instead, clear the checkbox.
 * The *Connection timeout* in milliseconds. The default is 1000 ms.
-. Select *Use SSL/TLS* to use LDAPS. Confirm that your LDAP server supports LDAPS and that the Console can access the required certificates.
-. Test the connection. If it fails, check the LDAP host, port, network connectivity, and SSL/TLS certificates.
-. After the test succeeds, enter the directory and user details:
+
+. Select *Test connection*. If the test fails, check the LDAP host, port, network connectivity, and SSL/TLS certificates.
+
+. In the *Directory authentication* section, enter the user principal name (UPN) or Bind DN of an account that can query your directory, and the password for that account.
+
+. Select *Authenticate*.
+
+. In the *Search base* section, specify where Console local deployment looks in Active Directory for users and groups:
 +
-* *Base DN binding*: Enter the Bind DN for the LDAP/AD account this app will use to connect to the directory, and enter the Bind credential (password) for that account. Console uses these details to bind to LDAP and validate the connection.
-* *User DN*: a user account with permission to query the directory. For example, `CN=ldap-reader,OU=Service Accounts,DC=example,DC=com`.
-. Select *Add* to save the integration.
+* *User search base*: Console local deployment fills in the root of your domain. To limit searches to specific OUs, replace it with the DN of the OU or container where your user accounts are located. For example, `OU=Users,DC=example,DC=com`. To add another OU, select *Add user search base*.
+* *Groups search base*: Optional. Enter the DN of the OU or container where your groups are located. To add another OU, select *Add groups search base*.
+
+. Select *Look up* to confirm that the search base finds the users or groups that you expect.
+
+. Select *Connect* to save the integration.
 
 .After you finish
-After you save the integration, add directory users to your organization and assign roles. You must configure and enable at least one Active Directory integration before you can add directory users. link:task-iam-manage-members-permissions.html[Learn how to add directory users and assign roles].
+* Add directory users and federated groups to your organization and assign roles. You can assign roles to a federated group when the group is in the search bases that you configured. Directory users appear on the *Members* page with the user type *Remote*. link:task-iam-manage-members-permissions.html[Learn how to add directory users and federated groups and assign roles].
+* Enable the local admin user so that you keep emergency access if Active Directory becomes unavailable. link:task-iam-activate-local-admin-account.html[Learn how to enable the local admin user].
+
+[#update-an-active-directory-integration]
+== Update an Active Directory integration
+
+Update your Active Directory integration when your directory changes so that directory users can keep signing in.
+
+.Steps
+. Select *Administration > Identity and access*.
+. Select *Directory services*.
+. In the integrations list, locate the integration and select the actions menu image:icon-action.png["An icon that is three side-by-side dots"] for that row.
+. Select *Edit*.
+. Change the settings that you need, such as the backup domain controllers, credentials, SSL/TLS setting, timeout, or search bases. You can't change the primary domain controller.
+. Select *Test connection*, and then select *Authenticate*. You must test and authenticate again after every edit.
+. Save your changes.
+
+NOTE: To use a different primary domain controller, delete the integration and then add a new one. link:task-iam-active-directory-integrate.html#delete-an-active-directory-integration[Learn how to delete an Active Directory integration].
 
 == Disable or enable an Active Directory integration
 
-Disable an integration to temporarily suspend directory-backed authentication without deleting the configuration. When you disable a directory service, directory users cannot sign in through the directory.
+Disable an integration to temporarily pause directory-backed sign-in without deleting the configuration.
 
 .Steps
 . Select *Administration > Identity and access*.
-. Select *Directory services* to open the Federations page.
-. In the integrations list, locate the integration and select the action menu for that row.
+. Select *Directory services*.
+. In the integrations list, locate the integration and select the actions menu image:icon-action.png["An icon that is three side-by-side dots"] for that row.
 . Select *Disable* to suspend the integration, or *Enable* to restore it.
 
+[#delete-an-active-directory-integration]
 == Delete an Active Directory integration
 
-Delete an integration to permanently remove the directory service configuration. Before deleting, review any warnings about directory users that are linked to the integration, as their access will be affected.
+Delete an integration to permanently remove the directory service configuration.
+
+NOTE: Delete the directory users from Console local deployment before you delete the integration. Otherwise, those users are orphaned and can't sign in. link:task-iam-manage-roles.html#remove-a-member-from-your-organization[Learn how to delete a member].
 
 .Steps
 . Select *Administration > Identity and access*.
-. Select *Directory services* to open the Federations page.
-. In the integrations list, locate the integration and select the action menu for that row.
+. Select *Directory services*.
+. In the integrations list, locate the integration and select the actions menu image:icon-action.png["An icon that is three side-by-side dots"] for that row.
 . Select *Delete* and confirm the deletion.

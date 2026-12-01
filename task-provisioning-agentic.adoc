@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: task-provisioning-agentic.html
-keywords: agentic provisioning, AI-assisted provisioning, natural language, conversational provisioning, plan-and-approve, storage class, Console assistant, LLM, RBAC, netapp console local
-summary: "Use AI-assisted provisioning to request storage, review a proposed plan, and approve the change in NetApp Console local deployment."
+keywords: agentic provisioning, AI-assisted provisioning, natural language, conversational provisioning, plan-and-approve, storage class, Console assistant, LLM, RBAC, netapp console local, ask, allow
+summary: "Use AI-assisted provisioning to request storage and choose whether to review the plan or let it run in NetApp Console local deployment."
 ---
 = Provision storage with AI-assisted (agentic) workflows in NetApp Console local deployment
 :hardbreaks:
@@ -28,17 +28,19 @@ Prepare fleets, systems, storage classes, and LLM access so the assistant can ge
 
 * Ensure LLM integration is configured and enabled for your NetApp Console local deployment.
 * Ensure the target fleet contains discovered storage systems.
-* Ensure storage classes are configured and associated with the fleet so the assistant can propose class-aligned plans.
+* Ensure storage classes are configured so the assistant can propose class-aligned plans.
+
+Choose whether to review the plan before the assistant creates the volume, LUN, or share. When *Manage storage* is set to *Ask*, approve the plan. When *Manage storage* is set to *Allow*, the assistant provisions the workload without asking. link:task-console-asst-use.html#console-assistant-capabilities[Learn how to choose when the Console assistant asks before it acts].
 
 .Steps
 
 . Open the NetApp Console assistant.
 . Describe what you need in plain language (for example, protocol, size, environment, performance intent, and target fleet if applicable).
-. Review the proposed plan, including:
-The selected fleet and target system placement, if applicable.
-The selected or recommended storage class.
-The key settings that will be applied, such as capacity behavior, protection schedule, security requirements, and QoS-related intent, if shown.
-. Confirm or adjust the plan.
-If the plan selects an unexpected class or placement, specify the desired class, fleet, or constraints and regenerate the plan.
-. Approve execution to provision the workload.
+. When the assistant shows a plan, review it, including:
++
+* The selected fleet and target system placement, if applicable.
+* The selected or recommended storage class.
+* The key settings that will be applied, such as capacity behavior, protection schedule, security requirements, and QoS-related intent, if shown.
+. If the plan selects an unexpected class or placement, specify the desired class, fleet, or constraints and regenerate the plan.
+. If the assistant asks for approval, approve the plan.
 . Verify the created resource in the storage inventory and confirm it is associated with the intended storage class for ongoing drift monitoring.

@@ -1,42 +1,36 @@
 
 
-//tag::add-role[]
-. Select the actions menu image:icon-action.png[an icon with three vertical dots] next to the member that you want to assign a role and select *Add a role*.
-
-. To add a role, complete the steps in the dialog box:
+//tag::choose-resources-roles[]
+. In the *Select resources* panel, select the organization, folder, or fleet where the member needs access.
 +
-* *Select an organization, folder, or fleet*: Choose the level of your resource hierarchy that the member should have permissions for.
+* You can select only the folders and fleets for which you have permissions.
+* When you select the organization or a folder, the member gets the roles on everything that it contains.
+
+. In the *Select roles* panel, select one or more roles that give the member the permissions that they need on the resources that you selected. Use *Search by role name* to find a role. link:reference-iam-predefined-roles.html[Learn about access roles].
+
+. Select *Add role*.
 +
-If you select the organization or a folder, the member will have permissions to everything that resides within the organization or folder.
+The resources and roles appear in the *Selected roles* table.
 
-* *Select a category*: Choose a role category. link:reference-iam-predefined-roles.html[Learn about access roles^].
+. Optional: To give the member access to more resources, or other roles on another resource, select the resources and roles again, and then select *Add role*.
 
-* Select a *Role*: Choose a role that provides the member with permissions for the resources that are associated with the organization, folder, or fleet that you selected.
-
-
-* *Add role*: If you want to provide access to additional folders or fleets within your organization, select *Add role*, specify another folder or fleet or role category, and then select a role category and a corresponding role.
-
-. Select *Add new roles*.
-
-//end::add-role[]
+//end::choose-resources-roles[]
 
 //tag::remove-role[]
 
-. From the *Members* page, navigate to a member in the table, select image:icon-action.png["An icon that is three side-by-side dots"] and then select *View details*.
+. Select the actions menu image:icon-action.png["An icon that is three side-by-side dots"] next to the member, and then select *Manage roles*.
 
-. In the table, expand the respective row for organization, folder, or fleet where you want to change the member's assigned role and select *View* in the *Role* column to view the roles assigned to this member.
+. In the *Selected roles* table, select the delete icon next to the role that you want to remove.
 
-. You can change an existing role for a member or remove a role.
+. Optional: To replace the role with a different one, select the resource, select the new role, and then select *Add role*.
 
-.. To change a member's role, select *Change* next to the role you want to change. You can only change a role to a role within the same role category. For example, you can change from one data service role to another. Confirm the change.
-
-.. To unassign a member's role, select image:icon-delete.png["An icon that resembles a trash can"] next to the role to unassign the member the respective role. You'll be asked to confirm the removal.
+. Select *Save*.
 
 //end::remove-role[]
 
 //tag::view-role[]
-. From the *Members* page, navigate to a member in the table, select image:icon-action.png["An icon that is three side-by-side dots"] and then select *View details*.
+. Select the actions menu image:icon-action.png["An icon that is three side-by-side dots"] next to the member, and then select *View details*.
 
-. In the table, expand the respective row for organization, folder, or fleet where you want to view the member's assigned role and select *View* in the *Role* column.
+. In the table, expand the row for the organization, folder, or fleet where you want to view the member's assigned role, and select *View* in the *Role* column.
 
 //end::view-role[]

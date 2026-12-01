@@ -1,0 +1,26 @@
+[cols="1,1,1,2",options="header"]
+|===
+| Deployment size
+| Reserved vCPUs
+| Reserved memory
+| Systems you can manage
+
+| Small
+| 12
+| 48 GB
+| Up to about 10 systems
+
+| Medium
+| 16
+| 64 GB
+| About 10 to 40 systems
+
+| Large (Preview)
+| 24
+| 80 GB
+| About 40 to 80 systems
+|===
+
+Actual capacity depends on system size and workload. Reach out to your NetApp account representative for sizing guidance.
+
+NOTE: Large is provided as a technology preview. With this preview offering, NetApp reserves the right to modify offering details, contents, and timeline before General Availability.

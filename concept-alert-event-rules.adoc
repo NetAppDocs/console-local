@@ -1,0 +1,45 @@
+---
+sidebar: sidebar
+permalink: concept-alert-event-rules.html
+keywords: monitors, alert monitors, event monitors, modified defaults, storage classes, netapp console local
+summary: "Learn about alert and event monitors in NetApp Console local deployment, including modified defaults and storage classes."
+---
+= Learn about alert and event monitors in NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+// Jira: BLUEXPDOC-1445
+The Monitors page in NetApp Console local deployment gives you a single view of every alert monitor and event monitor that NetApp ships, along with any customizations you've made.
+
+.Required access roles
+Super admin, Organization admin, or Storage admin can customize monitors. All other roles can view the Monitors page. link:reference-iam-predefined-roles.html[Learn about access roles].
+
+== Why shipped monitors
+
+NetApp selects, classifies, and versions every alert monitor and event monitor, and ships updates with NetApp Console local deployment releases. You can't author new alert monitors or event monitors from raw ONTAP EMS or E-Series MEL signals. Instead, you:
+
+* Enable or disable a shipped monitor.
+* Adjust the threshold on a shipped monitor that has a threshold value. The threshold applies to the entire organization.
+* Request that NetApp add coverage for a condition the Monitors page doesn't yet include, through your support contact.
+
+This approach keeps severity, object binding, and remediation guidance consistent across your entire estate, and it means monitor identifiers remain stable across upgrades.
+
+== Tabs
+
+The *Monitors* page organizes monitors into tabs, filtered by the service you select (*All services*, *Backup and Recovery*, *Console*, *E-Series*, *ONTAP management*, or *StorageGRID*):
+
+* *Alert monitors*: NetApp-shipped alert monitors. Each row shows the alert name, service, impact area, severity, alert source, and threshold. Use the *Status* switch to enable or disable the monitor.
+* *Modified defaults*: Alert monitors whose settings differ from the NetApp default. Each row shows the alert name, service, severity, alert source, default, and threshold.
+* *Storage classes*: A read-only view of alert monitors that Console local deployment automatically derives from your storage class definitions. These monitors update automatically when you save a storage class, so you manage them from the storage class, not from this tab. link:concept-storage-classes.html[Learn about storage classes].
+* *Event monitors*: A read-only registry of the operational event types that NetApp Console local deployment and its connected services can emit.
+
+== Related information
+
+* link:concept-console-alerts.html[Learn about alerts and events]
+* link:task-console-events-monitor.html[View events]
+* link:task-alert-rules-manage.html[Create and manage notification rules]
+* link:concept-storage-classes.html[Learn about storage classes]

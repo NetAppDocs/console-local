@@ -12,7 +12,7 @@ summary: "Learn how NetApp Console local deployment integrates with LLM provider
 :imagesdir: ./media/
 
 [.lead]
-NetApp Console local deployment connects to a large language model (LLM) for AI-assisted storage management. After setup, users can use natural language for storage guidance, analytics, provisioning, and supported operations.
+Decide whether to connect a large language model (LLM) to NetApp Console local deployment so that users can ask for storage guidance, analytics, provisioning, and supported operations in plain language.
 
 include::_include/ai-preview.adoc[]
 
@@ -24,18 +24,17 @@ Console local deployment sends LLM requests only to the endpoint you configure.
 
 When you enable LLM integration, Console local deployment provides these capabilities through the Console assistant:
 
-* *Storage provisioning* Describe workload requirements in plain language. Console local deployment recommends and runs a provisioning plan based on your storage classes.
+* *Storage provisioning* Describe workload requirements in plain language. Console local deployment recommends a plan from your storage classes. You choose whether to review the volume before it is created or to let the change run.
 * *Metrics and analytics* Ask questions about storage capacity, performance, and other supported metrics in your current fleet state. This capability is read-only.
-* *Alert response* Ask Console local deployment to investigate an active alert. It analyzes the issue and suggests or runs a supported action based on assigned permissions.
-* *ONTAP management* Ask the assistant to view or perform supported management operations on registered ONTAP systems. Write operations require review and confirmation.
+* *ONTAP management* Ask the assistant to view or perform supported management operations on registered ONTAP systems.
 * *Search and guidance* Ask questions about your storage environment or ONTAP administration. Console local deployment returns contextual answers from documentation and current fleet state.
 
 == Choose read-only or read/write access for the Console assistant
 
 Users choose an assistant access mode based on the outcome they want:
 
-* *Read only* mode for guidance and investigation without making infrastructure changes.
-* *Read/write* mode for guided execution. Console local deployment shows the proposed action, requests confirmation, and then runs the change.
+* *Read-only* mode for guidance and investigation without making infrastructure changes.
+* *Read-write* mode when the assistant should be able to change storage. Approval depends on the autonomy level for each capability.
 
 == Understand what controls Console assistant actions
 
@@ -44,7 +43,7 @@ Console local deployment controls Console assistant actions through the same gov
 * Role-based access controls limit what each user can see and do.
 * Storage policies constrain provisioning and related actions.
 * The assistant uses the scope of the signed-in user when it accesses fleets, systems, and storage resources.
-* The Console assistant requires confirmation before it runs storage-changing actions.
+* The autonomy level for each capability controls whether the assistant asks for approval before a storage change. When *Manage storage* is set to *Allow*, a write proceeds without approval. link:task-console-asst-use.html#console-assistant-capabilities[Learn how to choose when the Console assistant asks before it acts].
 
 == Choose an LLM provider path
 

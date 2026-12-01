@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: task-iam-users-fleets-assign.html
 keywords: assign members, fleet, folder, access control, roles, storage management, netapp console
-summary: "Audit or change member access assignments for folders and storage fleets in NetApp Console local deployment."
+summary: "Review or change which members have access to a folder or fleet in NetApp Console local deployment."
 ---
 = View or change fleet access assignments in NetApp Console local deployment
 :hardbreaks:
@@ -12,7 +12,9 @@ summary: "Audit or change member access assignments for folders and storage flee
 :imagesdir: ./media/
 
 [.lead]
-Audit or change member access assignments for folders and storage fleets in NetApp Console local deployment. Folder and fleet admins typically work from this view because it shows only the scopes that they administer.
+Review or change which members have access to a folder or fleet in NetApp Console local deployment.
+
+Folder and fleet admins typically work from this view because it shows only the scopes that they administer.
 
 .Required access roles
 Super admin, Organization admin, or Folder or fleet admin. link:reference-iam-predefined-roles.html[Learn about access roles].
@@ -57,6 +59,6 @@ To add a new member and assign their first role, use the onboarding task instead
 * *Change a member's role*: For any member with a role other than Organization admin, select their existing role and choose a new role. The change applies only at this scope; roles inherited from a higher scope don't appear here.
 * *Remove member access at this scope*: For a member who has a role defined directly at this folder or fleet, remove the role to revoke their access at this scope. This doesn't remove the member from your organization or affect roles they have at other scopes.
 +
-link:task-iam-manage-roles.html#remove-a-member-from-your-organization[Remove a member from your organization].
+link:task-iam-manage-roles.html#remove-a-member-from-your-organization[Delete a member from your organization].
 
 . Select *Apply*.

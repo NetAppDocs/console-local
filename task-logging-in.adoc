@@ -15,6 +15,8 @@ summary: After you sign up to NetApp Console local deployment, you can log in fr
 [.lead]
 You can sign in to NetApp Console local deployment after your organization administrator has invited you to your Console local deployment organization user account. To login, you use the email address associated with your login.
 
+If you are the first user to sign in to a new deployment, you automatically receive the *Organization admin* and *Console operations admin* roles, and no others. link:task-iam-fleet-mgmt-get-started.html#sign-in-for-the-first-time[Learn what the first user can do].
+
 If you log in but don't see any resources, contact your organization administrator. link:task-user-settings.html#contact-admin[Contact your organization administrator].
 
 

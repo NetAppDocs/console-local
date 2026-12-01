@@ -1,11 +1,11 @@
 ---
 sidebar: sidebar
 permalink: reference-iam-analyst-roles.html
-keywords: operations support analyst, analyst roles, read-only access, monitoring access, alert access, audit access, identity and access management, access roles, rbac, netapp console local
-summary: You can assign the Operational support analyst role to users to provide them access to alerts and monitoring. Users with this role can also open support cases.
+keywords: operational awareness, incident investigation, alert response, audit readiness, support efficiency, risk monitoring, Operations support analyst, alert monitoring, notification monitoring, audit activity, storage system visibility, role permissions, application roles
+summary: The Operations support analyst role gives members access to monitor alerts, notifications, and audit activity in NetApp Console local deployment.
 ---
 
-= Operational support analyst access role in NetApp Console local deployment
+= Operations support analyst role for NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -13,9 +13,15 @@ summary: You can assign the Operational support analyst role to users to provide
 :imagesdir: ./media/
 
 [.lead]
-In NetApp Console local deployment, you can assign the Operational support analyst role to users to provide them access to alerts and monitoring.
+The Operations support analyst role in NetApp Console local deployment gives members the access they need to monitor alerts, notifications, and audit activity.
 
-== Operational support analyst 
+link:concept-iam-choose-roles.html#application-role-examples[Learn how to choose roles for storage management and monitoring].
+
+[[operations-support-analyst]]
+== Operations support analyst permissions
+
+Review the Operations support analyst permissions to confirm what members who monitor alerts, notifications, and audit activity can do.
+
 [cols="1,2",options="header"]
 
 |===
@@ -28,7 +34,7 @@ In NetApp Console local deployment, you can assign the Operational support analy
 
 
 | View the Audit page and notifications |Yes
-| View, download, and configure alerts | Yes
+| View and download alerts, and configure alert notification rules | Yes
 
 
 |===

@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: task-dashboard-get-started.html
 keywords: dashboards, quick start, get started, custom dashboards, predefined dashboards, monitoring, netapp console local
-summary: "Get started with dashboards in NetApp Console local deployment by reviewing Home page and predefined dashboards, creating custom dashboards, and keeping them current."
+summary: "Review the Home page and predefined dashboards, create custom dashboards, and keep them current in NetApp Console local deployment."
 ---
 
 = Get started with dashboards in NetApp Console local deployment

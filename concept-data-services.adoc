@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar
 permalink: concept-data-services.html
-keywords: data services, data protection, data mobility, backup, replication, netapp console
-summary: "Learn about using NetApp Backup and Recovery  in NetApp Console local deployment for protecting and managing your data."
+keywords: data services, data protection, disaster recovery, backup, restore, failover, replication, data service roles, netapp console
+summary: "Data services in NetApp Console local deployment protect and recover your data, including NetApp Backup and Recovery and NetApp Disaster Recovery."
 ---
-= Learn about NetApp Backup and Recovery in NetApp Console local deployment
+= Learn about data services in NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -12,12 +12,20 @@ summary: "Learn about using NetApp Backup and Recovery  in NetApp Console local 
 :imagesdir: ./media/
 
 [.lead]
-NetApp Backup and Recovery is a data service that provides efficient, secure, and cost-effective data protection for all your ONTAP workloads, including volumes, databases, virtual machines, and Kubernetes workloads.
+Use data services in NetApp Console local deployment to protect and recover your data from the interface you use to manage your storage.
 
-A workload is a logical grouping of resources within a system that is managed as a single unit for protection, governance, detection, and recovery. In Backup and Recovery, a workload is the unit you protect. Its meaning depends on the data source: for Kubernetes a workload is an application, for VM environments it's a virtual machine, and for database environments it's a database.
+Members need the role for a data service, or a role with broader permissions such as Super admin, to use that data service. link:concept-iam-choose-roles.html#data-service-role-examples[Learn how to choose roles for data services].
 
-Support for Backup and Recovery is already built in to all ONTAP systems, so there is no need for additional hardware or media gateways. This makes backup operations simple and cost effective. The NetApp Console simplifies the implementation of any backup strategy, including the full spectrum of 3-2-1 backup variants, without needing multiple resource managers or specialized personnel.
+== Back up and restore workloads with NetApp Backup and Recovery
 
-NOTE: NetApp Backup and Recovery is in preview mode for NetApp Console local deployment. The service is not yet generally available, and the features and functionality are subject to change.
+NetApp Backup and Recovery protects your ONTAP workloads, including volumes, databases, virtual machines, and Kubernetes workloads.
 
-link:https://docs.netapp.com/us-en/data-services-backup-recovery/index.html[Learn more about NetApp Backup and Recovery.^].
+* link:task-backup-rec-setup.html[Set up NetApp Backup and Recovery in Console local deployment].
+* https://docs.netapp.com/us-en/data-services-backup-recovery/index.html[Learn more about NetApp Backup and Recovery^].
+
+== Recover workloads with NetApp Disaster Recovery
+
+NetApp Disaster Recovery protects your VMware and Kubernetes applications against site outages and data corruption, such as ransomware, by replicating them to another site.
+
+* link:task-disaster-rec-setup.html[Set up NetApp Disaster Recovery in Console local deployment].
+* https://docs.netapp.com/us-en/data-services-disaster-recovery/index.html[Learn more about NetApp Disaster Recovery^].

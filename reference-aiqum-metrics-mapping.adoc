@@ -1,0 +1,983 @@
+---
+sidebar: sidebar
+permalink: reference-aiqum-metrics-mapping.html
+keywords: Active IQ Unified Manager, AIQUM, NCL, metrics, metrics mapping, historical data, import history, performance metrics, capacity metrics, labels, migration, aggregate, node, volume, LUN, LIF, QoS, NFS, CIFS
+summary: "Review which charts show imported Active IQ Unified Manager history and what history does not carry over in NetApp Console local deployment."
+---
+= Historical data that NetApp Console local deployment imports from Active IQ Unified Manager
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+// Jira: BLUEXPDOC-1430
+
+After you migrate from Active IQ Unified Manager (Unified Manager), you can import 90 days of performance and capacity history into NetApp Console local deployment. Review which charts and dashboard cards show that history and what history does not carry over.
+
+// SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): The imported metrics come from the UMF Confluence metrics mapping design page (page ID 680379300, version 7), not from the UI. The page describes metrics as "migratable". Confirm that the history import covers the objects and metrics that this page describes.
+
+* link:concept-aiqum-migration.html#historical-data-you-can-import[Learn about the historical data that you can import]
+* link:task-aiqum-migrate-console.html#import-historical-data[Learn how to import Unified Manager history]
+
+== What history carries over
+
+Console local deployment imports 90 days of history for the clusters that you migrated, so that charts show trends from before the migration. The import covers performance history for volumes, LUNs, aggregates, nodes, clusters, LIFs, NICs, CIFS, NFS, and QoS workloads, and capacity history for volumes, aggregates, LUNs, and storage VMs. It does not import every Unified Manager metric.
+
+Keep these points in mind:
+
+* Charts show a gap for any period when Unified Manager has no data. Console local deployment does not fill gaps with a value of zero.
+* Some Unified Manager data has no equivalent in Console local deployment. Some charts therefore show partial history, or none, for the period before the migration.
+* Aggregate, cluster, and LUN performance history requires ONTAP 9.15.0 or later. FC, NVMe/FC, and Flash Cache history exists only for clusters that have that hardware.
+* Capacity forecasts need historical capacity data. The imported capacity history gives forecasts data from before the migration.
+
+// SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): Confirm that the imported capacity history counts toward the forecast minimum-data requirement. The Workload Analyzer metrics topic says that capacity forecasting requires at least 10 days of history, but that value is marked for engineering review.
+
+== Where imported history appears in Console local deployment
+
+These views in Console local deployment show imported history.
+
+[cols="2,2,3,3",options="header"]
+|===
+| View in Console local deployment | Unified Manager chart | History that carries over | History that does not carry over
+
+| link:concept-workload-analyzer.html[Workload Analyzer], *Latency analysis*
+| Latency (Total, Breakdown, Cluster Components)
+| Total, read, and write latency for volumes.
+| The breakdown by delay center, which matches the Unified Manager Cluster Components breakdown.
+
+| Workload Analyzer, *Throughput analysis*
+| IOPS and MB/s
+| Total, read, and write IOPS and throughput for volumes.
+| Cloud throughput for FabricPool volumes.
+
+| Workload Analyzer, *Resource utilization*
+| Utilization (nodes and aggregates)
+| Node CPU and processor busy values, and node and aggregate headroom.
+| None identified.
+
+| Workload Analyzer, *Capacity analysis*
+| Volume capacity
+| Used, available, and total size. Snapshot space used and reserved. Deduplication and compression savings. Logical space used.
+| Compaction savings for volumes.
+
+| link:reference-dashboard-card-templates.html#performance-templates[*Performance Capacity* card]
+| Performance Capacity Used, Available IOPS
+| Node and aggregate headroom (utilization, latency, and operations).
+| None identified.
+
+| link:reference-dashboard-card-templates.html[Volumes, LUNs, and Aggregates dashboards]
+| Performance and capacity charts for volumes, LUNs, and aggregates
+| The performance and capacity metrics for these objects.
+| None identified.
+
+| Nodes dashboard
+| Performance charts for nodes
+| Node performance metrics, including CPU, network, protocol operations, latency, and throughput.
+| Node capacity.
+
+| SVMs dashboard
+| Performance charts for SVMs, including IOPS - Protocols
+| CIFS and NFS performance. Storage VM used and total capacity.
+| Generic SVM operations, latency, and throughput.
+
+| Time Till Full dashboard
+| Capacity trends
+| Volume and aggregate capacity.
+| Cluster capacity.
+
+| QoS data in Workload Analyzer and dashboards
+| IOPS/TB, Cache Miss Ratio, QoS policy views
+| QoS workload latency, operations, and throughput.
+| QoS policy ceiling and floor settings, IOPS/TB, and cache miss ratio.
+|===
+
+// SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): The design page maps metrics, not views. The assignment of metrics to each view in this table is inferred from the Workload Analyzer and dashboard topics and the Unified Manager counter charts documentation. Confirm with engineering which metrics each Console local deployment chart and card reads, and confirm the "None identified" entries.
+
+== Metrics and data that Console local deployment does not import
+
+Console local deployment has no equivalent for the following Unified Manager metrics and data, so it does not import them.
+
+[cols="1,1,3,2",options="header"]
+|===
+| Type | Object | Not imported | Where you might notice the gap
+
+| Performance
+| Storage VM (SVM)
+| Generic operations, latency, and throughput metrics.
+| SVMs dashboard
+
+| Performance
+| Disk
+| All disk metrics.
+| None identified
+
+| Performance
+| Processor
+| All processor metrics.
+| None identified
+
+| Performance
+| QoS
+| Service center, workload detail, and queue metrics.
+| Latency breakdown by delay center in Workload Analyzer
+
+| Performance
+| QoS workload
+| QoS policy ceiling and floor settings (maximum and minimum IOPS), and ratios such as IOPS/TB, cache miss ratio, logical size, and storage efficiency. Workloads that Unified Manager does not map to a volume, LUN, or file.
+| QoS limit lines in Workload Analyzer
+
+| Performance
+| VMware and datastore
+| All VMware and datastore metrics.
+| None identified
+
+| Performance
+| FabricPool volume
+| Object store I/O performance metrics.
+| Cloud throughput in Workload Analyzer
+
+| Performance
+| Aggregate
+| Metrics for HDD and SSD tier splits and for consistency points.
+| None identified
+
+| Performance
+| Node
+| Metrics for HA projection headroom and for local users.
+| None identified
+
+| Performance
+| LUN
+| Metrics for partial blocks.
+| None identified
+
+| Performance
+| NIC
+| Utilization and error rate metrics.
+| None identified
+
+| Performance
+| CIFS
+| Read and write throughput metrics. Block count and base latency metrics.
+| None identified
+
+| Performance
+| NFS
+| Protocol-independent NFS metrics. Block count and base latency metrics.
+| None identified
+
+| Performance
+| External cache
+| The cache read throughput metric.
+| None identified
+
+| Capacity
+| Cluster
+| Raw physical disk capacity. Unified Manager tracks the raw physical disk capacity of the cluster, which is not the same as the cluster capacity in Console local deployment.
+| Time Till Full and capacity views for clusters
+
+| Capacity
+| Node
+| All node capacity metrics.
+| Capacity views for nodes
+
+| Capacity
+| Infinite Volume
+| All Infinite Volume capacity metrics.
+| None identified
+
+| Capacity
+| External cache
+| All external cache capacity metrics.
+| None identified
+
+| Capacity
+| All objects
+| Clone space savings and total committed space. Unified Manager internal values, such as the sample count and snapshot count.
+| None identified
+
+|===
+
+// SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): Confirm the wording "has no equivalent" for each item, and confirm the storage VM and QoS rows. The "Where you might notice the gap" column is inferred from the Workload Analyzer and dashboard topics. Confirm the "None identified" entries in that column. For each such row, confirm whether Console local deployment collects the metric at all, and whether any chart or card reads it. If none does, confirm that we can say "No chart or card is affected" instead. The design page groups the QoS policy settings and the ratios (cache miss rate, logical size, operations per TB, storage efficiency) together as having no match.
+
+// HOLD (BLUEXPDOC-1430): The table of imported metrics by object, the detailed metric-by-metric mapping, and the label tables are commented out. Two label notes were also removed from the table of data that is not imported: the qtree label is always empty for imported QoS data, and Console local deployment has no separate label metrics for CIFS, NFS, WAFL, and external cache. The Unified Manager public APIs and documentation do not expose the internal metric names, and the Console local deployment metric names do not appear in the UI or in public documentation. Publish the commented-out content only if an SME confirms that customers can see these names and that an audience needs the mapping. Before publishing, confirm the metric names, the label names, and the NFS metric names ("{version}Ops" and so on, with the version in each name).
+
+////
+== Imported metrics by object
+
+The following table summarizes the performance and capacity history that Console local deployment imports for each object.
+
+[cols="1,3,3",options="header"]
+|===
+| Object | Performance history | Capacity history
+
+| Volume
+| Total, read, and write latency, IOPS, and throughput.
+| Used, available, and total size. Snapshot space used and reserved. Deduplication and compression savings. Logical space used. Performance tier and capacity tier footprint. Overwrite reserve available. Inactive (cold) data and its percentage, for FabricPool volumes.
+
+| LUN
+| Total, read, write, and other operations. Total, read, and write latency. Read, write, and total throughput. Requires ONTAP 9.15.0 or later.
+| Used and total size.
+
+| Aggregate
+| Total, read, and write operations, latency, and throughput. Requires ONTAP 9.15.0 or later. Headroom utilization, latency, and operations.
+| Used and total space. Snapshot space used and total. Deduplication and compaction savings.
+
+| Node
+| CPU and processor busy values, elapsed CPU time, network data received and sent, operations by type (read, write, other, CIFS, FC, iSCSI, NFS, and NVMe/FC), latency, throughput, and headroom.
+| Not imported.
+
+| Cluster
+| Total operations and throughput. Requires ONTAP 9.15.0 or later.
+| Not imported.
+
+| Storage VM (SVM)
+| CIFS operations and latency. NFS operations, latency, and throughput for each protocol version (NFSv3, NFSv4, NFSv4.1, and NFSv4.2).
+| Used and total volume size.
+
+| LIF
+| Network: data, packets, and errors received and sent. iSCSI: operations, data, latency, and errors. FC and NVMe/FC: operations, data, and latency, for clusters that have that hardware.
+| Not imported.
+
+| NIC
+| Bytes and errors received and transmitted.
+| Not imported.
+
+| QoS workload
+| Latency, operations, and throughput for volume, LUN, and file workloads that use a QoS policy group.
+| Not imported.
+
+| WAFL
+| Total consistency point time.
+| Not imported.
+
+| External cache
+| Accesses, hit percentage, and disk reads replaced, for clusters that have a Flash Cache card.
+| Not imported.
+|===
+
+// SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): This summary comes from the metrics mapping design page (page ID 680379300, version 7), not from the UI. Confirm that the history import imports every item listed here.
+
+== Metric mappings
+
+The following sections list each Unified Manager metric and the Console local deployment metric that receives its data.
+=== How to read the metric mappings
+
+Console local deployment matches metrics by what they measure, not by name. Unified Manager and Console local deployment name the same value differently, so use the tables in this topic to find the match.
+
+* Each table lists a Unified Manager metric and the Console local deployment metric that receives its data.
+* Where a Console local deployment metric combines two Unified Manager metrics, the table shows them with a plus sign (+).
+* Unified Manager stores capacity values in kilobytes. Console local deployment stores them in bytes.
+* Some metrics require ONTAP 9.15.0 or later, or specific hardware. The notes before each table identify them.
+
+// SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): Confirm that the kilobyte-to-byte conversion applies to every capacity metric.
+
+=== Performance metrics imported from Unified Manager
+
+Console local deployment imports performance history for the following objects. For each object, the history covers 5-minute samples for the most recent 30 days and hourly rollups for the remaining 60 days.
+
+==== Aggregate performance
+
+These metrics require ONTAP 9.15.0 or later.
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `opmAggrThroughput`
+| `aggr_total_data`
+
+| `opmAggrLatency`
+| `aggr_total_latency`
+
+| `opmAggrUserReadLatency`
+| `aggr_read_latency`
+
+| `opmAggrUserWriteLatency`
+| `aggr_write_latency`
+
+| `totalTransfers`
+| `aggr_total_ops`
+
+| `userReads` + `cpReads`
+| `aggr_read_ops`
+
+| `userWrites`
+| `aggr_write_ops`
+
+| `userReadBlocks` + `cpReadBlocks`
+| `aggr_read_data`
+
+| `userWriteBlocks`
+| `aggr_write_data`
+|===
+
+==== Aggregate headroom
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `currentUtil`
+| `headroom_aggr_current_utilization`
+
+| `currentLatency`
+| `headroom_aggr_current_latency`
+
+| `currentOps`
+| `headroom_aggr_current_ops`
+|===
+
+==== Node performance
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `cpuBusy`
+| `node_cpu_busy`
+
+| `avgProcessorBusy`
+| `node_avg_processor_busy`
+
+| `cpuElapsedTime`
+| `node_cpu_elapsed_time`
+
+| `netDataRecv`
+| `node_net_data_recv`
+
+| `netDataSent`
+| `node_net_data_sent`
+
+| `readOps`
+| `node_read_ops`
+
+| `writeOps`
+| `node_write_ops`
+
+| `totalOps`
+| `node_total_ops`
+
+| `otherOps`
+| `node_other_ops`
+
+| `cifsOps`
+| `node_cifs_ops`
+
+| `fcpOps`
+| `node_fcp_ops`
+
+| `iscsiOps`
+| `node_iscsi_ops`
+
+| `nfsOps`
+| `node_nfs_ops`
+
+| `readLatency`
+| `node_read_latency`
+
+| `writeLatency`
+| `node_write_latency`
+
+| `avgLatency`
+| `node_total_latency`
+
+| `fcpDataRecv`
+| `node_fcp_data_recv`
+
+| `fcpDataSent`
+| `node_fcp_data_sent`
+
+| `opmSysReadThroughput`
+| `node_read_data`
+
+| `opmSysWriteThroughput`
+| `node_write_data`
+
+| `opmSysThroughput`
+| `node_total_data`
+
+| `nvmfOps`
+| `node_nvme_fc_ops`
+
+| `nvmfDataRecv`
+| `node_nvme_fc_data_recv`
+
+| `nvmfDataSent`
+| `node_nvme_fc_data_sent`
+|===
+
+==== Node headroom
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `currentUtil`
+| `headroom_cpu_current_utilization`
+
+| `currentLatency`
+| `headroom_cpu_current_latency`
+
+| `currentOps`
+| `headroom_cpu_current_ops`
+|===
+
+==== Cluster performance
+
+These metrics require ONTAP 9.15.0 or later.
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `clusterOps`
+| `cluster_total_ops`
+
+| `clusterThroughput`
+| `cluster_total_data`
+|===
+
+==== Volume performance
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `latency`
+| `volume_avg_latency`
+
+| `ops`
+| `volume_total_ops`
+
+| `totalData`
+| `volume_total_data`
+
+| `readData`
+| `volume_read_data`
+
+| `readLatency`
+| `volume_read_latency`
+
+| `readOps`
+| `volume_read_ops`
+
+| `writeData`
+| `volume_write_data`
+
+| `writeLatency`
+| `volume_write_latency`
+
+| `writeOps`
+| `volume_write_ops`
+|===
+
+==== LUN performance
+
+These metrics require ONTAP 9.15.0 or later.
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `totalOps`
+| `lun_total_ops`
+
+| `avgLatency`
+| `lun_total_latency`
+
+| `readOps`
+| `lun_read_ops`
+
+| `avgReadLatency`
+| `lun_avg_read_latency`
+
+| `writeOps`
+| `lun_write_ops`
+
+| `avgWriteLatency`
+| `lun_avg_write_latency`
+
+| `otherOps`
+| `lun_other_ops`
+
+| `readData`
+| `lun_read_data`
+
+| `writeData`
+| `lun_write_data`
+
+| `opmLunThroughput`
+| `lun_total_data`
+|===
+
+==== Network LIF performance
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `recvData`
+| `lif_recv_data`
+
+| `recvErrors`
+| `lif_recv_errors`
+
+| `recvPacket`
+| `lif_recv_packet`
+
+| `sentData`
+| `lif_sent_data`
+
+| `sentErrors`
+| `lif_sent_errors`
+
+| `sentPacket`
+| `lif_sent_packet`
+
+| `opmLifThroughput`
+| `lif_total_data`
+|===
+
+==== iSCSI LIF performance
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `iscsiReadOps`
+| `iscsi_lif_iscsi_read_ops`
+
+| `iscsiWriteOps`
+| `iscsi_lif_iscsi_write_ops`
+
+| `protocolErrors`
+| `iscsi_lif_protocol_errors`
+
+| `readData`
+| `iscsi_lif_read_data`
+
+| `writeData`
+| `iscsi_lif_write_data`
+
+| `cmdTransfered`
+| `iscsi_lif_cmd_transfered`
+
+| `avgLatency`
+| `iscsi_lif_avg_latency`
+
+| `avgOtherLatency`
+| `iscsi_lif_avg_other_latency`
+
+| `avgReadLatency`
+| `iscsi_lif_avg_read_latency`
+
+| `avgWriteLatency`
+| `iscsi_lif_avg_write_latency`
+
+| `iscsiOtherOps`
+| `iscsi_lif_iscsi_other_ops`
+
+| `opmIscsiLifOps`
+| `iscsi_lif_total_ops`
+
+| `opmIscsiLifThroughput`
+| `iscsi_lif_total_data`
+|===
+
+==== FC LIF performance
+
+Console local deployment imports these metrics only for clusters that have FC hardware.
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `OTHER_OPS`
+| `fcp_lif_other_ops`
+
+| `READ_DATA`
+| `fcp_lif_read_data`
+
+| `READ_OPS`
+| `fcp_lif_read_ops`
+
+| `WRITE_DATA`
+| `fcp_lif_write_data`
+
+| `WRITE_OPS`
+| `fcp_lif_write_ops`
+
+| `AVG_LATENCY`
+| `fcp_lif_avg_latency`
+
+| `TOTAL_OPS`
+| `fcp_lif_total_ops`
+
+| `LIF_THROUGHPUT`
+| `fcp_lif_total_data`
+|===
+
+==== NVMe/FC LIF performance
+
+Console local deployment imports these metrics only for clusters that use NVMe/FC.
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `OTHER_OPS`
+| `nvme_lif_other_ops`
+
+| `READ_DATA`
+| `nvme_lif_read_data`
+
+| `READ_OPS`
+| `nvme_lif_read_ops`
+
+| `WRITE_DATA`
+| `nvme_lif_write_data`
+
+| `WRITE_OPS`
+| `nvme_lif_write_ops`
+
+| `AVG_LATENCY`
+| `nvme_lif_avg_latency`
+
+| `TOTAL_OPS`
+| `nvme_lif_total_ops`
+
+| `LIF_THROUGHPUT`
+| `nvme_lif_total_data`
+|===
+
+==== NIC performance
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `rxBytes`
+| `nic_rx_bytes`
+
+| `rxErrors`
+| `nic_rx_total_errors`
+
+| `txBytes`
+| `nic_tx_bytes`
+
+| `txErrors`
+| `nic_tx_total_errors`
+
+| `opmNicTotalBytePerSec`
+| `nic_total_bytes`
+|===
+
+==== CIFS performance
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `cifsLatency`
+| `svm_cifs_latency`
+
+| `cifsOps`
+| `svm_cifs_ops`
+
+| `cifsReadLatency`
+| `svm_cifs_read_latency`
+
+| `cifsReadOps`
+| `svm_cifs_read_ops`
+
+| `cifsWriteLatency`
+| `svm_cifs_write_latency`
+
+| `cifsWriteOps`
+| `svm_cifs_write_ops`
+|===
+
+==== NFS performance
+
+Unified Manager stores NFS metrics separately for each protocol version. Console local deployment uses one set of seven metric names for all versions and adds an `nfsv` label that has the value `v3`, `v4`, `v4.1`, or `v4.2`.
+
+In the following table, `\{version}` stands for the protocol version in the Unified Manager metric name. Unified Manager provides the read and write operations metrics for NFSv3 only. NFSv4.0, NFSv4.1, and NFSv4.2 provide combined operations only.
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `\{version}Ops`
+| `svm_nfs_ops`
+
+| `\{version}ReadOps` (NFSv3 only)
+| `svm_nfs_read_ops`
+
+| `\{version}WriteOps` (NFSv3 only)
+| `svm_nfs_write_ops`
+
+| `latency`
+| `svm_nfs_latency`
+
+| `\{version}Throughput`
+| `svm_nfs_throughput`
+
+| `\{version}ReadThroughput`
+| `svm_nfs_read_throughput`
+
+| `\{version}WriteThroughput`
+| `svm_nfs_write_throughput`
+|===
+
+
+==== WAFL performance
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `totalCpMsecs`
+| `wafl_total_cp_msecs`
+|===
+
+==== External cache performance
+
+Console local deployment imports these metrics only for clusters that have a Flash Cache card.
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `accesses`
+| `flashcache_accesses`
+
+| `hitPercent`
+| `flashcache_hit_percent`
+
+| `diskReadsReplaced`
+| `flashcache_disk_reads_replaced`
+|===
+
+==== QoS workload performance
+
+Unified Manager stores these nine metrics in three tables, one for volume workloads, one for LUN workloads, and one for file workloads. Console local deployment imports the data from all three tables into the same metrics. This data is in addition to the volume and LUN performance metrics.
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `latency`
+| `qos_latency`
+
+| `ops`
+| `qos_ops`
+
+| `totalData`
+| `qos_total_data`
+
+| `readData`
+| `qos_read_data`
+
+| `readLatency`
+| `qos_read_latency`
+
+| `readOps`
+| `qos_read_ops`
+
+| `writeData`
+| `qos_write_data`
+
+| `writeLatency`
+| `qos_write_latency`
+
+| `writeOps`
+| `qos_write_ops`
+|===
+
+=== Capacity metrics imported from Unified Manager
+
+Console local deployment imports capacity history for the following objects. For each object, the history covers one data point for each day for the most recent 30 days and one data point for each week for the remaining 60 days.
+
+==== Volume capacity
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `dfKBytesUsedSum`
+| `volume_size_used`
+
+| `dfKBytesTotal`
+| `volume_size_total`
+
+| `dfSnapshotKBytesUsedSum`
+| `volume_snapshots_size_used`
+
+| `dfSnapshotKBytesTotal`
+| `volume_snapshot_reserve_size`
+
+| `dfKBytesDedupeSpaceSavingsSum`
+| `volume_sis_dedup_saved`
+
+| `dfKBytesCompressionSpaceSavingsSum`
+| `volume_sis_compress_saved`
+
+| `dfKBytesLogicalSpaceUsedSum`
+| `volume_space_logical_used`
+
+| `dfKBytesAvailableSum`
+| `volume_size_available`
+
+| `dfKBytesPerformanceTierFootprintSum`
+| `volume_performance_tier_footprint`
+
+| `dfKBytesCloudTierFootprintSum`
+| `volume_capacity_tier_footprint`
+
+| `overwriteReserveSpaceAvailSum`
+| `volume_overwrite_reserve_available`
+|===
+
+==== FabricPool cloud tiering capacity
+
+These metrics describe inactive (cold) data in the volume's performance tier. Unified Manager stores them separately from the other volume capacity metrics.
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `coldData`
+| `volume_space_performance_tier_inactive_user_data`
+
+| `coldDataPercent`
+| `volume_space_performance_tier_inactive_user_data_percent`
+|===
+
+==== Aggregate capacity
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `dfKBytesUsedSum`
+| `aggr_space_used`
+
+| `dfKBytesTotal`
+| `aggr_space_total`
+
+| `dfSnapshotKBytesUsedSum`
+| `aggr_snapshot_size_used`
+
+| `dfSnapshotKBytesTotal`
+| `aggr_snapshot_size_total`
+
+| `dfKBytesDedupeSpaceSavingsSum`
+| `aggr_space_sis_saved`
+
+| `dfKBytesCompressionSpaceSavingsSum`
+| `aggr_space_data_compaction_saved`
+|===
+
+==== LUN capacity
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `dfKBytesUsedSum`
+| `lun_size_used`
+
+| `dfKBytesTotal`
+| `lun_size`
+|===
+
+==== Storage VM capacity
+
+[cols="1,1",options="header"]
+|===
+| Unified Manager metric | Console local deployment metric
+
+| `kBytesTotalSum`
+| `svm_vol_size_total`
+
+| `kBytesUsedSum`
+| `svm_vol_size_used`
+|===
+
+// SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): Confirm that "storage VM capacity" is the right customer-facing name for the Unified Manager vserver capacity object.
+
+=== Labels that Console local deployment imports with the metrics
+
+Each object also has an information metric whose name ends in `_labels`, for example `volume_labels` and `aggr_labels`. These metrics carry the labels that identify the object. The `uuid` label comes from the object's identifier in Unified Manager. NIC labels do not include `uuid`.
+
+For QoS workloads, the labels are on the `qos_*` metrics themselves.
+
+==== Performance labels
+
+[cols="1,2",options="header"]
+|===
+| Object | Labels
+
+| Aggregate
+| `aggr`, `node`, `uuid`
+
+| Aggregate headroom
+| `aggr`, `disk_type`, `node`, `uuid`
+
+| Node
+| `node`, `uuid`
+
+| Node headroom
+| `headroom`, `node`, `uuid`
+
+| Cluster
+| `uuid`
+
+| Volume
+| `aggr`, `node`, `style`, `svm`, `volume`, `uuid`
+
+| LUN
+| `lun`, `svm`, `volume`, `uuid`
+
+| LIF (all types share one `lif_labels` metric)
+| `lif`, `node`, `port`, `svm`, `uuid`
+
+| NIC
+| `nic`, `node`
+
+| QoS workload
+| `workload`, `wid`, `svm`, `volume`, `lun`, `file`, `policy_group`
+|===
+
+==== Capacity labels
+
+[cols="1,2",options="header"]
+|===
+| Object | Labels
+
+| Volume and FabricPool
+| `aggr`, `node`, `style`, `svm`, `volume`, `uuid`
+
+| Aggregate
+| `aggr`, `node`, `uuid`
+
+| LUN
+| `lun`, `node`, `qtree`, `svm`, `volume`, `uuid`
+
+| Storage VM
+| `svm`, `uuid`
+|===
+
+// SME review (BLUEXPDOC-1430, deferred: ships without an answer, to be answered in the next version): The label lists come from the design page. Confirm that users see these labels in Console local deployment. The design page says that every labels metric also carries other labels, such as the organization ID and the data center. Confirm whether to document them.
+////
+
+== Related information
+
+* link:concept-aiqum-migration.html[Plan your migration from Active IQ Unified Manager to NetApp Console local deployment]
+* link:task-aiqum-migrate-console.html[Migrate Active IQ Unified Manager to NetApp Console local deployment]
+* link:task-aiqum-migrate-console.html#import-historical-data[Import 90 days of Unified Manager history]
+* link:concept-workload-analyzer.html[Learn about NetApp Console local deployment Workload Analyzer]
+* link:reference-dashboard-card-templates.html[Predefined dashboards and custom dashboard cards reference in NetApp Console local deployment]

@@ -1,0 +1,67 @@
+---
+sidebar: sidebar
+permalink: task-remove-systems.html
+keywords: remove storage systems, delete storage systems, permanently delete, fleet, storage management, ONTAP, StorageGRID, E-Series, netapp console local
+summary: "Remove a storage system from a fleet, or permanently delete it from NetApp Console local deployment."
+---
+= Remove storage systems from NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Remove a storage system from a fleet when it no longer needs to be managed within that fleet's scope, or permanently delete a system from the organization when you no longer want NetApp Console local deployment to manage it at all.
+
+.Required access role
+Organization admin or Super admin. link:reference-iam-platform-roles.html#organization-admin-roles[Learn about Organization admin permissions]. link:reference-iam-platform-roles.html#super-admin-roles[Learn about Super admin permissions].
+
+An Organization admin or Super admin can remove a system from a fleet or permanently delete it from the organization.
+
+== Remove a system from a fleet
+
+Narrow a fleet's scope without affecting the storage system itself or its membership in other fleets.
+
+.Steps
+
+. Select *Storage > Fleets*.
+
+. Select *Systems*.
+
+. Use the *Fleet* filter to select the fleet that contains the system you want to remove.
+
+. Select the system, and then from the action menu image:icon-action.png["An icon that is three side-by-side dots"], select *Remove system*.
+
+. Select *Remove from fleet*.
++
+The system is removed from the selected fleet. If the system belongs to other fleets, it remains visible in those fleets, and the underlying storage system itself isn't affected. To add the system back to the fleet later, select *Associate system* on the Systems page.
+
+== Permanently delete a system from the organization
+
+Permanently delete a system when you no longer want it managed anywhere in the organization, knowing that you must add it again to manage it.
+
+NOTE: This option is available only when the system belongs to a single fleet and you have the Organization admin or Super admin role.
+
+.Steps
+
+. Select *Storage > Fleets*.
+
+. Select *Systems*.
+
+. Use the *Fleet* filter to select the fleet that contains the system you want to remove.
+
+. Select the system, and then from the action menu image:icon-action.png["An icon that is three side-by-side dots"], select *Remove system*.
+
+. Select the checkbox *Remove this system from the fleet and organization. Data will be deleted when the retention period expires.*
+
+. Select *Remove from organization*.
++
+The system is removed from the fleet and the organization. NetApp Console local deployment deletes the system data when the retention period expires. If you add the system back before then, its data and history are restored.
+// SME review: What is the retention period length before the system data is deleted?
+// SME review: Should "Permanently delete" stay in the heading and intro, now that the data and history are restored if the system is added back before the retention period expires?
+// SME review: Does the checkbox to remove the system from the organization appear for a system that belongs to more than one fleet? The NOTE says the option is available only for a single-fleet system.
+// SME review: Can a Super admin remove a system from the organization?
+
+* link:task-add-systems.html[Learn how to add storage systems]
+* link:task-update-system-credentials.html[Learn how to update storage system credentials]

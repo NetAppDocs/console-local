@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: task-storage-class-drift-remediate.html
-keywords: storage class drift, drift remediation, compliance, fix-it, guided remediation, automated remediation, drift detection, storage governance, storage standards, netapp console local
-summary: "Find, analyze, and remediate storage class drift in NetApp Console local deployment."
+keywords: storage class drift, drift remediation, compliance, fix-it, guided remediation, automated remediation, autofix, drift detection, storage governance, storage standards, netapp console local
+summary: "Find and remediate storage class drift and turn on autofix in NetApp Console local deployment."
 ---
 
 = Remediate storage class drift in NetApp Console local deployment
@@ -44,13 +44,31 @@ The *Alerts > Overview* page opens with filters applied.
 +
 For configuration drift findings, compare the intended and actual settings to determine what changed.
 
-. Select the recommended remediation action, such as *Fix It*.
+. Select *Review and fix*.
+// SME review (BLUEXPDOC-1440): A build screenshot of Remediable alerts shows Review and fix on a LUN autosize drift group. The earlier expectation that a LUN alert has no Fix It does not match this build.
 
 . Review the proposed changes and apply the remediation.
 
 . Return to *Storage > Storage classes* and verify that the workload no longer appears as drifted.
 +
-Compliance evaluations can take several minutes to reflect recent configuration changes. If the workload is still listed as drifted, return to the alert details page and select *Analyze* to review any remaining findings.
+Compliance evaluations can take several minutes to reflect recent configuration changes. If the workload is still listed as drifted, return to the alert details page and select *Analyze* to run the analysis again.
+
+== Turn on autofix for a storage class
+
+Turn on automatic correction for a storage class so Console local deployment corrects that drift.
+
+A system-defined class lists *Enable autogrow* and *Recover Snapshot policy* on *Autofix conditions*. *Enable autogrow* restores the expected autogrow settings when the *Volume Used Percentage Breach* alert fires. *Recover Snapshot policy* is the correction for the *Snapshot policy drift* alert.
+
+On a user-defined class, *Autofix conditions* shows *No autofix supported* and *This custom policy has no associated autofix*.
+
+.Steps
+
+. Select *Storage > Storage classes*.
+. Select a system-defined storage class.
+. Select *Autofix conditions*.
+. Turn on *Active* for the correction you want Console local deployment to apply.
+. In the *Activate autofix* dialog, select *Activate autofix*.
+// SME review (BLUEXPDOC-1440): The Activate autofix dialog for Recover Snapshot policy on High Performance says it will restore the expected autogrow settings. The row alert is Snapshot policy drift. Confirm that description. Each row also shows Create new rule. Confirm whether a rule created from that row is saved and linked to the row.
 
 == Related information
 

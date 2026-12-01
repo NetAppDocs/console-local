@@ -1,0 +1,117 @@
+---
+sidebar: sidebar
+permalink: reference-vm-alerts.html
+keywords: VM alerts, CPU usage alert, memory usage alert, disk space alert, low disk space, certificate expiry, certificate expired, proxy configuration failed, resource profile configuration failed, NFS persistent volume configuration failed, health alerts, alert severity, alert thresholds, warning, critical, troubleshoot, Alerts page, deployment size, resource profile, impact area, netapp console local
+summary: "Review the CPU, memory, disk space, certificate, and configuration alerts that NetApp Console local deployment raises for its VM, with severity and thresholds."
+---
+= NetApp Console local deployment VM alerts reference
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+NetApp Console local deployment raises alerts on the Alerts page when its VM runs low on CPU, memory, or disk space, when the TLS certificate nears expiry, and when a configuration change fails.
+
+== Resource usage alerts
+
+Find out when the VM needs more CPU, memory, or disk space before Console local deployment services slow down, time out, or fail. The alert text calls the deployment size the resource profile.
+
+link:task-console-local-increase-vm-size.html[Learn how to increase the VM size].
+
+[cols="20,10,12,25,33",options="header"]
+|===
+| Alert name | Severity | Impact area | Raised when | Recommended actions
+
+| Console CPU usage is high
+| Warning
+| Performance
+| The 5-minute average CPU use is over 80% and at most 90% for 10 minutes.
+| Plan to add CPU to the VM, and then increase the deployment size.
+
+| Console CPU usage is critical
+| Critical
+| Performance
+| The 5-minute average CPU use is over 90% for 10 minutes.
+| Add CPU to the VM, and then increase the deployment size, for example from Small to Medium. If the problem continues, contact NetApp Support.
+
+| Console is running low on disk space
+| Warning
+| Capacity
+| A file system is over 80% and at most 90% full for 24 hours.
+| Plan to add disk space to the VM, and then increase the deployment size.
+
+| Console is critically low on disk space
+| Critical
+| Capacity
+| A file system is over 90% full for 24 hours.
+| Add disk space to the VM, and then increase the deployment size, for example from Small to Medium, so that Console local deployment uses the added capacity. If the problem continues, contact NetApp Support.
+
+| Console memory usage is high
+| Warning
+| Availability
+| Memory use is over 80% and at most 90% for 5 minutes.
+| Plan to add memory to the VM, and then increase the deployment size.
+
+| Console memory usage is critical
+| Critical
+| Availability
+| Memory use is over 90% for 5 minutes.
+| Add memory to the VM, and then increase the deployment size, for example from Small to Medium. If the problem continues, contact NetApp Support.
+
+|===
+
+// SME review: Confirm that the CPU, memory, and disk alert names, thresholds, and recommended actions match the 5.1.0 build. Source: feature brief "NetApp Console Health Alerts for CPU, Memory, and Disk Usage" (Confluence page 757349673, version 1, 2026-11-11, personal space). The demo recording demo27oct 1.mov (build 5.1.0.1792711655, built 2026-10-22) shows the names "Node memory usage is high", "Node CPU usage is high", and "Node disk space is critically low", while this topic uses "Console". The recording shows the critical disk alert as above 90% for at least 5 minutes, while this topic says 24 hours. The disk actions follow the recording of the critical alert. The warning disk action is inferred from the CPU and memory warning pattern. A draft test plan says that alerts are evaluated every 5 minutes, and the feature brief says every 30 seconds.
+
+== How resource usage alerts open and close
+
+Tell whether your fix worked by knowing when a resource usage alert closes.
+
+* Each file system raises its own disk alert, and the alert details name the mount point.
+* You see only one severity for each resource at a time. When usage rises over 90%, the critical alert replaces the warning.
+* An alert closes on its own when usage drops back under the threshold. A warning closes after usage stays under 80% for the same period that raised it: 5 minutes for memory, 10 minutes for CPU, and 24 hours for disk.
+
+[#configuration-and-certificate-alerts]
+== Configuration and certificate alerts
+
+Find a VM configuration change that failed, or a TLS certificate that is about to expire or has expired, so that you can correct it.
+
+[cols="30,12,15,43",options="header"]
+|===
+| Alert name | Severity | Impact area | Description
+
+| Certificate expired
+| Critical
+| Security
+| The VM TLS certificate has expired.
+
+| Certificate nearing expiry
+| Warning
+| Security
+| The VM TLS certificate expires in 10 days.
+
+| NFS Persistent Volume Configuration Failed
+| Critical
+| Configuration
+| The NFS persistent volume configuration failed, so the NFS persistent volumes could not be configured.
+
+| Proxy Configuration Failed
+| Critical
+| Configuration
+| The proxy configuration failed to apply, which can affect outbound communication for the features that depend on the proxy.
+
+| Resource Profile Configuration Failed
+| Critical
+| Configuration
+| The deployment size change could not be applied.
+
+|===
+
+// SME review (BLUEXPDOC-1445): The Alerts page also shows the Prechecks Failed alerts and four AutoSupport alerts, which this topic leaves out. Provide the alert names and severities so that the topic can list them. Sources: confirmed by Tonia on 2026-11-25 (not UI-verified here); design page "NCL Appliance Configuration alerts/events" (Confluence page 723884299, version 1, 2026-10-16).
+
+.Related information
+
+* link:concept-console-alerts.html[Learn about alerts in NetApp Console local deployment]
+* link:task-alerts-monitor.html[Monitor and investigate alerts in NetApp Console local deployment]
+* link:task-install-ca-cert.html[Install a CA-signed HTTPS certificate for NetApp Console local deployment]

@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar
 permalink: concept-monitor-fleets-inventory.html
-keywords: inventory, fleet inventory, systems, volumes, capacity, security, performance, monitoring, ONTAP, clusters, fleet visibility, capacity planning, storage governance, netapp console local
+keywords: inventory, fleet inventory, systems, volumes, capacity, security, performance, protection, health, monitoring, ONTAP, clusters, fleet visibility, capacity planning, storage governance, netapp console local
 summary: "Use inventory to monitor fleet health and investigate storage resources in NetApp Console local deployment."
 ---
 
@@ -13,9 +13,9 @@ summary: "Use inventory to monitor fleet health and investigate storage resource
 :imagesdir: ./media/
 
 [.lead]
-In NetApp Console local deployment, use inventory to monitor fleet health and investigate storage resources across your environment. Inventory provides capacity, security, and performance views that help you identify issues, understand resource utilization, and track managed storage systems.
+In NetApp Console local deployment, use inventory to monitor fleet health and investigate storage resources across your environment. Inventory provides capacity, security, performance, protection, and health views that help you identify issues, understand resource utilization, and track managed storage systems.
 
-Inventory is primarily an informational and diagnostic workspace. From inventory, you can review systems, volumes, and other storage objects across your fleets and perform common actions such as provisioning storage resources. For advanced storage management operations, NetApp Console local deployment redirects you to System Manager.
+Inventory is primarily an informational and diagnostic workspace. From inventory, you can review systems, volumes, and other storage objects across your fleets and perform common actions such as provisioning storage resources. For advanced storage management operations, Console local deployment redirects you to System Manager.
 
 == Access Inventory
 
@@ -34,13 +34,19 @@ Depending on where you enter *Inventory*, the displayed scope can be at the orga
 Capacity::
 View capacity utilization and identify systems, volumes, and other storage objects that consume storage resources.
 
+Protection::
+Review protection coverage and relationship health across managed storage resources.
+
+Health::
+Review hardware faults and operational health across managed storage resources.
+
 Security::
 Review security-related information and compliance status across managed storage resources.
 
 Performance::
 Analyze performance-related metrics and identify resources that might require further investigation.
 
-The information displayed varies depending on the selected view and object type.
+The information displayed varies depending on the selected dimension and object tab.
 
 == Investigate storage resources
 
@@ -51,6 +57,8 @@ Use *Inventory* to:
 * Track managed storage systems
 * Identify volumes and other objects that consume capacity
 * Investigate potential security or performance issues
+* Review protection coverage and relationship health
+* Identify hardware faults and other operational health issues
 * Locate resources that require administrative attention
 
 *Inventory* helps you move from high-level visibility into your environment to more detailed investigation of specific storage resources.

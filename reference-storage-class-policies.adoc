@@ -12,7 +12,7 @@ summary: "Reference the system-defined storage class policies available in NetAp
 :imagesdir: ./media/
 
 [.lead]
-NetApp Console local deployment includes system-defined policies across all four policy types. Use this reference to identify which policy best fits your workload requirements when creating or customizing a storage class.
+NetApp Console local deployment includes system-defined policies across all four policy types. Identify which policy best fits your workload requirements when creating or customizing a storage class.
 
 == Performance policies
 
@@ -36,30 +36,27 @@ Use for cost-sensitive workloads such as home directories, file shares, and arch
 
 == Capacity policies
 
-Autogrow capacity::
-Use for production workloads that must expand automatically to prevent out-of-space failures.
+Default::
+Use for general workloads where the platform default capacity behavior is acceptable.
+
+Production::
+Use for production workloads.
 
 == Security policies
 
-Encryption at-rest::
-Use for production workloads where encryption is required for compliance.
+Anti-ransomware::
+Use for workloads containing sensitive or business-critical data that require ransomware protection.
 
-Ransomware protection::
-Use for workloads containing sensitive or business-critical data that require active ransomware protection.
+Default::
+Use for workloads where the platform default security behavior is acceptable.
 
-Standard security::
-Use for workloads where platform default security behavior is acceptable.
+Production::
+Use for production workloads.
 
 == Data protection policies
 
-default::
+Default::
 Use for standard workloads requiring short-term recovery points without long-term retention overhead.
 
-3month-hourly::
-Use for regulated or business-critical workloads requiring granular intra-day recovery points and three months of historical retention.
-
-30-day recovery::
-Use for standard workloads requiring short-term recovery points without long-term retention overhead.
-
-90-day recovery::
-Use for regulated or business-critical workloads requiring granular intra-day recovery points and three months of historical retention.
+3Month-hourly::
+Use for regulated or business-critical workloads requiring granular intraday recovery points and three months of historical retention.

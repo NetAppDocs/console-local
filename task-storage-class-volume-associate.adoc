@@ -1,0 +1,68 @@
+---
+sidebar: sidebar
+permalink: task-storage-class-volume-associate.html
+keywords: associate storage class, update storage class, disassociate storage class, volume, storage class, netapp console local
+summary: "Associate a storage class with an existing volume in NetApp Console local deployment, or change or remove that association."
+---
+= Associate a storage class with a volume in NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+// Jira: BLUEXPDOC-1440
+Associate a storage class with an existing volume so the volume is monitored against that class.
+
+== Associate a storage class
+
+Add a storage class to a volume that has none so the class governs that volume.
+
+.Steps
+
+. Select *Storage > Fleets*.
+. Select *Inventory*.
+. Select the *Volumes* tab.
+. Select the actions menu image:icon-action.png[An icon with three dots] for the volume, and select *Associate storage class*.
+. Expand a storage class to review the settings it applies.
++
+A custom storage class shows the note *Custom policy monitors aren't supported yet.*
+. Select a storage class.
+. Select *Associate*.
+. In the *Associate storage class* dialog, review the *Current* and *New* values for each setting.
+. Select *Apply*.
+
+== Change the storage class for a volume
+
+Move a volume to a different storage class when its requirements change, so the volume follows the new class.
+
+.Steps
+
+. Select *Storage > Fleets*.
+. Select *Inventory*.
+. Select the *Volumes* tab.
+. Select the actions menu image:icon-action.png[An icon with three dots] for the volume, and select *Update storage class*.
+. Expand a storage class to review the settings it applies.
++
+A custom storage class shows the note *Custom policy monitors aren't supported yet.*
+. Select a different storage class.
++
+The volume's current class is already selected, and *Associate* stays unavailable until you select another class.
+. Select *Associate*.
+. In the *Associate storage class* dialog, review the *Current* and *New* values for each setting.
+. Select *Apply*.
+
+== Remove a storage class from a volume
+
+Remove a storage class from a volume when you no longer want that class to govern it.
+
+.Steps
+
+. Select *Storage > Fleets*.
+. Select *Inventory*.
+. Select the *Volumes* tab.
+. Select the actions menu image:icon-action.png[An icon with three dots] for the volume, and select *Disassociate storage class*.
+. In the *Disassociate storage class?* dialog, select *Disassociate storage class*.
++
+The volume keeps its current settings, but it no longer inherits performance, capacity, data protection, or security policies from its storage class.

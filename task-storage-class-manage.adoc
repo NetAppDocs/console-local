@@ -32,9 +32,9 @@ You must have the Organization admin or Folder or fleet admin role to add a stor
 
 .Steps
 
-. Select *Storage > Management*.
+. Select *Storage > Storage classes*.
 
-. Select *Storage classes*.
+. Select *Overview*.
 
 . Select *Add*.
 
@@ -56,11 +56,11 @@ You must have the Organization admin or Folder or fleet admin role to customize 
 
 .Steps
 
-. Select *Storage > Management*.
+. Select *Storage > Storage classes*.
 
-. Select *Storage classes*.
+. Select *Overview*.
 
-. For the storage class you want to customize, select *…*, and then select *Duplicate*.
+. For the storage class you want to customize, select the action menu image:icon-action.png["An icon that is three side-by-side dots"], and then select *Duplicate*.
 
 . Under *Basic information*, update the following as required:
 +
@@ -80,11 +80,11 @@ You must have the Organization admin or Folder or fleet admin role to edit a use
 
 .Steps
 
-. Select *Storage > Management*.
+. Select *Storage > Storage classes*.
 
-. Select *Storage classes*.
+. Select *Overview*.
 
-. For the storage class you want to edit, select *…*, and then select *Edit*.
+. For the storage class you want to edit, select the action menu image:icon-action.png["An icon that is three side-by-side dots"], and then select *Edit*.
 
 . Under *Basic information*, edit the following as required:
 +
@@ -104,11 +104,11 @@ You must have the Organization admin or Folder or fleet admin role to delete a u
 
 .Steps
 
-. Select *Storage > Management*.
+. Select *Storage > Storage classes*.
 
-. Select *Storage classes*.
+. Select *Overview*.
 
-. For the storage class you want to delete, select *…*, and then select *Delete*.
+. For the storage class you want to delete, select the action menu image:icon-action.png["An icon that is three side-by-side dots"], and then select *Delete*.
 
 . Select *Delete*.
 
