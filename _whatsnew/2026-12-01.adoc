@@ -24,11 +24,11 @@ You can now enable a local admin user to keep emergency access to NetApp Console
 
 ==== Route outbound traffic through a proxy
 
-You can now configure an explicit or transparent proxy server so that outbound internet traffic from NetApp Console local deployment follows your organization's network policies. https://docs.netapp.com/us-en/console-local/task-proxy-configure.html[Learn about proxy server configuration^].
+You can now configure an explicit or transparent proxy server for the outbound internet traffic from NetApp Console local deployment so that the traffic follows your organization's network policies. https://docs.netapp.com/us-en/console-local/task-proxy-configure.html[Learn about proxy server configuration^].
 
 ==== Protect connections with a CA-signed certificate
 
-You can now install a CA-signed HTTPS certificate for NetApp Console local deployment so that connections meet your organization's security policies. https://docs.netapp.com/us-en/console-local/task-install-ca-cert.html[Learn about CA-signed HTTPS certificates^].
+You can now install a CA-signed certificate for NetApp Console local deployment and meet your organization's security policies. https://docs.netapp.com/us-en/console-local/task-install-ca-cert.html[Learn about CA-signed HTTPS certificates^].
 
 ==== Review Console assistant workflows in the Audit page
 
@@ -42,21 +42,21 @@ You can now follow an action in NetApp Console local deployment to the ONTAP cha
 
 You can now export audit logs from NetApp Console local deployment to webhook destinations, so that external applications can notify your team or start review workflows when recorded actions need attention. https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html#export-audit-logs-to-external-applications[Learn about exporting audit logs^].
 
-==== Change when AutoSupport sends logs and alerts to NetApp Support
+==== Enable AutoSupport and send logs to NetApp Support
 
-You can now review the AutoSupport settings in NetApp Console local deployment and change when it sends storage system logs and alerts to NetApp Support. AutoSupport is on by default. https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html[Learn about AutoSupport configuration^].
+AutoSupport is now available and enabled by default. You can turn it on or off and choose the day of the week and time when logs are sent to NetApp Support. You can also send an AutoSupport message on demand. https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html[Learn about AutoSupport configuration^].
 
 ==== Move connections off blocked inbound ports before you upgrade
 
-Release 5.1.0 blocks all inbound traffic to NetApp Console local deployment except on TCP ports 22, 443, and 6443. Integrations that use other ports, such as TCP port 9083 for the web interface, stop working after you install or upgrade, so move them to an allowed port, such as HTTPS on port 443, before you upgrade. https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html[Learn about network ports for NetApp Console local deployment^].
+Release 5.1.0 blocks all inbound traffic to NetApp Console local deployment except on TCP ports 22, 443, and 6443. Integrations that use other ports, such as TCP port 9083 for the web interface, stop working after you install or upgrade, so move them to an allowed port, such as HTTPS on port 443, before you upgrade. Keeping only the minimum required ports open significantly improves your security posture. https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html[Learn about network ports for NetApp Console local deployment^].
 
 ==== Migrate from Active IQ Unified Manager
 
 You can now move your Active IQ Unified Manager clusters, users, and settings to NetApp Console local deployment in one guided migration, and then import 90 days of historical data to keep your trends. https://docs.netapp.com/us-en/console-local/concept-aiqum-migration.html[Learn about migration planning^] and https://docs.netapp.com/us-en/console-local/task-aiqum-migrate-console.html[Learn about migrating from Unified Manager^].
 
-==== Choose a deployment size and increase it later
+==== Choose a deployment based on the scale of your NetApp estate
 
-You can now choose a Small, Medium, or Large deployment size when you install NetApp Console local deployment, based on the number of storage systems that you plan to manage. You can increase the size as your environment grows, but you can't move back to a smaller size. https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html[Learn about installing from an OVA^] and https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html[Learn about increasing the VM size^].
+You can now choose a Small, Medium, or Large (Preview) deployment size when you install NetApp Console local deployment, based on the number of storage systems that you plan to manage. You can increase the size as your environment grows, but you can't move back to a smaller size. https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html[Learn about installing from an OVA^] and https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html[Learn about increasing the VM size^].
 
 ==== Change the pod and service network CIDRs
 
