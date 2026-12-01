@@ -1,11 +1,11 @@
 ---
 sidebar: sidebar
 permalink: task-audit-console-activity.html
-keywords: administer, monitor, timeline, notifications, alerts, events, notification center, email, audit page, audit action
-summary: You can audit user activity (initiated from both the UI and API) from the Audit page, and you can monitor the status of the operations that the Console is performing to see if there are any issues that you need to address. You can view the status from the Audit page or configure the audit logs to be sent to your own syslog server.
+keywords: administer, monitor, audit log, audit logs, activity log, audit trail, who changed, compliance, request ID, CSV export, view audit logs, audit activity, auditable actions, services, search, filter, API request, Console assistant workflows, correlation ID, ONTAP audit, SIEM, Splunk, CSV, download audit logs, export audit logs, webhook, webhook destination, select destinations, deactivate destination
+summary: "Search audit logs, review API requests and Console assistant workflows, trace actions to ONTAP, and export logs in NetApp Console local deployment."
 ---
 
-= Audit NetApp Console local deployment activity
+= Search, trace, and export audit logs in NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -14,73 +14,159 @@ summary: You can audit user activity (initiated from both the UI and API) from t
 
 [.lead]
 // Jira: SPSPM-3319
+// Jira: BLUEXPDOC-1267
 
-Document administrative activity during compliance reviews to verify access changes and preserve a record of actions across NetApp Console local deployment.
+Find who changed resources in NetApp Console local deployment by searching, tracing, downloading, and exporting audit logs to support incident investigations and compliance reviews.
 
 .Required roles
-Super admin, Organization admin, Folder and fleet admin, Operations support analyst, Super viewer, Organization viewer, or Folder and fleet viewer. link:reference-iam-predefined-roles.html[Learn about access roles].
+Super admin, Organization admin, Folder or fleet admin, Operations support analyst, Super viewer, or Organization viewer. link:reference-iam-predefined-roles.html[Learn about access roles].
 
+== What the audit logs record
 
-You can view audit activity in the Console local deployment and download a CSV of the audit logs.
+Audit logs record activity in your organization, including actions that users, APIs, service accounts, and the Console assistant perform.
 
+Console local deployment events cover the following types of activity:
 
+* Identity and access management (IAM): managing your organization, such as adding users, creating fleets, and associating resources.
+* Storage management: managing storage resources, including manual, automated, and AI-assisted (agentic) provisioning.
+* Console administration: managing system settings, configuring integrations, and other administrative tasks.
 
+link:reference-audit-actions-services.html[Learn about the services, actions, and columns in the Audit page].
 
-== Audit user activity from the Audit page
+[#audit-user-activity-from-the-audit-page]
+== Search and filter audit activity
 
-Monitor administrative activity to trace changes across your NetApp Console local deployment when resolving incidents or verifying operational accountability.
+Narrow the Audit page to the events that you need, such as identity and access management changes, to confirm who modified resources and to support security investigations.
 
-The Audit page shows the actions that users completed within your organization. For example, you can verify who added a member to an organization, confirm that a user deleted a fleet, or view other storage management actions that users perform in your organization.
-
-The audit logs show activity for the following services:
-
-* Tenancy: actions related to managing your organization, such as adding users, creating fleets, and associating resources.
-* Storage-management: actions related to managing your storage resources.
-* Federation: actions related to managing federations, such as creating federations and adding or removing federated organizations.
-
-
-.Steps
-
-. Select *Administration > Audit*.
-
-. Use the filters above the table to narrow the audit activity by time range, service, action, resource, user, or status.
-
-The audit entries show the user who performed the action when the user's identity can be resolved. If the user's identity cannot be resolved, the entry shows the user's `auth0Id` instead of their name.
-+
-For example, you can use the *Service* filter to show actions related to a specific service, or you can use the *User* filter to show actions related to a specific user account.
-
-=== Filter audit logs for identity and access management actions
-
-Review access-management changes to confirm who modified organizational resources and support accurate security investigations.
+For example, set the *Service* filter to *Tenancy* to show identity and access management actions, the *Resource* filter to show actions on a specific resource, or the *User* filter to show actions by a specific user account.
 
 .Steps
 
 . Select *Administration > Audit*.
 
-. Use the filters to narrow the results. Select *Service* and then select *Tenancy*.
-
-. Use any of the other filters to further refine the results.
+. Use the filters above the table to narrow activity by *Time*, *Service*, *Action*, *Resource*, *User*, or *Status*.
 +
-For example, use the *User* filter to show IAM actions performed by a specific user account.
+The table updates as you change the filters.
++
+Some columns are hidden by default. Use the column chooser at the end of the table header to show or hide columns.
 
-=== Download audit logs from the Audit page
-Preserve an independent record of organizational actions to support compliance reviews and future incident investigations. The downloaded CSV file includes all audit log columns, even if you apply filters or change the displayed columns.
+== Review the API request for an action
 
-.Steps
-. In the *Audit* page, select the download icon in the upper right corner of the table.
-
-//// 
-SIEM integration to come
-
-=== Configure audit logs to be exported via webhook
-You can configure your audit logs to be exported to an external application. You do this by specifying a webhook to use. Before you can configure a webhook, you must first create it. 
-link:task-console-configure-notifications-delivery.html[Learn how to create a webhook integration].
-
+Review the API request behind an action to confirm what a user or service asked Console local deployment to do.
 
 .Steps
 
-////
+. Select *Administration > Audit*.
 
+. In the table, find the action, such as *AddWorkingEnvironment* or *Update user*.
 
+. Point to the row, and then select the details icon at the far right of the row.
++
+The row expands to show the API request, including the method, URL, and body.
 
+[#review-console-assistant-workflows]
+== Review Console assistant workflows
 
+Find a Console assistant workflow in the audit table and review the actions that the assistant took, including the system recommendations, so that you can see what the assistant proposed.
+
+The Audit page doesn't list read-only questions that you ask the Console assistant.
+
+.Steps
+. Select *Administration > Audit*.
+. In the table, find the *Console assistant workflow* row.
++
+To narrow the table, set *Service* to *Console Assistant* or *Action* to *Console assistant workflow*.
+. Select the arrow beside the row.
++
+The workflow expands to show the actions that the assistant took, such as *Executed storage management tool*.
+. To review the details of an action, point to its row and select the details icon at the far right of the row.
+
+[#trace-console-action-to-ontap]
+== Trace an action in NetApp Console local deployment to ONTAP with a correlation ID
+
+Find the user and audit event behind a change on an ONTAP system, and match them across the audit log and the ONTAP audit logs.
+
+Each operation has one correlation ID. The same ID appears in the audit event and in the ONTAP audit logs, and Console local deployment adds it to the comment of the ONTAP object that the operation creates or updates. Both audit logs name the user who ran the operation, not a generic user. Use the ID in your security information and event management (SIEM) tool, such as Splunk, to build one timeline of the operation.
+
+For example, when you create a volume named `vol_01`, the audit event and the `vol_01` comment show the same ID, such as `correlationId:8bcf2f56-a56f-4e24-bd62-55aeed13b74f`.
+
+.Steps
+
+. Select *Administration > Audit*.
+
+. In the table, find the event to trace.
+
+. Use the column chooser at the end of the table header to show the *Correlation ID* column, and then copy the ID for the event.
++
+The *Correlation ID* column is hidden by default. You can't filter the table by correlation ID, but the CSV file and the API include it.
+
+. In your SIEM tool or the ONTAP audit logs, search for `correlationId:<ID>`, replacing `<ID>` with the copied ID. link:https://docs.netapp.com/us-en/ontap/system-admin/ontap-implements-audit-logging-concept.html[Learn about ONTAP audit logging^].
+
+// SME review (BLUEXPDOC-1267, deferred: ships without an answer, to be answered in the next version): Confirm which operations add the ID to the ONTAP comment (the design says POST and PATCH writes for volumes, LUNs, SVMs, aggregates, and other objects) and what happens when the comment would exceed the ONTAP comment length limit.
+NOTE: Console local deployment keeps existing comment text and adds the correlation ID to it when it creates or updates an object. It does not change the comment when it reads or deletes an object.
+
+[#download-audit-logs-as-a-csv-file]
+== Download audit logs as a CSV file
+
+Preserve an independent record of organizational actions for compliance reviews and incident investigations.
+
+.Steps
+. Select *Administration > Audit*.
+. Apply filters for the events to download.
+. Select the download icon above the table.
++
+The CSV file contains the events that match your filters and includes all columns.
+
+[#export-audit-logs-to-external-applications]
+== Export audit logs to external applications
+
+Export audit logs to applications that notify your team or start review workflows when configuration changes or other recorded actions need attention.
+
+// TODO: Add syslog destinations when they are supported (BLUEXPDOC-1267).
+
+=== Create a webhook destination
+
+Create the first webhook destination so that an external application can respond to recorded activity.
+
+.Steps
+. Select *Administration > Audit > Webhooks*.
+. Select *Configure webhook*.
++
+This button appears only when no webhooks exist. If webhooks exist, select them as destinations instead.
+. Enter the details for the receiving application, test the webhook, and save it. link:task-console-configure-notifications-delivery.html#configure-a-webhook[Learn how to configure a webhook].
+
+.Result
+You return to the *Webhooks* page, and the new webhook appears in the table as enabled.
+
+[#select-existing-webhook-destinations]
+=== Select existing webhook destinations
+
+Export audit logs to applications that already have webhooks so their workflows can act on recorded activity.
+
+.Steps
+. Select *Administration > Audit > Webhooks*.
+. Select *Select destinations*.
+. Select the checkbox next to each webhook destination that you want to use.
+. Confirm your selection.
+
+.Result
+The selected webhooks appear in the table of webhook destinations.
+
+=== Deactivate a webhook destination
+
+Stop exporting audit logs to an application when its workflow no longer needs them.
+
+.Steps
+. Select *Administration > Audit > Webhooks*.
+. In the row for the destination, turn off the *Enabled* toggle.
+
+.Result
+Console local deployment stops exporting audit logs to the destination.
+
+=== Edit, refresh, or remove a webhook destination
+
+Change a webhook destination, check its delivery status, or stop sending audit logs to it.
+
+* link:task-console-configure-notifications-delivery.html#edit-a-webhook[Edit a webhook destination]
+* link:task-console-configure-notifications-delivery.html#refresh-a-webhook-destination[Refresh a webhook destination]
+* link:task-console-configure-notifications-delivery.html#remove-a-webhook-destination-from-audit-log-export[Remove a webhook destination from audit log export]

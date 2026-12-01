@@ -1,0 +1,63 @@
+---
+sidebar: sidebar
+permalink: reference-ontap-upgrade-status.html
+keywords: ontap upgrade status, upgrade progress, upgrade history, precheck, postcheck, netapp console local
+summary: "Reference for the status values shown for ONTAP upgrades in progress and in upgrade history in NetApp Console local deployment."
+---
+= ONTAP upgrade status values in NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Review the status values shown for ONTAP upgrades on the Upgrade in progress and Upgrade history tabs.
+
+== Upgrade in progress status values
+
+[cols="25,75",options="header"]
+|===
+| Status
+| Description
+
+| Downloading image
+| The ONTAP upgrade image is being downloaded or staged to the system.
+
+| Installing ONTAP
+| The ONTAP upgrade is being applied to the system.
+
+| Prechecks paused
+| The upgrade is paused during pre-upgrade checks. Review the issue before resuming.
+
+| Postchecks paused
+| The upgrade is paused during post-upgrade checks. Review the issue before resuming.
+|===
+
+== Upgrade history status values
+
+[cols="25,75",options="header"]
+|===
+| Status
+| Description
+
+| Completed
+| The upgrade finished successfully.
+
+| Image upload failed
+| The upgrade image could not be uploaded or staged to the system.
+
+| Precheck failed
+| A pre-upgrade check failed before the upgrade could proceed.
+
+| ONTAP upgrade failed
+| The ONTAP upgrade itself failed to complete.
+
+| Postcheck failed
+| A post-upgrade check failed after the ONTAP upgrade completed.
+|===
+
+.Related information
+
+* link:concept-ontap-upgrades.html[Learn about ONTAP upgrades]
+* link:task-ontap-upgrades-monitor.html[Monitor ONTAP upgrade readiness and status]

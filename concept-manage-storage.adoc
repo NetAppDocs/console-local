@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: concept-manage-storage.html
 keywords: fleet management, folders, fleets, storage management, storage classes, provisioning, netapp console local
-summary: "Learn how fleet management and storage management work in NetApp Console local deployment, including hierarchy, access control, standards, and provisioning methods."
+summary: "Learn how fleet management and storage management work in NetApp Console local deployment, including hierarchy, access control, standards, and provisioning."
 ---
 = Learn about fleet management in NetApp Console local deployment
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: "Learn how fleet management and storage management work in NetApp Conso
 [.lead]
 // Jira: SPSPM-3309
 
-Fleet management in NetApp Console local deployment is the practice of organizing storage systems into logical groups so you can apply consistent policies, control access, and monitor health across related clusters. Instead of managing each cluster independently, fleet management lets you treat your fleet as a common pool of resources to support your data storage goals.
+Organize storage systems into fleets in NetApp Console local deployment so that you can apply consistent policies, control access, and monitor health across related clusters, instead of managing each cluster independently.
 
 As your storage environment grows, managing individual clusters becomes impractical. Fleet management solves this by giving you a structured way to group related systems, delegate responsibilities, and ensure every cluster operates under the same standards.
 
@@ -61,11 +61,11 @@ Console local deployment provides fleet-level health and performance monitoring 
 
 == How storage management works
 
-Storage management is the practice of defining storage standards, applying them consistently, and operating workloads so they stay aligned over time. In Console local deployment, those standards are expressed as storage class policies and storage classes, scoped to fleets, and enforced through provisioning workflows governed by RBAC and audit logging.
+Storage management is the practice of defining storage standards, applying them consistently, and operating workloads so they stay aligned over time. In Console local deployment, those standards are expressed as storage class policies and storage classes, and you apply them when you provision a volume or LUN, or when you associate a class with a volume that already exists. Provisioning stays within the fleets you can access and is governed by RBAC and audit logging.
 
 Console local deployment connects four concepts into one workflow:
 
-* *Fleets* define the scope where you manage storage. A fleet groups systems so you can control access, apply standards consistently, and manage resources as a unit.
+* *Fleets* define the scope where you manage storage. A fleet groups systems so you can control access and manage those systems as a unit.
 * *Storage class policies* define standards as reusable building blocks (performance, capacity, security, data protection).
 * *Storage classes* express workload intent. A storage class is a named template assembled from one or more policies.
 * *Provisioning workflows* create storage within guardrails. Different workflows make configuration decisions differently, but all can enforce storage classes and remain governed by RBAC and audit logging.
@@ -76,9 +76,10 @@ Console local deployment supports three provisioning approaches, all governed by
 
 * *Manual provisioning* - You select the target system and specify configuration details directly. Use this when you need explicit control over system selection and configuration.
 
+// SME review: Is automated provisioning supported in Console local deployment? The topic task-provisioning-automated is no longer linked from the home page tiles or the sidebar. Confirm whether to keep this approach in the list or remove it.
 * *Automated provisioning* - You provide workload inputs and optionally select a storage class. Console local deployment recommends best-fit placement and applies class-driven settings to reduce manual decisions.
 
-* *AI-assisted (agentic) provisioning* - You describe what you need in natural language. Console local deployment proposes a plan constrained by RBAC and storage classes, then provisions only after you review and approve.
+* *AI-assisted (agentic) provisioning* - You describe what you need in natural language. Console local deployment proposes a plan constrained by RBAC and storage classes, then provisions it. You choose whether to approve the plan first or let the assistant proceed without asking.
 
 == Where to go next
 

@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: concept-secure-access.html
 keywords: security, access control, MFA, multi-factor authentication, AD, Active Directory, LDAP, LDAPS, directory services, authentication, zero trust, secure access governance, reduce attack surface, netapp console local
-summary: "Learn about the security options available in NetApp Console local deployment, including Active Directory integration and multi-factor authentication."
+summary: "Learn how HTTPS certificates, Active Directory integration, and multi-factor authentication secure access to NetApp Console local deployment."
 ---
 = Learn about secure access to NetApp Console local deployment
 :hardbreaks:
@@ -12,7 +12,13 @@ summary: "Learn about the security options available in NetApp Console local dep
 :imagesdir: ./media/
 
 [.lead]
-NetApp Console local deployment provides multiple layers of security to protect your storage management environment and control who can access it.
+Use the security layers in NetApp Console local deployment to protect your storage management environment and control who can access it.
+
+== Use a CA-signed HTTPS certificate for Console access
+
+NetApp Console local deployment uses a self-signed certificate for HTTPS access by default. If your organization requires a CA-signed certificate, you can install one or renew an existing certificate.
+
+link:task-install-ca-cert.html[Install or renew a CA-signed HTTPS certificate].
 
 == Active Directory integration
 
@@ -44,4 +50,10 @@ Use role-based access control to define what each member can see and manage. Ass
 
 Track all user activity (including API and service account users) in NetApp Console local deployment for compliance and security investigations.
 
+Use webhooks to deliver audit records to external applications configured to notify your team or start follow-up workflows.
+
 link:task-audit-console-activity.html[View audit logs for NetApp Console local deployment].
+
+If your role allows you to view the Audit page, find Console assistant workflows and review their system recommendations. link:task-audit-console-activity.html#review-console-assistant-workflows[Review Console assistant workflows].
+
+link:reference-audit-actions-services.html[Learn about the services, actions, and columns in the Audit page].

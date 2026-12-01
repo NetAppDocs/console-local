@@ -12,75 +12,51 @@ summary: "Learn about NetApp Console local deployment, a self-hosted storage man
 :imagesdir: ./media/
 
 [.lead]
-NetApp Console local deployment lets you host and run the NetApp Console autonomous control plane in your own infrastructure.
+Run the NetApp Console autonomous control plane in your own infrastructure with NetApp Console local deployment so that you control deployment, connectivity, and operational boundaries.
 
-You get unified storage management, policy enforcement, fleet-scale automation, and AI-assisted operations. No data, metadata, or management traffic leaves your environment.
+// SME review: Confirm that management traffic stays in the customer environment except for AutoSupport messages, Backup and Recovery backups to Amazon S3 or Azure Blob Storage, and requests to the large language model endpoint, and that no other traffic leaves it.
+You get unified storage management, policy enforcement, fleet-scale automation, and AI-assisted operations, and your management traffic stays in your environment, except for AutoSupport messages, Backup and Recovery backups to Amazon S3 or Azure Blob Storage, and requests to the large language model endpoint that you configure.
 
 link:console-differences.html[Learn the differences between NetApp Console local deployment and NetApp Console SaaS and private mode].
 
-== Deploy and operate Console in your own infrastructure
+== Deploy and maintain Console local deployment in your infrastructure
 
-NetApp Console local deployment runs in your own infrastructure, so your team controls deployment, connectivity, and daily operations. This gives enterprise administrators full control of operational boundaries while keeping management data inside the environment.
+Host the control plane on infrastructure that your team manages, so you control its network connectivity and maintenance.
 
-* link:task-install-agent-on-prem-ova.html[Install NetApp Console local deployment using an OVA in vCenter].
-* link:task-console-local-vm-config.html[Maintain your vCenter or ESXi host for NetApp Console local deployment].
-* link:reference-ports-on-prem.html[Learn about ports for the on-premises Console agent in NetApp Console local deployment].
+* Install Console local deployment from an OVA in VMware vCenter. link:task-install-console-local-ova.html[Install NetApp Console local deployment].
+* Open the network ports that Console local deployment needs. link:reference-ports-on-prem.html[Review network ports for NetApp Console local deployment].
+* Maintain the VM that runs Console local deployment. link:task-console-local-vm-config.html[Maintain NetApp Console local deployment VM].
+* Move clusters, users, and performance service levels from Active IQ Unified Manager. link:concept-aiqum-migration.html[Plan your migration from Active IQ Unified Manager].
 
-== Automate storage operations with APIs and service accounts
+== Control access and delegate administration
 
-NetApp Console local deployment supports API-based integrations so your organization can automate repeatable storage operations. Service accounts let applications authenticate and operate with assigned roles. The same role-based access control and audit controls that apply to interactive users govern those actions. This supports enterprise automation while keeping access scoped and accountable.
+Give each team access to only the resources it manages, and keep a record of every change.
 
-* link:task-iam-manage-members-permissions.html[Add members to your NetApp Console local deployment organization].
-* https://docs.netapp.com/us-en/console-automation/tenancyv4/overview.html[Learn about the API for NetApp Console IAM^]
+* Limit what each user can see and do with role-based access control (RBAC). link:concept-identity-and-access-management.html[Learn about identity and access management].
+* Let users sign in with their Active Directory credentials, and add multi-factor authentication (MFA) for local users. link:concept-secure-access.html[Learn about secure access].
+* Organize clusters into folders and fleets that match your environments, business units, or regions, and delegate administration at each level. link:concept-folders-fleets-overview.html[Learn about folders and fleets].
+* Automate storage operations through APIs with service accounts that have assigned roles. https://docs.netapp.com/us-en/console-local-automation/index.html[Review the Console local deployment API reference^].
+* Review and export the audit record that every administrative action creates. link:task-audit-console-activity.html[Search, trace, and export audit logs in NetApp Console local deployment].
 
-== Control access with RBAC and Active Directory integration
+== Provision storage that meets your standards
 
-NetApp Console local deployment provides zero-trust role-based access control (RBAC) that limits what users can see and do within the fleets and resources they manage. You can integrate with Active Directory so users sign in with their existing corporate credentials, and local users can add multi-factor authentication (MFA) for another layer of verification. Access governance stays aligned with your organization's broader identity and access management practices.
+Prevent inconsistent configurations by keeping every provisioning request, including plans from your LLM, within the storage classes and access controls that you approve.
 
-* link:concept-identity-and-access-management.html[Learn about identity and access management in NetApp Console local deployment].
-* link:concept-secure-access.html[Learn about secure access to NetApp Console local deployment].
+* Define storage classes that bundle performance, capacity, and tiering policies, and use them for all provisioning. link:concept-manage-storage.html[Learn about managing storage].
+* Describe a workload in plain language to get a provisioning plan from your large language model (LLM). The plan stays within your storage classes and access controls. When *Manage storage* is set to *Allow*, the assistant can run the change without asking for approval. link:concept-llm-integration.html[Learn about LLM integration].
 
-== Organize fleets and delegate storage administration
+== Monitor storage health and remediate issues
 
-NetApp Console local deployment scales administration by organizing resources into folders and fleets. You can map fleets to environments, business units, or regions, then delegate administration at organization, folder, or fleet scope to keep ownership clear. This structure helps large storage teams distribute work without losing policy consistency or governance.
+Find performance problems and configuration drift across every cluster, and get each alert to the team that can resolve it.
 
-* link:concept-folders-fleets-overview.html[Learn about folders and fleets in NetApp Console local deployment].
-* link:concept-storage-fleets.html[Learn about storage fleets in NetApp Console local deployment].
+* Watch the health and performance of every cluster on fleet-wide dashboards, and build custom dashboards for your responsibilities. link:concept-monitor-storage.html[Learn about monitoring storage health].
+* Send alerts to the right teams by email or webhook. link:task-console-configure-notifications-delivery.html[Set up notification delivery].
+* Find workloads that drifted from their storage class, and fix them with guided or automated remediation. link:task-storage-class-drift-remediate.html[Remediate storage class drift].
+* Correlate latency, throughput, resource utilization, and configuration changes over time to find the root cause of performance issues. link:concept-workload-analyzer.html[Learn about the Workload Analyzer].
 
-== Track and export administrative activity for compliance
+== Protect and recover data with data services
 
-Every administrative action generates an audit record. Security and compliance teams can use these records to investigate incidents, show control effectiveness, and satisfy audit requirements. Export audit logs to your syslog server through a webhook for centralized monitoring, longer retention, and analysis. Because NetApp Console local deployment runs in your own environment, log data never leaves your infrastructure.
+Back up your data and recover your applications after an outage from the same interface that you use to manage storage. link:concept-data-services.html[Learn about data services].
 
-* link:task-audit-console-activity.html[Audit NetApp Console local deployment activity].
-
-== Provision storage consistently with storage class policies
-
-NetApp Console local deployment enforces consistent storage behavior through storage classes—templates that bundle performance, capacity, and tiering policies into reusable definitions. Administrators define storage standards once. Administrators and automated workflows use those approved classes for all provisioning activity across your environment. This stops configuration drift, reduces the time junior administrators spend on provisioning decisions, and guarantees that every workload meets your organization's standards immediately. After provisioning, Console local deployment continues to monitor each workload for compliance.
-
-* link:concept-manage-storage.html[Learn about managing storage with NetApp Console local deployment].
-
-== Monitor storage class compliance and remediate drift automatically
-
-NetApp Console local deployment monitors every workload against the storage class used to provision it. When a workload drifts—because of a direct cluster configuration change or degrading performance—NetApp Console local deployment flags the violation immediately. Administrators can follow guided remediation steps or configure automated remediation to resolve common drift conditions without manual intervention. This continuous enforcement reduces audit risk and keeps your environment compliant between scheduled reviews.
-
-== Monitor storage health and receive alerts across fleets
-
-NetApp Console local deployment gives you a single place to watch the health and performance of every cluster you manage. Fleet-wide dashboards display clusters and volumes that need attention. Custom dashboards let administrators build monitoring views that match their responsibilities. The Workload Analyzer correlates latency, throughput, resource utilization, and configuration changes over time to help you pinpoint root causes before issues affect workloads.
-
-Configure email and webhook delivery channels so alerts reach the right teams when conditions change. Organization admins set up destinations, and storage admins apply them in alert rules so response paths match your operational model. This helps enterprise teams respond faster to capacity, performance, and protection events.
-
-* link:concept-monitor-storage.html[Learn about monitoring storage health in NetApp Console local deployment].
-* link:task-console-configure-notifications-delivery.html[Set up notification delivery channels in NetApp Console local deployment].
-* link:task-alert-rules-manage.html[Configure notification rules for alerts in NetApp Console local deployment].
-
-== Provision storage and investigate alerts with natural language
-
-NetApp Console local deployment can connect to your own large language model (LLM) to provide AI-assisted storage management. You can describe a workload in plain language to get a provisioning plan, ask the Console to investigate an active alert, or get contextual answers about your storage environment. Every AI action stays within the guardrails of your storage classes and the role-based access controls that apply to your account, and you must confirm sensitive operations before they proceed. Console local deployment sends requests only to the LLM endpoint your administrators configure.
-
-* link:concept-llm-integration.html[Learn about LLM integration in NetApp Console local deployment].
-
-== Back up and restore storage with NetApp Backup and Recovery
-
-Beyond provisioning and monitoring, NetApp Console local deployment gives you access to NetApp Backup and Recovery so you can protect your data from the same interface. You can back up and restore your data to support your protection and recovery requirements. Managing data protection alongside your storage keeps governance consistent and reduces the number of tools your teams need to operate.
-
-* link:concept-data-services.html[Learn about data services in NetApp Console local deployment].
+* Back up and restore your ONTAP workloads. link:task-backup-rec-setup.html[Set up NetApp Backup and Recovery].
+* Protect your VMware and Kubernetes applications and recover them after an outage, failure, or planned maintenance. link:task-disaster-rec-setup.html[Set up NetApp Disaster Recovery].

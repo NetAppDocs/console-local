@@ -1,0 +1,124 @@
+---
+sidebar: sidebar
+permalink: task-ontap-upgrades-monitor.html
+keywords: ontap upgrade, fleet upgrade, upgrade readiness, upgrade status, upgrade history, vulnerabilities, cve, netapp console local
+summary: "Monitor ONTAP version compliance, vulnerability exposure, upgrade readiness, and upgrade progress across your fleet in NetApp Console local deployment."
+---
+= Monitor ONTAP upgrade readiness and status in NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Monitor ONTAP version compliance, vulnerability exposure, and upgrade readiness and progress across your fleet in NetApp Console local deployment.
+
+include::_include/ontap-upgrade-preview.adoc[]
+
+// TODO: confirm required access role(s) for Upgrades pages before publishing.
+
+== View the upgrades dashboard
+
+Use the upgrades dashboard for a daily-triage view of your fleet's upgrade posture.
+
+.Steps
+
+. Select *Storage > Fleets*.
+. Select *Upgrades > Dashboard*.
+. From the *Fleet* scope selector, choose *All fleets* or a specific fleet.
+. Review the *Readiness*, *Vulnerabilities*, and *Upgrades in progress* cards for a summary of systems ready to upgrade, blocked systems, open CVEs, and upgrades in progress or paused.
+. Review the per-fleet summary cards for the ready-for-upgrade ratio, critical vulnerability count, and in-progress upgrade count for each fleet.
+. Review the *Vulnerabilities* section for a fleet-wide summary of open CVEs, affected fleets and systems, and severity breakdown.
+. Review the ONTAP version distribution and hardware distribution charts to see how versions and hardware models are distributed across your fleet.
+
+[[review-upgrade-readiness]]
+== Review upgrade readiness
+
+Use the Readiness tab to see which systems are ready to upgrade and which are blocked.
+
+.Steps
+
+. Select *Storage > Fleets*.
+. Select *Upgrades > ONTAP Inventory*.
+. From the *Fleet* scope selector, choose *All fleets* or a specific fleet.
+. Select the *Readiness* tab.
+. Under *View by*, choose *Systems* to see readiness per system, or *CVE ID* to see each open CVE with its advisory, severity, the versions it's fixed in, and the number of systems and nodes affected. Expand a CVE to see the affected systems and a target version filtered to only the versions that resolve that CVE.
+. Review the *Vulnerabilities*, *Current version*, and *Target version* columns for each system.
+. Review the *Upgrade readiness* column. A system shows *Ready* if it has no outstanding readiness issues, or *Blocked* if issues must be resolved before you can include it in an upgrade.
++
+NOTE: You can't select a blocked system to upgrade until its readiness issues are resolved.
+
+== Review a system's upgrade details
+
+Select a system name from the Readiness table to review its upgrade readiness, vulnerabilities, and upgrade history in more detail.
+
+.Steps
+
+. Select *Storage > Fleets*.
+. Select *Upgrades > ONTAP Inventory*.
+. Select the *Readiness* tab.
+. Select the name of the system you want to review.
+. Review the *Current version*, *Upgrade readiness*, *Vulnerabilities*, and *Last upgrade* summary for the system.
+. Select the *Upgrade readiness*, *Vulnerabilities*, or *Upgrade history* tab for more detail.
+. Optionally, select *Run precheck* to validate upgrade readiness for the system without planning an upgrade.
+
+== Upgrade a single system
+
+Upgrade a single system directly from the Readiness tab.
+
+.Steps
+
+. Select *Storage > Fleets*.
+. Select *Upgrades > ONTAP Inventory*.
+. Select the *Readiness* tab.
+. For the system you want to upgrade, select the *Target version* you want to use. The recommended version is selected by default.
++
+TIP: Select *View benefits* to compare target version options in more detail. The panel shows a summary of each version's highlights and a *Vulnerabilities impact* tab showing which risks each version resolves, plus a *Plan upgrade* button so you can choose a version and start planning from the same panel.
+. Select the checkbox for the system.
+. Select *Plan upgrade*.
+. Console local deployment runs precheck validation against the selected target version and opens a panel with the results.
++
+* If no issues are found, select *Upgrade*.
+* If warnings are found, review each warning and its affected nodes and impact area, then select *Upgrade with warnings* to proceed, or *Close* to cancel and resolve the warnings first.
++
+NOTE: Blocked systems can't be selected for an upgrade at all, so precheck validation only ever surfaces warnings, not blockers, at this step. Resolve a system's blockers before it becomes selectable. <<review-upgrade-readiness,Learn more>>.
+. On the *Upload image* page, optionally edit the default *Upgrade name*.
+. Under *ONTAP images*, provide a self-hosted image URL for the system's target version. If the image source requires authentication, enable *Image source authentication* and provide the credentials.
+. Select *Next*.
++
+// PM TO CONFIRM: What are the remaining steps after Next -- is there a scheduling step, a final review/confirmation step, or does the upgrade start immediately after this page? Also confirm whether AIQ/NSS direct image download (for connected sites) is available as an alternative to a self-hosted image URL, as described in the PRD, or whether a self-hosted URL is always required.
+
+To track the upgrade's progress, go to the *Upgrade in progress* tab. <<monitor-upgrades-in-progress,Learn how to monitor upgrades in progress>>.
+
+[[monitor-upgrades-in-progress]]
+== Monitor upgrades in progress
+
+Use the Upgrade in progress tab to track the status of upgrades that are currently running or paused.
+
+.Steps
+
+. Select *Storage > Fleets*.
+. Select *Upgrades > ONTAP Inventory*.
+. Select the *Upgrade in progress* tab.
+. Under *Group by*, choose *Systems* to see progress per system, or *Upgrade name* to see progress grouped by upgrade plan.
+. Review the *Status* column for each system's current phase, such as downloading the upgrade image or installing ONTAP. A paused upgrade shows which phase it paused in, such as prechecks or postchecks.
+. If the *Issues* column shows a warning or error, select *View* to review the details.
+
+== Review upgrade history
+
+Use the Upgrade history tab to review the outcome of completed and failed upgrades.
+
+.Steps
+
+. Select *Storage > Fleets*.
+. Select *Upgrades > ONTAP Inventory*.
+. Select the *Upgrade history* tab.
+. Review the *Status* column for each system's upgrade outcome.
+. If the *Issues* column shows an error, review the message or select *View* for more detail.
+. From the issue details, select *Run precheck* to re-validate readiness, or *Proceed with warnings* to continue the upgrade despite any remaining warnings.
+
+.Related information
+
+* link:concept-ontap-upgrades.html[Learn about ONTAP upgrades]
+* link:reference-ontap-upgrade-status.html[Learn about ONTAP upgrade status values]

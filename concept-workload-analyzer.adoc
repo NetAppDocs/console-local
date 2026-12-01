@@ -70,6 +70,8 @@ View how physical space and available space in the volume have changed over time
 
 Use the forecast toggle in each analysis section to extend the chart timeline beyond the current time and project future values based on the observed trend. A dashed line distinguishes forecast values from actual data. The analyzer also displays an insight message when the forecast indicates that a threshold breach is likely, along with an estimated time to breach.
 
+include::_include/aiqum-imported-history-note.adoc[]
+
 
 
 .Related information

@@ -1,0 +1,54 @@
+---
+sidebar: sidebar
+permalink: concept-ontap-upgrades.html
+keywords: ontap upgrade, fleet upgrade, upgrade orchestration, CVE, vulnerability, upgrade readiness, ontap version, netapp console local
+summary: "Track ONTAP version compliance, vulnerability exposure, and upgrade readiness and progress across your fleet in NetApp Console local deployment."
+---
+= Learn about ONTAP upgrades in NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+NetApp Console local deployment gives you a single view of ONTAP version compliance, vulnerability exposure, and upgrade readiness across your fleet, so you can plan and track ONTAP upgrades without manually cross-referencing security advisories against a spreadsheet of systems.
+
+include::_include/ontap-upgrade-preview.adoc[]
+
+Without a fleet-wide view, identifying which systems are exposed to a given vulnerability means checking security advisories against each system's current version one at a time, and there's no consolidated view of which systems are ready to upgrade or what might block an upgrade from completing successfully.
+
+Use ONTAP upgrades in Console local deployment to:
+
+* See ONTAP version distribution and upgrade readiness across all systems in your fleet.
+* Identify which systems are exposed to known vulnerabilities (CVEs) and how many systems or fleets are affected.
+* Review upgrade readiness for each system before you upgrade, and resolve any blockers.
+* Track the status of upgrades in progress and review upgrade history.
+
+NOTE: Upgrades for StorageGRID and E-Series systems are not supported. This page covers ONTAP upgrades only.
+
+== Upgrades dashboard
+
+The Upgrades dashboard gives you a daily-triage view of your fleet's upgrade posture. From the scope selector, you can view the entire organization or filter to a specific fleet.
+
+The dashboard shows:
+
+* *Readiness*: How many systems are ready to upgrade, and how many are blocked.
+* *Vulnerabilities*: How many open CVEs affect your fleet, and how many systems have critical vulnerabilities.
+* *Upgrades in progress*: How many upgrades are currently in progress, and how many are paused.
+* A per-fleet summary showing the ready-for-upgrade ratio, critical vulnerability count, and in-progress upgrade count for each fleet.
+* A fleet-wide vulnerability summary, including the number of open CVEs, affected fleets and systems, and a severity breakdown (Critical, High, Medium, Low).
+* ONTAP version distribution and hardware distribution across your fleet.
+
+== ONTAP upgrades page
+
+The ONTAP upgrades page is where you review upgrade readiness, monitor upgrades in progress, and review upgrade history. It includes three tabs:
+
+* *Readiness*: Lists each system with its current and target ONTAP version, known vulnerabilities, and upgrade readiness (Ready or Blocked). A system is blocked until any readiness issues are resolved.
+* *Upgrade in progress*: Lists systems currently being upgraded, including the current phase (such as downloading the upgrade image or installing ONTAP), any issues encountered, and time elapsed.
+* *Upgrade history*: Lists completed and failed upgrades, including the outcome and any issues encountered.
+
+.Related information
+
+* link:task-ontap-upgrades-monitor.html[Monitor ONTAP upgrade readiness and status]
+* link:reference-ontap-upgrade-status.html[Learn about ONTAP upgrade status values]

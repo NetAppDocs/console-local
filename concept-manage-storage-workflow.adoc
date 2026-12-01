@@ -52,21 +52,16 @@ Confirm you have access to the fleets where you will define standards and provis
 
 * Use consistent templates to ensure workloads are provisioned to your standards.
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png[Four] Associate storage classes with fleets
-
-[role="quick-margin-list"]
-* Associate storage classes with the fleets where they apply.
-
-* Scope classes to the right fleets so the correct options appear during provisioning.
-
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png[Five] Provision volumes or LUNs
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png[Four] Provision volumes or LUNs
 
 [role="quick-margin-list"]
 * Provision volumes or LUNs using the method that matches your operational model.
 
 * Choose the workflow that aligns with how your teams request, approve, and deliver storage.
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-6.png[Six] Monitor workloads and remediate drift
+* You can also associate a storage class with a volume that already exists, and you can remove that association later.
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png[Five] Monitor workloads and remediate drift
 
 [role="quick-margin-list"]
 * Monitor workloads to detect drift from defined policies.

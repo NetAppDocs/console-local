@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: concept-identity-and-access-management.html
 keywords: iam overview, overview, how iam works, iam example, organization, folders, fleets, resources, members, roles, permissions, resource hierarchy, identity and access management, access roles, iam, authentication, directory users, AD, Active Directory, directory services
-summary: Use NetApp Console local deployment's Identity and Access Management (IAM) to structure and control resource access according to your business hierarchy, such as by location, department, or fleet.
+summary: Use Identity and Access Management (IAM) in NetApp Console local deployment to control resource access by location, department, or fleet.
 ---
 
 = Learn about NetApp Console local deployment identity and access management
@@ -46,30 +46,17 @@ To learn more about authentication and secure sign-in options, link:concept-secu
 
 == How authorization works
 
-After a user signs in, NetApp Console local deployment uses RBAC to determine what that user can see and do.
-
-Active Directory or LDAP integration handles authentication. NetApp Console local deployment authorization remains separate: administrators assign predefined roles at the organization, folder, or fleet level to control what each member can access.
-
-The same role grants different effective access depending on the scope where you assign it. This model lets you give broad access to central administrators while limiting regional or team-level administrators to the fleets they manage.
-
-Roles that you assign at the organization or folder level are inherited by child scopes. This inheritance model is a key part of how NetApp Console delegates access across folders and fleets.
-
-NetApp designs NetApp Console local deployment roles with least-privilege principles so each role includes only the permissions needed for its tasks.
+After a user signs in, NetApp Console local deployment uses role-based access control (RBAC) to determine what that user can see and do. Active Directory or LDAP integration handles sign-in only. You assign predefined roles at the organization, folder, or fleet level, and those roles are inherited by the scopes beneath them.
 
 link:concept-iam-rbac.html#role-inheritance[Learn about role-based access control and role inheritance in NetApp Console local deployment].
 
 
 == How the IAM hierarchy works
 
-NetApp Console local deployment uses a hierarchy to group resources and scope access. The organization is at the top, then folders, then fleets, and then the resources (including possible sub-folders) associated with those fleets.
+NetApp Console local deployment groups resources in a hierarchy: the organization, then folders, then fleets, and then the resources associated with those fleets. Your folder and fleet design sets how broadly each role assignment applies and lets you delegate administration. For example, a Folder or fleet admin manages only the part of the hierarchy that they own.
 
-This hierarchy is what makes delegation possible. For example, an Organization admin can manage access across the entire organization, while a Folder or fleet admin can manage only the resources and members within the part of the hierarchy they own.
-
-NetApp Console IAM is built on three types of components: organizational components that define the hierarchy, resources that are assigned within that hierarchy, and members and roles that control who can access what.
-
-Because roles inherit through this hierarchy, your folder and fleet design directly affects how broadly each access assignment applies.
-
-link:task-iam-manage-folders-fleets.html[Learn how to add fleets to your organization.^].
+* link:concept-folders-fleets-overview.html[Learn about folders and fleets in NetApp Console local deployment].
+* link:task-iam-manage-folders-fleets.html[Learn how to add folders and fleets to your organization].
 
 
 
@@ -88,11 +75,13 @@ link:task-manage-member-security.html[Learn how to manage member security].
 
 IAM in NetApp Console local deployment includes the ability to review and export access-related activity.
 
-From the Audit page, you can review actions related to managing your organization, such as adding members, creating fleets, and associating resources. You can also filter audit records by the Tenancy service to focus on IAM-related changes, or export audit logs to an external system.
+From the Audit page, you can review actions related to managing your organization, such as adding members, creating fleets, and associating resources. You can also filter audit records by the Tenancy service to focus on IAM-related changes. Export audit logs through webhooks to applications configured to notify reviewers or initiate access-review workflows.
 
 Auditability is an important IAM principle because it lets you verify who changed access, when the change happened, and whether the change was successful.
 
 link:task-audit-console-activity.html[Learn how to audit NetApp Console local deployment activity].
+
+link:reference-audit-actions-services.html[Learn about the services and actions in the Audit page].
 
 
 

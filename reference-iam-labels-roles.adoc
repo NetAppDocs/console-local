@@ -1,0 +1,44 @@
+---
+sidebar: sidebar
+permalink: reference-iam-labels-roles.html
+keywords: label governance, consistent metadata, storage organization, policy compliance, controlled label use, delegated labeling, Label admin, Label user, label catalog, labeling rules, label application, role assignment scope, application roles
+summary: The Label admin and Label user roles separate label governance from applying approved labels to storage resources in NetApp Console local deployment.
+---
+
+= Label roles for NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+// TODO: Revisit whether Label admin/Label user warrant their own page, or whether they should be folded into an existing roles reference page, once the Labels feature set and its documentation footprint are more settled.
+
+[.lead]
+Label roles in NetApp Console local deployment control who manages label governance and who applies approved labels to storage resources.
+
+link:concept-iam-choose-roles.html#application-role-examples[Learn how to choose roles for storage management and monitoring].
+
+== Label role responsibilities
+
+* [[label-admin]]*Label admin*: Owns the label catalog and labeling rules. Can create and manage labels and labeling rules, and can apply labels to storage resources. Assigned only at the organization level.
+* [[label-user]]*Label user*: Built for day-to-day operation. Can apply existing labels to storage resources, but can't create labels or labeling rules. Can be assigned at the organization, folder, or fleet level to scope which storage it can label.
+
+== Label role permissions
+
+Compare Label admin and Label user permissions to decide who manages the label catalog and rules and who applies approved labels to storage resources.
+
+[cols=3*,options="header",cols="40,20a,20a",width="100%"]
+|===
+| Feature and action
+| Label admin
+| Label user
+
+3+| *Label catalog*
+| Create, edit, or delete a label | Yes | No
+3+| *Labeling rules*
+| Create, edit, delete, enable, or disable a labeling rule | Yes | No
+3+| *Apply labels*
+| Apply an existing label during system discovery, during provisioning, or from inventory | Yes | Yes
+
+|===

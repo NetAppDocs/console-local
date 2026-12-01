@@ -12,9 +12,24 @@ summary: "Reference for remediation actions available in NetApp Console local de
 :imagesdir: ./media/
 
 [.lead]
-// Source: NetApp Console Local — Customizable Dashboard (Confluence page 560148946)
+Check what each remediation action in *Review and fix* does and which alert it addresses so that you run the right fix in NetApp Console local deployment. Review the action details in the confirmation dialog before you run it.
 
-Use this reference to understand the remediation actions available from *Fix It* in NetApp Console local deployment. For each action, the table describes what the action does and the related alert. Review the action details in the confirmation dialog before you run it. This reference describes actions in the Alerts workflow; it does not identify which actions the Console assistant can suggest.
+== Grouping and bulk remediation
+
+When the same remediation action applies to multiple objects, NetApp Console local deployment groups those alerts together so you can review and apply the action to some or all of them from *Review and fix* instead of one at a time. This grouped, bulk-capable workflow changes how you apply an action across multiple objects — it doesn't change what the action itself does. link:task-alerts-monitor.html#apply-bulk-remediation-to-grouped-alerts[Learn how to apply bulk remediation to grouped alerts].
+
+You can also dismiss a remediation suggestion instead of running it.
+
+== What to expect when you run an action
+
+* *Review and fix* appears only when an action applies to the affected object. Two alerts of the same type can differ. For example, an action might not be offered for a data protection volume, a load-sharing volume, a FlexCache volume, or an ASA r2 system.
+* The confirmation dialog shows current values from the system at the time you open it.
+* When the action succeeds, the alert closes.
+* When the action fails, the alert stays open and the error message from ONTAP is shown. A multi-step action stops at the first failed step, and steps that already ran are not reversed.
+* You can't undo an action after it runs.
+// SME review (BLUEXPDOC-1260): Behavior bullets are from "ONTAP Alert Remediations — Delivered and Planned (November 2026)" (UMF page 770740090, 18 Nov 2026). That page counts a remediation as delivered when it is in ontap-alert-rules.yaml on sdpmain at commit 488baa5a637. Confirm the bullets and the new action labels in 5.1.0. Confirmed on Remediable alerts: *Resize volume* on Volume Used Percentage Breach; *Enable automatic increase* on the volume storage class drift groups (seen for Data Platforms) and on the LUN Autosize Drift Detected groups (seen for Archival, Enterprise Apps, and High Performance). *Enable automatic increase* was not seen on the Volume Used Percentage Breach group, so confirm whether *Enable autogrow* is offered there. *Recover Snapshot policy* is the label on Storage classes > Autofix conditions; it is not confirmed on Remediable alerts. These labels are not confirmed in the console: *Resize volume by percentage*, *Increase autosize maximum*, *Delete oldest snapshot*, *Delete core dump*, *Enable SVM audit logging*, *Increase inode count*, *Enable storage failover*, *Enable secure AutoSupport*, *Disable Telnet*, *Disable insecure SSH ciphers*, *Disable RSH*, *Set login banner*. The 18 Nov page says LUN snapshot policy drift and the remaining storage-class drift rules have no executable remediation. An earlier build screenshot (BLUEXPDOC-1440) showed Review and fix on a LUN autosize drift group, so that claim was removed from the autogrow drift row.
+
+The following table describes each individual remediation action.
 
 == Remediation actions
 
@@ -26,17 +41,41 @@ Use this reference to understand the remediation actions available from *Fix It*
 | Impact area
 | Remediation summary
 
-| *Enable automatic volume growth*
-| Volume full
-| The volume is running low on space and is nearing full capacity.
+| *Enable automatic increase*
+| Volume Used Percentage Breach
+| Volume capacity utilization exceeds 90% threshold; risk of write failures.
 | Capacity
-| Automatically increases a volume's size (up to a configured limit) to reduce the risk of running out of space.
+| Turns on automatic growth, up to 120% of the current size.
 
 | *Resize volume*
-| Volume full
-| The volume is running low on space and is nearing full capacity.
+| Volume Used Percentage Breach
+| Volume capacity utilization exceeds 90% threshold; risk of write failures.
 | Capacity
-| Increases a volume's size to provide more space immediately.
+| Increases the volume to a new size that you enter.
+
+| *Resize volume by percentage*
+| Volume Used Percentage Breach
+| Volume capacity utilization exceeds 90% threshold; risk of write failures.
+| Capacity
+| Grows each selected volume by a percentage that you enter.
+
+| *Increase autosize maximum*
+| Volume nearing autosize maximum capacity
+| The volume is nearing its maximum automatic size.
+| Capacity
+| Raises the maximum size used for automatic growth. You enter the new maximum.
+
+| *Increase inode count*
+| Volume inode count nearly exhausted
+| The volume is approaching its maximum number of files.
+| Capacity
+| Raises the maximum file count by about 2% of the current count.
+
+| *Increase inode count*
+| Volume inode count critical
+| The volume has almost reached its maximum number of files.
+| Capacity
+| Raises the maximum file count by about 2% of the current count.
 
 | *Bring volume online*
 | Volume offline
@@ -68,11 +107,17 @@ Use this reference to understand the remediation actions available from *Fix It*
 | Availability
 | Brings an offline NVMe namespace online to restore host access.
 
+| *Enable storage failover*
+| Storage failover disabled
+| Storage failover is disabled on the node.
+| Availability
+| Enables storage failover on the node.
+
 | *Bring intercluster LIF up*
-| Intercluster LIF down
-| An intercluster LIF is down and cluster-to-cluster communication may be impacted.
+| Object store intercluster LIF down
+| The object-store client cannot find an operational LIF to communicate with the object store server.
 | Connectivity
-| Brings an intercluster LIF up to restore cluster-to-cluster connectivity used for replication.
+| Brings an intercluster LIF up so the object store client can reach the object store server.
 
 | *Re-enable MetroCluster AUSO*
 | MetroCluster automatic unplanned switchover disabled
@@ -81,10 +126,16 @@ Use this reference to understand the remediation actions available from *Fix It*
 | Re-enables automatic unplanned switchover (AUSO) so MetroCluster protection works as intended.
 
 | *Configure Service Processor network*
-| Service Processor is not configured
+| Service Processor not configured
 | The Service Processor (SP) network is not configured.
 | Manageability
-| Configures the Service Processor (SP) network settings to enable out-of-band management access.
+| Configures the Service Processor (SP) network so you can manage the node out of band. You enter the IP address, netmask, and gateway.
+
+| *Enable SVM audit logging*
+| SVM audit logging disabled
+| Audit logging is disabled on the SVM.
+| Manageability
+| Enables audit logging on the SVM.
 
 | *Assign unassigned disks*
 | Unassigned disks detected
@@ -92,9 +143,210 @@ Use this reference to understand the remediation actions available from *Fix It*
 | Availability
 | Assigns currently unassigned disks to a node so they can be used for storage.
 
-| *Root volume space recovery*
+| *Delete oldest snapshot*
 | Node root volume space low
 | Available space on the node root volume is low and may affect normal system operation.
 | System health
-| Frees space on the node root volume by deleting the largest snapshot or the largest core dump file. Deletions are permanent.
+| Deletes the oldest snapshot on the node root volume. The deletion is permanent.
+
+| *Delete core dump*
+| Node root volume space low
+| Available space on the node root volume is low and may affect normal system operation.
+| System health
+| Deletes the largest core dump on the node. The deletion is permanent.
+
+| *Enable secure AutoSupport*
+| Insecure AutoSupport transport
+| AutoSupport is not using HTTPS.
+| Security
+| Sets the AutoSupport transport to HTTPS.
+
+| *Disable Telnet*
+| Telnet enabled
+| Telnet is enabled.
+| Security
+| Disables Telnet.
+
+| *Disable insecure SSH ciphers*
+| Insecure SSH settings
+| The SVM allows insecure SSH ciphers.
+| Security
+| Removes the CBC ciphers `aes256-cbc`, `aes192-cbc`, `aes128-cbc`, and `3des-cbc` from the SVM SSH configuration.
+
+| *Disable RSH*
+| RSH enabled
+| RSH is enabled.
+| Security
+| Disables RSH.
+
+| *Set login banner*
+| Login banner not set
+| The cluster or an SVM has no login banner.
+| Security
+| Sets the login banner to a message you enter. The message can be up to 512 characters.
+
+| *Enable automatic increase*
+| '<class>' storage class drift: autogrow disabled
+| This alert is raised when a volume created from the '<class>' storage class has a growth configuration that differs from the policy recommendation.
+| Capacity
+| Restores autosize grow mode so the volume matches its storage class.
+
+| *Enable automatic increase*
+| <class> LUN Autosize Drift Detected
+| The underlying volume hosting this LUN has autosize_mode changed from the expected value 'grow'.
+| Capacity
+| Restores autosize grow mode on the volume that hosts the LUN, so the volume matches its storage class.
+
+| *Recover Snapshot policy*
+| Snapshot policy drift
+| The volume's snapshot policy no longer matches the binding required by its predefined storage class.
+| Data protection
+| Reattaches the snapshot policy that was in effect before the change, when that policy is known. Applies to a system-defined storage class.
 |===
+
+////
+DRAFT CONTENT - PENDING PM REVIEW. Not for publication. Everything below is
+unconfirmed (status, naming, and scope all need PM/engineering sign-off before any
+of it moves into the published sections above). See /memories/repo/alert-remediation-
+catalog.md for full sourcing and research notes behind each item.
+
+=====================================================================
+GROUP A - DOES NOT BELONG ON THIS PAGE. Once confirmed, move to its own
+target page (noted per item below) rather than merging into this file.
+=====================================================================
+
+== Homepage recommendation card (SPSPM-4120, UX pending PM review as of 2026-09-06)
+TARGET PAGE: a Homepage/dashboard concept or task page (not this file - this
+page's own lead scopes it to "actions in the Alerts workflow"). At most, add a
+one-line cross-reference back to this page from wherever this content lands.
+
+When multiple objects have the same recommended remediation, the Homepage groups
+them into a single recommendation card. You can expand the card to see each
+affected object individually, or select *Fix All* to apply the remediation to every
+object in the group at once. Fixing an individual object or the full group opens
+the same confirmation dialog you'd see from the Alerts page.
+
+PM questions:
+* Is this the same grouping/Fix All mechanism as the Alerts page's Remediable
+  alerts tab, or a separate implementation?
+* What is the card's exact label/heading text?
+* Does selecting an item in the card navigate to the Alerts page, or remediate
+  inline from the Homepage?
+
+== Agent-based remediation (SPSPM-4120, UX pending PM review as of 2026-09-06)
+TARGET PAGE: reference-console-assistant-operations.adoc or task-console-asst-use.adoc
+(not this file). This page's lead paragraph already carries the right amount of
+cross-reference via its existing disclaimer - don't duplicate full content here.
+
+You can ask the Console assistant about remediation opportunities and have it
+recommend or execute actions on your behalf - for example, "What are my top 5
+volumes nearing capacity?" or "What's the safest next action for this alert?"
+
+PM questions:
+* Does the assistant execute the remediation directly, or only recommend an
+  action for the user to confirm/apply themselves?
+* Which remediation actions (if any) are in scope for assistant-initiated
+  execution vs. recommendation-only?
+* This affects the existing disclaimer in this reference's lead paragraph ("this
+  reference...does not identify which actions the Console assistant can suggest")
+  - should that disclaimer be removed, narrowed, or kept once this ships?
+
+=====================================================================
+GROUP B - BELONGS ON THIS PAGE. These are individual remediation actions
+tied to alerts, matching this page's existing "Remediation actions" table.
+Once confirmed, merge these rows directly into that table above.
+=====================================================================
+
+== Candidate remediation actions - committed, not delivered (UMF page
+770740090, 18 Nov 2026). Do not add these to the published table until they
+ship. Login banner, inode count, RSH, SVM audit logging, storage failover,
+secure AutoSupport, insecure SSH ciphers, and Telnet were added to the
+published table on 19 Nov 2026 from that page.
+
+[cols="20,17,28,12,23",options="header"]
+|===
+| Remediation action
+| Alert name
+| Alert description
+| Impact area
+| Remediation summary
+
+| *Snapshot Reserve Recovery*
+| Volume Snapshot Reserve Near Full
+| The volume's snapshot reserve is nearly exhausted.
+| Capacity
+| PM TO CONFIRM: reclaims or adjusts snapshot reserve space. (UMF-34131). The 18 Nov page says the alert exists and the remediation does not.
+
+| *Retry Snapshot Creation*
+| Snapshot Creation Failed
+| The last scheduled Snapshot copy failed to create.
+| Data protection
+| PM TO CONFIRM: retries the failed Snapshot copy. (UMF-34132). The 18 Nov page says neither the alert nor the remediation exists yet.
+
+| *Enable HA Takeover on Panic*
+| HA takeover on panic disabled
+| Automatic HA takeover on node panic is disabled.
+| Availability
+| PM TO CONFIRM: re-enables automatic takeover on panic. (UMF-32828). The 18 Nov page says no alert detects this setting yet.
+|===
+
+== Candidate remediation action - anti-ransomware (Deferred per Kahlke
+classification, 2026-05-28 - storage-class-candidate, blocked on PM SC
+requirements; UMF-32826/32830/32832)
+
+PM TO CONFIRM: whether this ships, final alert/action naming, and whether it
+requires a Storage Class policy guard before release. Likely alert: "Volume
+Anti-ransomware Monitoring" (seen firing live, Informational severity).
+
+== Candidate remediation actions - six storage-class alerts (SPSPM-3877 -
+explicitly "Not in Scope for Full GA" per Sachhin Sreedharan, 2026-09-10. Listed
+here only so it's not re-researched; do not bring forward without a scope change.)
+
+[cols="20,17,28,12,23",options="header"]
+|===
+| Remediation action
+| Alert name
+| Alert description
+| Impact area
+| Remediation summary
+
+| *Re-apply Security policy*
+| Ransomware Protection disabled (storage-class drift)
+| The volume's ransomware protection no longer matches its storage class policy.
+| Security
+| PM TO CONFIRM: re-applies the storage class's security policy in place. (CFG-ARP-001)
+
+| *Re-apply Data protection policy*
+| Snapshot policy disabled (storage-class drift)
+| The volume's snapshot policy no longer matches its storage class policy.
+| Data protection
+| PM TO CONFIRM: re-applies the storage class's data protection policy in place.
+(CFG-SNAP-001) - may overlap/reconcile with the published "Recover Snapshot policy" row.
+
+| *Re-apply Capacity policy*
+| Auto-grow changed to fixed capacity (storage-class drift)
+| The volume's autosize mode no longer matches its storage class policy.
+| Capacity
+| PM TO CONFIRM: re-applies the storage class's capacity policy in place.
+(CFG-AUTOGROW-001) - may overlap/reconcile with the published "Enable automatic increase" drift row.
+
+| *Re-apply Security policy*
+| Encryption at-rest disabled (storage-class drift)
+| The volume's at-rest encryption no longer matches its storage class policy.
+| Security
+| PM TO CONFIRM: re-applies the storage class's security policy in place. (CFG-ENC-001)
+
+| *Guided move / right-size*
+| Sustained ceiling pressure (storage-class non-compliance)
+| The volume is sustaining pressure against its storage class's capacity ceiling.
+| Capacity
+| PM TO CONFIRM: guides a move or right-size to the recommended class. Impactful
+action. (OOC-PRESSURE-001)
+
+| *Guided move / class upgrade*
+| Latency SLO breach (storage-class non-compliance)
+| The volume is chronically breaching its storage class's latency SLO.
+| Performance
+| PM TO CONFIRM: guides a move or class upgrade. Impactful action. (OOC-LAT-001)
+|===
+////

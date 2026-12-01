@@ -1,0 +1,97 @@
+---
+sidebar: sidebar
+permalink: task-console-local-increase-vm-size.html
+keywords: increase VM size, resize VM, change deployment size, deployment size, resource profile, small, medium, large, vCPU, memory, maintenance console, vSphere, NetApp Console local deployment
+summary: Increase the CPU and memory of the NetApp Console local deployment VM by moving to a larger deployment size in the maintenance console.
+---
+
+= Increase the VM size for NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+// Jira: BLUEXPDOC-1533
+Increase the VM size so that NetApp Console local deployment can manage more storage systems as your environment grows.
+
+A deployment size, which some alerts call a resource profile, sets the CPU and memory that Console local deployment uses and the approximate number of storage systems that it manages.
+
+== Choose a deployment size
+
+Choose a size based on how many ONTAP, StorageGRID, and E-Series systems you plan to manage. The VM must have at least the vCPUs and memory of the size that you choose.
+
+include::_include/deployment-sizes.adoc[]
+
+// SME review (BLUEXPDOC-1533, deferred: ships without an answer, to be answered in the next version): Balaji Swaroop Chappati confirmed on Nov 25 that Small is 12 vCPUs and 48 GB, Medium is 16 vCPUs and 64 GB, and Large is 24 vCPUs and 80 GB, labelled Large (Preview), for release 5.1.0. Still open: confirm the ranges of about 10, 10 to 40, and 40 to 80 systems. They match the TDS "SML Deployment Size Change (HA OVA)" (Confluence page 732695147, version 8, Oct 19) and the maintenance console in the Milestone demo recording (Oct 29). "NCL Resource Templates - Sizing Math and Justification" (page 740039646, version 2, Oct 28) lists Medium as 60 GB. The inclusion of StorageGRID and E-Series systems comes from the writer (Oct 30), not a checked source. Confirm it.
+
+[#before-you-begin]
+== Before you begin
+
+Confirm that your environment is ready so that the size change finishes once it starts, because you can't undo it.
+
+* You can only move to a larger size. After the change is applied, you can't move back to a smaller size.
+* Small can move to Medium or Large. Medium can move to Large.
+* Confirm that the ESXi host has enough unreserved CPU and memory for the larger size. link:task-install-console-local-ova.html[Review the VMware host requirements].
+* Ensure that you have vCenter permissions to edit VM settings and access the VM web console.
+* Obtain the `maint` user password.
++
+NOTE: You set the maintenance password when you deployed the OVA. link:task-install-console-local-ova.html[Learn about NetApp Console local deployment in VMware vCenter].
+
+* Schedule the change for a time when users don't need Console local deployment. The change can take up to an hour. Services that the change affects restart, and they are unavailable until the change finishes. You can't reboot or power off the VM while the change is in progress.
+// SME review (BLUEXPDOC-1533, deferred: ships without an answer, to be answered in the next version): Abdun Nabi Shaikh said on Nov 11 that relevant services restart and are unavailable during the resizing period. Confirm which services are unavailable, including the web interface. The Small to Medium change in the Milestone demo recording took 30 minutes 50 seconds, and the TDS (page 732695147) says up to an hour. The statement that you can't reboot or power off the VM during the change is not from a checked source. Confirm it.
+
+== Increase the VM CPU and memory in vSphere
+
+Add the vCPUs and memory that the larger size requires so that the VM check passes and the change can start.
+
+.Steps
+
+. In the vSphere Client, select the Console local deployment VM.
+
+. Right-click the VM and select *Edit Settings*.
+
+. Increase the *CPU* and *Memory* values to at least the values for the deployment size that you want. For example, set *CPU* to `16` and *Memory* to `64` GB for Medium. Reserve all of the CPU and memory that you set.
+
+. Select *OK*.
++
+You don't need to power off or restart the VM. The VM web console disconnects briefly. Close the web console window and launch it again.
+// SME review (BLUEXPDOC-1533, deferred: ships without an answer, to be answered in the next version): Confirm that the reservation is the full CPU and memory of each size. Tonia Sharp confirmed on Nov 26 that the CPU must be reserved as well as the memory and that the full size is correct, so the step above says to reserve all of it. Balaji Swaroop Chappati said on Nov 25 that the product enforces no reservation and that NetApp will share the reservation to set. "NCL MVP GA - PREREQUISITES" (page 666423825, version 9, Aug 17) and the installation topic say that the MVP OVA reserves CPU and memory. Balaji also confirmed that sizes change only CPU and memory, so disk space doesn't increase for a resize.
+
+== Select a larger deployment size in the maintenance console
+
+Apply the larger deployment size so that Console local deployment services run with the added CPU and memory.
+
+.Steps
+
+. In the vSphere Client, select *Launch Web Console*.
+
+. Log in with the `maint` user name and maintenance password.
+
+. Enter `1` to open the *System Configuration* menu.
+
+. Enter `4` to select *Change deployment size*.
++
+The maintenance console shows the current deployment size and the changes that you can make. For example, a Small deployment lists *Small to Medium (up to 40 storage systems)* and *Small to Large (Preview) (up to 80 storage systems)*.
+
+. Enter the number for the change that you want. For example, enter `1` for *Small to Medium*.
+
+. Read the disclaimer, and then enter `y` to continue.
++
+The maintenance console checks the VM configuration. If the VM doesn't have the required vCPUs and memory, the maintenance console shows the available and required amounts and stops. Correct the CPU and memory in vSphere, and then repeat this step.
+
+. If the maintenance console reports that the VM hasn't picked up the new vCPU and memory settings, enter `y` at the *Refresh now?* prompt.
++
+The refresh takes a few minutes. Management services are briefly unavailable during the refresh. If you restarted the VM after you changed the CPU and memory, the prompt doesn't appear and the change continues.
+
+. Wait for the maintenance console to report that the change is complete.
++
+The maintenance console shows the status of each service category, such as platform, fleet management, and Backup and Recovery. When the change finishes, it displays a message such as *Migration from Small to Medium is complete* and the path to a log file in `/var/log/netapp`.
++
+If the change fails, it retries for up to an hour. If it still fails after an hour, the change is marked as failed. The Alerts page also raises the *Resource Profile Configuration Failed* alert. Contact NetApp Support. link:reference-vm-alerts.html#configuration-and-certificate-alerts[Learn about Console local deployment VM alerts].
+// SME review (BLUEXPDOC-1533, deferred: ships without an answer, to be answered in the next version): The failure wording comes from Abdun Nabi Shaikh (Nov 11). Confirm what the maintenance console shows when the change is marked as failed. The TDS (page 732695147) says that you can't cancel the change and that the maintenance console keeps reporting the old size if it can't record the new size.
+
+. Press Enter to return to the menu.
+
+. Confirm that *Current deployment size* in the *Change deployment size* menu shows the new size.

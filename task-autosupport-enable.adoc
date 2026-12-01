@@ -1,0 +1,37 @@
+---
+sidebar: sidebar
+permalink: task-autosupport-enable.html
+keywords: AutoSupport, storage system health, system logs, alerts, support messages, message schedule, ASUP, netapp console local deployment
+summary: "Configure AutoSupport in NetApp Console local deployment to send storage system logs and alerts to NetApp support, and change the message schedule."
+---
+= Configure AutoSupport
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+Configure AutoSupport in NetApp Console local deployment to automatically send storage system logs and alerts to NetApp support for proactive monitoring and issue resolution.
+
+You can also manually send AutoSupport messages as needed. link:task-get-help.html[Learn how to manually send log files to share with NetApp support].
+
+NOTE: Console local deployment enables AutoSupport automatically. Use this task to review the configuration or change when messages are sent.
+
+.Required roles
+Super admin or Console operations admin. link:reference-iam-console-operations-roles.html[Learn about Console operations roles].
+
+.Before you begin
+
+* Allow the Console local deployment VM to reach `https://support.netapp.com/put/AsupPut` over HTTPS (TCP 443). link:reference-ports-on-prem.html#required-outbound-url-for-autosupport[Learn about the required outbound URL for AutoSupport].
+
+
+
+
+
+.Steps
+. Select *Administration > Console* to view the Systems configurations page.
+. Select *Edit* on the *AutoSupport messages* tile to open the AutoSupport configuration page.
+. Review the AutoSupport settings.
+. To change the settings, update the check box that enables AutoSupport messages or the day and time to send them.
+. Select *Save* to save the AutoSupport configuration.

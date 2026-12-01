@@ -19,11 +19,11 @@ Super admin, Organization admin, Folder or fleet admin, or Storage admin. link:r
 
 == Provision a volume
 
+Provision a volume to manage and protect files and use features like snapshots, tiering, and performance tuning. You can associate the volume with a storage class to apply performance, protection, and capacity policies.
+
 .Steps
 
-. Select *Storage > Management*.
-
-. Select *Fleets*.
+. Select *Storage > Fleets*.
 
 . Select the fleet you want to provision into.
 
@@ -37,22 +37,35 @@ Super admin, Organization admin, Folder or fleet admin, or Storage admin. link:r
 .. (Optional) Select a storage class to apply storage class policies. If you don't select one, the volume is provisioned without storage class policies.
 
 . Under *System details*:
-.. Select a system from the eligible systems for the selected fleet.
+.. If you selected a storage class, choose one of the following:
++
+* *Select from top recommended options* to see up to three best-fit systems ranked by how well they match the storage class policies. Select the info icon next to a system to see why it was recommended.
+* *Select from all suitable systems* to see all systems that meet the minimum capacity requirements.
++
+If you didn't select a storage class, all systems in the fleet are listed with no ranking.
+.. Select a system.
 .. Select a storage VM.
++
+NOTE: The storage VM you select determines which protocols are available under *Host (NAS) details*. If the storage VM doesn't support NFS or SMB/CIFS, the corresponding checkbox is unavailable.
 
 . Under *Host (NAS) details*, choose how hosts access the volume:
-.. Export by NFS (export policies control which NFS hosts can access the volume)
-.. Share by SMB/CIFS
+.. For NFS access, select the *Export by NFS* checkbox, then choose *Create new policy* and enter a list of client IPs or hostnames, or choose *Select existing policy* and select an export policy from the dropdown.
+.. For SMB/CIFS access, select the *Share by SMB/CIFS* checkbox, then enter a share name, specify the users or groups to grant access, and select a permission level (Full Control, Read+Write, Read Only, or No Access).
+
+. (Optional) Apply one or more labels to the volume to record business context, such as application or environment. The system details show the labels already on the parent system. Labels you apply in this step are added to the volume. For more information, see link:task-labels-manage.html[Manage labels].
 
 . Select *Add*.
 
+.Result
+Volume creation runs as a background job. A notification confirms when the job starts, and the volumes table refreshes automatically when the volume is created. If creation fails or times out, a notification tells you so.
+
 == Provision a LUN
+
+LUNs provide dedicated block storage on a volume, giving hosts fast, reliable space for databases and virtual machines. You can associate LUNs with a storage class to apply performance, protection, and capacity policies.
 
 .Steps
 
-. Select *Storage > Management*.
-
-. Select *Fleets*.
+. Select *Storage > Fleets*.
 
 . Select the fleet you want to provision into.
 
@@ -67,11 +80,25 @@ Super admin, Organization admin, Folder or fleet admin, or Storage admin. link:r
 .. (Optional) Select a storage class to apply storage class policies. If you don't select one, the LUNs are provisioned without storage class policies.
 
 . Under *System details*:
-.. Select a system (if prompted).
+.. If you selected a storage class, choose one of the following:
++
+* *Select from top recommended options* to see up to three best-fit systems ranked by how well they match the storage class policies. Select the info icon next to a system to see why it was recommended.
+* *Select from all suitable systems* to see all systems that meet the minimum capacity requirements.
++
+If you didn't select a storage class, all systems in the fleet are listed with no ranking.
+.. Select a system.
 .. Select a storage VM.
 
-. Under *Host (SAN) details*, choose how hosts access the volume:
-.. Choose the host operation system (for example, Windows or Linux) to set recommended defaults for LUN alignment and block size.
-.. Choose the host mapping group to control which initiators can access the LUNs.
+. Under *Host (SAN) details*, choose how hosts access the LUNs:
+.. Choose the host operating system (for example, Windows or Linux). If a *LUN format* field appears for that operating system, select a format. This field is shown only for operating systems with multiple format options; for other operating systems, the format is set automatically.
+.. Under *Host mapping*, choose how to map initiators to the LUNs:
+... *Existing initiator group*: Select an existing initiator group from the table.
+... *New group using existing initiator group*: Select one or more existing initiator groups, then enter a name for the new initiator group.
+... *Create a new initiator group*: Enter a name for the new initiator group, then select initiators from the discovered list or enter them manually.
+
+. (Optional) Apply one or more labels to the LUNs to record business context, such as application or environment. A label applied to a LUN stays on that LUN only; if this workflow also creates the LUN's parent volume, the new volume doesn't receive the LUN's labels. To label that volume, select *Add*, and then select *Volume*, or add the label from *Inventory*. For more information, see link:task-labels-manage.html[Manage labels].
 
 . Select *Add*.
+
+.Result
+LUN creation runs as a background job. A notification confirms when the job starts, and the LUNs table refreshes automatically when the LUNs are created. If creation fails or times out, a notification tells you so.

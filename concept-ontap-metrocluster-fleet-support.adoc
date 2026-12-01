@@ -1,0 +1,53 @@
+---
+sidebar: sidebar
+permalink: concept-ontap-metrocluster-fleet-support.html
+keywords: metrocluster, mcc, protection relationships, snapmirror, disaster recovery, ontap, netapp console local
+summary: "Learn how NetApp Console local deployment discovers ONTAP MetroCluster systems and shows protection relationship health alongside the rest of your fleet."
+---
+= Learn about ONTAP MetroCluster support in NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ./media/
+
+[.lead]
+NetApp Console local deployment discovers ONTAP MetroCluster systems and shows their protection relationship health alongside the rest of your fleet, so you don't need a separate tool to track MetroCluster status.
+
+// SME review (BLUEXPDOC-1446): confirm the SnapMirror asynchronous replication and SnapMirror Active Sync labels. This demo confirmed only the MetroCluster label. Source: 2026-10-27 demo notes.
+
+Use MetroCluster support in Console local deployment to:
+
+* Discover and add both the primary and secondary systems in a MetroCluster configuration.
+* View MetroCluster relationship health alongside other protection relationships in your fleet.
+* Distinguish MetroCluster relationships from other ONTAP protection relationship types, such as SnapMirror asynchronous replication and SnapMirror Active Sync.
+
+NOTE: Creating or reconfiguring MetroCluster relationships, and switchover or takeover operations, are not supported from Console local deployment.
+
+== Detect MetroCluster relationships
+
+// SME review (BLUEXPDOC-1446): confirm whether both partner clusters must be added in different fleets and then connected, or whether both can be added to the same fleet, and what the resulting workflow is for each path. The 2026-10-27 demo showed only adding the partner to a second fleet, then selecting that secondary system into the first fleet. Source: 2026-10-27 demo notes.
+
+When you add both partner clusters in a MetroCluster configuration to the same fleet, Console local deployment detects the relationship and displays it. You don't need to create the relationship yourself.
+
+// SME review (BLUEXPDOC-1446): confirm where else MetroCluster status appears besides Canvas and the relationships dialog, such as the Systems page, the protection columns, or the MetroCluster alerts. Source: 2026-10-27 demo notes.
+
+In Canvas, a line connects the two systems. Select the line to see the MetroCluster relationship and its connection status. In table view, open the relationships view for the cluster to see the source system and destination system.
+
+If the partner clusters are in different fleets, the *Connection* section reports that the peer site is not available in the current fleet.
+
+// SME review (BLUEXPDOC-1446): confirm what happens to the relationship when you remove one partner cluster from the fleet. Source: 2026-10-27 demo notes.
+
+== Protection relationship types
+
+ONTAP supports several types of protection relationships between systems. Console local deployment differentiates between them so you can identify which type of protection applies to a given relationship:
+
+// SME review (BLUEXPDOC-1446): confirm which MetroCluster configurations are supported, such as FC, IP, and a configuration with a mediator. Source: 2026-10-27 demo notes.
+
+* *MetroCluster*: A synchronous, bidirectional protection relationship between two ONTAP clusters, typically used for continuous availability.
+* *SnapMirror asynchronous replication*: A scheduled, one-way replication relationship between a source and destination volume.
+* *SnapMirror Active Sync*: A synchronous replication relationship that supports automatic failover for business-critical workloads.
+
+.Related information
+
+* link:task-add-systems.html[Add storage systems to NetApp Console local deployment]

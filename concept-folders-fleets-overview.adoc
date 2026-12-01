@@ -12,7 +12,7 @@ summary: "Learn how to use folders and storage fleets to organize resources and 
 :imagesdir: ./media/
 
 [.lead]
-In NetApp Console local deployment, use folders and storage fleets to organize your NetApp resources and control access according to your business structure—by location, department, or workload type.
+In NetApp Console local deployment, use folders and storage fleets to organize your NetApp resources and control access by location, department, or workload type.
 
 Use this page for hierarchy strategy and fleet design patterns. For a complete IAM model of members, roles, and resource scope, link:concept-identity-and-access-management.html[Learn about identity and access management in NetApp Console local deployment].
 
@@ -22,7 +22,7 @@ NOTE: You must have the Organization admin or Folder or fleet admin role to mana
 
 == Organizational components
 
-The organizational components—organization, folders, and fleets—form a hierarchy that determines how resources are grouped and how access is delegated.
+The organization, folders, and fleets form a hierarchy that determines how resources are grouped and how access is delegated.
 
 Organization::
 An organization is the top level of the NetApp Console local deployment hierarchy and typically represents your company. Your organization consists of folders, fleets, members, roles, and resources. Resources are associated with fleets, and members are assigned roles at the organization, folder, or fleet level.
@@ -49,29 +49,10 @@ link:task-iam-manage-resources.html[Learn how to associate resources with fleets
 
 == Members and roles
 
-Members are the users and service accounts in your organization. Roles define what actions they can perform and at what level of the hierarchy—organization, folder, or fleet.
+Members are the users, federated groups, and service accounts in your organization. You must explicitly add each member and grant at least one role before that member can access Console local deployment. You assign roles at the organization, folder, or fleet level, and the scopes beneath that level inherit them, so your folder and fleet design determines how broadly each assignment applies.
 
-Members::
-Members of your organization are user accounts or service accounts. A service account is typically used by an application to complete specified tasks without human intervention.
-+
-Users with the Organization admin role can add new members to your organization. All users (including service accounts and Active Directory users) must be explicitly added and granted at least one role in order to access Console local deployment.
-
-link:task-iam-manage-members-permissions.html[Learn how to add members to your organization].
-
-Access roles::
-The Console local deployment provides access roles that you can assign to the members of your organization.
-+
-When you associate a member with a role, you can grant that role for the entire organization, a specific folder, or a specific fleet. The role that you select gives a member permission to the resources in the selected part of the hierarchy.
-+
-The NetApp Console local deployment provides granular roles that adhere to the principle of least privilege, which means access roles are designed to give members access to only what they need.
-+
-Users can have multiple roles as their duties expand.
-
-=== Role inheritance
-
-When you assign a role at the organization or folder level, the child folders, fleets, and resources beneath it inherit that role, so your folder and fleet design determines how broadly each assignment applies.
-
-link:concept-iam-rbac.html#role-inheritance[Learn about role inheritance in NetApp Console local deployment].
+* link:concept-iam-rbac.html[Learn about role-based access control in NetApp Console local deployment].
+* link:task-iam-manage-members-permissions.html[Learn how to add members to your organization].
 
 [#organization-design-examples]
 == Organization design examples
@@ -97,7 +78,7 @@ For large organizations with regional operations and specialized teams, implemen
 *Example: XYZ Corporation (multinational company)*
 
 * *Structure*: Organization > Regional folders (North America, Europe, Asia-Pacific) > Fleets per region
-* *Platform roles*:
+* *Administration roles*:
 ** 1 Organization admin: Global oversight and policy management
 ** 3 Folder or fleet admins: Regional control (one per region)
 ** 1 Federation admin: Corporate directory service integration
@@ -107,23 +88,21 @@ For large organizations with regional operations and specialized teams, implemen
 ** System health specialist: Manage storage health without system modifications
 * *Benefits*: Enhanced security through role segregation, regional autonomy, and compliance with local regulations
 
-=== Departmental specialization strategy
+=== Departmental hierarchy strategy
 
-For organizations with specialized teams requiring specific access, use targeted role assignments based on functional responsibilities.
+Create folders for departments when specialized teams manage distinct fleets and resources.
 
-*Example: TechCorp (mid-size technology company)*
+*Example: A technology company with separate IT, security, and development teams*
 
-* *Structure*: Organization > Department folders (IT, Security, Development) > Fleet-specific resources
-* *Specialized roles*:
-** Security team: Ransomware resilience admin and Classification viewer roles
-** Backup team: Backup and recovery super admin for comprehensive backup operations
-** Development team: Storage admin for test environment management
-** Compliance team: Operation support analyst for monitoring and support case management
-* *Benefits*: Tailored access control, improved operational efficiency, and clear accountability for specialized tasks
+* *Structure*: Organization > Department folders > Fleets for each team's resources
+* *Benefits*: Clear resource boundaries, focused fleet access, and delegated administration for each department
+
+link:concept-iam-choose-roles.html[Learn how to choose access roles].
 
 == Next steps
 
 * link:task-iam-manage-folders-fleets.html[Create folders and storage fleets]
 * link:task-iam-manage-resources.html[Associate resources with folders and fleets]
 * link:task-iam-users-fleets-assign.html[Manage fleet access assignments]
+* link:concept-iam-choose-roles.html[Learn how to choose access roles]
 * link:task-audit-console-activity.html[Monitor or audit Console local deployment actions]

@@ -1,11 +1,11 @@
 ---
 sidebar: sidebar
 permalink: task-iam-manage-members-permissions.html
-keywords: user, directory user, directory users, service account, member, role, permissions, organization, fleet, folder, iam, identity and access management, access roles, add members, grant permissions, AD, Active Directory, directory services
-summary: Add members and assign roles to provide permissions across different levels of your organization's resource hierarchy.
+keywords: user, local user, directory user, directory users, federated group, federated groups, service account, member, role, permissions, organization, fleet, folder, iam, identity and access management, access roles, add members, grant permissions, AD, Active Directory, directory services, onboard user, onboard users, assign role to Active Directory group, service account client secret
+summary: Give users, service accounts, and federated groups access in one step by adding them and assigning roles at the organization, folder, or fleet level.
 ---
 
-= Add members to your NetApp Console local deployment organization
+= Add members and assign roles in NetApp Console local deployment
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -13,46 +13,39 @@ summary: Add members and assign roles to provide permissions across different le
 :imagesdir: ./media/
 
 [.lead]
-Add members to your NetApp Console local deployment organization and assign roles to grant access at the organization, folder, or fleet level for users, service accounts, and directory users.
+Give members the access they need in your organization, folders, or fleets by assigning roles when you add them.
 
 .Required access roles
 Super admin, Organization admin, or Folder or fleet admin (for folders and fleets that they are administering). link:reference-iam-predefined-roles.html[Learn about access roles].
 
 == Before you begin
 
+Prepare your folders, fleets, and resources so that each member receives access to the right scope.
+
 * Create the folder and fleet hierarchy that matches your organization. link:task-iam-manage-folders-fleets.html[Learn how to organize your resources with folders and fleets].
 * Associate resources with the correct fleets before you assign member access. link:task-iam-manage-resources.html[Learn how to manage resources in folders and fleets].
-* If you are adding a directory user, integrate your directory service first. link:task-iam-active-directory-integrate.html[Learn how to integrate with your directory service].
 
+== Choose the scope for each role
 
+Choose the assignment scope carefully so that each member has access only where they need it.
 
-== Understand how access is granted in NetApp Console local deployment          
-NetApp Console uses role-based access control (RBAC) to manage permissions. Assign roles to members to provide the required access. Each role defines allowed actions for specific resources.
-
-Note the following about granting access in NetApp Console local deployment:
-
-* You must explicitly add each user to your organization and assign at least one role before that user can access resources.
-* A role that you assign at the organization or folder level is inherited by child scopes, so choose the assignment scope carefully to give the member access only where needed. link:concept-iam-rbac.html#role-inheritance[Learn about role inheritance in NetApp Console local deployment].
+* You must explicitly add each member to your organization and assign at least one role before that member can access resources.
+* A role that you assign at the organization or folder level is inherited by child scopes. link:concept-iam-rbac.html#role-inheritance[Learn about role inheritance in NetApp Console local deployment].
 
 [#add-members]
 == Add members to your organization
 
-NetApp Console supports three types of members: user accounts, directory users, and service accounts.
+Add each member and assign their first roles on one page.
 
-NOTE: You must first configure an email server to use with Console local deployment before you can add users. link:task-console-configure-notifications-delivery.html[Learn how to configure an email server.]
+include::_include/add-members-prerequisites.adoc[]
 
-Directory users authenticate through your integrated directory service, but you must still add each directory user individually and assign roles in Console local deployment. Create service accounts directly in the Console.
-
-All members must have at least one role explicitly assigned to them in order to access Console local deployment.
-
-When adding a member, choose the organization, folder, or fleet where the member needs access and assign the starting role or roles they need.
+Directory users and federated groups authenticate through your integrated directory service, but you must still add each one individually and assign roles in Console local deployment.
 
 
+[#add-a-local-user]
+=== Add a local user
 
-=== Add a user account
-
-You must have the Organization admin or Folder or fleet admin role to add a user to an organization, folder, or fleet so they can access resources.
-
+Add a local user so that a teammate can sign in to Console local deployment and work with the resources that their roles allow.
 
 .Steps
 
@@ -60,38 +53,24 @@ You must have the Organization admin or Folder or fleet admin role to add a user
 
 . Select *Members*.
 
-. Select *Add a member*.
+. Select *Add user*.
 
-. For *Member Type*, keep *User* selected.
-. For *User's email*, enter the user's email address that is associated with the login that they created.
-. Use the *Select an organization, folder, or fleet* section to choose where the member needs access.
+. For *Member type*, select *Local user*.
 
-+ 
-Note the following:
+. Enter the user's name and email address.
 
-** You can select only the folders and fleets for which you have permissions.
-** When you select an organization or folder, you grant the member permissions to all its contents.
-** You can only assign the *Organization admin* role at the organization level.
-
-. *Select a category* then select a *Role* that gives the member the starting permissions they need for the organization, folder, or fleet you selected.
-
-+
-link:reference-iam-predefined-roles.html[Learn about access roles].
-
-. To give access to more folders, fleets, or roles, select *Add role*, choose the folder, fleet, or role category, and select a role.
+include::_include/tasks-role.adoc[tag=choose-resources-roles]
 
 . Select *Add*.
 +
-The Console emails instructions to the user.
+Console local deployment emails instructions to the user to set a password.
 
 NOTE: Local user invitation links are single-use and expire after 7 days. If a link expires before the user completes setup, remove the user and add them again to send a new invitation link.
 
+[#add-a-directory-user]
+=== Add a directory user from Active Directory
 
-
-[[service-account]]
-=== Add a service account 
-Add a service account when you need to automate tasks or connect securely to Console APIs. After you create the account, copy its client ID and client secret for the integration that will use it.
-
+Grant an Active Directory user their first roles so that they can work in the resources that you assign.
 
 .Steps
 
@@ -99,63 +78,62 @@ Add a service account when you need to automate tasks or connect securely to Con
 
 . Select *Members*.
 
-. Select *Add a member*.
+. Select *Add user*.
 
-. For *Member Type*, select *Service account*.
+. For *Member type*, select *Directory user*.
 
-. Enter a name for the service account.
+. Enter the email address of the directory user. It must match the email address in your directory.
 
+include::_include/tasks-role.adoc[tag=choose-resources-roles]
 
-. Use the *Select an organization, folder, or fleet* section to choose where the service account needs access.
+. Select *Add*.
+
+[[service-account]]
+=== Add a service account
+
+Add a service account so that automation and integrations can call Console local deployment APIs with only the roles that you grant.
+
+.Steps
+
+. Select *Administration > Identity and access*.
+
+. Select *Members*.
+
+. Select *Add user*.
+
+. For *Member type*, select *Service account*.
+
+. Enter a name for the service account. The name can have up to 40 characters: letters, numbers, underscores (_), periods (.), and hyphens (-).
+
+include::_include/tasks-role.adoc[tag=choose-resources-roles]
+
+. Select *Add*.
+
+. Copy or download the client ID and client secret.
 +
-Note the following:
-+
-** You can only select from the folders and fleets for which you have permissions.
-** Selecting an organization or folder grants the member permissions to all its contents.
-** You can only assign the *Organization admin* role at the organization level.
-
-. Select a *Category* then select a *Role* that gives the service account the starting permissions it needs for the organization, folder, or fleet you selected.
-
-+
-link:reference-iam-predefined-roles.html[Learn about access roles].
-
-. To give access to more folders, fleets, or roles, select *Add role*, choose the folder, fleet, or role category, and select a role.
-
-. Download or copy the client ID and client secret. 
-+
-The Console shows the client secret only once. Copy it securely; you can recreate it later if you lose it.
-
+Console local deployment shows the client secret only once. Copy it securely; you can recreate it later if you lose it.
 
 . Select *Close*.
 
-== Add a directory user to your organization
+[#add-a-federated-group]
+=== Add a federated group from Active Directory
 
-Add a user from your integrated directory service and grant their first roles. For example, add a new storage engineer from Active Directory and assign the Storage admin role on the `Production-US-East` fleet so they can work in that fleet.
+Grant the members of an Active Directory group their first roles so that they can work in the resources that you assign.
 
-You must first configure your directory service before you can add directory users. link:task-iam-active-directory-integrate.html[Learn how to integrate with your directory service].
-
-
+Roles are additive. A directory user who has a role of their own and belongs to a federated group that has a role gets both roles when they sign in.
 
 .Steps
+
 . Select *Administration > Identity and access*.
+
 . Select *Members*.
-. Select *Add a member*.
-. For *Member Type*, select *Directory user*.               
-. For *User's email*, enter the email address of the directory user that you want to add. This email address must match the email address associated with the user's login in your directory.
-. Use the *Select an organization, folder, or fleet* section to choose where the directory user needs access.
-+
-Note the following:
-+
-** You can only select from the folders and fleets for which you have permissions.
-** Selecting an organization or folder grants the member permissions to all its contents.
-** You can only assign the *Organization admin* role at the organization level.
 
-. Select a *Category* then select a *Role* that gives the directory user the starting permissions they need for the organization, folder, or fleet you selected.
+. Select *Add user*.
 
-+
-link:reference-iam-predefined-roles.html[Learn about access roles].
+. For *Member type*, select *Federated group*.
 
-. To give the user additional access to other folders, fleets, or roles, select *Add role*, choose the folder or fleet, role category, and select a role.
+. Enter the name of the Active Directory group that you want to add. This name must match the name associated with the group's login in your directory.
 
+include::_include/tasks-role.adoc[tag=choose-resources-roles]
 
-
+. Select *Add*.
