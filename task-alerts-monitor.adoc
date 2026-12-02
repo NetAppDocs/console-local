@@ -171,7 +171,7 @@ Export the alerts list in the NetApp Console local deployment to a CSV file for 
 
 .Steps
 
-. Select *Health > Alerts* and then select the *Alerts* tab.
+. Select *Health > Alerts > Overview*, and then select the *Alerts* tab.
 . Set the scope (organization or fleet) and apply any filters or search text you want included in the export.
 . Select the download icon to export the alerts list to a CSV file.
 
