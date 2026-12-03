@@ -18,7 +18,7 @@ Monitor and investigate alerts in NetApp Console local deployment to keep your s
 
 View active alerts across your entire organization or a specific fleet, prioritize them by severity and impact area, and investigate root causes so you can resolve issues before they escalate. When an alert includes *Review and fix*, you can move from investigation directly into remediation.
 
-.Required access role
+.Required access roles
 All roles. Alerts are shown only for resources you are authorized to view. If you do not see a resource in the list of available resources, you do not have permission to view its alerts. link:reference-iam-predefined-roles.html[Learn about access roles].
 
 For ONTAP alerts, you can access tools such as System Manager and Workload Analyzer directly from the Alerts page to investigate and resolve issues.
@@ -30,6 +30,7 @@ include::_include/alerts-notifications-retention-notes.adoc[tag=alerts-retention
 NOTE: You can also set up notification rules to receive alerts by email or webhook. link:task-alert-rules-manage.html[Learn how to set up alert notifications].
 
 == Available alerts
+
 NetApp Console local deployment supports alerts for ONTAP, E-Series, StorageGRID, and NetApp Backup and Recovery.
 
 * link:reference-ontap-alerts.html[Learn about ONTAP alerts in NetApp Console local deployment]
@@ -38,14 +39,11 @@ NetApp Console local deployment supports alerts for ONTAP, E-Series, StorageGRID
 * link:reference-vm-alerts.html[Learn about Console local deployment VM alerts]
 * link:https://docs.netapp.com/us-en/data-services-backup-recovery/reference-audit-actions.html[Learn more about NetApp Backup and Recovery alerts.^]
 
-
-
 == View the alerts dashboard
 
 Use the alerts dashboard to get a quick view of current alert activity for the scope you selected. The dashboard summarizes active alerts by severity and impact area, and the *Critical alerts trend over the last 24 hours* chart shows how critical alerts changed so you can spot trends quickly.
 
 You can filter the dashboard to focus on critical alerts or alerts for a specific impact area.
-
 
 .Steps
 
@@ -92,8 +90,8 @@ You can view alerts for a specific system within a fleet or your organization.
 . Select the *Systems health* tab to view a summary of the alerts associated with the systems within the scope you've selected.
 . Select *View alerts* on the row of the respective system to view the full list of active alerts associated with that system.
 
-
 == Investigate an alert
+
 You can investigate an alert to see what triggered it.
 
 When investigating an ONTAP alert, you can also go directly to the System Manager interface for the system that generated the alert to view additional details and take action.
@@ -141,6 +139,7 @@ Remediate the same alert on several objects together so you apply the action onc
 . Select *Remediate*.
 
 == Analyze an alert
+
 You can analyze an ONTAP alert in Workload Analyzer to understand what triggered it.
 
 Use Workload Analyzer for detailed, time-based analysis of the affected volume. For natural-language questions or high-level analysis across permitted resources, use the Console assistant.
@@ -168,10 +167,8 @@ image:screenshot-alerts-analyze.png["View alert details and navigate to Workload
 
 Export the alerts list in the NetApp Console local deployment to a CSV file for offline analysis or reporting. The export reflects the current scope (organization or fleet), search text, and filters.
 
-
 .Steps
 
 . Select *Health > Alerts* and then select the *Alerts* tab.
 . Set the scope (organization or fleet) and apply any filters or search text you want included in the export.
 . Select the download icon to export the alerts list to a CSV file.
-

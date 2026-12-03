@@ -18,8 +18,7 @@ Manage custom dashboards in NetApp Console local deployment to keep views aligne
 
 This task applies only to custom dashboards under *Storage > Dashboards*. Predefined Home page dashboards cannot be edited in the same way.
 
-
-== View dashboards 
+== View dashboards
 
 View custom and predefined dashboards to find the dashboard you want to open, edit, duplicate, or delete.
 
@@ -34,8 +33,6 @@ TIP: You can duplicate a predefined dashboard to create a custom version that yo
 . Select the dashboard name to open it and view its metrics.
 
 . If needed, use the available actions to edit, duplicate, or delete custom dashboards.
-
-
 
 == Update a dashboard as priorities change
 
@@ -53,20 +50,15 @@ Edit a dashboard when your operational priorities change and you need to adjust 
 +
 link:task-customize-dashboard-cards.html[Customize cards in NetApp Console local deployment].
 
-
 . Select *Save changes* to save the dashboard.
-
 +
-
 * You can also choose to save your changes as a new dashboard by selecting *Save as new dashboard* from the action menu. This option is useful when you want to keep the original dashboard for other teams or fleets while creating a new version for your current monitoring needs.
 
 * You can also choose to discard your changes by selecting *Discard changes* from the action menu. This option is useful when you want to revert to the last saved version of the dashboard.
 
-
-
 == Reuse a custom dashboard for another resource or fleet
 
-Duplicate a dashboard when you want to reuse a proven layout for another team, fleet, or monitoring scenario without rebuilding it from scratch. 
+Duplicate a dashboard when you want to reuse a proven layout for another team, fleet, or monitoring scenario without rebuilding it from scratch.
 
 TIP: You can duplicate a predefined dashboard to create a custom version that you can edit.
 
@@ -79,7 +71,6 @@ TIP: You can duplicate a predefined dashboard to create a custom version that yo
 Console local deployment creates a copy that includes all cards from the original dashboard.
 
 . Provide a name and description for the duplicated dashboard.
-
 
 . Select the duplicate dashboard you just created. Change the metrics, resources, and card types to suit your new monitoring scenario.
 +

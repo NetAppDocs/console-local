@@ -25,7 +25,7 @@ Direct local users to reset their passwords from the Console local deployment lo
 
 NOTE: This option is not available for directory users.
 
-== Manage a local user's multi-factor authentication (MFA) 
+== Manage a local user's multi-factor authentication (MFA)
 
 If a local user loses access to their MFA device, you can either remove or disable their MFA configuration.
 

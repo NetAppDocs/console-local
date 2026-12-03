@@ -22,27 +22,19 @@ Place resources where the right teams can manage them, move them when ownership 
 
 A _resource_ is an entity that Console local deployment recognizes, such as a storage resource or a Backup and Recovery workload.
 
-
 == Console resource types
+
 Console local deployment supports both storage resources and Backup and Recovery workloads. Associate either resource type with a fleet to control access and management.
 
 Storage resources::
 Storage resources are the most common type of resource in your organization. When you add a storage system to Console local deployment, associate it with a fleet so the appropriate teams can access and manage it. For example, after adding an ONTAP cluster, associate it with the `Production-US-East` fleet.
 
-+
-
-
 Backup and Recovery workloads::
 Backup and Recovery workloads are also considered resources. You can assign member permissions to access Backup and Recovery workloads by associating the workloads with fleets. For example, assign a member access to a Backup and Recovery workload by associating it with a fleet the member can access and granting the appropriate Backup and Recovery role.
-
-
-
 
 == View the resources in your organization
 
 View the resources in your organization to find a specific resource and see which fleets or folders it is associated with. If you haven't created any folders or fleets, all resources are associated with the default fleet directly under the organization.
-
-
 
 .Steps
 
@@ -68,7 +60,6 @@ Associate a resource with a fleet or folder so the appropriate teams can manage 
 
 NOTE: Users with the Organization admin role can add resources to a folder to delegate fleet association tasks to the Folder or fleet admin for that folder. link:task-iam-manage-folders-fleets.html#associate-resource-folder[Associate a resource with a folder].
 
-
 .Steps
 
 . From the *Resources* page, navigate to a resource in the table, select image:icon-action.png["An icon that is three side-by-side dots"] and then select *Associate to a folder or fleet*.
@@ -81,13 +72,8 @@ Note that you can only select from the folders and fleets for which you have adm
 
 . Select *Associate resources*.
 
-
 * If you associated the resource with fleets, members who have permissions for those fleets now have the ability to access the resource from the Console.
 * If you associated the resource with a folder, a _Folder or fleet admin_ can now access the resource and associate it with a fleet within the folder. link:task-iam-manage-folders-fleets.html#associate-resource-folder[Associate a resource with a folder].
-
-
-
-
 
 [#view-folders-and-fleets]
 == View the folders and fleets associated with a resource
@@ -104,7 +90,6 @@ The following example shows a resource that is associated with one fleet.
 
 image:screenshot-iam-resource-details.png[A screenshot of the resource details page that shows a resource associated with a fleet that's directly underneath the organization.]
 
-
 NOTE: To see which members have access to the resource, review the associated folder or fleet.
 
 link:task-iam-users-fleets-assign.html[Manage fleet access assignments].
@@ -114,7 +99,6 @@ link:task-iam-manage-roles.html[Manage member access].
 == Remove a resource from a folder or fleet
 
 Remove a resource's association with a folder or fleet to prevent members from managing it there.
-
 
 NOTE: To remove a storage system from the entire organization, go to the *Systems* page and remove the system.
 
@@ -143,7 +127,6 @@ NOTE: Access to the resource changes as soon as the association changes. If poss
 . Select the target fleet and select *Accept*.
 
 . Select *Associate resources*.
-
 
 == Related information
 
