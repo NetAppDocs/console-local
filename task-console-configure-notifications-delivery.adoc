@@ -73,7 +73,7 @@ If the test fails, re-verify the settings you entered and double-check that Cons
 [#configure-a-webhook]
 == Configure a webhook
 
-Set up webhooks to send notifications from Console local deployment to other tools or services. You can configure multiple webhooks, each pointing to a different endpoint. For example, one for a SIEM and another for an on-call paging service. 
+Set up webhooks to send notifications from Console local deployment to other tools or services. You can configure multiple webhooks, each pointing to a different endpoint. For example, you might configure one for a SIEM and another for an on-call paging service.
 
 Webhooks can also receive audit logs. link:task-audit-console-activity.html#export-audit-logs-to-external-applications[Learn how to export audit logs to a webhook].
 
@@ -96,7 +96,7 @@ Confirm that Console local deployment can reach the receiving application over t
 * A descriptive name for the webhook.
 * *Description*: What the webhook is for, such as notification routing or audit log routing.
 * The Endpoint URL provided by the receiving application.
-* HTTP method
+* The HTTP method to use.
 * Optional: A self-signed certificate in PEM format.
 * Any required headers or secrets (authentication credentials).
 * The format to use when sending the webhook. JSON and OTEL (OpenTelemetry) are supported.
