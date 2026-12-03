@@ -37,7 +37,7 @@ Collect the following details so that you can connect Console local deployment t
 
 Make sure that Console local deployment can reach your Unified Manager instance and your clusters.
 
-Make sure that the number of systems in Unified Manager is below the limit for your Console local deployment size. link:task-console-local-increase-vm-size.html[Learn about deployment sizes].
+Make sure that the systems already in Console local deployment plus the systems that you select to migrate are below the limit for your deployment size: fewer than 10 for Small, fewer than 40 for Medium, and fewer than 80 for Large (Preview). link:task-console-local-increase-vm-size.html[Learn about deployment sizes].
 
 
 
@@ -70,7 +70,7 @@ Console local deployment connects to Unified Manager and discovers the resources
 +
 If discovery fails and you exit the wizard, select *Rediscover* for the run in the *Migration* table to discover the resources again.
 
-. On the *Review and validate resources* page, review each section and update the selections as needed. By default, Console local deployment selects all eligible resources. If the number of systems in Unified Manager reaches the limit for your Console local deployment size, the wizard shows an error.
+. On the *Review and validate resources* page, review each section and update the selections as needed. By default, Console local deployment selects all eligible resources. If the systems already in Console local deployment plus the systems that you select reach the limit for your deployment size, the *Clusters* section shows an error and blocks *Validate* and *Next*. Clear the check box for clusters until the total is below the limit, and then select *Validate*.
 
 .. In *Clusters*, enter the ONTAP admin password for each cluster that you want to migrate. The user name defaults to `admin`. If the user name is empty, enter it. Clear the check box for any cluster that you do not want to migrate.
 +
