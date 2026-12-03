@@ -24,10 +24,10 @@ NetApp Console local deployment creates one default fleet when you create an org
 
 
 == Using folders and fleets to organize resources
-Folders and fleets are the two building blocks you use to shape your organization into something that matches how your teams actually work. For example, one folder per region with a production and a development fleet inside each.
+Folders and fleets are the two building blocks you use to shape your organization into something that matches how your teams actually work. For example, you can create one folder per region, with a production fleet and a development fleet inside each.
 
 * Folders group related fleets and support delegated administration and role inheritance.
-* Fleets are where you associate resources for management and how you grant users operational access.
+* Fleets are where you associate resources for management and grant users operational access.
 
 You can create folders and fleets first and add resources and member access later. This lets you plan your resource hierarchy before adding users and resources in Console local deployment. If your structure is already defined, you can add resources and assign access when you create the fleet. You can update fleets at any time.
 
