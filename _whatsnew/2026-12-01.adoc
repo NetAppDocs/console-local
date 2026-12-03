@@ -120,7 +120,7 @@ You can now review the alert groups that you can remediate directly from the Hom
 
 ==== Plan and monitor ONTAP upgrades
 
-You can now view fleet-wide upgrade readiness, CVE exposure, and ONTAP version distribution from the Upgrades dashboard, and plan single-system upgrades with automated prechecks and postchecks. Track in-progress upgrades and review upgrade history across your fleet. ONTAP upgrades are a technology preview in NetApp Console local deployment. https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html[Learn about ONTAP upgrades^] and https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html[Learn about monitoring upgrades^].
+You can now view fleet-wide upgrade readiness, CVE exposure, and ONTAP version distribution from the Upgrades dashboard, and plan upgrades for up to 10 systems in parallel, with automated prechecks and postchecks. Track in-progress upgrades and review upgrade history across your fleet. ONTAP upgrades are a technology preview in NetApp Console local deployment. https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html[Learn about ONTAP upgrades^] and https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html[Learn about monitoring upgrades^].
 
 ==== Monitor MetroCluster fleet relationships
 

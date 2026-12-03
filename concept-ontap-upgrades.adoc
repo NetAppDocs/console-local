@@ -23,6 +23,7 @@ Use ONTAP upgrades in Console local deployment to:
 * See ONTAP version distribution and upgrade readiness across all systems in your fleet.
 * Identify which systems are exposed to known vulnerabilities (CVEs) and how many systems or fleets are affected.
 * Review upgrade readiness for each system before you upgrade, and resolve any blockers.
+* Upgrade one or more systems at a time, with up to 10 system upgrades in parallel.
 * Track the status of upgrades in progress and review upgrade history.
 
 NOTE: Upgrades for StorageGRID and E-Series systems are not supported. This page covers ONTAP upgrades only.
