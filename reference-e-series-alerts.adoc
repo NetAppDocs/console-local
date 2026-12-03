@@ -192,7 +192,7 @@ These alerts point to a drive, battery, pool, or host configuration that the sto
 
 | Drive Flash Technology Unsupported
 | Critical
-| The drive's flash technology is not supported on this system. For example, an NVMe QLC drive in a system that doesn't support QLC drives, or a non-QLC drive in a system that requires QLC drives.
+| The drive's flash technology is not supported on this system. For example, this alert appears for an NVMe QLC drive in a system that doesn't support QLC drives, or for a non-QLC drive in a system that requires QLC drives.
 
 | Incompatible Alignment for Emulation Drive
 | Critical
