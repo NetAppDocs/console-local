@@ -15,7 +15,6 @@ summary: Switch between the fleets that you have access to in NetApp Console loc
 [.lead]
 Switch to another fleet in NetApp Console local deployment to work with the resources that belong to it.
 
-
 NOTE: You can't switch to another fleet while you are viewing any of the *Identity and access* pages.
 
 .Steps
@@ -25,4 +24,3 @@ NOTE: You can't switch to another fleet while you are viewing any of the *Identi
 . Browse through the fleets in your organization, select the fleet that you want, and then select *Switch*.
 +
 image:screenshot-iam-switch-projects-select.png[A screenshot of the Scope menu where you can select a new fleet.]
-

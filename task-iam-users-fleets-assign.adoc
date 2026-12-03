@@ -21,7 +21,6 @@ Super admin, Organization admin, or Folder or fleet admin. link:reference-iam-pr
 
 Alternatively, you can manage all roles for a particular member across multiple folders or fleets. link:task-iam-manage-roles.html[Manage member access].
 
-
 == How folder and fleet access works
 
 Console local deployment uses role-based access control (RBAC). A role that you assign at the folder level applies to all fleets and subfolders within that folder; a role that you assign at the fleet level applies only to that fleet's resources. link:concept-iam-rbac.html#role-inheritance[Learn about role inheritance in NetApp Console local deployment].
