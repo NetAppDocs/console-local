@@ -14,17 +14,17 @@ summary: Increase the CPU and memory of the NetApp Console local deployment VM b
 
 [.lead]
 // Jira: BLUEXPDOC-1533
-Increase the VM size so that NetApp Console local deployment can manage more storage systems as your environment grows.
+Increase the VM size so that NetApp Console local deployment can manage more ONTAP clusters, StorageGRID grids, and E-Series arrays as your environment grows.
 
-A deployment size, which some alerts call a resource profile, sets the CPU and memory that Console local deployment uses and the approximate number of storage systems that it manages.
+A deployment size, which some alerts call a resource profile, sets the CPU and memory that Console local deployment uses and the approximate number of ONTAP clusters, StorageGRID grids, and E-Series arrays that it manages.
 
 == Choose a deployment size
 
-Choose a size based on how many ONTAP, StorageGRID, and E-Series systems you plan to manage. The VM must have at least the vCPUs and memory of the size that you choose.
+Choose a size based on how many ONTAP clusters, StorageGRID grids, and E-Series arrays you plan to manage. The VM must have at least the vCPUs and memory of the size that you choose.
 
 include::_include/deployment-sizes.adoc[]
 
-// SME review (BLUEXPDOC-1533, deferred: ships without an answer, to be answered in the next version): Balaji Swaroop Chappati confirmed on Nov 25 that Small is 12 vCPUs and 48 GB, Medium is 16 vCPUs and 64 GB, and Large is 24 vCPUs and 80 GB, labelled Large (Preview), for release 5.1.0. Still open: confirm the ranges of about 10, 10 to 40, and 40 to 80 systems. They match the TDS "SML Deployment Size Change (HA OVA)" (Confluence page 732695147, version 8, Oct 19) and the maintenance console in the Milestone demo recording (Oct 29). "NCL Resource Templates - Sizing Math and Justification" (page 740039646, version 2, Oct 28) lists Medium as 60 GB. The inclusion of StorageGRID and E-Series systems comes from the writer (Oct 30), not a checked source. Confirm it.
+// SME review (BLUEXPDOC-1533, deferred: ships without an answer, to be answered in the next version): Balaji Swaroop Chappati confirmed on Nov 25 that Small is 12 vCPUs and 48 GB, Medium is 16 vCPUs and 64 GB, and Large is 24 vCPUs and 80 GB, labelled Large (Preview), for release 5.1.0. Still open: confirm the ranges of about 10, 10 to 40, and 40 to 80 ONTAP clusters, StorageGRID grids, and E-Series arrays, and whether they are tested or supported maximums. The Confluence page "NCL Full GA", Scale Numbers (page 672105104, version 39, Oct 12, marked "Overall Status: NOT STARTED"), gives exactly 10, 40, and 80, so the "about" in the table needs a decision. The ranges match the TDS "SML Deployment Size Change (HA OVA)" (Confluence page 732695147, version 8, Oct 19) and the maintenance console in the Milestone demo recording (Oct 29). "NCL Resource Templates - Sizing Math and Justification" (page 740039646, version 2, Oct 28) lists Medium as 60 GB. The same Confluence page counts StorageGRID grids and E-Series arrays in those totals (Small is 8 ONTAP, 1 StorageGRID, and 1 E-Series), which supports counting all three. It does not say whether the numbers are tested or supported maximums. Confirm that counting all three is correct.
 
 [#before-you-begin]
 == Before you begin

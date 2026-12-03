@@ -23,7 +23,7 @@ Before installation, confirm that the VM host meets the requirements and that Ne
 
 === Choose a deployment size for NetApp Console local deployment
 
-Choose a deployment size based on how many ONTAP, StorageGRID, and E-Series systems you plan to manage.
+Choose a deployment size based on how many ONTAP clusters, StorageGRID grids, and E-Series arrays you plan to manage.
 
 The host must have the reserved vCPUs and memory of the size that you choose. You can move to a larger size later, but you can't move to a smaller size. link:task-console-local-increase-vm-size.html[Learn how to increase the VM size].
 
