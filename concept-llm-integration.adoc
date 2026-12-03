@@ -24,10 +24,10 @@ Console local deployment sends LLM requests only to the endpoint you configure.
 
 When you enable LLM integration, Console local deployment provides these capabilities through the Console assistant:
 
-* *Storage provisioning* Describe workload requirements in plain language. Console local deployment recommends a plan from your storage classes. You choose whether to review the volume before it is created or to let the change run.
-* *Metrics and analytics* Ask questions about storage capacity, performance, and other supported metrics in your current fleet state. This capability is read-only.
-* *ONTAP management* Ask the assistant to view or perform supported management operations on registered ONTAP systems.
-* *Search and guidance* Ask questions about your storage environment or ONTAP administration. Console local deployment returns contextual answers from documentation and current fleet state.
+* *Storage provisioning*: Describe workload requirements in plain language. Console local deployment recommends a plan from your storage classes. You choose whether to review the volume before it is created or to let the change run.
+* *Metrics and analytics*: Ask questions about storage capacity, performance, and other supported metrics in your current fleet state. This capability is read-only.
+* *ONTAP management*: Ask the assistant to view or perform supported management operations on registered ONTAP systems.
+* *Search and guidance*: Ask questions about your storage environment or ONTAP administration. Console local deployment returns contextual answers from documentation and current fleet state.
 
 == Choose read-only or read/write access for the Console assistant
 

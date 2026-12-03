@@ -74,7 +74,7 @@ For example: netapp%92proxy
 
 Maintain Console local deployment internet access and AutoSupport delivery when proxy settings change by updating the configuration to match your network.
 
-If the proxy configuration for your network changes, your Console local deployment might lose access to the internet and fail to send AutoSupport messages. For example, if someone changes the password for the proxy server or updates the certificate.
+If the proxy configuration for your network changes, your Console local deployment might lose access to the internet and fail to send AutoSupport messages. For example, someone might change the password for the proxy server or update the certificate.
 
 .Steps
 
