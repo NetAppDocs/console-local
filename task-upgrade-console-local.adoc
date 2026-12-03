@@ -46,7 +46,7 @@ Download the upgrade ISO so the maintenance console can verify and apply the new
 
 .Steps
 
-. Download the Console local deployment ISO from the https://mysupport.netapp.com/site/products/all/details/cloud-manager/downloads-tab[NetApp Support Site^].
+. Download the Console local deployment ISO from the https://mysupport.netapp.com/site/products/all/details/ncl/downloads-tab[NetApp Support Site^].
 
 == Check the VM size and add the disks before you upgrade
 
