@@ -34,10 +34,6 @@ Confirm your proxy type, protocol, and hosting location are supported to plan ou
 
 Route Console local deployment outbound internet traffic through your organization's proxy to meet network policies that require proxied access.
 
-.Before you begin
-
-* Allow your proxy server to reach `mysupport.netapp.com`. Console local deployment checks the proxy configuration against this URL. link:reference-ports-on-prem.html#required-outbound-url-for-proxy-configuration[Learn about the required outbound URL for proxy configuration].
-
 .Steps
 
 . Select *Administration > Console > Configuration*.
