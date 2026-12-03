@@ -63,31 +63,35 @@ Select a system name from the Readiness table to review its upgrade readiness, v
 . Select the *Upgrade readiness*, *Vulnerabilities*, or *Upgrade history* tab for more detail.
 . Optionally, select *Run precheck* to validate upgrade readiness for the system without planning an upgrade.
 
-== Upgrade a single system
+== Upgrade one or more systems
 
-Upgrade a single system directly from the Readiness tab.
+Upgrade one or more systems directly from the Readiness tab. You can run up to 10 system upgrades in parallel.
 
 .Steps
 
 . Select *Storage > Fleets*.
 . Select *Upgrades > ONTAP Inventory*.
 . Select the *Readiness* tab.
-. For the system you want to upgrade, select the *Target version* you want to use. The recommended version is selected by default.
+. For each system you want to upgrade, select the *Target version* you want to use. The recommended version is selected by default.
 +
 TIP: Select *View benefits* to compare target version options in more detail. The panel shows a summary of each version's highlights and a *Vulnerabilities impact* tab showing which risks each version resolves, plus a *Plan upgrade* button so you can choose a version and start planning from the same panel.
-. Select the checkbox for the system.
+. Select the checkbox for each system you want to upgrade.
 . Select *Plan upgrade*.
-. Console local deployment runs precheck validation against the selected target version and opens a panel with the results.
+. Console local deployment runs precheck validation for the selected systems and opens a panel with the results.
 +
 * If no issues are found, select *Upgrade*.
-* If warnings are found, review each warning and its affected nodes and impact area, then select *Upgrade with warnings* to proceed, or *Close* to cancel and resolve the warnings first.
+* If warnings are found, review each warning, its system, its affected nodes, and its impact area, then select *Upgrade with warnings* to proceed, or *Close* to cancel and resolve the warnings first.
 +
 NOTE: Blocked systems can't be selected for an upgrade at all, so precheck validation only ever surfaces warnings, not blockers, at this step. Resolve a system's blockers before it becomes selectable. <<review-upgrade-readiness,Learn more>>.
 . On the *Upload image* page, optionally edit the default *Upgrade name*.
-. Under *ONTAP images*, provide a self-hosted image URL for the system's target version. If the image source requires authentication, enable *Image source authentication* and provide the credentials.
-. Select *Next*.
 +
-// PM TO CONFIRM: What are the remaining steps after Next -- is there a scheduling step, a final review/confirmation step, or does the upgrade start immediately after this page? Also confirm whether AIQ/NSS direct image download (for connected sites) is available as an alternative to a self-hosted image URL, as described in the PRD, or whether a self-hosted URL is always required.
+NOTE: You must confirm replication, SnapMirror, and application dependencies before upgrade.
+. Under *ONTAP images*, provide a self-hosted ONTAP image URL for each system. The URL must be a .tgz file. If the image source requires authentication, enable *Image source authentication* and provide the credentials.
++
+NOTE: Existing images with the same name will be overwritten during upgrade. If you upgrade multiple systems and an image source requires different credentials, include those systems in a separate upgrade.
+. Select *Next* to go to the *Review* step.
++
+// PM TO CONFIRM: Is there a scheduling step on the Review page, or does the upgrade start from there? Also confirm whether AIQ/NSS direct image download (for connected sites) is available as an alternative to a self-hosted image URL, as described in the PRD, or whether a self-hosted URL is always required.
 
 To track the upgrade's progress, go to the *Upgrade in progress* tab. <<monitor-upgrades-in-progress,Learn how to monitor upgrades in progress>>.
 
