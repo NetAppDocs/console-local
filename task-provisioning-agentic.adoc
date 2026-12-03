@@ -24,6 +24,7 @@ Super admin, Organization admin, Folder or fleet admin, or Storage admin. Your A
 Agentic provisioning requires an LLM integration to be configured and available in your NetApp Console local deployment environment.
 
 == Before you begin
+
 Prepare fleets, systems, storage classes, and LLM access so the assistant can generate plans within approved provisioning boundaries.
 
 * Ensure LLM integration is configured and enabled for your NetApp Console local deployment.

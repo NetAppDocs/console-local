@@ -21,7 +21,6 @@ In NetApp Console local deployment, customize dashboard cards when you need to f
 * Create or open a dashboard where you want to place cards.
 * Review available templates and metrics in link:reference-dashboard-card-templates.html[Learn about custom dashboard cards and metrics in NetApp Console local deployment].
 
-
 == Add cards while refining an existing dashboard
 
 Use this option when you are refining an existing dashboard and need to quickly add cards that answer a specific operational question.
@@ -33,8 +32,6 @@ Use this option when you are refining an existing dashboard and need to quickly 
 include::_include/dashboard-cards-steps.adoc[tag=core-add-card-flow]
 
 . Save the dashboard.
-
-
 
 == Related information
 

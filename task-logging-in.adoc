@@ -19,7 +19,6 @@ If you are the first user to sign in to a new deployment, you automatically rece
 
 If you log in but don't see any resources, contact your organization administrator. link:task-user-settings.html#contact-admin[Contact your organization administrator].
 
-
 .Steps
 
 . Open a web browser and go to the IP address where the Console local deployment is installed.
@@ -27,10 +26,8 @@ If you log in but don't see any resources, contact your organization administrat
 . On the *Log in* page, enter the email address that's associated with your login.
 
 . Depending on the authentication method associated with your login, you'll be prompted to enter your credentials.
-
 +
 * A NetApp Console account using your email address and a password
-
 +
 [NOTE]
 ====
@@ -39,9 +36,3 @@ If you log in but don't see any resources, contact your organization administrat
 ====
 
 * An Active Directory account using your email address and password
-
-
-
-
-
-

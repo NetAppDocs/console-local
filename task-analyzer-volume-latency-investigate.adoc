@@ -18,7 +18,6 @@ If you open the analyzer from an alert or from volume inventory, the volume is a
 
 When application performance degrades, identify which part of the I/O path is causing the slowdown. The latency analysis section breaks down response time by delay center so you can distinguish between network issues, data processing overhead, aggregate contention, and other contributors.
 
-
 .Steps
 
 . Open Workload Analyzer using one of the following methods:
@@ -34,12 +33,10 @@ When application performance degrades, identify which part of the I/O path is ca
 The analyzer plots configuration change events (wrench icon) and alert events (warning and critical icons) along the same time axis as the latency chart, making it easy to see whether a change preceded the degradation.
 
 . In the *Latency* section, open the *View* dropdown and select *Breakdown by delay center*. The chart shows the contribution of each delay center to the total latency over time. Delay centers include:
-
 +
 * Read latency
 * Write latency
 * Other latency
-
 
 . Hover over a point on the chart where latency is highest to see each delay center's value and its percentage of total latency.
 +
@@ -63,6 +60,5 @@ The largest delay center usually points to the resource under contention. When a
 .After you finish
 
 If a configuration or placement issue caused the problem and Console local deployment can resolve it, the alert on the volume may offer a Fix-It option.
-
 
 link:reference-workload-analyzer-metrics.html[Learn about Workload Analyzer metrics in NetApp Console local deployment].

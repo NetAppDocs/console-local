@@ -18,16 +18,12 @@ You can also manually send AutoSupport messages as needed. link:task-get-help.ht
 
 NOTE: Console local deployment enables AutoSupport automatically. Use this task to review the configuration or change when messages are sent.
 
-.Required roles
+.Required access roles
 Super admin or Console operations admin. link:reference-iam-console-operations-roles.html[Learn about Console operations roles].
 
 .Before you begin
 
 * Allow the Console local deployment VM to reach `https://support.netapp.com` and `https://mysupport.netapp.com` over HTTPS (TCP 443). link:reference-ports-on-prem.html#required-outbound-endpoints-for-autosupport[Learn about the required outbound endpoints for AutoSupport].
-
-
-
-
 
 .Steps
 . Select *Administration > Console* to view the Systems configurations page.

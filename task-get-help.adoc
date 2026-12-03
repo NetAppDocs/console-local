@@ -15,7 +15,6 @@ summary: Get support for NetApp Console local deployment through free 24x7 self-
 [.lead]
 NetApp provides support for NetApp Console local deployment in a variety of ways. Extensive free self-support options are available 24x7, such as knowledge base (KB) articles and a community forum. You can register for support with the serial number of any storage resource associated with NetApp Console local deployment. Registration includes remote technical support through web ticketing.
 
-
 == Use self-support options
 
 These options are available for free, 24 hours a day, 7 days a week:
@@ -27,8 +26,6 @@ The NetApp Console local deployment documentation that you're currently viewing.
 * https://kb.netapp.com/Cloud/BlueXP[Knowledge base^]
 +
 Search the NetApp Knowledge Base for articles that help you troubleshoot issues.
-
-
 
 == Open a support case with NetApp Console local deployment
 
@@ -50,7 +47,5 @@ A support bundle includes recent logs and configuration information. You can dow
 . Select *Administration > Support* to view the Support page.
 . On the Support card, select *Create* to create a bundle of logs and configuration data.
 . When the bundle is created, select *Download*. You're prompted to download a ZIP file.
-
-+ 
++
 The system keeps only one bundle at a time. Creating a new support bundle replaces the previous one.
-
