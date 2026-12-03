@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: task-proxy-configure.html
-keywords: proxy, proxy server, proxy, internet, HTTP, http, https, console local, local deployment, transparent proxy, explicit proxy, proxy certificate
-summary: Configure an explicit or transparent proxy server for NetApp Console local deployment to route outbound internet traffic through a proxy.
+keywords: proxy, proxy server, internet, HTTP, HTTPS, console local, local deployment, transparent proxy, explicit proxy, proxy certificate, AutoSupport, endpoints
+summary: Configure an explicit or transparent proxy server for NetApp Console local deployment to route outbound internet traffic, including AutoSupport, through a proxy.
 ---
 
 = Configure NetApp Console local deployment to use a proxy server
@@ -19,6 +19,10 @@ Configure an explicit or transparent proxy server for NetApp Console local deplo
 Super admin, Organization admin, or Console operations admin. link:reference-iam-console-operations-roles.html[Learn about Console operations roles].
 // SME review (BLUEXPDOC-1516): Confirm Console operations admin access for proxy configuration.
 
+.Before you begin
+
+* Configure your proxy to allow traffic from Console local deployment to the endpoints that it needs, such as `https://support.netapp.com` and `https://mysupport.netapp.com` for AutoSupport. link:reference-ports-on-prem.html#required-outbound-access[Learn about required outbound access].
+
 == Supported proxy configurations
 
 Confirm your proxy type, protocol, and hosting location are supported to plan outbound connectivity for Console local deployment.
@@ -30,7 +34,7 @@ Confirm your proxy type, protocol, and hosting location are supported to plan ou
 
 
 
-== Enable an explicit proxy for NetApp Console local deployment
+== Configure an explicit or transparent proxy for NetApp Console local deployment
 
 Route Console local deployment outbound internet traffic through your organization's proxy to meet network policies that require proxied access.
 

@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: reference-ports-on-prem.html
-keywords: networking, network requirements, ports, inbound ports, outbound ports, allowed ports, blocked ports, on-premises, TCP, UDP, firewall, SSH, HTTPS, NTP, proxy, connectivity requirements, Console local, netapp console local, outbound domains, allow domains, AWS credentials, Azure credentials, AutoSupport, ASUP, support.netapp.com, 5.1.0, 9083
-summary: Inbound ports that NetApp Console local deployment allows or blocks, and the outbound port, domains, and URL it needs for NTP, credentials, and AutoSupport.
+keywords: networking, network requirements, ports, inbound ports, outbound ports, allowed ports, blocked ports, on-premises, TCP, UDP, firewall, SSH, HTTPS, NTP, proxy, connectivity requirements, Console local, netapp console local, endpoints, outbound domains, allow domains, mysupport.netapp.com, AWS credentials, Azure credentials, AutoSupport, ASUP, support.netapp.com, 5.1.0, 9083
+summary: Inbound ports that NetApp Console local deployment allows or blocks, and the outbound ports and endpoints that it needs for NTP, credentials, and AutoSupport.
 ---
 
 = Network requirements for NetApp Console local deployment
@@ -13,7 +13,7 @@ summary: Inbound ports that NetApp Console local deployment allows or blocks, an
 :imagesdir: ./media/
 
 [.lead]
-Review the inbound ports that NetApp Console local deployment allows or blocks and the outbound access that it needs so that you can configure network access before installation or upgrade.
+Review the inbound ports that NetApp Console local deployment allows or blocks, and the outbound ports and endpoints that it needs, so that you can configure network access before installation or upgrade.
 
 [#allowed-inbound-ports]
 == Allowed inbound ports for NetApp Console local deployment
@@ -61,19 +61,33 @@ Console local deployment blocks all other inbound ports, including the following
 
 Review link:reference-local-known-limitations.html[known limitations for Console local deployment] for related restrictions before installation or upgrade.
 
-[#required-outbound-ntp-port]
-== Required outbound NTP port for NetApp Console local deployment
+[#required-outbound-access]
+== Required outbound access for NetApp Console local deployment
 
-Allow the Console local deployment VM to reach your Network Time Protocol (NTP) servers over UDP port 123 for time synchronization.
+Open the outbound ports in these tables, and make sure that the Console local deployment VM can reach the endpoints listed with them. If you configure a proxy server for Console local deployment, allow the endpoints on the proxy as well.
+
+[#required-outbound-ntp-port]
+=== Time synchronization
+
+[cols="30,10,15,45",width=100%,options="header"]
+|===
+| Destination
+| Port
+| Protocol
+| Needed to
+
+| Your NTP servers | 123 | UDP | Synchronize time
+
+|===
 
 [#required-outbound-domains-for-cloud-credentials]
-== Required outbound domains for AWS and Azure credentials in NetApp Console local deployment
+=== AWS and Azure credentials
 
-Allow the following outbound connections from the Console local deployment VM so that you can add AWS or Azure credentials. If you configure a proxy server for Console local deployment, allow the domains on the proxy as well. These outbound rules are separate from the inbound ports that Console local deployment allows.
+Allow the Console local deployment VM to reach these endpoints so that you can add AWS or Azure credentials.
 
 [cols="30,8,12,20,30",width=100%,options="header"]
 |===
-| Domain
+| Endpoint
 | Port
 | Protocol
 | Needed to
@@ -93,7 +107,20 @@ Allow the following outbound connections from the Console local deployment VM so
 
 |===
 
-[#required-outbound-url-for-autosupport]
-== Required outbound URL for AutoSupport in NetApp Console local deployment
+[#required-outbound-endpoints-for-autosupport]
+=== AutoSupport endpoints
 
-Allow the Console local deployment VM to reach `https://support.netapp.com/put/AsupPut` over HTTPS (TCP 443) so that AutoSupport messages reach NetApp support. If you configure a proxy server for Console local deployment, allow the URL on the proxy as well.
+[[required-outbound-url-for-autosupport]]Allow the Console local deployment VM to reach these endpoints so that AutoSupport messages reach NetApp support.
+
+[cols="45,10,15,30",width=100%,options="header"]
+|===
+| Endpoint
+| Port
+| Protocol
+| Needed to
+
+| `https://support.netapp.com` | 443 | TCP (HTTPS) | Send AutoSupport messages
+
+| `https://mysupport.netapp.com` | 443 | TCP (HTTPS) | Send AutoSupport messages
+
+|===
