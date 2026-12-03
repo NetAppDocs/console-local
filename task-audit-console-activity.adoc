@@ -18,7 +18,7 @@ summary: "Search audit logs, review API requests and Console assistant workflows
 
 Find who changed resources in NetApp Console local deployment by searching, tracing, downloading, and exporting audit logs to support incident investigations and compliance reviews.
 
-.Required roles
+.Required access roles
 Super admin, Organization admin, Folder or fleet admin, Operations support analyst, Super viewer, or Organization viewer. link:reference-iam-predefined-roles.html[Learn about access roles].
 
 == What the audit logs record

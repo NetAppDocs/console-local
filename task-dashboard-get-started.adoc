@@ -21,7 +21,7 @@ All roles. Dashboards show only the resources you are authorized to view. If you
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png[One] Check baseline health on the Home page
 
 [role="quick-margin-para"]
-Use the Home page dashboard to review organization-level capacity, alerts, performance, and data protection status. 
+Use the Home page dashboard to review organization-level capacity, alerts, performance, and data protection status.
 
 [role="quick-margin-list"]
 * link:task-storage-dashboard.html[View Home page metrics in NetApp Console local deployment]

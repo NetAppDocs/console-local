@@ -71,7 +71,6 @@ After initial setup is complete, manage access and resource placement as your or
 * link:task-iam-users-fleets-assign.html[Manage who can access a specific fleet or folder (fleet-centric)]
 * link:task-iam-manage-folders-fleets.html#delete-a-folder-or-fleet[Delete folders and fleets when no longer needed]
 
-
 .Related information
 
 * link:concept-identity-and-access-management.html[Learn about identity and access management in NetApp Console]

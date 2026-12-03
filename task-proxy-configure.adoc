@@ -13,7 +13,7 @@ summary: Configure an explicit or transparent proxy server for NetApp Console lo
 :imagesdir: ./media/
 
 [.lead]
-Configure an explicit or transparent proxy server for NetApp Console local deployment when network policies require outbound internet traffic to pass through a proxy. 
+Configure an explicit or transparent proxy server for NetApp Console local deployment when network policies require outbound internet traffic to pass through a proxy.
 
 .Required access roles
 Super admin, Organization admin, or Console operations admin. link:reference-iam-console-operations-roles.html[Learn about Console operations roles].
@@ -29,22 +29,18 @@ Confirm your proxy type, protocol, and hosting location are supported to plan ou
 
 * Transparent proxy servers
 * Explicit proxy servers
-* HTTP and HTTPS. 
-* The proxy server can reside in the cloud or in your network.
-
-
+* HTTP and HTTPS
+* Proxy servers in the cloud or in your network
 
 == Configure an explicit or transparent proxy for NetApp Console local deployment
 
 Route Console local deployment outbound internet traffic through your organization's proxy to meet network policies that require proxied access.
-
 
 .Steps
 
 . Select *Administration > Console*.
 
 . On the *System configurations* page, select *Edit* from the *Proxy* tile.
-
 
 . Select a proxy type. You can choose from explicit or transparent. The type you choose determines the subsequent configuration steps.
 
@@ -54,7 +50,6 @@ Route Console local deployment outbound internet traffic through your organizati
 .. Specify the HTTP proxy server and port.
 .. Upload a certificate file in PEM format, if required by the proxy server.
 .. Specify a user name and password if the server requires basic authentication.
-
 +
 Note the following:
 +
@@ -62,17 +57,13 @@ Note the following:
 * For a domain user, you must enter the ASCII code for the \ as follows: domain-name%92user-name
 +
 For example: netapp%92proxy
-* The Console doesn't support passwords that include the @ character.
+* Console local deployment doesn't support passwords that include the @ character.
 
 . If you selected transparent proxy as the proxy type:
 
 .. Upload a certificate file in PEM format for the transparent proxy server.
 
 . Select *Save*.
-
-
-
-
 
 === Update the proxy server used for Console local deployment
 
@@ -85,10 +76,7 @@ If the proxy configuration for your network changes, your Console local deployme
 . Select *Administration > Console*.
 
 . On the *System configurations* page, select *Edit* from the *Proxy* tile.
+
 . Update the proxy type, server address, port, or authentication details as needed.
+
 . Select *Save* to apply the changes.
-
-
-
-
-

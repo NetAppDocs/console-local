@@ -64,7 +64,6 @@ Connect Backup and Recovery to authorized Azure Blob Storage accounts so you can
 
 Discover the backup target in NetApp Backup and Recovery, and choose the Azure credentials that you stored in Console local deployment. Backup and Recovery discovers the Azure Blob Storage accounts that the credentials are authorized to access and makes them available as backup targets. For the steps, refer to https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#discover-a-backup-target[Discover a backup target in NetApp Backup and Recovery^].
 
-
 [#update-stored-azure-credentials]
 == Update stored Azure credentials
 

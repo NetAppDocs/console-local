@@ -32,8 +32,6 @@ Confirm the *Console assistant* button appears for expected users and organizati
 +
 Run a simple read-only request and confirm provider endpoint reachability, model availability, and provider service health.
 
-
-
 == Troubleshoot by symptom
 
 [cols="1,1,2,2",options="header"]
@@ -72,4 +70,3 @@ If you suspect API key exposure or unauthorized use:
 . Create a new API key.
 . Update the key in *Administration > AI Tools*.
 . Verify successful reconnection with a read-only assistant test.
-

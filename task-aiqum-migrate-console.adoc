@@ -17,7 +17,7 @@ summary: "Migrate clusters, users, server settings, and service levels from Acti
 
 Move your clusters, users, directory server and email server settings, and performance service levels from Active IQ Unified Manager (Unified Manager) to NetApp Console local deployment so that you can manage them in one place. After the migration succeeds, import 90 days of capacity and performance history to keep your trend data.
 
-.Required roles
+.Required access roles
 Super admin or Console operations admin. link:reference-iam-console-operations-roles.html[Learn about Console operations roles].
 
 [#before-you-begin]
@@ -38,8 +38,6 @@ Collect the following details so that you can connect Console local deployment t
 Make sure that Console local deployment can reach your Unified Manager instance and your clusters.
 
 Make sure that the number of systems in Unified Manager is below the limit for your Console local deployment size. link:task-console-local-increase-vm-size.html[Learn about deployment sizes].
-
-
 
 Console local deployment supports migrating from Unified Manager 9.13 or later, and migrating clusters that run ONTAP 9.12 or later.
 
