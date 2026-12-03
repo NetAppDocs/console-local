@@ -39,7 +39,7 @@ Make sure that Console local deployment can reach your Unified Manager instance 
 
 Make sure that the number of systems in Unified Manager is below the limit for your Console local deployment size. link:task-console-local-increase-vm-size.html[Learn about deployment sizes].
 
-// SME review (BLUEXPDOC-1430): Shreyas Maheshwari said on Dec 1 that a migration is allowed only if the number of systems added to the console is below the limit for the deployment size, for example fewer than 10 for a Small deployment, and that the resource selection page shows an error when the limit is reached. This topic says that the number of systems in Unified Manager must be below the limit, as the writer was told on Dec 1. Confirm that this is the count, whether Small allows fewer than 10 or up to about 10 systems, what users should do after they reach the limit, and which control the error blocks.
+
 
 Console local deployment supports migrating from Unified Manager 9.13 or later, and migrating clusters that run ONTAP 9.12 or later.
 
