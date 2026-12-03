@@ -34,20 +34,22 @@ Confirm your proxy type, protocol, and hosting location are supported to plan ou
 
 Route Console local deployment outbound internet traffic through your organization's proxy to meet network policies that require proxied access.
 
+.Before you begin
+
+* Allow your proxy server to reach `mysupport.netapp.com`. Console local deployment checks the proxy configuration against this URL. link:reference-ports-on-prem.html#required-outbound-url-for-proxy-configuration[Learn about the required outbound URL for proxy configuration].
 
 .Steps
 
-. Select *Administration > Console*.
+. Select *Administration > Console > Configuration*.
 
-. On the *System configurations* page, select *Edit* from the *Proxy* tile.
+. On the *System configurations* page, select *Configure* on the *Proxy* tile.
 
 
 . Select a proxy type. You can choose from explicit or transparent. The type you choose determines the subsequent configuration steps.
 
 . If you selected explicit proxy as the proxy type:
 
-.. Select *Enable Proxy*.
-.. Specify the HTTP proxy server and port.
+.. Specify the network proxy and port.
 .. Upload a certificate file in PEM format, if required by the proxy server.
 .. Specify a user name and password if the server requires basic authentication.
 
@@ -64,7 +66,7 @@ For example: netapp%92proxy
 
 .. Upload a certificate file in PEM format for the transparent proxy server.
 
-. Select *Save*.
+. Select *Configure*.
 
 
 
@@ -78,10 +80,10 @@ If the proxy configuration for your network changes, your Console local deployme
 
 .Steps
 
-. Select *Administration > Console*.
+. Select *Administration > Console > Configuration*.
 
-. On the *System configurations* page, select *Edit* from the *Proxy* tile.
-. Update the proxy type, server address, port, or authentication details as needed.
+. On the *System configurations* page, select *Edit* on the *Proxy* tile.
+. Update the proxy type, network proxy, port, or authentication details as needed.
 . Select *Save* to apply the changes.
 
 

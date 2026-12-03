@@ -97,3 +97,8 @@ Allow the following outbound connections from the Console local deployment VM so
 == Required outbound URL for AutoSupport in NetApp Console local deployment
 
 Allow the Console local deployment VM to reach `https://support.netapp.com/put/AsupPut` over HTTPS (TCP 443) so that AutoSupport messages reach NetApp support. If you configure a proxy server for Console local deployment, allow the URL on the proxy as well.
+
+[#required-outbound-url-for-proxy-configuration]
+== Required outbound URL for proxy configuration in NetApp Console local deployment
+
+Console local deployment checks the proxy configuration against `mysupport.netapp.com`. Allow this URL on your proxy server.
