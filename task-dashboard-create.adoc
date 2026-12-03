@@ -18,13 +18,11 @@ Create a custom dashboard in NetApp Console local deployment, add cards, and sav
 
 If you only need organization-level monitoring that is ready to use, start with predefined Home page dashboards. Create a custom dashboard when you need a role-specific view, resource-level targeting, or a tailored card layout.
 
-
 .Console local deployment dashboard guidelines
 * Only the user who creates the dashboard can view it. You cannot share dashboards with other users, even when you add them to the Console Home page.
 * You can only view resources that you have permission to view. If you do not see a resource in the list of available resources, you do not have permission to view it.
 
-* Before you begin, identify the metric types and resources you want the dashboard to track. link:reference-dashboard-card-templates.html[Learn about custom dashboard cards and metrics in NetApp Console local deployment] 
-
+* Before you begin, identify the metric types and resources you want the dashboard to track. link:reference-dashboard-card-templates.html[Learn about custom dashboard cards and metrics in NetApp Console local deployment]
 
 == Build a dashboard for your monitoring goals
 
@@ -39,7 +37,6 @@ Create a dashboard when you need one place to monitor the metrics that matter to
 Console local deployment creates a new dashboard with a default name and no description.
 
 include::_include/dashboard-cards-steps.adoc[tag=core-add-card-flow]
-
 
 . Select the pencil icon to edit the dashboard name and description to describe its purpose.
 

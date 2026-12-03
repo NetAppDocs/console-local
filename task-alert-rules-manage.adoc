@@ -129,7 +129,6 @@ You can add multiple mute windows to a single rule and configure each one to rec
 
 * *One-off maintenance window*: You're running a firmware upgrade on a storage system Saturday night and want to suppress the expected alerts during that window. Set a mute window for Saturday 10:00 PM to Sunday 2:00 AM with no recurrence. When the window expires, notifications resume automatically.
 
-
 * *Recurring weekly patching window*: Your team patches systems every Sunday from midnight to 4:00 AM. Add a mute window with weekly recurrence so notifications are suppressed automatically each week without manual intervention. If a second system has its own patching schedule at a different time, add a second mute window to the same rule with its own start time and recurrence.
 
 .Steps
