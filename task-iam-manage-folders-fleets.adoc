@@ -111,7 +111,7 @@ Before you delete a folder or fleet, complete the following checks:
 * If you are deleting a fleet, move resources to the target fleet first. link:task-iam-manage-resources.html[Learn how to move resources between fleets].
 
 
-// SME review: On the Organization page, the three-dot menu for the Eseries fleet (5 systems) shows Delete enabled, and selecting it opens "Are you sure that you want to delete the fleet Eseries? You won't be able to undo this action." with no warning about systems. The Storage > Fleets overview disables Delete fleet for a fleet that includes systems, with the tooltip "Can't delete fleet 'Unified Manager Fleet' because it includes systems." The delete was not confirmed. Confirm whether the Organization page should block deleting a fleet that has systems, and whether this step should say to remove the systems first. Source: UMF bug filed 2026-12-04 (UMF-45692) against NCL 5.1.0.
+// SME review: The Organization page allows deleting a fleet that has systems, while the Storage > Fleets overview blocks it. Confirm whether the Organization page should block this delete, and whether this step should say to remove the systems first. Source: internal bug report against NCL 5.1.0.
 .Steps
 
 . From the *Organization* page, navigate to a fleet or folder in the table, select image:icon-action.png["An icon with three dots"] and then select *Delete*.
