@@ -111,6 +111,7 @@ Before you delete a folder or fleet, complete the following checks:
 * If you are deleting a fleet, move resources to the target fleet first. link:task-iam-manage-resources.html[Learn how to move resources between fleets].
 
 
+// SME review: The Organization page allows deleting a fleet that has systems, while the Storage > Fleets overview blocks it. Confirm whether the Organization page should block this delete, and whether this step should say to remove the systems first. Source: internal bug report against NCL 5.1.0.
 .Steps
 
 . From the *Organization* page, navigate to a fleet or folder in the table, select image:icon-action.png["An icon with three dots"] and then select *Delete*.
