@@ -26,8 +26,9 @@ Super admin or Console operations admin. link:reference-iam-console-operations-r
 * Allow the Console local deployment VM to reach `https://support.netapp.com` and `https://mysupport.netapp.com` over HTTPS (TCP 443). link:reference-ports-on-prem.html#required-outbound-endpoints-for-autosupport[Learn about the required outbound endpoints for AutoSupport].
 
 .Steps
-. Select *Administration > Console* to view the Systems configurations page.
-. Select *Edit* on the *AutoSupport messages* tile to open the AutoSupport configuration page.
+. Select *Administration > Console > Configuration*.
+. On the *System configurations* page, select *Edit* on the *AutoSupport* tile to open the *Configure AutoSupport* page.
 . Review the AutoSupport settings.
 . To change the settings, update the check box that enables AutoSupport messages or the day and time to send them.
 . Select *Save* to save the AutoSupport configuration.
+. To turn off AutoSupport messages, select *Delete* on the *AutoSupport* tile, and then select *Delete* in the confirmation. This disables AutoSupport messages and deletes the weekly schedule.

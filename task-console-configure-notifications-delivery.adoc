@@ -39,10 +39,9 @@ When you configure an email server, Console local deployment sends notifications
 
 
 .Steps
-. Select *Administration > Console*.
-. Select *Configuration* to open the System configurations page.
+. Select *Administration > Console > Configuration*.
 
-. In the *Email server* section, select *Configure*.
+. On the *System configurations* page, select *Configure* on the *Email server* tile.
 . Enter the connection details for your email server:
 +
 * Add a sender name and a sender email address.
@@ -59,9 +58,8 @@ If the test fails, re-verify the settings you entered and double-check that Cons
 You can update an existing email server configuration if you want to use a different email server.
 
 .Steps
-. Select *Administration > Console*.
-. Select *Configuration* to open the System configurations page.
-. In the *Email server* section, select *Configure*.
+. Select *Administration > Console > Configuration*.
+. On the *System configurations* page, select *Edit* on the *Email server* tile.
 . Select *Clear fields* to clear the existing configuration.
 . Enter the new connection details for your email server.
 . Select *Test email* to send a test email to a recipient you specify.
@@ -88,13 +86,11 @@ Webhook credentials, such as authentication headers and tokens, are stored in Co
 Confirm that Console local deployment can reach the receiving application over the network, and gather the endpoint URL, HTTP method, and any authentication or certificate details required by that application.
 
 .Steps
-. Select *Administration > Console*.
-. Select *Configuration* to open the System configurations page.
-. In the *Webhook integration* section, select *Configure*.
+. Select *Administration > Console > Configuration*.
+. On the *System configurations* page, select *Configure* on the *Webhooks* tile.
 . Enter the required details for the webhook:
 +
 * A descriptive name for the webhook.
-* *Description*: What the webhook is for, such as notification routing or audit log routing.
 * The Endpoint URL provided by the receiving application.
 * The HTTP method to use.
 * Optional: A self-signed certificate in PEM format.
@@ -106,8 +102,6 @@ Use JSON for general-purpose webhooks and custom REST endpoints. Use OTEL for ob
 . After the test succeeds, select *Save* to create the webhook.
 +
 After you save the webhook, it is available for users to select where webhooks are supported, such as Alert delivery options. link:task-alert-rules-manage.html[Learn how to create alert rules and assign webhooks for alert delivery.]
-
-Each configured webhook shows its last successful delivery time, its last failure with an error summary, and its delivery success rate over the trailing 24 hours, so you can confirm a webhook is working without leaving the Configuration page.
 
 [#edit-a-webhook]
 === Edit a webhook destination
