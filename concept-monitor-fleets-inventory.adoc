@@ -19,13 +19,13 @@ Inventory is primarily an informational and diagnostic workspace. From inventory
 
 == Access Inventory
 
-You can access *Inventory* from several areas of Console local deployment, including:
+To open *Inventory*, select *Storage > Fleets > Inventory*. Use the *Fleet* filter to show one fleet or all fleets.
+
+You can also open *Inventory* from several other areas of Console local deployment, including:
 
 * The Home page
 * Fleet overview pages
 * Fleet health cards and related inventory views
-
-Depending on where you enter *Inventory*, the displayed scope can be at the organization level or fleet level.
 
 == Inventory views
 
