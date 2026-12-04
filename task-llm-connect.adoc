@@ -36,9 +36,7 @@ Prepare provider credentials and endpoint access so the Console assistant can op
 * Your user name or ID for the LLM provider account, if required.
 * Network access from Console local deployment to the selected endpoint.
 
-
 link:reference-llm-supported-models.html[Learn about supported LLM providers and models in NetApp Console local deployment].
-
 
 == Connect an LLM to NetApp Console local deployment
 
@@ -49,7 +47,6 @@ Enable assistant capabilities through a validated provider configuration while r
 . Select the menu, and then select *Edit*.
 . In *Provider type*, select a provider type.
 +
-
 * *OpenAI* for direct OpenAI model access.
 * *OpenAI-compatible proxy* to use an enterprise gateway or proxy service.
 * *Anthropic* for Anthropic's Claude models.
@@ -61,7 +58,6 @@ link:concept-llm-integration.html[Learn about LLM integration in NetApp Console 
 . In the *API key* field, paste the API key from your selected provider path.
 . Select a model from the list.
 . Review the configuration, and then select *Save*.
-
 
 == Verify that LLM integration works
 
@@ -81,8 +77,3 @@ Protect LLM credentials and monitor provider activity to reduce unauthorized use
 * Use a dedicated API key for Console local deployment integration when possible.
 * Rotate API keys according to your organization policy.
 * Monitor provider-side API usage and alerts according to your organization's governance requirements.
-
-
-
-
-

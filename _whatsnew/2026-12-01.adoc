@@ -1,6 +1,10 @@
 === Administration features
 
-Administration features help you set up, secure, and maintain NetApp Console local deployment, including access, network connections, auditing, support data, migration, and the VM. Before you upgrade, review the inbound port change, because connections on blocked ports stop working.
+Administration features help you set up, secure, and maintain NetApp Console local deployment, including access, network connections, auditing, support data, migration, and the VM.
+
+==== Move connections off blocked inbound ports before you upgrade
+
+Release 5.1.0 blocks all inbound traffic to NetApp Console local deployment except on TCP ports 22, 443, and 6443. Integrations and management processes that use other ports, such as access to the web interface on TCP port 9083, stop working after you install or upgrade, and the upgrade doesn't warn you. Move them to an allowed port, such as HTTPS on port 443, before you upgrade. Keeping only the minimum required ports open significantly improves your security posture. https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html[Learn about network ports for NetApp Console local deployment^].
 
 ==== Control access to system settings with Console operations roles
 
@@ -45,10 +49,6 @@ You can now export audit logs from NetApp Console local deployment to webhook de
 ==== Enable AutoSupport and send logs to NetApp Support
 
 AutoSupport is now available and enabled by default. You can turn it on or off and choose the day of the week and time when logs are sent to NetApp Support. You can also send an AutoSupport message on demand. https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html[Learn about AutoSupport configuration^].
-
-==== Move connections off blocked inbound ports before you upgrade
-
-Release 5.1.0 blocks all inbound traffic to NetApp Console local deployment except on TCP ports 22, 443, and 6443. Integrations that use other ports, such as TCP port 9083 for the web interface, stop working after you install or upgrade, so move them to an allowed port, such as HTTPS on port 443, before you upgrade. Keeping only the minimum required ports open significantly improves your security posture. https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html[Learn about network ports for NetApp Console local deployment^].
 
 ==== Migrate from Active IQ Unified Manager
 

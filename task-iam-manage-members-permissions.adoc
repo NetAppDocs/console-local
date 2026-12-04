@@ -41,7 +41,6 @@ include::_include/add-members-prerequisites.adoc[]
 
 Directory users and federated groups authenticate through your integrated directory service, but you must still add each one individually and assign roles in Console local deployment.
 
-
 [#add-a-local-user]
 === Add a local user
 

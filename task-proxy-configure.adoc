@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar
 permalink: task-proxy-configure.html
-keywords: proxy, proxy server, proxy, internet, HTTP, http, https, console local, local deployment, transparent proxy, explicit proxy, proxy certificate
-summary: Configure an explicit or transparent proxy server for NetApp Console local deployment to route outbound internet traffic through a proxy.
+keywords: proxy, proxy server, internet, HTTP, HTTPS, console local, local deployment, transparent proxy, explicit proxy, proxy certificate, AutoSupport, endpoints
+summary: Configure an explicit or transparent proxy server for NetApp Console local deployment to route outbound internet traffic, including AutoSupport, through a proxy.
 ---
 
 = Configure NetApp Console local deployment to use a proxy server
@@ -13,11 +13,15 @@ summary: Configure an explicit or transparent proxy server for NetApp Console lo
 :imagesdir: ./media/
 
 [.lead]
-Configure an explicit or transparent proxy server for NetApp Console local deployment when network policies require outbound internet traffic to pass through a proxy. 
+Configure an explicit or transparent proxy server for NetApp Console local deployment when network policies require outbound internet traffic to pass through a proxy.
 
 .Required access roles
 Super admin, Organization admin, or Console operations admin. link:reference-iam-console-operations-roles.html[Learn about Console operations roles].
 // SME review (BLUEXPDOC-1516): Confirm Console operations admin access for proxy configuration.
+
+.Before you begin
+
+* Configure your proxy to allow traffic from Console local deployment to the endpoints that it needs, such as `https://support.netapp.com` and `https://mysupport.netapp.com` for AutoSupport. link:reference-ports-on-prem.html#required-outbound-access[Learn about required outbound access].
 
 == Supported proxy configurations
 
@@ -25,12 +29,10 @@ Confirm your proxy type, protocol, and hosting location are supported to plan ou
 
 * Transparent proxy servers
 * Explicit proxy servers
-* HTTP and HTTPS. 
-* The proxy server can reside in the cloud or in your network.
+* HTTP and HTTPS
+* Proxy servers in the cloud or in your network
 
-
-
-== Enable an explicit proxy for NetApp Console local deployment
+== Configure an explicit or transparent proxy for NetApp Console local deployment
 
 Route Console local deployment outbound internet traffic through your organization's proxy to meet network policies that require proxied access.
 
@@ -40,7 +42,6 @@ Route Console local deployment outbound internet traffic through your organizati
 
 . On the *System configurations* page, select *Configure* on the *Proxy* tile.
 
-
 . Select a proxy type. You can choose from explicit or transparent. The type you choose determines the subsequent configuration steps.
 
 . If you selected explicit proxy as the proxy type:
@@ -48,7 +49,6 @@ Route Console local deployment outbound internet traffic through your organizati
 .. Specify the network proxy and port.
 .. Upload a certificate file in PEM format, if required by the proxy server.
 .. Specify a user name and password if the server requires basic authentication.
-
 +
 Note the following:
 +
@@ -56,17 +56,13 @@ Note the following:
 * For a domain user, you must enter the ASCII code for the \ as follows: domain-name%92user-name
 +
 For example: netapp%92proxy
-* The Console doesn't support passwords that include the @ character.
+* Console local deployment doesn't support passwords that include the @ character.
 
 . If you selected transparent proxy as the proxy type:
 
 .. Upload a certificate file in PEM format for the transparent proxy server.
 
 . Select *Configure*.
-
-
-
-
 
 === Update the proxy server used for Console local deployment
 
@@ -81,8 +77,3 @@ If the proxy configuration for your network changes, your Console local deployme
 . On the *System configurations* page, select *Edit* on the *Proxy* tile.
 . Update the proxy type, network proxy, port, or authentication details as needed.
 . Select *Save* to apply the changes.
-
-
-
-
-
