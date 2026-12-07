@@ -16,8 +16,8 @@
 | About 10 to 40
 
 | Large (Preview)
-| 24
-| 80 GB
+| 32
+| 96 GB
 | About 40 to 80
 |===
 
