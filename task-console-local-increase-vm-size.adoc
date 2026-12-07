@@ -20,7 +20,7 @@ A deployment size, which some alerts call a resource profile, sets the CPU and m
 
 == Choose a deployment size
 
-Choose a size based on how many ONTAP clusters, StorageGRID grids, and E-Series arrays you plan to manage. The VM must have at least the vCPUs and memory of the size that you choose.
+Choose a size based on how many ONTAP clusters, StorageGRID grids, and E-Series arrays you plan to manage.
 
 include::_include/deployment-sizes.adoc[]
 
