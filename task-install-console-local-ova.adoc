@@ -23,11 +23,10 @@ Before installation, confirm that the VM host meets the requirements and that Ne
 
 === Choose a deployment size for NetApp Console local deployment
 
-Choose a deployment size based on how many ONTAP, StorageGRID, and E-Series systems you plan to manage.
+Choose a deployment size based on how many ONTAP clusters, StorageGRID grids, and E-Series arrays you plan to manage.
 
 The host must have the reserved vCPUs and memory of the size that you choose. You can move to a larger size later, but you can't move to a smaller size. link:task-console-local-increase-vm-size.html[Learn how to increase the VM size].
 
-.Deployment sizes
 include::_include/deployment-sizes.adoc[]
 
 // SME review (BLUEXPDOC-1533, deferred: ships without an answer, to be answered in the next version): Balaji Swaroop Chappati confirmed on Nov 25 that the disks are the same for every size and that a new Full GA installation uses 900 GB. Confirm that the reservation is the full CPU and memory of each size. Tonia Sharp confirmed on Nov 26 that the CPU must be reserved as well as the memory and that the full size is correct. Balaji said that the product enforces no reservation and that NetApp will share the reservation to set. The installation topic says that the CPU and memory are reserved.
