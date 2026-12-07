@@ -1,25 +1,33 @@
-[cols="1,1,1,2",options="header"]
+[cols="1,1,1,1,2",options="header"]
 |===
 | Deployment size
 | Reserved vCPUs
 | Reserved memory
+| Disk space
 | ONTAP clusters, StorageGRID grids, and E-Series arrays combined
 
 | Small
 | 12
 | 48 GB
+| 900 GB
 | Up to about 10
 
 | Medium
 | 16
 | 64 GB
+| 900 GB
 | About 10 to 40
 
 | Large (Preview)
 | 32
 | 96 GB
+| 900 GB
 | About 40 to 80
 |===
+
+Changing the deployment size doesn't change the disk size.
+
+Each deployment size was qualified with ONTAP clusters that have two nodes and E-Series arrays that have two controllers. StorageGRID grids were qualified with 5 nodes per grid for Small and 18 nodes per grid for Medium. As a guide, plan for about twice as many nodes as systems.
 
 Actual capacity depends on the size of your clusters and your workload. Reach out to your NetApp account representative for sizing guidance.
 
