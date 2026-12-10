@@ -41,4 +41,4 @@ Once labels are defined and applied, several areas of Console local deployment u
 * *Inventory*: View labels on a resource, including labels applied during discovery or provisioning, and add or remove manual labels on a resource in scope.
 * *System discovery and provisioning*: Apply labels to a newly discovered system or a newly created volume or LUN as an optional step.
 
-You apply labels to Console local deployment through the UI or the Labels API. Console local deployment doesn't write labels back to ONTAP, Unified Manager, or other source systems.
+You apply labels to Console local deployment through the UI or the Labels API. Labels are for metadata only; they don't grant or deny access. Console local deployment doesn't write labels back to ONTAP, Unified Manager, or other source systems.

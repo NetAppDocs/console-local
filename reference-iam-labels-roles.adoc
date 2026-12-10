@@ -35,8 +35,10 @@ Compare Label admin and Label user permissions to decide who manages the label c
 | Label user
 
 3+| *Label catalog*
+| View the label catalog | Yes | Yes
 | Create, edit, or delete a label | Yes | No
 3+| *Labeling rules*
+| View labeling rules | Yes | Yes
 | Create, edit, delete, enable, or disable a labeling rule | Yes | No
 3+| *Apply labels*
 | Apply an existing label during system discovery, during provisioning, or from inventory | Yes | Yes

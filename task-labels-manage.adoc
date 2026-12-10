@@ -62,7 +62,7 @@ You can edit a label's description or add new values at any time. You can't dele
 
 . Confirm your changes.
 +
-NOTE: You can't delete a label that's referenced by a labeling rule or attached to a storage object. The *Delete label* dialog lists the rules that use the label; remove the references from the *Rules* and *Inventory* pages first, and then delete the label. You also can't remove an individual value while a labeling rule or storage object uses it, and you can't remove the last remaining value from a label; delete the label instead. Key names are case-insensitive, so you can't create a new label that differs from an existing one only by case.
+NOTE: You can't delete a label that's referenced by a labeling rule or attached to a storage object. The *Delete label* dialog lists the rules that use the label; remove the references from the *Rules* and *Inventory* pages first, and then delete the label. You also can't remove an individual value while a labeling rule or storage object uses it, and you can't remove the last remaining value from a label; delete the label instead. Key names and values are not case sensitive, so you can't create a new label key or value that differs from an existing one only by case.
 
 === Download the label catalog
 
@@ -114,7 +114,7 @@ Create at least one label in the label catalog. Console local deployment doesn't
 * *Storage resources*: Select the type of resource this rule targets (system, SVM, volume, or LUNs/E-Series volumes).
 * *Apply to child objects*: (Optional, selected by default) Also apply this rule's label to the resources beneath the matched resource. For a system, this cascades to its SVMs, their volumes, and those volumes' LUNs (for ONTAP), or directly to its LUNs (for E-Series). A StorageGRID system has no labelable children, so this setting has no effect for StorageGRID. This setting isn't available for a rule on a LUN, since a LUN is always the end of the hierarchy.
 * *Rule frequency*: Select *Run automatically* to apply the label to existing and future matching resources on a 15-minute schedule, or *Run once* to apply the label right away to resources that match at that moment. A *Run once* rule stays off after it runs, until you run it again.
-* *Condition*: Add one or more conditions, specific to the resource type, that a resource must match for the rule to apply. Text matching is case-sensitive.
+* *Condition*: Add one or more conditions, specific to the resource type, that a resource must match for the rule to apply. Text matching is case sensitive.
 * *Set label*: Select the label key and value this rule applies to matching resources, for example `Site=RTP`. Select *Add label* to apply more than one label.
 * *Exceptions*: (Optional) Exclude specific resources from the rule, even if they match the conditions, using the same kind of conditions.
 
