@@ -97,6 +97,9 @@ You can add multiple conditions to a rule to narrow its scope, for example, a ru
 
 Apply a label automatically to every resource that matches your conditions so that you don't have to label resources one at a time.
 
+.Before you begin
+Create at least one label in the label catalog. Console local deployment doesn't include predefined labels, and *Create rule* is unavailable until at least one label exists.
+
 .Steps
 
 . Select *Administration > Labels*.
@@ -162,7 +165,7 @@ The CSV file contains the rows and columns shown in the table.
 
 Keep a resource's labels accurate by adding, updating, or removing them directly from your inventory view.
 
-You can add, update, or remove labels directly from *Inventory*. This works whether a resource already has labels, was onboarded before labels existed, or doesn't have any labels yet. You can only add, update, or remove labels applied manually. A label applied by a labeling rule is visible but locked, and can only be removed by editing or deleting that rule. If you don't have the Label admin or Label user role but can open the resource, you can still see its labels column, use the labels filter, and read its label chips, but you can't add, update, or remove them.
+You can add, update, or remove labels directly from *Inventory*. This works whether a resource already has labels, was onboarded before labels existed, or doesn't have any labels yet. You can only add, update, or remove labels applied manually. A label applied by a labeling rule is visible but locked, and can only be removed by editing or deleting that rule. If you don't have the Label admin or Label user role but can open the resource, you can still see its labels in the *Labels* column and search by label key or value, but you can't add, update, or remove them.
 
 .Steps
 
